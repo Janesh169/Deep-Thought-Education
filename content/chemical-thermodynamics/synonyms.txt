@@ -1,0 +1,22 @@
+# One group per line: words or phrases a search should treat as the same thing.
+# Only single words link to each other; a phrase points at a one-word form in its group.
+enthalpy | heat content | heat of reaction
+entropy | disorder | randomness
+gibbs | free energy | gibbs free energy
+neutralisation | neutralization
+atomisation | atomization
+vaporisation | vaporization | evaporation
+ionisation | ionization
+sublimation | solid to gas
+calorimeter | calorimetry
+calorific | fuel value | calorific value
+spontaneous | feasible | spontaneity
+hess | constant heat summation
+bde | bond dissociation enthalpy | bond enthalpy | bond energy
+lattice | lattice enthalpy | lattice energy
+hydration | enthalpy of hydration | hydration enthalpy
+reversible | quasistatic | quasi static
+exothermic | releases heat
+endothermic | absorbs heat
+extensive | depends on amount
+intensive | independent of amount

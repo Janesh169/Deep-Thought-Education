@@ -1,0 +1,145 @@
+<card>
+<h2>Why rockets burn hydrogen</h2>
+<p>The upper stage of ISRO’s heaviest rocket, the LVM3, runs on liquid hydrogen and liquid oxygen. Liquid hydrogen is hard to handle: it boils at −253 °C, and its tiny molecules slip through the smallest gaps. So why bother?</p>
+<p>Because gram for gram, nothing ordinary releases more energy when it burns. A gram of hydrogen gives about 142 kJ; a gram of LPG about 50 kJ. When every kilogram you lift costs fuel to lift, that difference is worth the trouble.</p>
+<p>This lesson is about the enthalpy changes that have their own names (combustion, atomisation, bond enthalpy) and about a powerful shortcut: estimating any reaction’s $\Delta H$ just by counting the bonds broken and the bonds made.</p>
+</card>
+
+<card>
+<h2>Enthalpy of combustion</h2>
+<p>The <strong>standard enthalpy of combustion</strong>, $\Delta_c H^\circ$, is the enthalpy change when <strong>one mole</strong> of a substance burns <strong>completely</strong> in oxygen, everything in its standard state. “Completely” means carbon ends up as CO₂(g) and hydrogen as H₂O(l). Combustion is always exothermic, so $\Delta_c H^\circ$ is always negative.</p>
+$$\ce{CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)} \qquad \Delta_c H^\circ = -890.3\ \text{kJ mol}^{-1}$$
+<p>For comparing fuels, what matters is energy per gram, the <strong>calorific value</strong> (or fuel value) $= |\Delta_c H|/M$:</p>
+<tbl><table>
+<thead><tr><th>Fuel</th><th>$\Delta_c H^\circ$ / kJ mol⁻¹</th><th>Molar mass / g mol⁻¹</th><th>Calorific value / kJ g⁻¹</th></tr></thead>
+<tbody>
+<tr><td>Hydrogen, H₂</td><td>−285.8</td><td>2.0</td><td>≈ 142</td></tr>
+<tr><td>Methane, CH₄</td><td>−890.3</td><td>16.0</td><td>≈ 55.6</td></tr>
+<tr><td>Propane, C₃H₈</td><td>−2220</td><td>44.1</td><td>≈ 50.3</td></tr>
+<tr><td>Ethanol, C₂H₅OH(l)</td><td>−1367</td><td>46.1</td><td>≈ 29.7</td></tr>
+<tr><td>Glucose, C₆H₁₂O₆(s)</td><td>≈ −2800</td><td>180.2</td><td>≈ 15.6</td></tr>
+</tbody>
+</table></tbl>
+<p>The more hydrogen a fuel has per gram, and the less oxygen it already carries, the higher its calorific value. Glucose and ethanol are already partly “burned”: they contain oxygen.</p>
+</card>
+
+<q type="integer" answer="21" pyq="JEE Main 2021">
+<stem>If the standard molar enthalpy change for the combustion of graphite powder is −2.48 × 10² kJ mol⁻¹, the amount of heat generated on combustion of 1 g of graphite powder is ______ kJ. (Nearest integer)</stem>
+<sol><p>1 g of carbon is 1/12 mol. Heat $= 248/12 = 20.7$ kJ ≈ 21 kJ. (The real value is 393.5 kJ mol⁻¹; the paper used a different number, and the method is what counts.) <strong>Answer: 21.</strong></p></sol>
+</q>
+
+<card>
+<h2>Atomisation and bond enthalpies</h2>
+<p>The <strong>enthalpy of atomisation</strong>, $\Delta_a H^\circ$, is the enthalpy needed to break one mole of a substance completely into separate atoms in the gas phase.</p>
+$$\ce{H2(g) -> 2H(g)} \qquad \Delta_a H^\circ = +436\ \text{kJ mol}^{-1}$$
+$$\ce{CH4(g) -> C(g) + 4H(g)} \qquad \Delta_a H^\circ = +1665\ \text{kJ mol}^{-1}$$
+$$\ce{Na(s) -> Na(g)} \qquad \Delta_a H^\circ = +108.4\ \text{kJ mol}^{-1}$$
+<p>For a metal like sodium, atomisation is the same as sublimation.</p>
+<p>For a <strong>diatomic</strong> molecule, the atomisation enthalpy is the <strong>bond dissociation enthalpy</strong>: the energy to break one mole of that bond in the gas. H–H is 436, Cl–Cl 242, O=O 498, N≡N 946 kJ mol⁻¹.</p>
+<p>In a <strong>polyatomic</strong> molecule, breaking “the same” bond one after another costs different amounts, because each break changes the rest of the molecule. For methane:</p>
+<tbl><table>
+<thead><tr><th>Step</th><th>Bond dissociation enthalpy / kJ mol⁻¹</th></tr></thead>
+<tbody>
+<tr><td>$\ce{CH4 -> CH3 + H}$</td><td>427</td></tr>
+<tr><td>$\ce{CH3 -> CH2 + H}$</td><td>439</td></tr>
+<tr><td>$\ce{CH2 -> CH + H}$</td><td>452</td></tr>
+<tr><td>$\ce{CH -> C + H}$</td><td>347</td></tr>
+<tr><td><strong>Total = atomisation of CH₄</strong></td><td><strong>1665</strong></td></tr>
+</tbody>
+</table></tbl>
+<p>So we use the <strong>mean bond enthalpy</strong>: 1665/4 ≈ 416 kJ mol⁻¹ for C–H in methane, and an average over many compounds (≈ 414) for C–H in general.</p>
+<tbl><table>
+<thead><tr><th>Bond</th><th>Mean bond enthalpy / kJ mol⁻¹</th><th>Bond</th><th>Mean bond enthalpy / kJ mol⁻¹</th></tr></thead>
+<tbody>
+<tr><td>H–H</td><td>436</td><td>O=O</td><td>498</td></tr>
+<tr><td>C–H</td><td>414</td><td>O–H</td><td>464</td></tr>
+<tr><td>C–C</td><td>347</td><td>C=O (in CO₂)</td><td>804</td></tr>
+<tr><td>C=C</td><td>611</td><td>N≡N</td><td>946</td></tr>
+<tr><td>C≡C</td><td>837</td><td>N–H</td><td>389</td></tr>
+<tr><td>Cl–Cl</td><td>242</td><td>H–Cl</td><td>431</td></tr>
+</tbody>
+</table></tbl>
+<p>Double and triple bonds are stronger than single ones, but not two or three times as strong.</p>
+</card>
+
+<card>
+<h2>Break, then make</h2>
+<p>Here is the shortcut. Imagine any gas-phase reaction in two steps: first break <em>every</em> bond in the reactants to get loose atoms (this costs energy), then let the atoms form every bond in the products (this releases energy). By Hess’s law:</p>
+$$\Delta_r H^\circ \approx \sum \text{BE(bonds broken)} - \sum \text{BE(bonds formed)}$$
+<p>A reaction is exothermic when the bonds it makes are stronger, in total, than the bonds it breaks.</p>
+<callout kind="trap" title="Gases only, and only an estimate">
+<p>Bond enthalpies are for molecules in the <strong>gas phase</strong>. If a reactant or product is a liquid or solid, you must add its enthalpy of vaporisation or sublimation. And mean values give <em>estimates</em>, typically within 5–10% of the real $\Delta H$. When an exam gives you specific bond values, use exactly those.</p>
+</callout>
+</card>
+
+<lab sim="cth-bonds-lab" title="Break, then make">
+<p>Press <em>Play</em> and watch the energy climb as every bond breaks, then fall as the new bonds form. <strong>(1)</strong> For H₂ + Cl₂ the estimate is almost exactly the measured value. <strong>(2)</strong> Try ethene + hydrogen: four C–H bonds are broken and then made again, so they cancel. Only C=C and H–H broken against C–C and two new C–H made actually matter. <strong>(3)</strong> Compare the estimate and the measured value for ammonia: mean bond enthalpies are averages, so the match isn’t perfect.</p>
+</lab>
+
+<q type="integer" answer="-172" title="Estimate it">
+<stem>Estimate $\Delta H$ (in kJ mol⁻¹) for $\ce{CH2=CH2(g) + Cl2(g) -> CH2Cl-CH2Cl(g)}$, given the bond enthalpies (kJ mol⁻¹): C=C 611, C–C 347, Cl–Cl 242, C–Cl 339.</stem>
+<hint>The four C–H bonds survive unchanged, so leave them out.</hint>
+<sol><p>Broken: C=C + Cl–Cl = 611 + 242 = 853. Formed: C–C + 2 C–Cl = 347 + 678 = 1025. $\Delta H \approx 853 - 1025 = -172$ kJ mol⁻¹. <strong>Answer: −172.</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="AIEEE 2005">
+<stem>If the bond dissociation energies of XY, X₂ and Y₂ (all diatomic molecules) are in the ratio 1 : 1 : 0.5, and $\Delta_f H$ for the formation of XY is −200 kJ mol⁻¹, the bond dissociation energy of X₂ will be</stem>
+<opt>200 kJ mol⁻¹</opt>
+<opt>800 kJ mol⁻¹</opt>
+<opt>100 kJ mol⁻¹</opt>
+<opt>400 kJ mol⁻¹</opt>
+<sol><p>Let the bond energies be $a$ (XY), $a$ (X₂) and $0.5a$ (Y₂). Formation: $\ce{1/2 X2 + 1/2 Y2 -> XY}$. $\Delta H = \tfrac12 a + \tfrac12(0.5a) - a = -0.25a = -200$, so $a = 800$ kJ mol⁻¹. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="AIEEE 2006">
+<stem>The enthalpy changes for the following processes are: $\ce{Cl2(g) -> 2Cl(g)}$, 242.3 kJ mol⁻¹; $\ce{I2(g) -> 2I(g)}$, 151.0 kJ mol⁻¹; $\ce{ICl(g) -> I(g) + Cl(g)}$, 211.3 kJ mol⁻¹; $\ce{I2(s) -> I2(g)}$, 62.76 kJ mol⁻¹. Given that the standard states of iodine and chlorine are I₂(s) and Cl₂(g), the standard enthalpy of formation of ICl(g) is</stem>
+<opt>−14.6 kJ mol⁻¹</opt>
+<opt>−16.8 kJ mol⁻¹</opt>
+<opt>+16.8 kJ mol⁻¹</opt>
+<opt>+244.8 kJ mol⁻¹</opt>
+<hint>Formation starts from I₂(<strong>s</strong>): sublime half a mole of it first.</hint>
+<sol><p>$\ce{1/2 I2(s) + 1/2 Cl2(g) -> ICl(g)}$. Steps: sublime ½I₂: +31.38; atomise ½I₂(g): +75.5; atomise ½Cl₂: +121.15; form the I–Cl bond: −211.3. Total = +16.7 ≈ +16.8 kJ mol⁻¹. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Roll your shoulders">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Roll your shoulders back three times, slowly. Breathe out longer than you breathe in. Two more ideas: a bond-enthalpy puzzle, and why benzene is extra stable.</p>
+</callout>
+
+<q type="single" answer="C" pyq="AIEEE 2010">
+<stem>The standard enthalpy of formation of NH₃ is −46.0 kJ mol⁻¹. If the enthalpy of formation of H₂ from its atoms is −436 kJ mol⁻¹ and that of N₂ is −712 kJ mol⁻¹, the average bond enthalpy of the N–H bond in NH₃ is</stem>
+<opt>−1102 kJ mol⁻¹</opt>
+<opt>−964 kJ mol⁻¹</opt>
+<opt>+352 kJ mol⁻¹</opt>
+<opt>+1056 kJ mol⁻¹</opt>
+<sol><p>$\ce{1/2 N2 + 3/2 H2 -> NH3}$. Breaking: $\tfrac12(712) + \tfrac32(436) = 356 + 654 = 1010$. Making: $3x$. So $-46 = 1010 - 3x$, giving $x = 1056/3 = +352$ kJ mol⁻¹. (Bond enthalpies are always positive.) <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2015">
+<stem>The heats of atomisation of methane and ethane are 360 kJ mol⁻¹ and 620 kJ mol⁻¹ respectively. The longest wavelength of light capable of breaking the C–C bond is (Avogadro number = 6.02 × 10²³, $h$ = 6.62 × 10⁻³⁴ J s)</stem>
+<opt>2.48 × 10⁴ nm</opt>
+<opt>1.49 × 10³ nm</opt>
+<opt>2.48 × 10³ nm</opt>
+<opt>1.49 × 10⁴ nm</opt>
+<hint>Methane has four C–H bonds; ethane has six C–H and one C–C.</hint>
+<sol><p>C–H = 360/4 = 90 kJ mol⁻¹. Ethane: 6(90) + C–C = 620, so C–C = 80 kJ mol⁻¹, i.e. $80\,000/6.02 \times 10^{23} = 1.33 \times 10^{-19}$ J per bond. $\lambda = hc/E = (6.62 \times 10^{-34})(3 \times 10^8)/(1.33 \times 10^{-19}) = 1.49 \times 10^{-6}$ m $= 1.49 \times 10^3$ nm. (The numbers are made up for the question; real C–C bonds need ultraviolet light.) <strong>Answer (B).</strong></p></sol>
+</q>
+
+<card>
+<h2>Benzene’s missing energy</h2>
+<p>Adding hydrogen to cyclohexene, which has one C=C, releases about 120 kJ mol⁻¹. If benzene really had three separate C=C bonds, as its Kekulé structure suggests, adding three moles of hydrogen should release about 3 × 120 ≈ 360 kJ mol⁻¹. It releases only about 208.</p>
+<?py fig(440, 220,
+  line(40, 40, 230, 40, 'ln dash') + line(40, 103, 400, 103, 'ln') + line(40, 191, 400, 191, 'ln okk') +
+  note(44, 32, 'imaginary benzene with three separate C=C (+ 3H₂)', 'sm', 'start') +
+  note(396, 96, 'real benzene (+ 3H₂)', 'sm', 'end') + note(396, 206, 'cyclohexane', 'sm', 'end') +
+  arr(90, 42, 90, 187, 'ln vio', 'ah-v') + lbl(98, 150, 'expected: 3 × 120 ≈ 360 kJ', 'sm t-v', 'start') +
+  arr(330, 106, 330, 187, 'ln acc', 'ah-a') + lbl(338, 150, 'measured: 208 kJ', 'sm t-a', 'start') +
+  arr(200, 42, 200, 99, 'ln wrn', 'ah-w', True) + lbl(208, 76, 'resonance energy ≈ 150 kJ', 'sm t-w', 'start'),
+  'Benzene sits about 150 kJ mol⁻¹ lower than a molecule with three ordinary C=C bonds would. That extra stability is its resonance energy.',
+  'Enthalpy levels: imaginary benzene, real benzene about 150 kJ lower, and cyclohexane at the bottom') ?>
+<p>Real benzene is about <strong>150 kJ mol⁻¹ more stable</strong> than a molecule with three ordinary double bonds. That is its <strong>resonance energy</strong>: the stabilisation from its six π electrons being spread round the whole ring. The same kind of comparison, using bond enthalpies and $\Delta_f H^\circ$, finds resonance energies for other molecules too.</p>
+</card>
+
+<callout kind="recap" title="Lesson 7 in five lines">
+<p>$\Delta_c H^\circ$: one mole burned completely (CO₂(g), H₂O(l)); always negative; calorific value = $|\Delta_c H|/M$. Atomisation: one mole → gaseous atoms. Bond dissociation enthalpy for diatomics; mean bond enthalpy for bonds in polyatomic molecules. $\Delta_r H \approx \sum\text{BE(broken)} - \sum\text{BE(formed)}$, for gases. Benzene is ~150 kJ mol⁻¹ more stable than three C=C bonds would make it.</p>
+</callout>

@@ -1,0 +1,139 @@
+<card>
+<h2>The whistle on the pressure cooker</h2>
+<p>A pressure cooker heats up, steam builds, and then the weight on top lifts with a hiss. The steam has just done <strong>work</strong>: it pushed a weight upwards against gravity and against the air above it.</p>
+<p>Gases do this all the time in chemistry, usually invisibly. When zinc fizzes in acid in an open flask, the hydrogen it makes has to shove the atmosphere out of the way to make room for itself. That push costs energy, and the energy comes from the reaction. This lesson is about calculating exactly how much.</p>
+</card>
+
+<card>
+<h2>Pressure–volume work</h2>
+<p>Gas sits in a cylinder under a frictionless piston of area $A$. Outside, a pressure $p_\text{ext}$ presses down, so the force on the piston is $F = p_\text{ext}A$.</p>
+<?py fig(430, 210,
+  '<rect class="liq" x="122" y="92" width="136" height="96"/>' +
+  path('M120 34 L120 188 L260 188 L260 34', 'ln') +
+  '<rect class="shade" x="122" y="80" width="136" height="12"/>' + '<rect class="ln" x="122" y="80" width="136" height="12" rx="2"/>' +
+  '<rect class="ln thin dash" x="122" y="48" width="136" height="12" rx="2"/>' +
+  arr(190, 14, 190, 76, 'ln wrn', 'ah-w') + lbl(198, 30, 'p_{ext}', 'it t-w', 'start') +
+  dim(286, 86, 286, 54, 'Δl', 14) +
+  lbl(190, 146, 'gas', 'rm') + note(190, 164, 'pushes the piston up') +
+  note(74, 88, 'piston, area A') + line(100, 86, 120, 86, 'ln thin') +
+  note(342, 56, 'new position'),
+  'The gas expands and pushes the piston out by Δl against the outside pressure. The volume grows by ΔV = AΔl.',
+  'A gas in a cylinder pushing a piston of area A outwards by a distance delta l against an external pressure') ?>
+<p>If the piston moves out by $\Delta l$, the gas does work $F\,\Delta l = p_\text{ext}A\,\Delta l = p_\text{ext}\,\Delta V$ on the surroundings. With the chemist’s sign convention (work done <em>on</em> the system is positive), the work done on the gas is</p>
+$$w = -p_\text{ext}\,\Delta V$$
+<ul>
+<li><strong>Expansion</strong> ($\Delta V > 0$): $w < 0$. The gas loses energy as work.</li>
+<li><strong>Compression</strong> ($\Delta V < 0$): $w > 0$. The surroundings do work on the gas.</li>
+</ul>
+<p>If the outside pressure changes as the volume changes, add up the small pieces: $w = -\displaystyle\int_{V_1}^{V_2} p_\text{ext}\,dV$. On a $p$–$V$ diagram that integral is the <strong>area under the curve of $p_\text{ext}$</strong>.</p>
+<callout kind="trap" title="Always the outside pressure">
+<p>The work depends on the pressure the gas pushes <em>against</em>, $p_\text{ext}$, not on the gas’s own pressure. The two are equal only in a reversible process.</p>
+</callout>
+<callout kind="key" title="Units that save time">
+<p>$1\ \text{L bar} = 100\ \text{J}$ and $1\ \text{L atm} = 101.3\ \text{J}$. Also $1\ \text{Pa m}^3 = 1\ \text{J}$. Keep volumes in litres and pressures in bar, and convert at the end.</p>
+</callout>
+</card>
+
+<card>
+<h2>Case 1: expansion into a vacuum</h2>
+<p>Open a tap between a flask of gas and an evacuated flask. The gas rushes in, but there is nothing to push against: $p_\text{ext} = 0$, so</p>
+$$w = 0 \qquad \text{(free expansion)}$$
+<p>For an <strong>ideal gas</strong> the molecules don’t attract each other either, so nothing changes their energy: $\Delta U = 0$, hence $q = 0$ and the temperature stays the same. Free expansion of an ideal gas is isothermal and adiabatic at once.</p>
+</card>
+
+<q type="single" answer="D" pyq="JEE Main 2020">
+<stem>Five moles of an ideal gas at 1 bar and 298 K are expanded into a vacuum to double the volume. The work done is</stem>
+<opt>$C_V(T_2 - T_1)$</opt>
+<opt>$-RT(V_2 - V_1)$</opt>
+<opt>$-RT\ln(V_2/V_1)$</opt>
+<opt>zero</opt>
+<sol><p>Expansion into a vacuum means $p_\text{ext} = 0$, so $w = -p_\text{ext}\Delta V = 0$. The 5 moles, 1 bar and 298 K are there to tempt you into a formula. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<card>
+<h2>Case 2: one step against a constant pressure</h2>
+<p>Ten bar of gas in 1 L is held in place by a heavy load on the piston. Take most of the load off at once, so the outside pressure drops to 1 bar, and let the gas expand isothermally until its own pressure falls to 1 bar at 10 L.</p>
+$$w = -p_\text{ext}\,\Delta V = -(1\ \text{bar})(10 - 1)\ \text{L} = -9\ \text{L bar} = -900\ \text{J}$$
+<p>Now squeeze it back in one step. To push 10 L of gas back to 1 L, the outside pressure must be at least the final pressure, 10 bar, all the way:</p>
+$$w = -(10\ \text{bar})(1 - 10)\ \text{L} = +90\ \text{L bar} = +9000\ \text{J}$$
+<p>Out and back, the gas is where it started, yet the surroundings put in 9000 J and got only 900 J back. That lopsidedness is the signature of an irreversible process.</p>
+</card>
+
+<q type="single" answer="C" pyq="JEE Main 2019">
+<stem>An ideal gas is allowed to expand from 1 L to 10 L against a constant external pressure of 1 bar. The work done in kJ is</stem>
+<opt>−9.0</opt>
+<opt>+10.0</opt>
+<opt>−0.9</opt>
+<opt>−2.0</opt>
+<sol><p>$w = -p_\text{ext}\Delta V = -(1\ \text{bar})(9\ \text{L}) = -9\ \text{L bar} = -900\ \text{J} = -0.9\ \text{kJ}$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Sand through your fingers">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Imagine letting a handful of dry sand trickle slowly through your fingers. Breathe out as slowly as the sand falls. Hold that picture: it is the next idea.</p>
+</callout>
+
+<card>
+<h2>Case 3: many small steps, and the reversible limit</h2>
+<p>Instead of removing the load in one go, replace it with a pile of fine sand and remove the sand a few grains at a time. Each time, the gas expands a tiny bit until its pressure matches the new, slightly lower outside pressure. The more steps you take, the closer $p_\text{ext}$ stays to the gas pressure $p$, and the more work the gas does.</p>
+<p>In the limit of endlessly many, endlessly small steps, $p_\text{ext} = p - dp$ at every moment. That is a <strong>reversible</strong> expansion, and the work is the whole area under the gas’s own $p$–$V$ curve:</p>
+$$w_\text{rev} = -nRT\ln\frac{V_2}{V_1} = -2.303\,nRT\log\frac{V_2}{V_1} = -2.303\,nRT\log\frac{p_1}{p_2}$$
+<derive tag="Derivation" title="Reversible isothermal work for an ideal gas">
+<p>In a reversible process $p_\text{ext} = p = nRT/V$ (to within an infinitesimal). At constant $T$:</p>
+$$w = -\int_{V_1}^{V_2} \frac{nRT}{V}\,dV = -nRT\ln\frac{V_2}{V_1}$$
+<p>At constant $T$, Boyle’s law gives $V_2/V_1 = p_1/p_2$, so the same work can be written with pressures. For 10 bar → 1 bar at $nRT = 10$ L bar: $w = -10 \times \ln 10 = -23.0$ L bar $= -2303$ J, more than two and a half times the one-step value.</p>
+</derive>
+<callout kind="key" title="Reversible is the extreme">
+<p>For the same start and finish, a <strong>reversible expansion does the most work</strong> on the surroundings, and a <strong>reversible compression needs the least work</strong> from them. Every real (irreversible) process lies between the free-expansion and reversible extremes.</p>
+</callout>
+</card>
+
+<lab sim="cth-piston-lab" title="The piston and the sand">
+<p>The cylinder sits in a water bath at 300 K, so the expansion is isothermal (the dashed curve). The orange pile on the piston is the outside pressure. <strong>(1)</strong> Run the one-step expansion, then two steps, four steps, and reversibly. The shaded area, which is the work, grows each time, up to 2303 J. <strong>(2)</strong> Try <em>into a vacuum</em>: no pile, no area, no work. <strong>(3)</strong> Switch to <em>Compress instead</em>: now the one-step route needs the most work and the reversible route the least.</p>
+</lab>
+
+<card>
+<h2>The full accounts for an ideal gas at constant T</h2>
+<p>Whatever the route, $\Delta U = 0$ for an ideal gas whose temperature ends where it started, so the heat taken in exactly pays for the work done: $q = -w$.</p>
+<tbl><table>
+<thead><tr><th>Isothermal expansion V₁ → V₂</th><th>Work done on the gas, w</th><th>Heat absorbed, q</th><th>ΔU</th></tr></thead>
+<tbody>
+<tr><td>Into a vacuum (free)</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Against a constant $p_\text{ext}$</td><td>$-p_\text{ext}(V_2 - V_1)$</td><td>$+p_\text{ext}(V_2 - V_1)$</td><td>0</td></tr>
+<tr><td>Reversible</td><td>$-nRT\ln(V_2/V_1)$</td><td>$+nRT\ln(V_2/V_1)$</td><td>0</td></tr>
+</tbody>
+</table></tbl>
+</card>
+
+<q type="single" answer="A" pyq="JEE Main 2013">
+<stem>A piston filled with 0.04 mol of an ideal gas expands reversibly from 50.0 mL to 375 mL at a constant temperature of 37.0 °C. As it does so, it absorbs 208 J of heat. The values of $q$ and $w$ for the process will be ($R = 8.314$ J mol⁻¹ K⁻¹, $\ln 7.5 = 2.01$)</stem>
+<opt>$q = +208$ J, $w = -208$ J</opt>
+<opt>$q = -208$ J, $w = -208$ J</opt>
+<opt>$q = -208$ J, $w = +208$ J</opt>
+<opt>$q = +208$ J, $w = +208$ J</opt>
+<sol><p>Heat is absorbed, so $q = +208$ J. Isothermal ideal gas: $\Delta U = 0$, so $w = -q = -208$ J. Check: $w = -nRT\ln(V_2/V_1) = -0.04 \times 8.314 \times 310 \times 2.01 = -207$ J ✓. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="integer" answer="8630" tol="1" pyq="JEE Main 2022">
+<stem>When 5 moles of He gas expand isothermally and reversibly at 300 K from 10 litre to 20 litre, the magnitude of the maximum work obtained is ______ J. (Nearest integer; $R = 8.3$ J K⁻¹ mol⁻¹, $\log 2 = 0.3010$)</stem>
+<sol><p>$|w| = 2.303\,nRT\log\dfrac{V_2}{V_1} = 2.303 \times 5 \times 8.3 \times 300 \times 0.3010 = 8630$ J. <strong>Answer: 8630.</strong></p></sol>
+</q>
+
+<q type="integer" answer="-200" title="Squeezed in one go">
+<stem>Three moles of an ideal gas are compressed isothermally from 60 L to 20 L using a constant external pressure of 5 atm. Find the heat exchanged, $q$, in L atm (give the sign).</stem>
+<hint>Find $w$ from $-p_\text{ext}\Delta V$, then use $\Delta U = 0$.</hint>
+<sol><p>$w = -p_\text{ext}\Delta V = -(5)(20 - 60) = +200$ L atm (work is done on the gas). Isothermal ideal gas: $\Delta U = 0$, so $q = -w = -200$ L atm: the gas gives out 200 L atm (about 20.3 kJ) of heat to its surroundings. <strong>Answer: −200.</strong></p></sol>
+</q>
+
+<q type="multi" answer="A,B,C" title="Expanding at constant temperature">
+<stem>An ideal gas expands isothermally from $V_1$ to $V_2$ by different routes. Which statements are true?</stem>
+<opt>The reversible route gives the largest $|w|$.</opt>
+<opt>$\Delta U = 0$ on every route.</opt>
+<opt>$q = 0$ for expansion into a vacuum.</opt>
+<opt>$w$ is the same on every route, because the start and end are the same.</opt>
+<sol><p>A is the key result of this lesson. B: $U$ of an ideal gas depends only on $T$. C: free expansion has $w = 0$ and $\Delta U = 0$, so $q = 0$. D is false: $w$ is a path function, from 0 (vacuum) up to $nRT\ln(V_2/V_1)$ (reversible). <strong>Answer: A, B, C.</strong></p></sol>
+</q>
+
+<callout kind="recap" title="Lesson 3 in five lines">
+<p>Work done on a gas: $w = -p_\text{ext}\Delta V$, or minus the area under the $p_\text{ext}$–$V$ curve. Expansion into a vacuum: $w = 0$. One step against constant $p_\text{ext}$: $w = -p_\text{ext}(V_2 - V_1)$. Reversible isothermal: $w = -2.303\,nRT\log(V_2/V_1)$, the most work an expansion can give and the least a compression can need. For an ideal gas at constant $T$, $\Delta U = 0$ and $q = -w$.</p>
+</callout>

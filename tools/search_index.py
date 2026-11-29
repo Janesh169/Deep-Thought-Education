@@ -160,6 +160,15 @@ def katex(node):
         return '', ''
     if 'mspace' in c:
         return ' ', ' '
+    # mhchem pads subscripts with an invisible "X" (a transparent \vphantom inside an rlap): not part of the formula
+    if 'rlap' in c and node.find(lambda n: 'transparent' in n.attrs.get('style', '')):
+        return '', ''
+    # mhchem's reaction arrows are stretchy SVGs; keep any text written over them (a catalyst, a condition)
+    if 'x-arrow' in c:
+        arrow = '⇌' if node.find(lambda n: n.has('halfarrow-left') or n.has('halfarrow-right')) else '→'
+        pad = node.find(lambda n: n.has('x-arrow-pad'))
+        over = katex_kids(pad)[0].strip() if pad is not None else ''
+        return ' ' + arrow + (' (' + over + ') ' if over else ' '), ' ' + arrow + (' <small>' + esc(over) + '</small> ' if over else ' ')
     if 'mfrac' in c:
         rows = [r for r in vrows(node) if not r.find(lambda n: n.has('frac-line'))]
         if len(rows) >= 2:

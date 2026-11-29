@@ -5,7 +5,8 @@ Add (or rebuild) one chapter that is written as its own source folder, content/<
   chapter.json     its manifest entry: title, subject, unit, tone, tagline, sections, and per lesson
                    { n, title, summary, minutes }  (question ids and PYQ flags are filled in here)
   lessons/NN.html  one file per lesson, in the light authoring markup below
-  labs.js          (optional) the chapter's interactive labs — Sim.register(…) calls
+  labs.js          (optional) the chapter's interactive labs — Sim.register(…) calls; a line
+                   /* include: shared/rush.js */ pulls in a file from content/shared/
   theme.css        (optional) the chapter's colour tone and chapter-specific styles
   ambient.js       (optional) an ambient soundscape: one entry for the Ambient BUILD table
   synonyms.txt     (optional) extra search synonym groups, one "a | b | c" per line
@@ -336,7 +337,9 @@ def build(src_dir, repo=REPO):
           % (APP_NAME, ch['title'], cid))
     labs_p = os.path.join(src_dir, 'labs.js')
     if os.path.exists(labs_p):
-        js += '/* lab:%s:start */\n%s\n/* lab:%s:end */\n;\n' % (cid, read(labs_p).strip('\n'), cid)
+        # a line  /* include: shared/rush.js */  pulls in a file shared by several chapters (content/shared/)
+        labs = re.sub(r'/\*\s*include:\s*([\w./-]+)\s*\*/', lambda x: read(os.path.join(repo, 'content', x.group(1))).strip('\n'), read(labs_p))
+        js += '/* lab:%s:start */\n%s\n/* lab:%s:end */\n;\n' % (cid, labs.strip('\n'), cid)
     js += 'DeepThought.chapter(%s, %s);\n' % (json.dumps(cid), js_string('\n'.join(arts) + '\n'))
     sizes['chapters/%s.js' % cid] = write(os.path.join(repo, 'chapters', cid + '.js'), js)
 

@@ -1,0 +1,138 @@
+<card>
+<h2>Where the calories on a biscuit packet come from</h2>
+<p>A packet of biscuits says “480 kcal per 100 g”. Somebody had to measure that. In the 1890s the American chemist Wilbur Atwater burned foods in a sealed steel container drowned in water and measured how much the water warmed up. Today’s labels use average values per gram of fat, protein and carbohydrate, worked out from measurements like his.</p>
+<p>The instrument is a <strong>calorimeter</strong>, and there are two kinds. One works at constant volume and measures $\Delta U$; the other works at constant pressure and measures $\Delta H$. Both rest on the same simple idea: the heat a reaction gives out is the heat its surroundings soak up, $q = C\Delta T$.</p>
+</card>
+
+<card>
+<h2>The bomb calorimeter: constant volume, so ΔU</h2>
+<?py fig(440, 220,
+  '<rect class="liq" x="96" y="78" width="248" height="120" rx="8"/>' +
+  '<rect class="glass" x="88" y="62" width="264" height="142" rx="12"/>' +
+  '<rect class="ln thin dash" x="78" y="52" width="284" height="162" rx="16"/>' +
+  '<rect class="shade" x="186" y="112" width="72" height="72" rx="12"/>' + '<rect class="ln" x="186" y="112" width="72" height="72" rx="12"/>' +
+  line(206, 112, 206, 30, 'ln wrn') + line(238, 112, 238, 30, 'ln wrn') +
+  g('<path class="fill-v" d="M214 166 q8 -18 8 -24 q0 6 8 24 z"/>', 'cth-flicker', '--T:.8s;transform-origin:222px 166px') +
+  '<rect class="ln" x="130" y="36" width="7" height="140" rx="3.5"/>' + g('<rect class="fill-v" x="132" y="96" width="3" height="80"/>', 'cth-climb', '--T:5s;--s0:.5;transform-origin:133px 176px') + bob(133.5, 178, 6, 'fill-v') +
+  line(310, 30, 310, 170, 'ln thin') + g(line(296, 170, 324, 170, 'ln') + line(310, 156, 310, 184, 'ln'), 'cth-spin', '--T:1.6s;transform-origin:310px 170px') +
+  note(222, 104, 'steel bomb: sample + O₂') + note(222, 24, 'ignition wires') + note(133, 26, 'thermometer') + note(318, 24, 'stirrer') +
+  note(220, 216, 'water bath inside an insulated jacket'),
+  'A bomb calorimeter. The sample burns in excess oxygen inside a sealed steel “bomb”; the heat warms a known amount of water around it.',
+  'A sealed steel bomb with ignition wires sits in a stirred water bath with a thermometer, inside an insulated jacket') ?>
+<p>The sample burns in excess oxygen inside a thick steel vessel, the “bomb”. Its volume cannot change, so no p–V work is done and the heat released equals $-\Delta U$.</p>
+<ol>
+<li><strong>Calibrate.</strong> Burn a substance whose energy of combustion is known exactly, usually benzoic acid (26.43 kJ g⁻¹). From the temperature rise, find the calorimeter’s heat capacity: $C_\text{cal} = q/\Delta T$.</li>
+<li><strong>Measure.</strong> Burn the sample: $q = C_\text{cal}\Delta T$ is the heat it gave out.</li>
+<li><strong>Per mole.</strong> $\Delta_c U = -q/n$ (negative, because heat left the reacting system).</li>
+<li><strong>Convert.</strong> $\Delta_c H = \Delta_c U + \Delta n_g RT$.</li>
+</ol>
+</card>
+
+<q type="single" answer="A" pyq="JEE Main 2014">
+<stem>For the complete combustion of ethanol, $\ce{C2H5OH(l) + 3O2(g) -> 2CO2(g) + 3H2O(l)}$, the amount of heat produced as measured in a bomb calorimeter is 1364.47 kJ mol⁻¹ at 25 °C. Assuming ideality, the enthalpy of combustion, $\Delta_c H$, for the reaction will be ($R = 8.314$ J K⁻¹ mol⁻¹)</stem>
+<opt>−1366.95 kJ mol⁻¹</opt>
+<opt>−1361.95 kJ mol⁻¹</opt>
+<opt>−1460.50 kJ mol⁻¹</opt>
+<opt>−1350.50 kJ mol⁻¹</opt>
+<sol><p>The bomb gives $\Delta_c U = -1364.47$ kJ mol⁻¹. $\Delta n_g = 2 - 3 = -1$. $\Delta_c H = \Delta_c U + \Delta n_g RT = -1364.47 + (-1)(8.314 \times 298)/1000 = -1364.47 - 2.48 = -1366.95$ kJ mol⁻¹. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2018">
+<stem>The combustion of benzene(l) gives CO₂(g) and H₂O(l). Given that the heat of combustion of benzene at constant volume is −3263.9 kJ mol⁻¹ at 25 °C, the heat of combustion (in kJ mol⁻¹) of benzene at constant pressure will be ($R = 8.314$ J K⁻¹ mol⁻¹)</stem>
+<opt>−3267.6</opt>
+<opt>−3260.2</opt>
+<opt>−3263.9</opt>
+<opt>−4152.6</opt>
+<sol><p>$\ce{C6H6(l) + 15/2 O2(g) -> 6CO2(g) + 3H2O(l)}$: $\Delta n_g = 6 - 7.5 = -1.5$. $\Delta H = -3263.9 + (-1.5)(8.314 \times 298)/1000 = -3263.9 - 3.7 = -3267.6$ kJ mol⁻¹. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="integer" answer="600" pyq="JEE Main 2022">
+<stem>For the combustion of one mole of magnesium in an open container at 300 K and 1 bar pressure, $\Delta_c H^\circ = -601.70$ kJ mol⁻¹. The magnitude of the change in internal energy for the reaction is ______ kJ. (Nearest integer; $R = 8.3$ J K⁻¹ mol⁻¹)</stem>
+<sol><p>$\ce{Mg(s) + 1/2 O2(g) -> MgO(s)}$: $\Delta n_g = -\tfrac12$. $\Delta U = \Delta H - \Delta n_g RT = -601.70 + \tfrac12 \times 8.3 \times 300/1000 = -601.70 + 1.245 = -600.46$ kJ. Magnitude ≈ 600. <strong>Answer: 600.</strong></p></sol>
+</q>
+
+<card>
+<h2>The coffee-cup calorimeter: constant pressure, so ΔH</h2>
+<p>For reactions in solution, a much humbler device does the job: two nested foam cups with a lid, a thermometer and a stirrer. It is open to the atmosphere, so the pressure is constant and the heat measured is $\Delta H$.</p>
+$$q_\text{solution} = m\,c\,\Delta T \qquad\qquad \Delta H = -\frac{q_\text{solution}}{n}$$
+<p>The minus sign is the bookkeeping: if the solution <em>gains</em> heat (it warms), the reaction <em>lost</em> it, so $\Delta H$ is negative (exothermic). If the solution cools, the reaction absorbed heat from it and $\Delta H$ is positive (endothermic).</p>
+<callout kind="intuition" title="The solution is the surroundings">
+<p>In a coffee-cup experiment the reacting particles are the system and the water they swim in is the surroundings. The thermometer is reading the surroundings. Whatever the water gains, the reaction lost.</p>
+</callout>
+</card>
+
+<lab sim="cth-calorimeter-lab" title="Two calorimeters">
+<p><strong>(1)</strong> Neutralise HCl with NaOH: the temperature climbs about 6.8 K and the lab works out $\Delta H$ per mole of water. <strong>(2)</strong> Dissolve ammonium nitrate: the temperature <em>drops</em>, so $\Delta H$ is positive. This is how an instant cold pack works. Calcium chloride does the opposite. <strong>(3)</strong> In the bomb, calibrate with benzoic acid first, then burn naphthalene and sucrose. Sucrose has $\Delta n_g = 0$, so its $\Delta H$ and $\Delta U$ are equal; naphthalene’s differ by about 5 kJ mol⁻¹.</p>
+</lab>
+
+<q type="numeric" answer="-56.8" tol="0.3" title="Read the thermometer">
+<stem>In a coffee-cup calorimeter, 50 mL of 1.0 M HCl is mixed with 50 mL of 1.0 M NaOH, both at the same starting temperature. The temperature rises by 6.8 K. Taking the mixture as 100 g of water ($c = 4.18$ J g⁻¹ K⁻¹), find the enthalpy of neutralisation in kJ per mole of water formed.</stem>
+<hint>Moles of water formed = moles of HCl = 0.050.</hint>
+<sol><p>$q_\text{solution} = 100 \times 4.18 \times 6.8 = 2842$ J. $n = 0.050$ mol. $\Delta H = -2842/0.050 = -56\,850$ J mol⁻¹ $\approx -56.8$ kJ mol⁻¹. <strong>Answer: −56.8.</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Look up, look far">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Look away from the screen at the farthest thing you can see, and let your eyes rest there for three breaths. Then back: reaction enthalpies and how to write them down.</p>
+</callout>
+
+<card>
+<h2>Reaction enthalpy and the standard state</h2>
+<p>The <strong>enthalpy of reaction</strong>, $\Delta_r H$, is the enthalpy change when the reaction happens in the amounts written in its balanced equation. Because it depends on conditions, chemists compare reactions in an agreed <strong>standard state</strong>:</p>
+<ul>
+<li>each substance in its pure form at a pressure of <strong>1 bar</strong> (gases behaving ideally; for solutes, 1 M is used in most JEE problems);</li>
+<li>at a stated temperature, almost always <strong>298 K</strong>.</li>
+</ul>
+<p>A standard value gets a ° symbol: $\Delta_r H^\circ$.</p>
+<p>A <strong>thermochemical equation</strong> is a balanced equation with states and $\Delta H$ attached:</p>
+$$\ce{CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)} \qquad \Delta_r H^\circ = -890.3\ \text{kJ mol}^{-1}$$
+<p>Four rules for using them:</p>
+<ol>
+<li><strong>States are part of the equation.</strong> Change one and $\Delta H$ changes.</li>
+<li>$\Delta_r H$ refers to the amounts <strong>as written</strong> (“per mole of reaction”).</li>
+<li><strong>Reverse</strong> the equation and $\Delta H$ changes sign.</li>
+<li><strong>Multiply</strong> the equation by a number and $\Delta H$ is multiplied by the same number (it is extensive).</li>
+</ol>
+<callout kind="trap" title="Liquid or vapour?">
+<p>$\ce{H2(g) + 1/2 O2(g) -> H2O(l)}$, $\Delta H^\circ = -285.8$ kJ. $\ce{H2(g) + 1/2 O2(g) -> H2O(g)}$, $\Delta H^\circ = -241.8$ kJ. The 44.0 kJ difference is the enthalpy of vaporisation of water at 298 K: making vapour instead of liquid leaves that energy unreleased.</p>
+</callout>
+<p>A reaction that releases heat ($\Delta H < 0$) is <strong>exothermic</strong>; one that absorbs heat ($\Delta H > 0$) is <strong>endothermic</strong>.</p>
+</card>
+
+<card>
+<h2>Melting, boiling and subliming</h2>
+<p>Phase changes have enthalpies too, all measured per mole at constant temperature and pressure:</p>
+<tbl><table>
+<thead><tr><th>Change</th><th>Name</th><th>Water</th></tr></thead>
+<tbody>
+<tr><td>solid → liquid</td><td>enthalpy of fusion, $\Delta_\text{fus}H$</td><td>+6.01 kJ mol⁻¹ at 273 K</td></tr>
+<tr><td>liquid → vapour</td><td>enthalpy of vaporisation, $\Delta_\text{vap}H$</td><td>+40.7 kJ mol⁻¹ at 373 K (+44.0 at 298 K)</td></tr>
+<tr><td>solid → vapour</td><td>enthalpy of sublimation, $\Delta_\text{sub}H$</td><td>$= \Delta_\text{fus}H + \Delta_\text{vap}H$ at the same temperature</td></tr>
+</tbody>
+</table></tbl>
+<p>All three are positive: you must supply energy to pull molecules away from their neighbours. Freezing, condensing and deposition have the same sizes with a minus sign. Naphthalene (moth balls) sublimes with $\Delta_\text{sub}H^\circ = 73$ kJ mol⁻¹, and dry ice, solid CO₂, sublimes at −78.5 °C at 1 atm, which is why it never makes a puddle.</p>
+<p>Water’s enthalpy of vaporisation is large for such a small molecule because every molecule that escapes has to break its hydrogen bonds. Sweating cools you for the same reason: each gram that evaporates carries away about 2.4 kJ.</p>
+</card>
+
+<q type="single" answer="B" pyq="JEE Main 2017">
+<stem>The enthalpy change on freezing of 1 mol of water at 5 °C to ice at −5 °C is (Given $\Delta_\text{fus}H = 6$ kJ mol⁻¹ at 0 °C, $C_p(\ce{H2O, l}) = 75.3$ J mol⁻¹ K⁻¹, $C_p(\ce{H2O, s}) = 36.8$ J mol⁻¹ K⁻¹)</stem>
+<opt>−5.44 kJ mol⁻¹</opt>
+<opt>−6.56 kJ mol⁻¹</opt>
+<opt>−6.00 kJ mol⁻¹</opt>
+<opt>−5.81 kJ mol⁻¹</opt>
+<hint>Enthalpy is a state function, so go by an easy path: cool the water to 0 °C, freeze it, cool the ice to −5 °C.</hint>
+<sol><p>Cool water 5 → 0 °C: $75.3 \times (-5) = -376.5$ J. Freeze: $-6000$ J. Cool ice 0 → −5 °C: $36.8 \times (-5) = -184$ J. Total: $-6560.5$ J $\approx -6.56$ kJ mol⁻¹. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" title="Gas or solid product?">
+<stem>For $\ce{4NO2(g) + O2(g) -> 2N2O5(g)}$, $\Delta_r H = -111$ kJ. The enthalpy of sublimation of N₂O₅ is 54 kJ mol⁻¹. If N₂O₅(s) is formed instead of N₂O₅(g), $\Delta_r H$ will be</stem>
+<opt>−165 kJ</opt>
+<opt>+54 kJ</opt>
+<opt>+219 kJ</opt>
+<opt>−219 kJ</opt>
+<sol><p>Making the solid releases the extra enthalpy of deposition, $-54$ kJ <em>for each mole</em> of N₂O₅. The equation makes 2 mol: $\Delta_r H = -111 + 2(-54) = -219$ kJ. Option A is the trap of forgetting the 2. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<callout kind="recap" title="Lesson 5 in five lines">
+<p>Bomb calorimeter: constant volume, measures $\Delta U$; calibrate, then $q = C_\text{cal}\Delta T$ and $\Delta H = \Delta U + \Delta n_g RT$. Coffee-cup calorimeter: constant pressure, measures $\Delta H = -mc\Delta T/n$. Standard state: pure substance at 1 bar, usually 298 K. Thermochemical equations: states matter; reverse → flip the sign; scale → scale $\Delta H$. $\Delta_\text{sub}H = \Delta_\text{fus}H + \Delta_\text{vap}H$.</p>
+</callout>

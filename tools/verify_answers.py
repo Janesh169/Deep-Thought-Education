@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Re-derive the answers to the numerical questions of the physics chapters written as source folders, and compare them
-with the answer keys stored in the lessons.
+Re-derive the answers to the numerical questions of the physics and physical-chemistry chapters written as source
+folders, and compare them with the answer keys stored in the lessons.
 
     python3 tools/verify_answers.py
 
@@ -139,6 +139,101 @@ W = {
 }
 
 
+# ── Chemical Thermodynamics ──
+Rg = 8.314
+ln = math.log
+
+
+def m(v, d):
+    """A number as the lessons print it: true minus sign, d decimals."""
+    s = fmt(abs(v), d)
+    return ('−' if v < 0 and float(s) != 0 else '') + s
+
+
+def near(a, b, tol, what):
+    """Guard for questions whose key was set by the exam with rounded data: our own value must be close."""
+    if abs(a - b) > tol:
+        raise SystemExit('%s: computed %.4f is not within %s of the keyed %s' % (what, a, tol, b))
+    return b
+
+
+_ch_dU = 5 - 8                                                       # 2.4: A → B with q = +5 J, work done BY the gas 8 J
+_ch_lam = 6.62e-34 * 3e8 / ((620 - 6 * 360 / 4) * 1000 / 6.02e23) * 1e9   # 7.6: nm
+_ch_dH_vh = 2.303 * Rg * math.log10(100 / 10) / (1 / 298 - 1 / 373) / 1000
+_ch_ice = 334 / 273 + 4.2 * 2.303 * (2.572 - 2.436) + 2491 / 373 + 2.0 * 2.303 * (2.583 - 2.572)
+_ch_T1, _ch_T2 = 300.0, 500.0                                        # 9.5: check the formula on numbers
+_ch_blocks = ln(((_ch_T1 + _ch_T2) / 2) / _ch_T1) + ln(((_ch_T1 + _ch_T2) / 2) / _ch_T2)
+T = {
+    '1.1': ('opt', 'a closed system'),                              # sealed (no matter) but heat flows
+    '1.2': ('opt', '(ii) and (iii)'),                               # q + w = ΔU and H − TS = G are state functions
+    '1.3': ('fact', 'intensive: molar volume, density, boiling point'),
+    '1.4': ('opt', 'adiabatic'),
+    '1.5': ('fact', 'T is a state function; heat added depends on the path'),
+    '2.1': ('num', 500 + (-200)),
+    '2.2': ('opt', 'adiabatic work'),
+    '2.3': ('opt', 'Adiabatic process'),                            # q = 0 → ΔU = +w, not −w
+    '2.4': ('opt', '%d J of work will be done by the surroundings' % ((-_ch_dU) - (-3))),
+    '2.5': ('opt', 'zero'),
+    '3.1': ('opt', 'zero'),
+    '3.2': ('opt', m(-1 * (10 - 1) * 100 / 1000, 1)),               # 1 L bar = 100 J
+    '3.3': ('opt', '$q = +%d$ J, $w = -%d$ J' % (near(0.04 * Rg * 310 * 2.01, 208, 1.5, '3.3'), 208)),
+    '3.4': ('num', 2.303 * 5 * 8.3 * 300 * 0.3010),
+    '3.5': ('num', -(-5 * (20 - 60))),                              # q = −w
+    '3.6': ('fact', 'reversible gives the largest |w|; ΔU = 0 always; q = 0 into a vacuum'),
+    '4.1': ('opt', r'\Delta H < \Delta U' if (2 - 4) < 0 else 'x'),
+    '4.2': ('opt', '$%dRT$' % (7 - 11)),
+    '4.3': ('num', round(8.31 * 373 / 100)),
+    '4.4': ('opt', r'$\Delta U = %d$ kJ; $\Delta(pV) = %d$ kJ' % (5 * 28 * 100 / 1000, 5 * 8 * 100 / 1000)),
+    '4.5': ('num', 5000 / (4 * (500 - 300))),
+    '4.6': ('num', 300 / 2 ** (2 / 3)),
+    '5.1': ('opt', m(-1364.47 + (2 - 3) * Rg * 298 / 1000, 2)),
+    '5.2': ('opt', m(-3263.9 + (6 - 7.5) * Rg * 298 / 1000, 1)),
+    '5.3': ('num', round(abs(-601.70 - (-0.5) * 8.3 * 300 / 1000))),
+    '5.4': ('num', -(100 * 4.18 * 6.8) / 0.050 / 1000),
+    '5.5': ('opt', m(-(75.3 * 5 + 6000 + 36.8 * 5) / 1000, 2)),
+    '5.6': ('opt', m(-111 + 2 * (-54), 0)),
+    '6.1': ('num', -1675 - 3 * (-635)),
+    '6.2': ('opt', 'nature of the intermediate reaction steps'),
+    '6.3': ('opt', '$x = y + z$'),
+    '6.4': ('opt', m(-393.5 - (-283), 1)),
+    '6.5': ('num', -393.5 + 2 * (-285.8) + 890.3),
+    '6.6': ('num', round(abs(3 * (-393.5) + 4 * (-285.8) - (-2220.0)))),
+    '7.1': ('num', round(248 / 12)),
+    '7.2': ('num', (611 + 242) - (347 + 2 * 339)),
+    '7.3': ('opt', '%d kJ' % (200 / (1 - 0.5 - 0.25))),            # ½a + ½(0.5a) − a = −200
+    '7.4': ('opt', '+%.1f' % near(62.76 / 2 + 151.0 / 2 + 242.3 / 2 - 211.3, 16.8, 0.1, '7.4')),
+    '7.5': ('opt', '+%d' % ((712 / 2 + 1.5 * 436 + 46) / 3)),
+    '7.6': ('opt', '%.2f × 10³ nm' % (_ch_lam / 1000)),
+    '8.1': ('num', -(495.8 - 325.0 - 728.4) * 10),
+    '8.2': ('num', 788 + (-784)),
+    '8.3': ('num', min(0.6, 0.25) * 57.1),
+    '8.4': ('num', 57.32 - 51.34),
+    '8.5': ('opt', m(240 / 2 - 349 - 381, 0)),
+    '8.6': ('opt', m(57.32 - 286.20, 2)),
+    '9.1': ('fact', 'S rises: sublimation, dissolving, CaCO₃ → CaO + CO₂'),
+    '9.2': ('opt', 'isolated system, the change in entropy is positive'),
+    '9.3': ('opt', fmt(2 * Rg * ln(100 / 10), 1)),
+    '9.4': ('opt', 'synthesis of ammonia'),
+    '9.5': ('opt', '(T_1 + T_2)^2}{4T_1T_2}' if abs(_ch_blocks - ln((_ch_T1 + _ch_T2) ** 2 / (4 * _ch_T1 * _ch_T2))) < 1e-12 else 'x'),
+    '9.6': ('opt', 'Both $\\Delta S$ and $S$ are functions of temperature'),
+    '10.1': ('opt', fmt(491.1e3 / 198.0, 1) + ' K'),
+    '10.2': ('opt', '$T > T_e$'),
+    '10.3': ('opt', 'Endothermic if $A > 0$'),
+    '10.4': ('opt', '−ve, &gt; 1, +ve'),
+    '10.5': ('opt', 'X if $T$ = 315 K' if 120 - 3 / 8 * 315 > 0 else 'Y'),
+    '10.6': ('opt', r'0.5[2 \times 86\,600 - R(298)\ln(1.6 \times 10^{12})]'),
+    '10.7': ('opt', '%s, %s, %s' % (fmt(_ch_dH_vh, 1), m(near(-Rg * 298 * ln(10) / 1000, -5.71, 0.01, '10.7'), 2), m(near(-Rg * 373 * ln(100) / 1000, -14.29, 0.02, '10.7'), 2))),
+    '11.1': ('opt', '%d kJ' % round(3 * (23 * 700 + 0.005 * (1000 ** 2 - 300 ** 2)) / 1000)),
+    '11.2': ('num', 0),
+    '11.3': ('num', 6 * (-393.5) + 3 * (-286.0) - (-3267.0)),
+    '11.4': ('opt', fmt(near(_ch_ice, 9.26, 0.02, '11.4'), 2)),
+    '11.5': ('opt', r'\ln K = \dfrac{\Delta H^\circ - T\Delta S^\circ}{RT}'),
+    '11.6': ('num', round(abs(-57.8 - 298 * (-0.176)))),
+    '11.7': ('num', 55000 - 298 * 175.0),
+    '11.8': ('opt', m(1487.0 + 3 * (-514.4), 1)),
+}
+
+
 def questions(cid):
     out = {}
     d = os.path.join(REPO, 'content', cid, 'lessons')
@@ -153,7 +248,7 @@ def questions(cid):
 
 def main():
     bad, n = [], 0
-    for cid, table in (('simple-harmonic-motion', S), ('waves-and-sound', W)):
+    for cid, table in (('simple-harmonic-motion', S), ('waves-and-sound', W), ('chemical-thermodynamics', T)):
         qs = questions(cid)
         for qid, (a, opts) in qs.items():
             n += 1
@@ -175,7 +270,7 @@ def main():
         for qid in table:
             if qid not in qs:
                 bad.append('%s %s: check for a question that does not exist' % (cid, qid))
-    print('%d questions checked across 2 chapters.' % n)
+    print('%d questions checked across 3 chapters.' % n)
     if bad:
         print('\n'.join(bad))
         return 1

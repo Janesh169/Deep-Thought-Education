@@ -90,6 +90,9 @@
 /* chapter:waves-and-sound:synonyms:start */
     'wavelength | lambda', 'wave number | propagation constant | angular wave number', 'progressive wave | travelling wave | traveling wave', 'standing wave | stationary wave', 'fundamental | first harmonic', 'overtone | higher harmonic', 'closed pipe | closed organ pipe | stopped pipe', 'open pipe | open organ pipe', 'resonance tube | resonance column', 'end correction | end effect', 'sonometer | sonometer wire', 'beat frequency | beats per second', 'doppler | doppler effect | doppler shift', 'mach | mach number | sonic boom', 'laplace correction | laplace', 'newton formula | newton speed of sound', 'linear mass density | mass per unit length', 'compression | condensation',
 /* chapter:waves-and-sound:synonyms:end */
+/* chapter:chemical-thermodynamics:synonyms:start */
+    'enthalpy | heat content | heat of reaction', 'entropy | disorder | randomness', 'gibbs | free energy | gibbs free energy', 'neutralisation | neutralization', 'atomisation | atomization', 'vaporisation | vaporization | evaporation', 'ionisation | ionization', 'sublimation | solid to gas', 'calorimeter | calorimetry', 'calorific | fuel value | calorific value', 'spontaneous | feasible | spontaneity', 'hess | constant heat summation', 'bde | bond dissociation enthalpy | bond enthalpy | bond energy', 'lattice | lattice enthalpy | lattice energy', 'hydration | enthalpy of hydration | hydration enthalpy', 'reversible | quasistatic | quasi static', 'exothermic | releases heat', 'endothermic | absorbs heat', 'extensive | depends on amount', 'intensive | independent of amount',
+/* chapter:chemical-thermodynamics:synonyms:end */
   ];
   var SYN = {}; // stemmed single word → [[stems…], …]
   SYN_GROUPS.forEach(function (g) {

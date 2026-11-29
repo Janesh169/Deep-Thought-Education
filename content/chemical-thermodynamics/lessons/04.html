@@ -1,0 +1,140 @@
+<card>
+<h2>The sky is a piston</h2>
+<p>Almost all of chemistry happens in open vessels: beakers, test tubes, flasks, cells, cooking pots. Over every one of them sits the atmosphere, pressing down at about 1 bar. In effect, every open reaction vessel has an invisible piston on top, and the piston is the sky.</p>
+<p>So when a reaction gives off gas, part of its energy goes into pushing the atmosphere back. When it consumes gas, the atmosphere pushes in and hands some energy back. The heat you feel is not quite $\Delta U$. Chemists wanted a quantity that <em>is</em> exactly the heat at constant pressure, and they built one. It is called <strong>enthalpy</strong>, from the Greek for “warming within”.</p>
+</card>
+
+<card>
+<h2>Heat at constant volume, heat at constant pressure</h2>
+<p><strong>At constant volume</strong> (a sealed rigid container) no p–V work is done, so the first law gives</p>
+$$q_V = \Delta U$$
+<p><strong>At constant pressure</strong>, $w = -p\Delta V$, so $\Delta U = q_p - p\Delta V$, and</p>
+$$q_p = \Delta U + p\Delta V = (U_2 + pV_2) - (U_1 + pV_1)$$
+<p>That bracket is worth naming. Define the <strong>enthalpy</strong></p>
+$$H = U + pV$$
+<p>Then $q_p = H_2 - H_1 = \Delta H$. Built only from state functions, $H$ is a state function too, and it is extensive.</p>
+<callout kind="key" title="What each calorimeter measures">
+<p>Heat at constant volume $= \Delta U$. Heat at constant pressure $= \Delta H$. (Both assume only p–V work is done.) When a question says “heat of reaction” for something in an open container, it means $\Delta H$.</p>
+</callout>
+</card>
+
+<card>
+<h2>ΔH and ΔU for a reaction</h2>
+<p>At constant pressure, $\Delta H = \Delta U + p\Delta V$. The $p\Delta V$ term matters only when the amount of <strong>gas</strong> changes: solids and liquids change volume so little that their contribution is negligible. For ideal gases at constant $T$ and $p$, $p\Delta V = \Delta n_g RT$:</p>
+$$\Delta H = \Delta U + \Delta n_g RT$$
+<p>where $\Delta n_g$ = (moles of gaseous products) − (moles of gaseous reactants), counted from the balanced equation.</p>
+<tbl><table>
+<thead><tr><th>Reaction</th><th>$\Delta n_g$</th><th>So</th></tr></thead>
+<tbody>
+<tr><td>$\ce{N2(g) + 3H2(g) -> 2NH3(g)}$</td><td>2 − 4 = −2</td><td>$\Delta H = \Delta U - 2RT$, so $\Delta H < \Delta U$</td></tr>
+<tr><td>$\ce{C(s) + O2(g) -> CO2(g)}$</td><td>1 − 1 = 0</td><td>$\Delta H = \Delta U$</td></tr>
+<tr><td>$\ce{CaCO3(s) -> CaO(s) + CO2(g)}$</td><td>1 − 0 = +1</td><td>$\Delta H = \Delta U + RT$</td></tr>
+<tr><td>$\ce{H2O(l) -> H2O(g)}$</td><td>+1</td><td>$\Delta H = \Delta U + RT$</td></tr>
+</tbody>
+</table></tbl>
+<callout kind="trap" title="Three ways to lose marks here">
+<ul>
+<li>Count <strong>only gases</strong>. In a combustion at 298 K the water is a liquid and doesn’t count.</li>
+<li>$R = 8.314$ J mol⁻¹ K⁻¹ but $\Delta H$ is usually in kJ: divide $RT$ by 1000. At 298 K, $RT = 2.48$ kJ mol⁻¹.</li>
+<li>Read the direction: $\Delta H - \Delta U = \Delta n_g RT$, not the other way round.</li>
+</ul>
+</callout>
+</card>
+
+<q type="single" answer="C" pyq="AIEEE 2005">
+<stem>Consider the reaction $\ce{N2 + 3H2 -> 2NH3}$ carried out at constant temperature and pressure. If $\Delta H$ and $\Delta U$ are the enthalpy and internal energy changes for the reaction, which of the following expressions is true?</stem>
+<opt>$\Delta H = 0$</opt>
+<opt>$\Delta H = \Delta U$</opt>
+<opt>$\Delta H < \Delta U$</opt>
+<opt>$\Delta H > \Delta U$</opt>
+<sol><p>$\Delta n_g = 2 - 4 = -2$, so $\Delta H = \Delta U - 2RT$: $\Delta H$ is smaller than $\Delta U$. At constant pressure the atmosphere does work on the shrinking gas, and that energy leaves as extra heat, so $\Delta H$ is more negative than $\Delta U$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2019">
+<stem>The difference between $\Delta H$ and $\Delta U$ ($\Delta H - \Delta U$), when the combustion of one mole of heptane(l) is carried out at a temperature $T$, is equal to</stem>
+<opt>$-4RT$</opt>
+<opt>$-3RT$</opt>
+<opt>$+4RT$</opt>
+<opt>$+3RT$</opt>
+<hint>Balance it first: $\ce{C7H16(l) + ?O2(g) -> 7CO2(g) + 8H2O(l)}$.</hint>
+<sol><p>$\ce{C7H16(l) + 11O2(g) -> 7CO2(g) + 8H2O(l)}$. Gases only: $\Delta n_g = 7 - 11 = -4$. So $\Delta H - \Delta U = \Delta n_g RT = -4RT$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="integer" answer="31" pyq="JEE Main 2021">
+<stem>For water at 100 °C and 1 bar, $\Delta_\text{vap}H - \Delta_\text{vap}U$ = ______ × 10² J mol⁻¹. (Round off to the nearest integer; use $R = 8.31$ J mol⁻¹ K⁻¹.)</stem>
+<sol><p>$\ce{H2O(l) -> H2O(g)}$: $\Delta n_g = 1$. $\Delta H - \Delta U = RT = 8.31 \times 373 = 3099.6$ J mol⁻¹ $\approx 31 \times 10^2$ J mol⁻¹. <strong>Answer: 31.</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Feet on the floor">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Press both feet into the floor, sit tall, and breathe with the ring. Halfway through the lesson: heat capacities next, and they are friendly.</p>
+</callout>
+
+<card>
+<h2>Heat capacity</h2>
+<p>How much heat does it take to warm something by one kelvin? That is its <strong>heat capacity</strong>, $C = q/\Delta T$, in J K⁻¹. It is extensive: a bathtub needs far more heat than a teacup.</p>
+<ul>
+<li><strong>Specific heat capacity</strong> $c$: per gram (J g⁻¹ K⁻¹). Then $q = mc\Delta T$.</li>
+<li><strong>Molar heat capacity</strong> $C_m$: per mole (J mol⁻¹ K⁻¹). Then $q = nC_m\Delta T$.</li>
+</ul>
+<p>Liquid water has an unusually large heat capacity: $c = 4.18$ J g⁻¹ K⁻¹, or $C_m = 75.3$ J mol⁻¹ K⁻¹. Its hydrogen bonds soak up energy that would otherwise make the molecules move faster. That is why the sea warms and cools slowly and why coastal towns have milder weather than inland ones.</p>
+<p>For gases it matters how you heat them, so there are two molar heat capacities:</p>
+$$q_V = \Delta U = nC_V\Delta T \qquad\qquad q_p = \Delta H = nC_p\Delta T$$
+<p>For an ideal gas, $\Delta H = \Delta U + \Delta(pV) = \Delta U + nR\Delta T$. Divide by $n\Delta T$:</p>
+$$C_p - C_V = R$$
+<p>At constant pressure some of the heat goes into pushing the surroundings back, so it takes $R$ more joules per mole per kelvin.</p>
+<tbl><table>
+<thead><tr><th>Ideal gas (near room temperature)</th><th>$C_V$</th><th>$C_p$</th><th>$\gamma = C_p/C_V$</th></tr></thead>
+<tbody>
+<tr><td>Monatomic (He, Ne, Ar)</td><td>$\tfrac32 R$ = 12.5</td><td>$\tfrac52 R$ = 20.8</td><td>5/3 ≈ 1.67</td></tr>
+<tr><td>Diatomic (N₂, O₂, H₂)</td><td>$\tfrac52 R$ = 20.8</td><td>$\tfrac72 R$ = 29.1</td><td>7/5 = 1.40</td></tr>
+</tbody>
+</table></tbl>
+<callout kind="key" title="For an ideal gas, in any process">
+<p>Because $U$ and $H$ of an ideal gas depend only on temperature, $\Delta U = nC_V\Delta T$ and $\Delta H = nC_p\Delta T$ hold for <strong>every</strong> process, not just constant-volume or constant-pressure ones. It is $q$ that changes with the process.</p>
+</callout>
+</card>
+
+<lab sim="cth-heat-lab" title="The same heat, two ways">
+<p>Both cylinders get exactly the same heat. <strong>(1)</strong> Press <em>Heat both</em>. Which one warms more, and why does the right-hand piston rise? <strong>(2)</strong> Read the bars: on the left all of $q$ becomes $\Delta U$; on the right a fixed share goes into work. <strong>(3)</strong> Switch to a diatomic gas. Both temperature rises shrink, because the molecules can now also store energy by rotating, and $\gamma$ falls from 1.67 to 1.40.</p>
+</lab>
+
+<q type="single" answer="A" pyq="JEE Main 2019">
+<stem>5 moles of an ideal gas at 100 K are allowed to undergo reversible compression till its temperature becomes 200 K. If $C_V = 28$ J K⁻¹ mol⁻¹, calculate $\Delta U$ and $\Delta(pV)$ for this process. ($R = 8.0$ J K⁻¹ mol⁻¹)</stem>
+<opt>$\Delta U = 14$ kJ; $\Delta(pV) = 4$ kJ</opt>
+<opt>$\Delta U = 14$ kJ; $\Delta(pV) = 18$ kJ</opt>
+<opt>$\Delta U = 2.8$ kJ; $\Delta(pV) = 0.8$ kJ</opt>
+<opt>$\Delta U = 14$ kJ; $\Delta(pV) = 0.8$ kJ</opt>
+<sol><p>$\Delta U = nC_V\Delta T = 5 \times 28 \times 100 = 14\,000$ J = 14 kJ. For an ideal gas $pV = nRT$, so $\Delta(pV) = nR\Delta T = 5 \times 8 \times 100 = 4000$ J = 4 kJ. (Then $\Delta H = 18$ kJ, which is the trap in option B.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="numeric" answer="6.25" tol="0.01" pyq="JEE Main 2020">
+<stem>At constant volume, 4 mol of an ideal gas when heated from 300 K to 500 K changes its internal energy by 5000 J. The molar heat capacity at constant volume is ______ J K⁻¹ mol⁻¹.</stem>
+<sol><p>$\Delta U = nC_V\Delta T$, so $C_V = 5000/(4 \times 200) = 6.25$ J K⁻¹ mol⁻¹. (Not a real gas, but the arithmetic is what is being tested.) <strong>Answer: 6.25.</strong></p></sol>
+</q>
+
+<card>
+<h2>When no heat is allowed in: adiabatic changes</h2>
+<p>In an adiabatic process $q = 0$, so $\Delta U = w$. A gas that expands adiabatically does work on its surroundings with nothing coming in to pay for it, so its internal energy falls, and with it its temperature. Rising air expands and cools this way, which is how clouds form; the horn of a CO₂ fire extinguisher frosts over for the same reason. Compress a gas adiabatically and it heats up.</p>
+<p>For a <strong>reversible</strong> adiabatic change of an ideal gas:</p>
+$$pV^\gamma = \text{constant}, \qquad TV^{\gamma - 1} = \text{constant}, \qquad w = nC_V(T_2 - T_1) = \frac{p_2V_2 - p_1V_1}{\gamma - 1}$$
+<p>For an <strong>irreversible</strong> adiabatic change against a constant outside pressure, use the first law directly: $nC_V(T_2 - T_1) = -p_\text{ext}(V_2 - V_1)$.</p>
+<?py fig(400, 200,
+  axes(50, 170, 310, 150, 0, 'V', 'p') +
+  curve(lambda V: 5.0 / V, 1, 7, 50, 170, 42, 26, 120, 'ln okk') +
+  curve(lambda V: 5.0 * (1.0 / V) ** 1.4, 1, 7, 50, 170, 42, 26, 120, 'ln vio') +
+  dot(92, 40, 4) + lbl(84, 34, 'start', 'sm', 'end') +
+  lbl(370, 30, 'isotherm: T stays the same', 'sm t-o', 'end') + lbl(370, 47, 'adiabat: the gas cools as it expands', 'sm t-v', 'end'),
+  'From the same starting state, the reversible adiabat (pV^γ constant) falls more steeply than the isotherm (pV constant). With no heat coming in, the expanding gas cools, so its pressure drops faster.',
+  'Pressure against volume: an isotherm and a steeper adiabat leaving the same point') ?>
+</card>
+
+<q type="integer" answer="189" tol="1" title="Cooling by expansion">
+<stem>One mole of a monatomic ideal gas at 300 K expands reversibly and adiabatically until its volume has doubled. Its final temperature, in kelvin (nearest integer), is ______ . ($2^{2/3} = 1.587$)</stem>
+<hint>Monatomic: $\gamma = 5/3$, so $\gamma - 1 = 2/3$. Use $T_1V_1^{\gamma - 1} = T_2V_2^{\gamma - 1}$.</hint>
+<sol><p>$T_2 = T_1\left(\dfrac{V_1}{V_2}\right)^{2/3} = \dfrac{300}{2^{2/3}} = \dfrac{300}{1.587} = 189$ K. The gas did work $w = nC_V\Delta T = 1 \times 12.47 \times (-111) \approx -1.4$ kJ, paid for entirely out of its own internal energy. <strong>Answer: 189.</strong></p></sol>
+</q>
+
+<callout kind="recap" title="Lesson 4 in five lines">
+<p>$H = U + pV$, a state function. $q_V = \Delta U$ and $q_p = \Delta H$. For reactions: $\Delta H = \Delta U + \Delta n_g RT$, counting gases only. Heat capacity: $q = mc\Delta T = nC\Delta T$; for an ideal gas $C_p - C_V = R$, and $\Delta U = nC_V\Delta T$, $\Delta H = nC_p\Delta T$ in any process. Adiabatic: $q = 0$, $\Delta U = w$; reversible: $pV^\gamma$ and $TV^{\gamma-1}$ stay constant.</p>
+</callout>

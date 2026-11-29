@@ -1,0 +1,168 @@
+<card>
+<h2>One-way streets</h2>
+<p>Open a bottle of perfume in a corner of a room. Within minutes you can smell it on the other side. Wait a lifetime and the scent will never gather itself back into the bottle. A hot cup of tea cools to room temperature; a lukewarm cup never heats itself up by chilling the air around it. An egg breaks; it never unbreaks.</p>
+<?py fig(460, 170,
+  '<rect class="warm" x="40" y="92" width="44" height="56" rx="8"/>' + '<rect class="glass" x="40" y="92" width="44" height="56" rx="8"/>' + '<rect class="fill-v" x="54" y="78" width="16" height="15" rx="3"/>' +
+  ''.join(g(dot(x, y, 3.2, 'fill-v'), 'cth-drift', '--T:%.1fs;--dx:%dpx;--dy:%dpx;animation-delay:-%.1fs' % (4 + (k % 5) * 0.7, dx, dy, k * 0.37))
+          for k, (x, y, dx, dy) in enumerate([(96, 84, 60, -20), (110, 110, 90, 10), (130, 70, 120, -12), (150, 128, 140, 6), (170, 96, 170, -16), (190, 60, 160, 8),
+                                             (210, 120, 150, -10), (230, 84, 120, 14), (250, 140, 110, -22), (270, 66, 100, 12), (290, 108, 80, -8), (310, 130, 70, -14),
+                                             (100, 136, 40, -30), (122, 54, 60, 18), (180, 146, 90, -24), (240, 50, 70, 20)])) +
+  note(62, 164, 'perfume') + note(320, 26, 'the scent spreads out, and never gathers back') + arr(330, 40, 420, 40, 'ln vio', 'ah-v'),
+  'Molecules of scent wander away from the bottle and spread through the room. Spreading out happens by itself; gathering back never does.',
+  'Animated dots of perfume drifting out of a bottle and spreading across a room') ?>
+<p>All of these are <strong>spontaneous processes</strong>: they happen by themselves, without anything outside having to keep pushing. Their reverses are not spontaneous. What decides the direction? The obvious first guess, “things go downhill in energy”, turns out to be wrong. This lesson finds the real answer.</p>
+</card>
+
+<card>
+<h2>Spontaneous doesn’t mean fast</h2>
+<p>A spontaneous process is one that <em>can</em> happen on its own. It says nothing about speed.</p>
+<ul>
+<li>Diamond turning into graphite is spontaneous at room temperature, but so slow that diamonds outlast civilisations.</li>
+<li>A mixture of hydrogen and oxygen can sit unchanged for years. A spark sets it off. The spark only <em>starts</em> the reaction; once going, it continues by itself.</li>
+</ul>
+<p>And a non-spontaneous change can still be made to happen, if something keeps driving it: electrolysis splits water, a refrigerator pumps heat from cold to hot. Stop the driving and the change stops.</p>
+</card>
+
+<card>
+<h2>Is going downhill in energy enough?</h2>
+<p>Many spontaneous reactions are exothermic: burning, rusting, neutralisation. It is tempting to think that a negative $\Delta H$ is what makes a change spontaneous. But plenty of spontaneous changes are <strong>endothermic</strong>:</p>
+<ul>
+<li>ice melting on a warm day ($\Delta H = +6.0$ kJ mol⁻¹);</li>
+<li>ammonium nitrate dissolving in water (the cold pack of Lesson 8);</li>
+<li>water evaporating from a puddle;</li>
+<li>limestone decomposing in a hot kiln.</li>
+</ul>
+<p>So energy can’t be the whole story. What these changes have in common is that something <strong>spreads out</strong>: molecules get more room to move, or energy gets shared among more particles in more ways. That spreading is measured by <strong>entropy</strong>, $S$.</p>
+</card>
+
+<card>
+<h2>Entropy: counting the ways</h2>
+<p>A system can be arranged at the molecular level in an enormous number of ways that all look the same from outside. Entropy measures that number. Ludwig Boltzmann put it in one line, now carved on his gravestone in Vienna:</p>
+$$S = k\ln W$$
+<p>where $W$ is the number of microscopic arrangements and $k$ is Boltzmann’s constant. More ways, more entropy. Roughly speaking, more disorder, more freedom, more spreading means higher $S$.</p>
+<ul>
+<li>A gas has far more entropy than a liquid, and a liquid more than a solid: $S_\text{gas} \gg S_\text{liquid} > S_\text{solid}$.</li>
+<li>Entropy rises with temperature: hotter particles have more energy to share out in more ways.</li>
+<li>Entropy rises when a gas expands, when substances mix, when a solid dissolves, and when a reaction makes more moles of gas.</li>
+</ul>
+<p>Entropy is a <strong>state function</strong> and it is <strong>extensive</strong>.</p>
+</card>
+
+<lab sim="cth-entropy-lab" title="Let the gas go">
+<p>All the molecules start on the left, behind a partition. <strong>(1)</strong> Remove it and watch them spread until about half are on each side. <strong>(2)</strong> With 4 molecules, all four quite often wander back to the left together: the chance is 1 in 16. <strong>(3)</strong> Switch to 40, then 200. The chance of all being on the left collapses to 1 in 10¹² and then 1 in 10⁶⁰. A litre of real gas holds around 10²² molecules. That is why spontaneous changes are, in practice, one-way streets.</p>
+</lab>
+
+<q type="multi" answer="A,C,D" title="Up or down?">
+<stem>In which of these does the entropy of the system <strong>increase</strong>?</stem>
+<opt>Dry ice turning into CO₂ gas</opt>
+<opt>$\ce{N2(g) + 3H2(g) -> 2NH3(g)}$</opt>
+<opt>Sugar dissolving in tea</opt>
+<opt>$\ce{CaCO3(s) -> CaO(s) + CO2(g)}$</opt>
+<opt>Water freezing</opt>
+<sol><p>A: solid → gas, big increase. B: 4 mol of gas → 2 mol, decrease. C: dissolving spreads the sugar molecules through the liquid, increase. D: a solid makes a gas, increase. E: liquid → solid, decrease. <strong>Answer: A, C, D.</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Let it spread">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>As you breathe out, imagine the tension in your shoulders spreading out and thinning away, like the perfume through the room. Entropy is on your side.</p>
+</callout>
+
+<card>
+<h2>Entropy change and heat: ΔS = q_rev / T</h2>
+<p>For a change carried out <strong>reversibly</strong> at temperature $T$, the entropy change is the heat absorbed divided by the temperature:</p>
+$$\Delta S = \frac{q_\text{rev}}{T} \qquad (\text{J K}^{-1})$$
+<p>Even if the real process is irreversible, $\Delta S$ is the same, because $S$ is a state function. You simply calculate it along an imaginary reversible path between the same two states.</p>
+<callout kind="intuition" title="A sneeze in a library">
+<p>Why divide by $T$? A sneeze in a silent library is a huge disturbance; the same sneeze on a noisy street goes unnoticed. Heat added to a cold system (the library) creates a lot of extra disorder; the same heat added to a hot system (the street) creates relatively little.</p>
+</callout>
+</card>
+
+<card>
+<h2>The second law</h2>
+<callout kind="key" title="The second law of thermodynamics">
+<p>In any spontaneous process, the total entropy of the system and its surroundings, the entropy of the universe, increases:</p>
+$$\Delta S_\text{total} = \Delta S_\text{system} + \Delta S_\text{surroundings} > 0$$
+<p>At equilibrium, $\Delta S_\text{total} = 0$. A process for which $\Delta S_\text{total} < 0$ cannot happen by itself.</p>
+</callout>
+<p>Notice: it is the <em>total</em> that must rise. A system’s own entropy can fall (water freezing, a cell building proteins) as long as the surroundings gain more.</p>
+<p>How much do the surroundings gain? They are so big that they absorb heat reversibly at a steady temperature. At constant $T$ and $p$, the heat they receive is the system’s $-\Delta H$, so</p>
+$$\Delta S_\text{surroundings} = -\frac{\Delta H_\text{system}}{T}$$
+<p>An exothermic reaction warms its surroundings and raises their entropy; an endothermic one lowers it. Water freezing below 0 °C loses entropy itself, but the heat it releases raises the surroundings’ entropy by more. Above 0 °C, it is the other way round.</p>
+<p>For an <strong>isolated</strong> system there are no surroundings to exchange anything with, so the system’s own entropy must increase for any spontaneous change.</p>
+</card>
+
+<q type="single" answer="A" pyq="AIEEE 2007">
+<stem>Identify the correct statement regarding a spontaneous process.</stem>
+<opt>For a spontaneous process in an isolated system, the change in entropy is positive.</opt>
+<opt>Endothermic processes are never spontaneous.</opt>
+<opt>Exothermic processes are always spontaneous.</opt>
+<opt>Lowering of energy in the reaction process is the only criterion for spontaneity.</opt>
+<sol><p>In an isolated system $\Delta S_\text{surroundings}$ is zero, so the second law requires $\Delta S_\text{system} > 0$. B is false (ice melting); C is false (water does not freeze above 0 °C, although freezing is exothermic); D ignores entropy. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>Calculating entropy changes</h2>
+<tbl><table>
+<thead><tr><th>Change</th><th>Formula</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Phase change at its transition temperature</td><td>$\Delta S = \dfrac{\Delta H_\text{trans}}{T_\text{trans}}$</td><td>ice → water: 6010/273 = +22.0 J K⁻¹ mol⁻¹</td></tr>
+<tr><td>Heating at constant pressure</td><td>$\Delta S = nC_p\ln\dfrac{T_2}{T_1}$</td><td>warming water from 273 K to 373 K: $75.3\ln(373/273)$ = +23.5 J K⁻¹ mol⁻¹</td></tr>
+<tr><td>Isothermal change of an ideal gas</td><td>$\Delta S = nR\ln\dfrac{V_2}{V_1} = nR\ln\dfrac{p_1}{p_2}$</td><td>doubling the volume: $R\ln 2$ = +5.76 J K⁻¹ per mol</td></tr>
+<tr><td>A reaction</td><td>$\Delta_r S^\circ = \sum\nu S^\circ(\text{products}) - \sum\nu S^\circ(\text{reactants})$</td><td>see below</td></tr>
+</tbody>
+</table></tbl>
+<p>Water’s entropy of vaporisation, $40\,700/373 \approx 109$ J K⁻¹ mol⁻¹, is higher than the 85–88 J K⁻¹ mol⁻¹ typical of most liquids (<strong>Trouton’s rule</strong>). Liquid water is unusually ordered by its hydrogen bonds, so boiling frees it more.</p>
+<p>For the Haber reaction, with standard entropies $S^\circ$ (J K⁻¹ mol⁻¹) of N₂ 191.6, H₂ 130.7 and NH₃ 192.5:</p>
+$$\Delta_r S^\circ = 2(192.5) - [191.6 + 3(130.7)] = -198.7\ \text{J K}^{-1}\,\text{mol}^{-1}$$
+<p>Four moles of gas become two, so the entropy falls, as you would guess.</p>
+</card>
+
+<q type="single" answer="A" pyq="AIEEE 2011">
+<stem>The entropy change involved in the isothermal reversible expansion of 2 moles of an ideal gas from a volume of 10 dm³ to a volume of 100 dm³ at 27 °C is</stem>
+<opt>38.3 J mol⁻¹ K⁻¹</opt>
+<opt>35.8 J mol⁻¹ K⁻¹</opt>
+<opt>32.3 J mol⁻¹ K⁻¹</opt>
+<opt>42.3 J mol⁻¹ K⁻¹</opt>
+<sol><p>$\Delta S = nR\ln(V_2/V_1) = 2 \times 8.314 \times 2.303\log 10 = 38.3$ J K⁻¹. (The temperature isn’t needed.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2019">
+<stem>The process with a <strong>negative</strong> entropy change is</stem>
+<opt>dissolution of iodine in water</opt>
+<opt>synthesis of ammonia from N₂ and H₂</opt>
+<opt>dissociation of CaSO₄(s) to CaO(s) and SO₃(g)</opt>
+<opt>sublimation of dry ice</opt>
+<sol><p>$\ce{N2 + 3H2 -> 2NH3}$: $\Delta n_g = -2$, so the entropy falls. The others all spread matter out or make gas. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2019">
+<stem>Two blocks of the same metal, having the same mass and at temperatures $T_1$ and $T_2$, are brought into contact and allowed to reach thermal equilibrium at constant pressure. Taking $C_p$ as the heat capacity of each block, the change in entropy $\Delta S$ for this process is</stem>
+<opt>$C_p\ln\left[\dfrac{(T_1 + T_2)^2}{4T_1T_2}\right]$</opt>
+<opt>$2C_p\ln\left[\dfrac{T_1 + T_2}{4T_1T_2}\right]$</opt>
+<opt>$C_p\ln\left[\dfrac{T_1 + T_2}{4T_1T_2}\right]$</opt>
+<opt>$2C_p\ln\left[\dfrac{(T_1 + T_2)^2}{T_1T_2}\right]$</opt>
+<hint>Identical blocks meet in the middle: $T_f = (T_1 + T_2)/2$.</hint>
+<sol><p>$\Delta S = C_p\ln\dfrac{T_f}{T_1} + C_p\ln\dfrac{T_f}{T_2} = C_p\ln\dfrac{T_f^2}{T_1T_2} = C_p\ln\dfrac{(T_1 + T_2)^2}{4T_1T_2}$. Because the arithmetic mean is always at least the geometric mean, this is ≥ 0: heat flowing from hot to cold always raises the total entropy. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>The third law and absolute entropies</h2>
+<callout kind="key" title="The third law of thermodynamics">
+<p>The entropy of a <strong>perfectly crystalline</strong> substance at absolute zero (0 K) is <strong>zero</strong>. At 0 K a perfect crystal can be arranged in only one way: $W = 1$, so $S = k\ln 1 = 0$.</p>
+</callout>
+<p>That gives entropy a true zero, which enthalpy never had. Starting from 0 K and adding up $\int C_p\,dT/T$ (plus $\Delta H/T$ at each phase change), we get <strong>absolute</strong> entropies, $S^\circ$, tabulated at 298 K.</p>
+<p>So, unlike $\Delta_f H^\circ$, the standard entropy of an element is <strong>not</strong> zero at 298 K: H₂(g) 130.7, O₂(g) 205.1, graphite 5.7, diamond 2.4 J K⁻¹ mol⁻¹. Diamond’s rigid lattice gives it less entropy than graphite’s layers.</p>
+</card>
+
+<q type="single" answer="A" pyq="JEE Main 2020">
+<stem>The true statement amongst the following is</stem>
+<opt>Both $\Delta S$ and $S$ are functions of temperature.</opt>
+<opt>Both $S$ and $\Delta S$ are not functions of temperature.</opt>
+<opt>$S$ is not a function of temperature but $\Delta S$ is.</opt>
+<opt>$S$ is a function of temperature but $\Delta S$ is not.</opt>
+<sol><p>Absolute entropy grows with temperature (it is built up from 0 K). $\Delta S = q_\text{rev}/T$ also depends on the temperature at which the change happens. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<callout kind="recap" title="Lesson 9 in five lines">
+<p>Spontaneous means “can happen by itself”, not “fast”; a negative $\Delta H$ is not enough to decide it. Entropy counts the ways ($S = k\ln W$): gas ≫ liquid &gt; solid, and it rises with $T$, expansion, mixing and moles of gas. $\Delta S = q_\text{rev}/T$. Second law: $\Delta S_\text{total} > 0$ for a spontaneous change, with $\Delta S_\text{surr} = -\Delta H_\text{sys}/T$. Third law: a perfect crystal at 0 K has $S = 0$, so absolute $S^\circ$ values exist and elements’ are not zero.</p>
+</callout>

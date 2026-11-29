@@ -1,0 +1,138 @@
+<card>
+<h2>A brewer’s son and a paddle wheel</h2>
+<p>In the 1840s, James Prescott Joule, the son of a Manchester brewer, set out to settle an argument. Was heat a fluid that flowed from hot things to cold ones, or was it a form of energy, something you could make from motion?</p>
+<p>His most famous experiment is beautifully simple. A weight falls and turns a paddle wheel inside an insulated tank of water. The churning paddles warm the water, by only a fraction of a degree, but measurably. However he arranged it, the same amount of work always gave the same rise in temperature.</p>
+<?py fig(470, 220,
+  '<rect class="liq" x="140" y="98" width="190" height="96" rx="6"/>' +
+  '<rect class="glass" x="132" y="80" width="206" height="118" rx="10"/>' +
+  '<rect class="ln thin dash" x="124" y="72" width="222" height="134" rx="14"/>' +
+  line(235, 40, 235, 150, 'ln') +
+  g(line(205, 150, 265, 150, 'ln acc') + line(235, 122, 235, 178, 'ln acc') + line(214, 129, 256, 171, 'ln acc') + line(214, 171, 256, 129, 'ln acc'), 'cth-spin', '--T:3s;transform-origin:235px 150px') +
+  '<rect class="fill-a" x="226" y="34" width="18" height="12" rx="3"/>' +
+  line(244, 40, 404, 40, 'ln thin') + circ(410, 46, 7, 'ln') +
+  g(line(417, 46, 417, 92, 'ln thin') + block(402, 92, 30, 26, 'm'), 'cth-fall', '--T:6s;--d:54px') +
+  '<rect class="ln" x="172" y="62" width="7" height="104" rx="3.5"/>' + g('<rect class="fill-v" x="174" y="104" width="3" height="62"/>', 'cth-climb', '--T:6s;--s0:.55;transform-origin:175px 166px') +
+  bob(175.5, 168, 6, 'fill-v') +
+  note(235, 214, 'insulated tank of water: no heat can get in or out') + note(410, 168, 'falling weight') + note(175, 52, 'thermometer'),
+  'Joule’s experiment, simplified: the falling weight turns the paddles, the paddles stir the water, and the water warms. Work done on the water has the same effect as heating it.',
+  'A weight on a string falls and turns a paddle wheel inside an insulated tank; a thermometer in the water rises') ?>
+<p>The conclusion changed science: <strong>heat and work are two ways of moving energy</strong>, and they are interchangeable. One calorie, the heat that warms one gram of water by one degree, is the same as about 4.18 joules of work. The SI unit of energy is named after him.</p>
+<callout kind="story" title="A honeymoon at a waterfall">
+<p>The story goes that on his honeymoon in the Alps, Joule took a thermometer to a waterfall, hoping to show that the water at the bottom was slightly warmer than at the top, since the falling water’s energy had to go somewhere. He was right in principle: for a fall of a few hundred metres the warming is only a fraction of a degree, too small to measure reliably in the spray.</p>
+</callout>
+</card>
+
+<card>
+<h2>Internal energy, U</h2>
+<p>Every system holds energy inside it: the jiggling, spinning and vibrating of its molecules, the attractions between them, the energy stored in chemical bonds, in electrons, even in nuclei. The total is the <strong>internal energy</strong>, $U$.</p>
+<ul>
+<li>$U$ is a <strong>state function</strong> and it is <strong>extensive</strong>.</li>
+<li>Nobody can measure the absolute value of $U$, and nobody needs to. What matters, and what we can measure, is the <strong>change</strong>, $\Delta U = U_\text{final} - U_\text{initial}$.</li>
+<li>For an <strong>ideal gas</strong>, the molecules don’t attract each other, so $U$ is just their kinetic energy and depends <strong>only on temperature</strong>. Same $T$, same $U$, whatever the pressure or volume.</li>
+</ul>
+</card>
+
+<card>
+<h2>Two ways to change U: heat and work</h2>
+<p>Energy can cross the boundary of a closed system in only two ways.</p>
+<ul>
+<li><strong>Heat</strong>, $q$: energy that flows because of a <em>temperature difference</em>. A flame heats a flask; a cold drink cools your hand.</li>
+<li><strong>Work</strong>, $w$: energy transferred in any other way. A piston pushed in, a paddle turned, an electric current driven through a heater.</li>
+</ul>
+<p>Heat and work are energy <em>in transit</em>. A system doesn’t “contain” heat or work; it contains energy, and $q$ and $w$ describe how that energy arrived or left. That is why they are path functions.</p>
+<callout kind="key" title="The IUPAC sign convention (used in JEE chemistry)">
+<p>Everything is counted from the <strong>system’s</strong> point of view:</p>
+<ul>
+<li>$q > 0$: heat flows <strong>into</strong> the system. $q < 0$: heat flows out.</li>
+<li>$w > 0$: work is done <strong>on</strong> the system (it is compressed, stirred, charged). $w < 0$: the system does work on the surroundings (it expands, pushes, lifts).</li>
+</ul>
+</callout>
+<callout kind="intuition" label="Memory hook" title="The selfish system">
+<p>The system only cares about itself. Anything it <strong>receives</strong>, heat or work, is <strong>plus</strong>. Anything it <strong>gives away</strong> is <strong>minus</strong>.</p>
+</callout>
+</card>
+
+<card>
+<h2>The first law of thermodynamics</h2>
+<p>Energy cannot be created or destroyed. So the change in a system’s internal energy must be exactly what came in as heat plus what came in as work:</p>
+$$\Delta U = q + w$$
+<p>Two path functions add up to a state function. You can trade heat for work in endless combinations, and the internal energy only keeps track of the total.</p>
+<callout kind="trap" title="Physics books write it differently">
+<p>Many physics texts use $\Delta U = q - W$, where $W$ is the work done <em>by</em> the system. That is the same law with a different sign for work. In chemistry (and in JEE chemistry questions) $w$ is work done <em>on</em> the system, so $\Delta U = q + w$. Read every question’s wording: “work done by the gas” is $-w$.</p>
+</callout>
+<p>Special cases fall straight out of it:</p>
+<tbl><table>
+<thead><tr><th>Situation</th><th>What is zero</th><th>First law becomes</th></tr></thead>
+<tbody>
+<tr><td>Isolated system</td><td>$q = 0$, $w = 0$</td><td>$\Delta U = 0$: the energy of an isolated system is constant</td></tr>
+<tr><td>Adiabatic process</td><td>$q = 0$</td><td>$\Delta U = w_\text{ad}$</td></tr>
+<tr><td>Constant volume, only p–V work</td><td>$w = 0$</td><td>$\Delta U = q_V$</td></tr>
+<tr><td>Cyclic process</td><td>$\Delta U = 0$</td><td>$q = -w$</td></tr>
+<tr><td>Isothermal change of an ideal gas</td><td>$\Delta U = 0$</td><td>$q = -w$</td></tr>
+</tbody>
+</table></tbl>
+<p>Joule’s experiments were adiabatic. Whatever way he did a given amount of work on the insulated water, the change of state was the same. That is the experimental evidence that $\Delta U = w_\text{ad}$ depends only on the start and end, and so that $U$ is a state function.</p>
+</card>
+
+<q type="integer" answer="300" title="Balance the books">
+<stem>A gas absorbs 500 J of heat and, in expanding, does 200 J of work on its surroundings. Find $\Delta U$ in joules.</stem>
+<hint>Heat in: $q = +500$ J. Work done <em>by</em> the gas means $w = -200$ J.</hint>
+<sol><p>$\Delta U = q + w = (+500) + (-200) = +300$ J. The gas keeps 300 J of the 500 J it received; the other 200 J went into pushing back the surroundings. <strong>Answer: 300.</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2017">
+<stem>$\Delta U$ is equal to</stem>
+<opt>isochoric work</opt>
+<opt>isobaric work</opt>
+<opt>adiabatic work</opt>
+<opt>isothermal work</opt>
+<sol><p>In an adiabatic process $q = 0$, so $\Delta U = q + w = w_\text{ad}$. (At constant volume no p–V work is done at all; for an ideal gas at constant temperature $\Delta U = 0$ although work is done.) <strong>Answer (C).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Shoulders down">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Let your shoulders drop and unclench your jaw. Take three slow breaths. Next: what happens when the system takes two different roads between the same two states.</p>
+</callout>
+
+<card>
+<h2>Same journey, different roads</h2>
+<p>Here is the whole idea of state and path functions in one picture. Take one mole of an ideal gas from state A to state B on a pressure–volume diagram. You can get there along different routes. $\Delta U$ is fixed by A and B. The work done on the gas is minus the area under the route, so it changes from route to route, and the heat $q = \Delta U - w$ changes with it.</p>
+</card>
+
+<lab sim="cth-paths-lab" title="Three roads from A to B">
+<p>Things to try. <strong>(1)</strong> Switch between the three roads: watch $\Delta U$ stay the same while $w$ and $q$ change. <strong>(2)</strong> Drag B onto the dashed curve through A (the same temperature as A). Now $\Delta U = 0$ on every road, but the work still isn’t zero. <strong>(3)</strong> Turn on <em>Come back to A</em>. Round a cycle $\Delta U = 0$, yet the gas has done net work, equal to the area inside the loop, and taken in the same amount of heat. That is how every heat engine works.</p>
+</lab>
+
+<q type="single" answer="B" pyq="JEE Main 2019">
+<stem>Which one of the following equations does <strong>not</strong> correctly represent the first law of thermodynamics for the given process involving an ideal gas? (Assume non-expansion work is zero.)</stem>
+<opt>Cyclic process: $q = -w$</opt>
+<opt>Adiabatic process: $\Delta U = -w$</opt>
+<opt>Isochoric process: $\Delta U = q$</opt>
+<opt>Isothermal process: $q = -w$</opt>
+<hint>Put the zero quantity for each process into $\Delta U = q + w$.</hint>
+<sol><p>Cyclic: $\Delta U = 0$, so $q = -w$ ✓. Isochoric: $w = 0$, so $\Delta U = q$ ✓. Isothermal ideal gas: $\Delta U = 0$, so $q = -w$ ✓. Adiabatic: $q = 0$, so $\Delta U = +w$, not $-w$ ✗. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2017">
+<stem>A gas undergoes a change from state A to state B. In this process, the heat absorbed and the work done by the gas are 5 J and 8 J respectively. Now the gas is brought back to A by another process, during which 3 J of heat is evolved. In this reverse process of B to A,</stem>
+<opt>10 J of work will be done by the gas</opt>
+<opt>6 J of work will be done by the gas</opt>
+<opt>10 J of work will be done by the surroundings on the gas</opt>
+<opt>6 J of work will be done by the surroundings on the gas</opt>
+<hint>Find $\Delta U$ for A → B first. Going back from B to A, $\Delta U$ is exactly the opposite, whatever the route.</hint>
+<sol><p>A → B: $q = +5$ J, $w = -8$ J (work done <em>by</em> the gas), so $\Delta U_{AB} = -3$ J.</p>
+<p>B → A: $\Delta U_{BA} = +3$ J (state function). Heat evolved: $q = -3$ J. Then $w = \Delta U - q = 3 - (-3) = +6$ J. Positive $w$ means 6 J of work is done <strong>on</strong> the gas by the surroundings. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" title="There and back again">
+<stem>The internal energy change when a system goes from state A to state B is 40 kJ/mol. The system goes from A to B by a reversible path and returns to A by an irreversible path. The net change in internal energy is</stem>
+<opt>40 kJ</opt>
+<opt>more than 40 kJ</opt>
+<opt>less than 40 kJ</opt>
+<opt>zero</opt>
+<sol><p>The system ends in the state it started from, and $U$ is a state function, so $\Delta U$ for the round trip is <strong>zero</strong>, whether the paths are reversible or not. (The heat and work over the cycle need not be zero.) <strong>Answer (D).</strong></p></sol>
+</q>
+
+<callout kind="recap" title="Lesson 2 in five lines">
+<p>Internal energy $U$ is a state function; only $\Delta U$ is measurable, and for an ideal gas $U$ depends only on $T$. Energy crosses a boundary as heat (driven by a temperature difference) or work (everything else). Sign convention: whatever the system gains is positive. First law: $\Delta U = q + w$. Adiabatic: $\Delta U = w$. Isochoric: $\Delta U = q_V$. Cyclic, or isothermal ideal gas: $q = -w$.</p>
+</callout>

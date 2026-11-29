@@ -1,0 +1,174 @@
+<card>
+<h2>A cup of chai is a thermodynamics lab</h2>
+<p>Pour a cup of chai and leave it on the table. Steam curls off the top, the cup warms your hands, and ten minutes later the tea is lukewarm. Pour the same chai into a steel flask and screw the lid on: no steam escapes, but the flask still feels warm, so heat is still getting out. Pour it into a good thermos and it is still hot at lunchtime.</p>
+<p>Three containers, three different stories about where the energy goes. <strong>Thermodynamics is the bookkeeping of energy</strong>: how much of it moves, which way it moves, and what that tells us about whether a change will happen at all.</p>
+<p>It answers questions like these:</p>
+<ul>
+<li>How much heat does burning a litre of petrol release, and how much of it can actually push a car?</li>
+<li>Why does an instant cold pack go cold when nothing cold was put in it?</li>
+<li>Why does iron rust in air while gold never does?</li>
+</ul>
+<p>What thermodynamics does <em>not</em> tell you is how <em>fast</em> anything happens. That is kinetics, a different chapter. Thermodynamics tells you where a change is heading; it says nothing about how long it takes to get there.</p>
+<callout kind="story" title="How this chapter is built">
+<p>Lessons 1–3 set up the language and the first law (energy is never created or destroyed). Lessons 4–5 bring in <strong>enthalpy</strong>, the heat chemists actually measure. Lessons 6–8 are thermochemistry: the heat of every kind of reaction, including some nobody can measure directly. Lessons 9–10 answer the big question, <em>will it happen by itself?</em>, with entropy and Gibbs energy. Lesson 11 is a game and a last round of past papers. Every lesson is short on purpose: read a card, try a question, take a breath.</p>
+</callout>
+</card>
+
+<card>
+<h2>System, surroundings, boundary</h2>
+<p>First, decide what you are watching.</p>
+<ul>
+<li>The <strong>system</strong> is the part of the universe you are studying: the chai, the gas in a cylinder, the reactants in a beaker.</li>
+<li>The <strong>surroundings</strong> are everything else that can exchange energy or matter with it. In practice that means the nearby stuff: the cup, the table, the air of the room.</li>
+<li>The <strong>boundary</strong> separates them. It can be real (the walls of a flask) or imaginary (a line you draw around one kilogram of air), fixed (a sealed steel tank) or movable (a piston).</li>
+</ul>
+$$\text{system} + \text{surroundings} = \text{universe}$$
+<p>Systems are sorted by what can cross their boundary.</p>
+<?py fig(560, 210,
+  g(path('M62 96 L68 160 Q70 167 78 167 L112 167 Q120 167 122 160 L128 96 Z', 'warm'), '', '') +
+  path('M58 80 L68 160 Q70 168 78 168 L112 168 Q120 168 122 160 L132 80', 'glass') +
+  ''.join(g(path('M%d 74 q-6 -8 0 -16 q6 -8 0 -16' % x, 'ln thin'), 'cth-steam', '--T:3.6s;--d:24px;animation-delay:-%.1fs' % d) for x, d in ((80, 0.0), (95, 1.2), (110, 2.4))) +
+  g(arr(134, 128, 156, 128, 'ln vio', 'ah-v'), 'cth-ripple', '--T:2.8s;--d:14px') +
+  g(arr(56, 140, 34, 140, 'ln vio', 'ah-v'), 'cth-ripple', '--T:2.8s;--d:-14px;animation-delay:-1.4s') +
+  lbl(95, 190, 'Open', 'rm') + note(95, 205, 'matter and energy cross') +
+  path('M266 108 L240 160 Q237 167 245 167 L315 167 Q323 167 320 160 L294 108 Z', 'warm') +
+  path('M268 62 L268 92 L240 160 Q236 168 246 168 L314 168 Q324 168 320 160 L292 92 L292 62', 'glass') +
+  '<rect class="fill-v" x="263" y="48" width="34" height="15" rx="4"/>' +
+  g(arr(326, 130, 348, 130, 'ln vio', 'ah-v'), 'cth-ripple', '--T:2.8s;--d:14px;animation-delay:-0.7s') +
+  g(arr(234, 130, 212, 130, 'ln vio', 'ah-v'), 'cth-ripple', '--T:2.8s;--d:-14px;animation-delay:-2.1s') +
+  lbl(280, 190, 'Closed', 'rm') + note(280, 205, 'only energy crosses') +
+  '<rect class="glass" x="424" y="58" width="82" height="114" rx="16"/>' +
+  '<rect class="ln thin dash" x="433" y="67" width="64" height="96" rx="11"/>' +
+  '<rect class="warm" x="436" y="96" width="58" height="64" rx="9"/>' +
+  '<rect class="fill-a" x="436" y="44" width="58" height="15" rx="4"/>' +
+  note(465, 84, 'vacuum gap') +
+  lbl(465, 190, 'Isolated', 'rm') + note(465, 205, 'nothing crosses'),
+  'Open: steam (matter) and heat both escape. Closed: the stopper keeps the matter in, but heat still flows out. Isolated: an ideal thermos lets neither through.',
+  'Three containers of hot tea: an open cup losing steam and heat, a stoppered flask losing only heat, and a thermos losing nothing') ?>
+<tbl><table>
+<thead><tr><th>System</th><th>Matter crosses?</th><th>Energy crosses?</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Open</strong></td><td>yes</td><td>yes</td><td>a reaction in an open beaker; a living cell; you</td></tr>
+<tr><td><strong>Closed</strong></td><td>no</td><td>yes</td><td>a reaction in a sealed tube standing in a water bath</td></tr>
+<tr><td><strong>Isolated</strong></td><td>no</td><td>no</td><td>an ideal thermos flask; the universe as a whole</td></tr>
+</tbody>
+</table></tbl>
+<callout kind="trap" title="“Isolated” is an ideal">
+<p>Every real thermos leaks a little heat, which is why the tea is cold by the next morning. The only truly isolated system is the universe itself. In questions, a “perfectly insulated, sealed” container counts as isolated.</p>
+</callout>
+</card>
+
+<q type="single" answer="B" title="Sealed and sitting in water">
+<stem>A reaction is carried out in a sealed glass ampoule that stands in a beaker of water. The ampoule warms the water. Taking the contents of the ampoule as the system, it is</stem>
+<opt>an open system</opt>
+<opt>a closed system</opt>
+<opt>an isolated system</opt>
+<opt>not a system at all, because it changes</opt>
+<sol><p>The seal stops matter leaving, but the glass lets heat through (the water warms up). Energy crosses, matter does not: a <strong>closed</strong> system. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Hands round a warm cup">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Picture a warm cup between your palms. Breathe in for four counts, out for six. That warmth flowing into your hands is the first piece of energy bookkeeping in this chapter.</p>
+</callout>
+
+<card>
+<h2>The state of a system</h2>
+<p>To describe a system you list a few measurable quantities: pressure $p$, volume $V$, temperature $T$, amount $n$, and composition. These are <strong>state variables</strong>. Once enough of them are fixed, everything else is fixed too. For a fixed amount of an ideal gas, choosing any two of $p$, $V$ and $T$ settles the third through $pV = nRT$.</p>
+<p>Some quantities depend <em>only</em> on the state the system is in right now, not on how it got there. They are called <strong>state functions</strong>: $p$, $V$, $T$, internal energy $U$, enthalpy $H$, entropy $S$ and Gibbs energy $G$ (you will meet the last three soon).</p>
+<p>Other quantities describe a <em>journey</em>, not a place. The heat $q$ and the work $w$ exchanged depend on the route taken between two states. They are <strong>path functions</strong>.</p>
+<callout kind="intuition" title="The mountain test">
+<p>You climb from a village at 1200 m to a pass at 3400 m. Your <strong>gain in altitude</strong> is 2200 m whichever trail you take: altitude is a state function. The <strong>distance you walk</strong> and the <strong>sweat you lose</strong> depend on the trail: they are path functions. A quick test: <em>could you know its value just by looking at the system now?</em> Temperature, yes. “Heat that was added”, no: that depends on history.</p>
+</callout>
+<p>Two consequences you will use constantly:</p>
+<ul>
+<li>A change in a state function is just “final minus initial”: $\Delta U = U_2 - U_1$, whatever happened in between.</li>
+<li>Round a complete cycle (back to the starting state), the change in every state function is <strong>zero</strong>. The heat and work need not be.</li>
+</ul>
+</card>
+
+<q type="single" answer="A" pyq="JEE Main 2019">
+<stem>Among the following, the set of parameters that represents path functions is: (i) $q + w$ (ii) $q$ (iii) $w$ (iv) $H - TS$</stem>
+<opt>(ii) and (iii)</opt>
+<opt>(i), (ii) and (iii)</opt>
+<opt>(i) and (iv)</opt>
+<opt>(ii), (iii) and (iv)</opt>
+<hint>Two of these combine path functions into something that depends only on the state. You will meet one of them in Lesson 2 and the other in Lesson 10.</hint>
+<sol><p>Heat $q$ and work $w$ depend on the path. Their sum $q + w = \Delta U$ (the first law, next lesson) is a change in a state function. $H - TS$ is the Gibbs energy $G$, also a state function. So only (ii) and (iii) are path functions. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>Extensive and intensive</h2>
+<p>Cut a system in half in your mind. Some properties halve with it; others don’t notice.</p>
+<ul>
+<li><strong>Extensive</strong> properties depend on how much stuff there is, and they add up when you combine systems: mass, volume, amount $n$, heat capacity, $U$, $H$, $S$, $G$.</li>
+<li><strong>Intensive</strong> properties don’t depend on the amount: temperature, pressure, density, concentration, boiling point, viscosity, surface tension, refractive index, and every <em>molar</em> or <em>specific</em> quantity.</li>
+</ul>
+<callout kind="key" title="A handy rule">
+<p>The ratio of two extensive properties is intensive. Density is mass ÷ volume; molar volume is $V/n$; molar heat capacity is heat capacity ÷ $n$; specific heat is heat capacity ÷ mass.</p>
+</callout>
+</card>
+
+<lab sim="cth-split-lab" title="Cut the system in half">
+<p>Drag the dashed divider. <strong>(1)</strong> Make the left piece 30% of the water: which numbers change and which stay put? <strong>(2)</strong> Press <em>Pour in a cup of cold water</em>. The masses add up, but does the temperature? Two cups at 70 °C and 20 °C don’t make 90 °C.</p>
+</lab>
+
+<q type="multi" answer="A,C,E" title="Sort the properties">
+<stem>Which of these are <strong>intensive</strong>? Choose every correct option.</stem>
+<opt>molar volume</opt>
+<opt>enthalpy</opt>
+<opt>density</opt>
+<opt>heat capacity</opt>
+<opt>boiling point</opt>
+<sol><p>Molar volume ($V/n$), density ($m/V$) and boiling point don’t depend on the amount: intensive. Enthalpy and heat capacity double when you double the sample: extensive. <strong>Answer: A, C, E.</strong></p></sol>
+</q>
+
+<card>
+<h2>Kinds of process</h2>
+<p>A <strong>process</strong> takes a system from one state to another. Five names come up again and again:</p>
+<tbl><table>
+<thead><tr><th>Process</th><th>What is held fixed</th><th>How you’d do it</th></tr></thead>
+<tbody>
+<tr><td><strong>Isothermal</strong></td><td>temperature, $\Delta T = 0$</td><td>keep the system in a thermostat bath; heat flows in or out as needed</td></tr>
+<tr><td><strong>Isobaric</strong></td><td>pressure, $\Delta p = 0$</td><td>an open beaker under the atmosphere; a free piston</td></tr>
+<tr><td><strong>Isochoric</strong></td><td>volume, $\Delta V = 0$</td><td>a sealed rigid vessel, such as a steel bomb</td></tr>
+<tr><td><strong>Adiabatic</strong></td><td>no heat crosses, $q = 0$</td><td>perfect insulation, or a change so fast that heat has no time to flow</td></tr>
+<tr><td><strong>Cyclic</strong></td><td>the system ends where it started</td><td>an engine cycle; every state function changes by zero</td></tr>
+</tbody>
+</table></tbl>
+<?py fig(420, 220,
+  axes(50, 185, 330, 165, 0, 'V', 'p') +
+  dot(90, 53, 4) + lbl(80, 46, 'A', 'rm', 'end') +
+  arr(90, 53, 330, 53, 'ln acc', 'ah-a') + lbl(338, 50, 'isobaric', 'sm t-a', 'start') +
+  arr(90, 53, 90, 170, 'ln wrn', 'ah-w') + lbl(98, 168, 'isochoric', 'sm t-w', 'start') +
+  curve(lambda V: 6.0 / V, 1, 6.5, 50, 185, 40, 22, 120, 'ln okk') + lbl(318, 160, 'isothermal', 'sm t-o', 'start') +
+  curve(lambda V: 6.0 * (1.0 / V) ** 1.667, 1, 6.5, 50, 185, 40, 22, 120, 'ln vio') + lbl(318, 182, 'adiabatic', 'sm t-v', 'start'),
+  'Four processes starting from the same state A of an ideal gas. The adiabatic curve falls more steeply than the isothermal one: with no heat coming in, the gas also cools as it expands.',
+  'A pressure–volume diagram with isobaric, isochoric, isothermal and adiabatic paths leaving the same point') ?>
+<p>One more distinction matters a great deal later.</p>
+<ul>
+<li>A <strong>reversible</strong> process happens through a series of states each infinitely close to equilibrium. It is infinitely slow, and an infinitesimal nudge the other way would reverse it. It is an ideal, like a frictionless slope.</li>
+<li>Every real process is <strong>irreversible</strong>: it runs at a finite speed, with finite differences in pressure or temperature driving it.</li>
+</ul>
+<callout kind="trap" title="Isothermal is not adiabatic">
+<p>In an <strong>isothermal</strong> process heat usually <em>does</em> flow: it is exactly what keeps the temperature steady. In an <strong>adiabatic</strong> process no heat flows, so the temperature usually <em>changes</em>: pump up a bicycle tyre quickly and the pump barrel gets warm.</p>
+</callout>
+</card>
+
+<q type="single" answer="C" title="Fast and insulated">
+<stem>Air inside a well-insulated cylinder is compressed very quickly by a piston. The process is best described as</stem>
+<opt>isothermal</opt>
+<opt>isochoric</opt>
+<opt>adiabatic</opt>
+<opt>isobaric</opt>
+<sol><p>Insulation and speed both stop heat from crossing the boundary, so $q = 0$: <strong>adiabatic</strong>. The volume and pressure both change, and the air heats up. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="reveal" answer="Temperature: yes. The heat: no." title="State or path?">
+<stem>Water is warmed from 20 °C to 80 °C. Is the final temperature a state function? Is “the heat that was added” a state function?</stem>
+<sol><p>The final temperature describes the water <em>now</em>: a state function. The heat added depends on <em>how</em> it was warmed. You could reach 80 °C with less heat by stirring it hard (doing work on it) instead of using a flame. Heat is a path function.</p></sol>
+</q>
+
+<callout kind="recap" title="Lesson 1 in five lines">
+<p>System + surroundings = universe. Open systems exchange matter and energy, closed ones only energy, isolated ones neither. State functions ($p, V, T, U, H, S, G$) depend only on the present state; heat and work depend on the path. Extensive properties scale with the amount; intensive ones don’t, and the ratio of two extensive properties is intensive. Processes can be isothermal, isobaric, isochoric, adiabatic or cyclic, and reversible (an ideal) or irreversible (everything real).</p>
+</callout>

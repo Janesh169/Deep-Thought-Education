@@ -1,0 +1,40 @@
+{
+  "id": "chemical-thermodynamics",
+  "title": "Chemical Thermodynamics",
+  "subject": "Chemistry",
+  "unit": "Physical Chemistry",
+  "tone": "dusk",
+  "tagline": "Why does a cold pack get cold, why does iron rust but gold never does, and how do chemists weigh a reaction’s heat without ever touching it? Energy’s bookkeeping, from heat and work to enthalpy, entropy and Gibbs energy: the whole JEE Main syllabus, one calm step at a time.",
+  "sections": [
+    { "title": "Setting the Scene", "lessons": [1] },
+    { "title": "The First Law", "lessons": [2, 3] },
+    { "title": "Enthalpy", "lessons": [4, 5] },
+    { "title": "Thermochemistry", "lessons": [6, 7, 8] },
+    { "title": "Spontaneity", "lessons": [9, 10] },
+    { "title": "Wrap-up", "lessons": [11] }
+  ],
+  "lessons": [
+    { "n": 1, "minutes": 25, "title": "The System and Its World",
+      "summary": "A cup of chai as a thermodynamics lab: system and surroundings, open, closed and isolated systems, state variables, state functions and path functions, extensive and intensive properties, and the kinds of process." },
+    { "n": 2, "minutes": 30, "title": "Heat, Work & the First Law",
+      "summary": "Internal energy and the two ways to change it. The IUPAC sign convention, ΔU = q + w, Joule’s churning paddle, adiabatic and cyclic processes, and why q and w depend on the road but ΔU never does." },
+    { "n": 3, "minutes": 35, "title": "Work Done by Gases",
+      "summary": "Pressure–volume work from first principles. Free expansion, expansion against a constant pressure, many small steps, and the reversible limit that gives the most work: w = −2.303 nRT log(V₂/V₁)." },
+    { "n": 4, "minutes": 35, "title": "Enthalpy & Heat Capacity",
+      "summary": "Why chemists invented H = U + pV, the heat at constant pressure, ΔH = ΔU + Δn(gas)·RT, heat capacities Cᵥ and Cₚ with Cₚ − Cᵥ = R, and what happens when a gas expands with no heat allowed in." },
+    { "n": 5, "minutes": 30, "title": "Measuring Heat: Calorimetry",
+      "summary": "The bomb calorimeter measures ΔU and the coffee-cup calorimeter measures ΔH. Then reaction enthalpy, standard states, the rules of thermochemical equations, and the heat of melting, boiling and sublimation." },
+    { "n": 6, "minutes": 30, "title": "Formation Enthalpy & Hess’s Law",
+      "summary": "Standard enthalpies of formation, why elements score zero, the products-minus-reactants formula, and Hess’s law: add, reverse and scale equations like algebra to find enthalpies nobody can measure directly." },
+    { "n": 7, "minutes": 30, "title": "Combustion, Atomisation & Bonds",
+      "summary": "Enthalpies with names: combustion and the calorific value of fuels, atomisation, bond dissociation and mean bond enthalpies, estimating ΔH by breaking and making bonds, and the extra stability of benzene." },
+    { "n": 8, "minutes": 30, "title": "Ions: Lattices, Water & Neutralisation",
+      "summary": "The Born–Haber cycle and lattice enthalpy, hydration enthalpy, enthalpy of solution and dilution, ionisation enthalpies, and why neutralising any strong acid with any strong base gives the same heat." },
+    { "n": 9, "minutes": 35, "title": "Spontaneity & Entropy",
+      "summary": "Why heat flows downhill and gases spread out. Entropy as the spreading of energy, ΔS = q(rev)/T, the second law, entropy changes for heating, expansion, phase changes and reactions, and the third law." },
+    { "n": 10, "minutes": 35, "title": "Gibbs Energy & Equilibrium",
+      "summary": "G = H − TS turns the second law into one number about the system. The four sign cases, the crossover temperature, useful work, and the bridge to equilibrium: ΔG = ΔG° + RT ln Q and ΔG° = −RT ln K." },
+    { "n": 11, "minutes": 25, "title": "Wrap-up: The Thermo Toolkit",
+      "summary": "Every formula on one page, the sign traps examiners love, a quick game called Thermo Rush and a last round of previous-year questions." }
+  ]
+}

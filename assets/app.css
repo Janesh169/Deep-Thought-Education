@@ -817,3 +817,42 @@ html.fd-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .breathe i { animation: none; transform: scale(1.1); } }
 @media (max-width: 520px) { .callout--breather { grid-template-columns: 1fr; } .breathe { grid-row: auto; } }
 /* chapter:shared:styles:end */
+/* chapter:chemical-thermodynamics:theme:start */
+/* "dusk" (Chemical Thermodynamics): soft iris light over a twilight sky, with warm apricot as the second colour.
+   Dusk is when the day's heat drains away into the night: the warm colour is energy leaving, the cool one is where it
+   spreads. The background glow drifts very slowly and stays dim so long sessions are easy on the eyes. */
+[data-tone="dusk"] { --accent: #b3a7ff; --accent-ink: #150f3b; --violet: #ffb488; }
+:root[data-tone="dusk"] { --bg0: #090817; --c1: #35276f; --c2: #6c3326; --c3: #4f2452; --c4: #183a63; --blob-alpha: .5; }
+[data-theme="light"][data-tone="dusk"], [data-theme="light"] [data-tone="dusk"] { --accent: #5641c4; --accent-ink: #ffffff; --violet: #b2501a; }
+:root[data-theme="light"][data-tone="dusk"] { --bg0: #f4f1fb; --c1: #cdc4ff; --c2: #ffd3bb; --c3: #efc6e8; --c4: #bfd4f6; --blob-alpha: .78; }
+:root[data-tone="dusk"] .blob { animation-duration: 90s; }
+
+/* Fills in the chapter's colours, for figure parts (liquids, flames, energy bars). */
+.fig .fill-v { fill: var(--violet); stroke: none; }
+.fig .fill-a { fill: var(--accent); stroke: none; }
+.fig .liq { fill: var(--accent); fill-opacity: .16; stroke: none; }
+.fig .warm { fill: var(--violet); fill-opacity: .22; stroke: none; }
+.fig .glass { fill: none; stroke: currentColor; stroke-width: 1.6; opacity: .85; }
+
+/* Animated lesson figures, all slow and gentle: steam that rises and fades, heat that ripples outwards, molecules
+   that drift, a thermometer that climbs, a paddle that turns, a piston that breathes. They stop with the Motion
+   switch and with the system's reduced-motion setting. */
+.fig .cth-steam { animation: cth-steam var(--T, 3.6s) ease-out infinite; }
+@keyframes cth-steam { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .75; } 100% { transform: translateY(calc(-1 * var(--d, 26px))); opacity: 0; } }
+.fig .cth-ripple { animation: cth-ripple var(--T, 2.8s) ease-out infinite; }
+@keyframes cth-ripple { 0% { transform: translateX(0); opacity: 0; } 25% { opacity: .9; } 100% { transform: translateX(var(--d, 18px)); opacity: 0; } }
+.fig .cth-drift { animation: cth-drift var(--T, 5s) ease-in-out infinite alternate; }
+@keyframes cth-drift { from { transform: translate(0, 0); } to { transform: translate(var(--dx, 10px), var(--dy, -6px)); } }
+.fig .cth-climb { animation: cth-climb var(--T, 4s) cubic-bezier(.25, .1, .25, 1) infinite alternate; }
+@keyframes cth-climb { from { transform: scaleY(var(--s0, .4)); } to { transform: scaleY(1); } }
+.fig .cth-spin { animation: cth-spin var(--T, 5s) linear infinite; }
+@keyframes cth-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.fig .cth-fall { animation: cth-fall var(--T, 5s) linear infinite; }
+@keyframes cth-fall { 0% { transform: translateY(0); } 85% { transform: translateY(var(--d, 40px)); } 100% { transform: translateY(var(--d, 40px)); opacity: 0; } }
+.fig .cth-piston { animation: cth-piston var(--T, 4s) cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+@keyframes cth-piston { from { transform: translateY(0); } to { transform: translateY(calc(-1 * var(--d, 20px))); } }
+.fig .cth-flicker { animation: cth-flicker var(--T, .9s) ease-in-out infinite alternate; }
+@keyframes cth-flicker { from { transform: scale(.92, .86); } to { transform: scale(1.04, 1.08); } }
+.motion-off .fig [class*="cth-"] { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .fig [class*="cth-"] { animation: none; } }
+/* chapter:chemical-thermodynamics:theme:end */

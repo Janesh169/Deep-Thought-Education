@@ -1,0 +1,110 @@
+<card>
+<h2>The whole chapter on one page</h2>
+<p>Ten lessons, one idea: energy is conserved (first law), but it spreads out (second law), and Gibbs energy tells you which way a reaction will go when both matter. Here is everything you need, in the order you met it.</p>
+<tbl><table>
+<thead><tr><th>Idea</th><th>Formula</th><th>Remember</th></tr></thead>
+<tbody>
+<tr><td>First law</td><td>$\Delta U = q + w$</td><td>whatever the system gains is positive</td></tr>
+<tr><td>p–V work</td><td>$w = -p_\text{ext}\Delta V$</td><td>outside pressure; vacuum → $w = 0$</td></tr>
+<tr><td>Reversible isothermal work</td><td>$w = -2.303\,nRT\log(V_2/V_1)$</td><td>the most work an expansion can give</td></tr>
+<tr><td>Enthalpy</td><td>$H = U + pV$, $\;q_p = \Delta H$, $\;q_V = \Delta U$</td><td>bomb → $\Delta U$; coffee cup → $\Delta H$</td></tr>
+<tr><td>ΔH and ΔU</td><td>$\Delta H = \Delta U + \Delta n_g RT$</td><td>count gases only; $RT$ = 2.48 kJ at 298 K</td></tr>
+<tr><td>Heat capacity</td><td>$q = mc\Delta T = nC\Delta T$; $\;C_p - C_V = R$</td><td>ideal gas: $\Delta U = nC_V\Delta T$ always</td></tr>
+<tr><td>Adiabatic, reversible</td><td>$pV^\gamma$, $TV^{\gamma-1}$ constant; $w = nC_V\Delta T$</td><td>expanding gas cools</td></tr>
+<tr><td>From formation data</td><td>$\Delta_r H^\circ = \sum\Delta_f H^\circ_\text{prod} - \sum\Delta_f H^\circ_\text{react}$</td><td>elements in reference states = 0</td></tr>
+<tr><td>From combustion data</td><td>$\Delta_r H^\circ = \sum\Delta_c H^\circ_\text{react} - \sum\Delta_c H^\circ_\text{prod}$</td><td>the other way round!</td></tr>
+<tr><td>From bond enthalpies</td><td>$\Delta_r H \approx \sum\text{BE}_\text{broken} - \sum\text{BE}_\text{formed}$</td><td>gases only; an estimate</td></tr>
+<tr><td>Solution</td><td>$\Delta_\text{sol}H = \Delta_\text{lattice}H + \Delta_\text{hyd}H$</td><td>lattice (solid → ions) is +</td></tr>
+<tr><td>Neutralisation</td><td>$\ce{H+ + OH- -> H2O}$, ≈ −57 kJ mol⁻¹</td><td>weak acid or base → less</td></tr>
+<tr><td>Entropy</td><td>$\Delta S = q_\text{rev}/T$; $\;\Delta S_\text{surr} = -\Delta H/T$</td><td>$\Delta S_\text{total} > 0$ if spontaneous</td></tr>
+<tr><td>Entropy changes</td><td>$\dfrac{\Delta H_\text{trans}}{T}$; $\;nC_p\ln\dfrac{T_2}{T_1}$; $\;nR\ln\dfrac{V_2}{V_1}$</td><td>third law: perfect crystal at 0 K has $S = 0$</td></tr>
+<tr><td>Gibbs energy</td><td>$\Delta G = \Delta H - T\Delta S$</td><td>crossover $T^* = \Delta H/\Delta S$</td></tr>
+<tr><td>Equilibrium</td><td>$\Delta G = \Delta G^\circ + RT\ln Q$; $\;\Delta G^\circ = -RT\ln K = -nFE^\circ$</td><td>$\Delta G^\circ < 0 \Leftrightarrow K > 1$</td></tr>
+</tbody>
+</table></tbl>
+</card>
+
+<card>
+<h2>The traps examiners love</h2>
+<ul>
+<li><strong>Sign of work.</strong> “Work done by the gas” is $-w$. Expansion gives $w < 0$.</li>
+<li><strong>kJ and J.</strong> $\Delta H$ in kJ, $\Delta S$ and $R$ in J. Most wrong answers are out by exactly 1000.</li>
+<li><strong>Δn<sub>g</sub> counts gases only.</strong> Water at 298 K is a liquid.</li>
+<li><strong>Per mole of what?</strong> $\Delta_f H$ is per mole of product, $\Delta_c H$ per mole burned, neutralisation per mole of water. Equations with 2 mol of product need 2 × the value.</li>
+<li><strong>Reference states.</strong> Graphite, not diamond; O₂, not O₃; Br₂(l), not Br₂(g); white phosphorus.</li>
+<li><strong>Lattice enthalpy sign.</strong> NCERT: solid → gaseous ions, positive. Check the definition in the question.</li>
+<li><strong>ΔG vs ΔG°.</strong> $\Delta G^\circ$ fixes $K$; $\Delta G$ (which depends on $Q$) decides the direction right now.</li>
+<li><strong>Spontaneous ≠ fast.</strong> Diamonds, and hydrogen with oxygen.</li>
+</ul>
+</card>
+
+<lab sim="cth-rush-lab" title="Thermo Rush">
+<p>Twelve quick questions from across the chapter, 15 seconds each. Fast answers and streaks score extra, and anything you miss comes back later in the round. Your best score is kept on this device. Keys 1, 2 and 3 work too.</p>
+</lab>
+
+<callout kind="breather" title="Last stretch">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Stand up, reach for the ceiling, then let your arms swing down loosely. One breath with the ring, then the last round of past papers.</p>
+</callout>
+
+<q type="single" answer="A" pyq="JEE Main 2019">
+<stem>For silver, $C_p$ (J K⁻¹ mol⁻¹) $= 23 + 0.01T$. If the temperature $T$ of 3 moles of silver is raised from 300 K to 1000 K at 1 atm pressure, the value of $\Delta H$ will be close to</stem>
+<opt>62 kJ</opt>
+<opt>16 kJ</opt>
+<opt>21 kJ</opt>
+<opt>28 kJ</opt>
+<hint>$C_p$ changes with temperature, so integrate: $\Delta H = n\displaystyle\int C_p\,dT$.</hint>
+<sol><p>$\Delta H = 3\displaystyle\int_{300}^{1000}(23 + 0.01T)\,dT = 3\left[23(700) + 0.005(1000^2 - 300^2)\right] = 3[16\,100 + 4550] = 61\,950$ J ≈ 62 kJ. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="integer" answer="0" pyq="JEE Main 2022">
+<stem>4.0 L of an ideal gas is allowed to expand isothermally into a vacuum until the total volume is 20 L. The amount of heat absorbed in this expansion is ______ L atm.</stem>
+<sol><p>Into a vacuum, $w = 0$. Isothermal ideal gas: $\Delta U = 0$. So $q = \Delta U - w = 0$. <strong>Answer: 0.</strong></p></sol>
+</q>
+
+<q type="integer" answer="48" pyq="JEE Main 2025">
+<stem>Consider the data: heat of formation of CO₂(g) = −393.5 kJ mol⁻¹; heat of formation of H₂O(l) = −286.0 kJ mol⁻¹; heat of combustion of benzene = −3267.0 kJ mol⁻¹. The heat of formation of benzene is ______ kJ mol⁻¹. (Nearest integer)</stem>
+<sol><p>$\ce{C6H6(l) + 15/2 O2 -> 6CO2 + 3H2O(l)}$: $-3267.0 = [6(-393.5) + 3(-286.0)] - \Delta_f H(\ce{C6H6})$. So $\Delta_f H = -2361 - 858 + 3267 = +48$ kJ mol⁻¹. <strong>Answer: 48.</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2019">
+<stem>The entropy change associated with the conversion of 1 kg of ice at 273 K to water vapour at 383 K is (specific heats of liquid water and water vapour are 4.2 kJ K⁻¹ kg⁻¹ and 2.0 kJ K⁻¹ kg⁻¹; heats of fusion and vaporisation of water are 334 kJ kg⁻¹ and 2491 kJ kg⁻¹; $\log 273 = 2.436$, $\log 373 = 2.572$, $\log 383 = 2.583$)</stem>
+<opt>7.90 kJ kg⁻¹ K⁻¹</opt>
+<opt>9.26 kJ kg⁻¹ K⁻¹</opt>
+<opt>2.64 kJ kg⁻¹ K⁻¹</opt>
+<opt>8.49 kJ kg⁻¹ K⁻¹</opt>
+<hint>Four steps: melt at 273 K, heat the water to 373 K, boil at 373 K, heat the vapour to 383 K.</hint>
+<sol><p>Melt: 334/273 = 1.223. Heat water: $4.2 \times 2.303 \times (2.572 - 2.436) = 1.315$. Boil: 2491/373 = 6.678. Heat vapour: $2.0 \times 2.303 \times (2.583 - 2.572) = 0.051$. Total ≈ 9.27, i.e. 9.26 kJ kg⁻¹ K⁻¹. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="AIEEE 2012">
+<stem>The <strong>incorrect</strong> expression among the following is</stem>
+<opt>$\dfrac{\Delta G_\text{system}}{\Delta S_\text{total}} = -T$</opt>
+<opt>In an isothermal process, $w_\text{reversible} = -nRT\ln\dfrac{V_f}{V_i}$</opt>
+<opt>$\ln K = \dfrac{\Delta H^\circ - T\Delta S^\circ}{RT}$</opt>
+<opt>$K = e^{-\Delta G^\circ/RT}$</opt>
+<sol><p>$\ln K = -\Delta G^\circ/RT = -(\Delta H^\circ - T\Delta S^\circ)/RT$. Option C has lost the minus sign. A is $\Delta G = -T\Delta S_\text{total}$ rearranged; B and D are correct as written. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="integer" answer="5" pyq="JEE Main 2021">
+<stem>For the reaction $\ce{2NO2(g) <=> N2O4(g)}$, when $\Delta S = -176.0$ J K⁻¹ and $\Delta H = -57.8$ kJ mol⁻¹, the magnitude of $\Delta G$ at 298 K for the reaction is ______ kJ mol⁻¹. (Nearest integer)</stem>
+<sol><p>$\Delta G = \Delta H - T\Delta S = -57.8 - 298 \times (-0.176) = -57.8 + 52.4 = -5.4$ kJ mol⁻¹. Magnitude ≈ 5. <strong>Answer: 5.</strong></p></sol>
+</q>
+
+<q type="integer" answer="2850" pyq="JEE Main 2025">
+<stem>The standard enthalpy and standard entropy of decomposition of N₂O₄ to NO₂ are 55.0 kJ mol⁻¹ and 175.0 J K⁻¹ mol⁻¹ respectively. The standard free energy change for this reaction at 25 °C, in J mol⁻¹, is ______ . (Nearest integer)</stem>
+<sol><p>$\Delta G^\circ = 55\,000 - 298 \times 175.0 = 55\,000 - 52\,150 = 2850$ J mol⁻¹. Positive at 25 °C, so $K < 1$: at room temperature N₂O₄ is mostly undissociated, but the brown NO₂ grows as you warm it. <strong>Answer: 2850.</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2018">
+<stem>Given (i) $\ce{2Fe2O3(s) -> 4Fe(s) + 3O2(g)}$, $\Delta_r G^\circ = +1487.0$ kJ mol⁻¹; (ii) $\ce{2CO(g) + O2(g) -> 2CO2(g)}$, $\Delta_r G^\circ = -514.4$ kJ mol⁻¹. The free energy change $\Delta_r G^\circ$ for $\ce{2Fe2O3(s) + 6CO(g) -> 4Fe(s) + 6CO2(g)}$ will be</stem>
+<opt>−56.2 kJ mol⁻¹</opt>
+<opt>−208.0 kJ mol⁻¹</opt>
+<opt>−112.4 kJ mol⁻¹</opt>
+<opt>−168.2 kJ mol⁻¹</opt>
+<sol><p>Gibbs energies add like enthalpies. (i) + 3 × (ii): the 3O₂ cancels. $\Delta_r G^\circ = 1487.0 + 3(-514.4) = 1487.0 - 1543.2 = -56.2$ kJ mol⁻¹. Carbon monoxide can reduce iron oxide: the blast furnace in one line. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<callout kind="recap" title="You’ve finished Chemical Thermodynamics">
+<p>You can now do energy’s bookkeeping (first law, work, enthalpy), find the heat of any reaction (calorimetry, formation data, Hess’s law, bond enthalpies, Born–Haber), and decide whether it will go (entropy, the second law, Gibbs energy and $K$). Come back to the Rush game before the exam: twelve questions in three minutes is a good warm-up.</p>
+</callout>

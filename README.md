@@ -38,9 +38,9 @@ another device or browser. Backups are interchangeable with the single-file vers
 | `tools/chemfig.py`, `tools/tex.js` | Chemistry figures (rings, formulas, reaction arrows) as themed SVG; TeX/mhchem → KaTeX HTML |
 | `tools/physfig.py` | Physics figures (springs, walls, pendulums, waves, pipes, standing-wave envelopes) as themed SVG |
 | `tools/check_chapter.js` | Browser check: opens every lesson, makes sure every lab draws, answers every question with its key; optional screenshots |
-| `tools/verify_answers.py` | Re-derives the numerical answers of the physics source chapters and compares them with the keys |
+| `tools/verify_answers.py` | Re-derives the answer to every question of the physics and physical-chemistry source chapters and compares it with the key |
 
-The first visit loads about 0.5 MB instead of the whole 8.5 MB course. Each chapter (about 2 MB) loads when
+The first visit loads about 0.6 MB instead of the whole 16 MB course. Each chapter (1–2.3 MB) loads when
 you need it, and opening a chapter overview fetches it in the background.
 
 ## Adding or updating chapters
@@ -61,18 +61,20 @@ The script checks every place it patches and stops with a message if the source 
 
 ### Chapters written as their own source folder
 
-Three chapters live in `content/<id>/` rather than in the single-file app:
+Four chapters live in `content/<id>/` rather than in the single-file app:
 
 | Chapter | Folder | Tone · ambient sound |
 | --- | --- | --- |
 | Alcohols, Phenols & Ethers | `content/alcohols-phenols-and-ethers/` | vine · Still-room |
 | Oscillations & SHM | `content/simple-harmonic-motion/` | tide · Slow swell |
 | Waves & Sound | `content/waves-and-sound/` | chorus · Resonant hall |
+| Chemical Thermodynamics | `content/chemical-thermodynamics/` | dusk · Evening café |
 
 Their lessons use light markup — `<card>`, `<callout kind="…">`, `<q type="…" answer="…" pyq="…">`, `<lab sim="…">`,
 `$…$` maths with `\ce{…}` chemistry, and `<?py fig(…) ?>` figures drawn with `tools/chemfig.py` and `tools/physfig.py`
 (a figure can animate by wrapping parts in `g(…, 'osc-swing' | 'wav-travel' | …)`, classes defined in the chapter's
-`theme.css`). A lab can start in a given state with extra `data-…` attributes on `<lab>`. The full syntax is in the
+`theme.css`). A lab can start in a given state with extra `data-…` attributes on `<lab>`, and a line
+`/* include: shared/rush.js */` in `labs.js` pulls in the shared quick-fire game engine. The full syntax is in the
 docstring of `tools/add_chapter.py`. To build them (or a new chapter written the same way):
 
 ```bash
@@ -80,7 +82,7 @@ docstring of `tools/add_chapter.py`. To build them (or a new chapter written the
 ```
 
 ```bash
-for c in content/*/; do python3 tools/add_chapter.py "$c"; done
+for c in content/*/chapter.json; do python3 tools/add_chapter.py "$(dirname "$c")"; done
 ```
 
 To check them:
@@ -92,6 +94,9 @@ python3 tools/verify_answers.py
 ```bash
 node tools/check_chapter.js simple-harmonic-motion waves-and-sound --shots /tmp/shots
 ```
+
+(Check one or two chapters per run: each chapter adds 1–2 MB of lessons to the page, and checking all of them at once
+can run a small machine out of memory.)
 
 That writes `chapters/<id>.js`, adds the chapter to the manifest in `index.html` and to the search index, and adds its
 colour tone (`assets/app.css`), ambient soundscape and search synonyms (`assets/app.js`, `tools/search.js`) between

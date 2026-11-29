@@ -1,0 +1,171 @@
+<card>
+<h2>Are diamonds forever?</h2>
+<p>At room temperature and pressure, graphite is the more stable form of carbon. Turning diamond into graphite has $\Delta G^\circ = -2.9$ kJ mol⁻¹: it is <strong>spontaneous</strong>. Every diamond ring is, thermodynamically speaking, slowly on its way to becoming pencil lead.</p>
+<p>Slowly is the word. The rearrangement needs every carbon atom to break strong bonds, and at room temperature that essentially never happens. Thermodynamics says where a change is heading; kinetics says whether you will live to see it.</p>
+<p>The number that settled the question, $\Delta G$, is the subject of this lesson. It comes from a quiet professor at Yale, Josiah Willard Gibbs, who in the 1870s published a long paper that put the whole of chemical equilibrium on a single footing. Few people understood it at first. Today his $G$ is one of the most-used quantities in chemistry.</p>
+</card>
+
+<card>
+<h2>From the universe back to the system</h2>
+<p>The second law says a change is spontaneous if $\Delta S_\text{total} > 0$. That is awkward: it means accounting for the whole universe. At constant temperature and pressure, though, we found $\Delta S_\text{surr} = -\Delta H/T$, so everything can be written in terms of the system alone:</p>
+$$\Delta S_\text{total} = \Delta S - \frac{\Delta H}{T} \quad\Rightarrow\quad -T\Delta S_\text{total} = \Delta H - T\Delta S$$
+<p>Define the <strong>Gibbs energy</strong> (also called the Gibbs free energy)</p>
+$$G = H - TS$$
+<p>a state function, extensive, in joules. At constant $T$, $\Delta G = \Delta H - T\Delta S$, and we have just shown $\Delta G = -T\Delta S_\text{total}$.</p>
+<callout kind="key" title="The criterion for spontaneity (constant T and p)">
+<ul>
+<li>$\Delta G < 0$: spontaneous (the universe’s entropy rises).</li>
+<li>$\Delta G = 0$: at equilibrium.</li>
+<li>$\Delta G > 0$: not spontaneous as written; the <em>reverse</em> change is spontaneous.</li>
+</ul>
+</callout>
+<p>Read $\Delta G = \Delta H - T\Delta S$ as a contest. Releasing heat ($\Delta H < 0$) helps; spreading out ($\Delta S > 0$) helps. Temperature decides how much the entropy term counts: at high $T$ entropy dominates, at low $T$ enthalpy does.</p>
+</card>
+
+<card>
+<h2>The four cases</h2>
+<tbl><table>
+<thead><tr><th>$\Delta H$</th><th>$\Delta S$</th><th>$\Delta G = \Delta H - T\Delta S$</th><th>Spontaneous?</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>−</td><td>+</td><td>always −</td><td><strong>at every temperature</strong></td><td>burning; $\ce{2H2O2 -> 2H2O + O2}$</td></tr>
+<tr><td>+</td><td>−</td><td>always +</td><td><strong>never</strong></td><td>$\ce{3O2 -> 2O3}$</td></tr>
+<tr><td>+</td><td>+</td><td>− only if $T\Delta S > \Delta H$</td><td><strong>above</strong> $T^* = \Delta H/\Delta S$</td><td>ice melting; $\ce{CaCO3 -> CaO + CO2}$</td></tr>
+<tr><td>−</td><td>−</td><td>− only if $T\Delta S < \Delta H$</td><td><strong>below</strong> $T^* = \Delta H/\Delta S$</td><td>water freezing; making ammonia</td></tr>
+</tbody>
+</table></tbl>
+<p>The <strong>crossover temperature</strong> $T^* = \Delta H/\Delta S$ is where $\Delta G = 0$. For ice, $T^* = 6010/22.0 = 273$ K: exactly the melting point, as it must be.</p>
+<callout kind="intuition" label="Memory hook" title="Both good, both bad, or a fight">
+<p>Both terms favourable (heat out, spreading out): always goes. Both unfavourable: never goes. One for, one against: <strong>temperature is the referee</strong>, and high temperature always backs the entropy side.</p>
+</callout>
+<callout kind="trap" title="Units!">
+<p>$\Delta H$ is usually in kJ and $\Delta S$ in J K⁻¹. Convert one of them before calculating $T\Delta S$ or $\Delta H/\Delta S$. Most wrong answers on this topic are off by exactly 1000.</p>
+</callout>
+</card>
+
+<lab sim="cth-gibbs-lab" title="ΔG against temperature">
+<p>Each line is $\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$. It crosses zero at $T^*$. Drag the orange dot along the temperature axis. <strong>(1)</strong> Ice melting: spontaneous only above 273 K. <strong>(2)</strong> Limestone: the kiln must be hotter than about 1110 K (840 °C). <strong>(3)</strong> Making ammonia: spontaneous only <em>below</em> about 460 K, yet industry runs it near 700 K, because at low temperature it is far too slow. <strong>(4)</strong> Watch $K$: where $\Delta G^\circ$ crosses zero, $K$ passes through 1.</p>
+</lab>
+
+<q type="single" answer="C" pyq="JEE Main 2019">
+<stem>The reaction $\ce{MgO(s) + C(s) -> Mg(s) + CO(g)}$, for which $\Delta_r H^\circ = +491.1$ kJ mol⁻¹ and $\Delta_r S^\circ = 198.0$ J K⁻¹ mol⁻¹, is not feasible at 298 K. The temperature above which the reaction will be feasible is</stem>
+<opt>1890.0 K</opt>
+<opt>2040.5 K</opt>
+<opt>2480.3 K</opt>
+<opt>2380.5 K</opt>
+<sol><p>Both positive, so it becomes feasible above $T^* = \Delta H/\Delta S = 491\,100/198.0 = 2480.3$ K (convert kJ to J first). <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" title="Both positive">
+<stem>For a particular reversible reaction at temperature $T$, $\Delta H$ and $\Delta S$ are both positive. If $T_e$ is the temperature at which the reaction is at equilibrium, the reaction is spontaneous when</stem>
+<opt>$T = T_e$</opt>
+<opt>$T > T_e$</opt>
+<opt>$T < T_e$</opt>
+<opt>$T_e$ is five times $T$</opt>
+<sol><p>At equilibrium $\Delta G = 0$, so $T_e = \Delta H/\Delta S$. With both positive, $\Delta G = \Delta H - T\Delta S < 0$ needs $T > \Delta H/\Delta S = T_e$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2019">
+<stem>The standard reaction Gibbs energy for a chemical reaction at an absolute temperature $T$ is given by $\Delta_r G^\circ = A - BT$, where $A$ and $B$ are non-zero constants. Which of the following is true about this reaction?</stem>
+<opt>Endothermic if $A < 0$ and $B > 0$</opt>
+<opt>Exothermic if $B < 0$</opt>
+<opt>Endothermic if $A > 0$</opt>
+<opt>Exothermic if $A > 0$ and $B < 0$</opt>
+<sol><p>Compare with $\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$: $A = \Delta H^\circ$ and $B = \Delta S^\circ$. The reaction is endothermic when $\Delta H^\circ > 0$, i.e. $A > 0$, whatever $B$ is. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Halfway breath">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Breathe in for four, hold for four, out for six. One more big idea: how $\Delta G$ connects to the equilibrium constant you met in the equilibrium chapter.</p>
+</callout>
+
+<card>
+<h2>ΔG is the useful work</h2>
+<p>There is a second meaning to $\Delta G$. At constant $T$ and $p$, $-\Delta G$ is the <strong>maximum non-expansion work</strong> a process can deliver: the most electrical work a battery can give, the most work a muscle fibre can extract from a molecule of ATP. Part of $\Delta H$ always goes as heat to keep the universe’s entropy rising; $\Delta G$ is what is left to use.</p>
+<p>For a cell that transfers $n$ moles of electrons per mole of reaction, the work is electrical, and</p>
+$$\Delta G = -nFE_\text{cell} \qquad\qquad \Delta G^\circ = -nFE^\circ_\text{cell}$$
+<p>where $F$ = 96 485 C mol⁻¹. A positive cell voltage means a spontaneous reaction.</p>
+</card>
+
+<card>
+<h2>ΔG, ΔG° and the equilibrium constant</h2>
+<p>$\Delta G^\circ$ is the Gibbs energy change when the reactants and products are all in their <strong>standard states</strong> (1 bar, or 1 M). Under any other conditions, with reaction quotient $Q$,</p>
+$$\Delta G = \Delta G^\circ + RT\ln Q$$
+<p>As the reaction runs, $Q$ changes and so does $\Delta G$. It stops when $\Delta G = 0$, and then $Q$ has become the equilibrium constant $K$:</p>
+$$0 = \Delta G^\circ + RT\ln K \quad\Rightarrow\quad \Delta G^\circ = -RT\ln K = -2.303\,RT\log K$$
+<?py fig(440, 210,
+  axes(40, 180, 350, 160, 0, '', 'G') + note(404, 196, 'extent of reaction →', 'sm', 'end') +
+  curve(lambda u: 30 + 286.2 * (u - 0.62) ** 2, 0, 1, 52, 180, 330, 1, 160, 'ln acc') +
+  note(56, 30, 'pure reactants', 'sm', 'start') + note(436, 98, 'pure products', 'sm', 'end') +
+  dot(257, 150, 5, 'fill-v') + note(257, 170, 'equilibrium: lowest G, ΔG = 0') +
+  arr(112, 84, 158, 114, 'ln okk', 'ah-o') + note(60, 150, 'ΔG < 0: goes forward', 'sm', 'start') +
+  arr(380, 120, 334, 144, 'ln okk', 'ah-o') + note(436, 162, 'ΔG < 0: goes back', 'sm', 'end'),
+  'G of a reaction mixture against how far the reaction has gone. From either side, G runs downhill to a minimum: that point is equilibrium, where ΔG = 0 and Q = K.',
+  'A curve of Gibbs energy against extent of reaction, falling from the reactants side and the products side to a minimum at equilibrium') ?>
+<tbl><table>
+<thead><tr><th>$\Delta G^\circ$</th><th>$K$</th><th>At equilibrium…</th></tr></thead>
+<tbody>
+<tr><td>negative</td><td>&gt; 1</td><td>products are favoured</td></tr>
+<tr><td>zero</td><td>= 1</td><td>neither side is favoured</td></tr>
+<tr><td>positive</td><td>&lt; 1</td><td>reactants are favoured</td></tr>
+</tbody>
+</table></tbl>
+<p>Because of the logarithm, modest energies give enormous constants. For making ammonia at 298 K, $\Delta G^\circ = -92.2 - 298(-0.1987) = -33.0$ kJ mol⁻¹, which gives $K = e^{33\,000/(8.314 \times 298)} \approx 6 \times 10^5$.</p>
+<p>Standard Gibbs energies of formation work exactly like enthalpies of formation, with elements in their reference states at zero:</p>
+$$\Delta_r G^\circ = \sum\nu\,\Delta_f G^\circ(\text{products}) - \sum\nu\,\Delta_f G^\circ(\text{reactants})$$
+<callout kind="trap" title="ΔG or ΔG°?">
+<p>$\Delta G^\circ$ is a fixed number for a reaction at a given temperature and tells you about $K$. $\Delta G$ depends on the actual mixture and tells you which way it will move <em>now</em>. A reaction with a positive $\Delta G^\circ$ still runs forward if you start with pure reactants ($Q$ is tiny, so $RT\ln Q$ is very negative). It just doesn’t get far.</p>
+</callout>
+</card>
+
+<q type="single" answer="A" pyq="AIEEE 2005">
+<stem>For a spontaneous reaction, $\Delta G$, the equilibrium constant $K$ and $E^\circ_\text{cell}$ will be, respectively,</stem>
+<opt>−ve, &gt; 1, +ve</opt>
+<opt>+ve, &gt; 1, −ve</opt>
+<opt>−ve, &lt; 1, −ve</opt>
+<opt>−ve, &gt; 1, −ve</opt>
+<sol><p>Spontaneous: $\Delta G < 0$. From $\Delta G^\circ = -RT\ln K$, a negative value means $K > 1$; from $\Delta G^\circ = -nFE^\circ$, it means $E^\circ > 0$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2019">
+<stem>For the reaction X ⇌ Y, the standard reaction Gibbs energy depends on temperature $T$ (in K) as $\Delta_r G^\circ$ (in kJ mol⁻¹) $= 120 - \tfrac38 T$. The major component of the reaction mixture at $T$ is</stem>
+<opt>Y if $T$ = 300 K</opt>
+<opt>X if $T$ = 350 K</opt>
+<opt>X if $T$ = 315 K</opt>
+<opt>Y if $T$ = 280 K</opt>
+<sol><p>$\Delta G^\circ = 0$ at $T = 120 \times 8/3 = 320$ K. Below 320 K, $\Delta G^\circ > 0$, so $K < 1$ and X dominates; above it, Y dominates. At 315 K: X. (At 300 and 280 K it is also X, and at 350 K it is Y.) <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2015">
+<stem>The reaction $\ce{2NO(g) + O2(g) <=> 2NO2(g)}$ is carried out at 298 K. The standard free energy of formation of NO(g) is 86.6 kJ mol⁻¹ at 298 K. What is the standard free energy of formation of NO₂(g) at 298 K? ($K_p = 1.6 \times 10^{12}$)</stem>
+<opt>$0.5[2 \times 86\,600 - R(298)\ln(1.6 \times 10^{12})]$</opt>
+<opt>$R(298)\ln(1.6 \times 10^{12}) - 86\,600$</opt>
+<opt>$86\,600 + R(298)\ln(1.6 \times 10^{12})$</opt>
+<opt>$86\,600 - \dfrac{\ln(1.6 \times 10^{12})}{R(298)}$</opt>
+<sol><p>$\Delta_r G^\circ = 2\Delta_f G^\circ(\ce{NO2}) - 2(86\,600) - 0 = -RT\ln K_p$. So $\Delta_f G^\circ(\ce{NO2}) = 0.5[2 \times 86\,600 - R(298)\ln(1.6 \times 10^{12})]$ J mol⁻¹ (about 52 kJ mol⁻¹). <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>How K changes with temperature</h2>
+<p>Combine $\Delta G^\circ = -RT\ln K$ with $\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$:</p>
+$$\ln K = -\frac{\Delta H^\circ}{RT} + \frac{\Delta S^\circ}{R}$$
+<p>Write it at two temperatures and subtract (the van ’t Hoff equation):</p>
+$$\log\frac{K_2}{K_1} = \frac{\Delta H^\circ}{2.303\,R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)$$
+<ul>
+<li><strong>Endothermic</strong> ($\Delta H^\circ > 0$): $K$ <strong>increases</strong> as the temperature rises.</li>
+<li><strong>Exothermic</strong> ($\Delta H^\circ < 0$): $K$ <strong>decreases</strong> as the temperature rises.</li>
+</ul>
+<p>This is Le Chatelier’s principle made quantitative. A plot of $\ln K$ against $1/T$ is a straight line of slope $-\Delta H^\circ/R$.</p>
+</card>
+
+<q type="single" answer="C" pyq="JEE Main 2020">
+<stem>The equilibrium constant of a reaction is 10 at 25 °C and 100 at 100 °C. The values of $\Delta H^\circ$, $\Delta G^\circ$ at 25 °C and $\Delta G^\circ$ at 100 °C (in kJ mol⁻¹) are, respectively, close to ($R = 8.314$ J K⁻¹ mol⁻¹)</stem>
+<opt>28.4, −7.14, −5.71</opt>
+<opt>0.64, −7.14, −5.71</opt>
+<opt>28.4, −5.71, −14.29</opt>
+<opt>0.64, −5.71, −14.29</opt>
+<sol><p>van ’t Hoff: $\log 10 = \dfrac{\Delta H^\circ}{2.303 \times 8.314}\left(\dfrac{1}{298} - \dfrac{1}{373}\right)$, so $\Delta H^\circ = 28.4$ kJ mol⁻¹. $\Delta G^\circ(298) = -2.303 \times 8.314 \times 298 \times \log 10 = -5.71$ kJ mol⁻¹. $\Delta G^\circ(373) = -2.303 \times 8.314 \times 373 \times \log 100 = -14.29$ kJ mol⁻¹. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<callout kind="recap" title="Lesson 10 in five lines">
+<p>$G = H - TS$; at constant $T$ and $p$, $\Delta G = \Delta H - T\Delta S = -T\Delta S_\text{total}$. $\Delta G < 0$ spontaneous, $= 0$ equilibrium, $> 0$ the reverse is spontaneous; crossover at $T^* = \Delta H/\Delta S$. $-\Delta G$ is the maximum useful work; $\Delta G^\circ = -nFE^\circ$. $\Delta G = \Delta G^\circ + RT\ln Q$, and $\Delta G^\circ = -RT\ln K = -2.303RT\log K$. van ’t Hoff: endothermic reactions have $K$ rising with $T$.</p>
+</callout>

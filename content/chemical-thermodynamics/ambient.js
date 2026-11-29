@@ -1,4 +1,4 @@
-/* scene { "id": "cafe", "name": "Evening café", "note": "A warm, quiet room after sunset: a kettle simmering somewhere, and now and then a spoon stirring a cup." } */
+/* scene { "id": "cafe", "name": "Evening café", "note": "A warm, quiet room after sunset: a kettle simmering somewhere, and now and then a cup set down on its saucer." } */
       cafe: function (c) {
         var out = c.createGain(), stops = [];
         // the room: warm, low brown noise that breathes very slowly
@@ -25,11 +25,6 @@
           te.gain.setValueAtTime(0.0001, t); te.gain.exponentialRampToValueAtTime(amp * 0.5, t + 0.001); te.gain.exponentialRampToValueAtTime(0.0001, t + 0.012);
           s.connect(hp); hp.connect(te); connectPanned(c, te, out, pan); s.start(t, Math.random() * 0.4); s.stop(t + 0.03);
         }
-        // a spoon stirring a cup: a short run of clinks on the same cup, in an unhurried rhythm
-        stops.push(scheduler(c, 1 / 16, function (t) {
-          var f0 = 2150 + Math.random() * 700, n = 3 + Math.floor(Math.random() * 5), gap = 0.3 + Math.random() * 0.12, pan = Math.random() * 1.2 - 0.6;
-          for (var k = 0; k < n; k++) clink(t + k * gap + Math.random() * 0.03, f0 * (1 + (Math.random() - 0.5) * 0.004), [1, 2.32, 3.76], 0.012 + Math.random() * 0.01, 0.32, pan);
-        }));
         // now and then a cup set down on its saucer, lower and a little longer
         stops.push(scheduler(c, 1 / 31, function (t) {
           clink(t, 980 + Math.random() * 260, [1, 2.61, 4.13, 5.9], 0.016 + Math.random() * 0.008, 0.6, Math.random() * 1.4 - 0.7);

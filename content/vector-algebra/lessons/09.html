@@ -1,0 +1,194 @@
+<q type="single" answer="D" title="Flashback · Lesson 8">
+<stem>$\hat i\times\hat k$ equals</stem>
+<opt>$\hat j$</opt>
+<opt>$\vec 0$</opt>
+<opt>$1$</opt>
+<opt>$-\hat j$</opt>
+<sol><p>Round the wheel $\hat i \to \hat j \to \hat k \to \hat i$: $\hat k\times\hat i = \hat j$ goes with the arrows, so $\hat i\times\hat k$, against them, is $-\hat j$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<callout kind="story" label="A note on the syllabus" title="Why this lesson is here">
+<p>Since 2024, the official NTA syllabus for this unit (including the 2027 one) reads only “scalar and vector products”: the words <em>triple product</em> were dropped. The papers, though, still ask for things like $\vec a\cdot(\vec b\times\vec c)$ and $\vec a\times(\vec b\times\vec c)$, in 2024, 2025 and 2026 alike, because they are nothing more than a dot and a cross product used together. You could grind every one of them out in components. The shortcuts in this lesson and the next turn those three-minute questions into thirty-second ones.</p>
+</callout>
+
+<card>
+<h2>How much fits in the pod?</h2>
+<p>Vayu carries supplies in a cargo pod shaped like a slanted box, a <strong>parallelepiped</strong>: six faces, each a parallelogram, built on three edge vectors $\vec a$, $\vec b$, $\vec c$ from one corner. How much does it hold?</p>
+<?py fig(440, 240,
+  (V := Ob(150, 185, 46, 0.7, 215)).ppd((0.4, 3.2, 0), (2.2, 0.8, 0), (0.6, 1.0, 2.4)) +
+  V.vec((0, 0, 0), (0.4, 3.2, 0), '~b', 'a', 0.55, -14) + V.vec((0, 0, 0), (2.2, 0.8, 0), '~c', 'a', 0.6, 14) + V.vec((0, 0, 0), (0.6, 1.0, 2.4), '~a', 'v', 0.6, 14) +
+  V.seg((0.6, 1.0, 2.4), (0.6, 1.0, 0), 'w', True, False) + V.lab((0.6, 1.0, 1.2), 'h', 'w', 12) +
+  V.vec((1.3, 2.0, 0), (1.3, 2.0, 1.2), '^n', 'w', 0.8, -12) +
+  note(345, 40, 'base area = |b × c|', 'sm') + note(345, 58, 'height h = a · n̂', 'sm') + note(345, 82, 'volume = a · (b × c)', 'sm'),
+  'A parallelepiped on edges a, b, c. Its base (the parallelogram on b and c) has area |b × c|; its height is the component of a along the unit normal n̂ to the base.',
+  'A slanted box on three edge vectors from one corner, with the height drawn from the top of a down to the base, and the unit normal n-hat') ?>
+<p>Volume is base times height. The base is the parallelogram on $\vec b$ and $\vec c$, with area $|\vec b\times\vec c|$. The height is the part of $\vec a$ perpendicular to the base, which is the projection of $\vec a$ on the normal $\hat n = \dfrac{\vec b\times\vec c}{|\vec b\times\vec c|}$. Multiply them:</p>
+$$\text{volume} = |\vec b\times\vec c|\cdot\left|\vec a\cdot\frac{\vec b\times\vec c}{|\vec b\times\vec c|}\right| = \big|\,\vec a\cdot(\vec b\times\vec c)\,\big|$$
+</card>
+
+<card>
+<h2>The scalar triple product</h2>
+<p>The number $\vec a\cdot(\vec b\times\vec c)$ is the <strong>scalar triple product</strong>, also called the <strong>box product</strong>, written $[\vec a\ \vec b\ \vec c]$. Its size is the volume of the box; its sign says which way round the three edges go:</p>
+<ul>
+<li>$[\vec a\ \vec b\ \vec c] > 0$: $\vec a, \vec b, \vec c$ form a right-handed set, like $\hat i, \hat j, \hat k$.</li>
+<li>$[\vec a\ \vec b\ \vec c] < 0$: left-handed.</li>
+<li>$[\vec a\ \vec b\ \vec c] = 0$: the box is flat.</li>
+</ul>
+<p>In components it is a determinant, with the three vectors as its rows:</p>
+$$[\vec a\ \vec b\ \vec c] = \begin{vmatrix} a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vmatrix}$$
+<p>(Dotting $\vec a$ into the determinant for $\vec b\times\vec c$ just replaces the row $\hat i, \hat j, \hat k$ by $a_1, a_2, a_3$.)</p>
+</card>
+
+<q type="integer" answer="2" title="A box from face diagonals">
+<stem>Find $[\,\hat i + \hat j\ \ \hat j + \hat k\ \ \hat k + \hat i\,]$.</stem>
+<sol><p>$\begin{vmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{vmatrix} = 1(1 - 0) - 1(0 - 1) + 0 = 2$. Non-zero, which confirms what you found in Lesson 5: these three vectors are not coplanar. <strong>Answer: 2.</strong></p></sol>
+</q>
+
+<card>
+<h2>Shuffling the box</h2>
+<p>Because it is a volume, the box product barely cares about order:</p>
+<tbl><table>
+<thead><tr><th>Rule</th><th>In symbols</th></tr></thead>
+<tbody>
+<tr><td>Cyclic shifts change nothing</td><td>$[\vec a\ \vec b\ \vec c] = [\vec b\ \vec c\ \vec a] = [\vec c\ \vec a\ \vec b]$</td></tr>
+<tr><td>Swapping two flips the sign</td><td>$[\vec a\ \vec c\ \vec b] = -[\vec a\ \vec b\ \vec c]$</td></tr>
+<tr><td>Dot and cross can trade places</td><td>$\vec a\cdot(\vec b\times\vec c) = (\vec a\times\vec b)\cdot\vec c$</td></tr>
+<tr><td>A repeated vector gives zero</td><td>$[\vec a\ \vec a\ \vec b] = 0$ (and so does any pair of parallel vectors)</td></tr>
+<tr><td>Numbers come out</td><td>$[\lambda\vec a\ \vec b\ \vec c] = \lambda[\vec a\ \vec b\ \vec c]$</td></tr>
+<tr><td>It splits over sums</td><td>$[\vec a + \vec d\ \ \vec b\ \ \vec c] = [\vec a\ \vec b\ \vec c] + [\vec d\ \vec b\ \vec c]$</td></tr>
+<tr><td>The unit cube</td><td>$[\hat i\ \hat j\ \hat k] = 1$</td></tr>
+</tbody>
+</table></tbl>
+<callout kind="intuition" label="Memory hook" title="Rotate the box, or turn it inside out">
+<p>Shifting $a \to b \to c \to a$ round the same cycle as the $\hat i\hat j\hat k$ wheel just rotates the box: same volume, same sign. Swapping two edges is a mirror image, turning the box inside out: same volume, opposite sign. All of these follow from the rules for determinants.</p>
+</callout>
+</card>
+
+<lab sim="va-box-lab" title="The box product">
+<p>$\vec a$ and $\vec b$ make the base; you control $\vec c$. <strong>Try:</strong> (1) Change only the <em>lean</em> of $\vec c$: the box tilts, but the volume doesn’t change, because the height doesn’t. (2) Bring the <em>height</em> to zero: the box goes flat and $[\vec a\ \vec b\ \vec c] = 0$. (3) Push the height below zero: the box product turns negative (left-handed). (4) <em>Tetrahedron inside</em> shows the pyramid on the same three edges, exactly one sixth of the box.</p>
+</lab>
+
+<card>
+<h2>The coplanarity test</h2>
+<p>A box has zero volume exactly when it is flat, so</p>
+$$\vec a,\ \vec b,\ \vec c \text{ are coplanar} \iff [\vec a\ \vec b\ \vec c] = 0$$
+<p>This turns Lesson 5’s question “can $\vec c$ be built from $\vec a$ and $\vec b$?” into a single determinant. For <strong>four points</strong>: $A, B, C, D$ are coplanar exactly when $[\vec{AB}\ \vec{AC}\ \vec{AD}] = 0$.</p>
+<p>And the <strong>tetrahedron</strong> on the same three edges fills one sixth of the box:</p>
+$$\text{volume of tetrahedron } ABCD = \tfrac16\big|[\vec{AB}\ \vec{AC}\ \vec{AD}]\big|$$
+<p>(A triangular base is half the parallelogram, and a pyramid is a third of the prism: $\tfrac12 \times \tfrac13 = \tfrac16$.)</p>
+</card>
+
+<q type="single" answer="A" title="A pyramid in space">
+<stem>The volume of the tetrahedron with vertices $A(1, 1, 1)$, $B(2, 1, 3)$, $C(3, 2, 2)$ and $D(3, 3, 4)$ is</stem>
+<opt>$\tfrac56$</opt>
+<opt>$5$</opt>
+<opt>$\tfrac53$</opt>
+<opt>$\tfrac52$</opt>
+<sol><p>$\vec{AB} = (1, 0, 2)$, $\vec{AC} = (2, 1, 1)$, $\vec{AD} = (2, 2, 3)$. $[\vec{AB}\ \vec{AC}\ \vec{AD}] = 1(3 - 2) - 0 + 2(4 - 2) = 5$, so the volume is $\tfrac56$. (5 is the whole box.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2019">
+<stem>Let $\vec a = \hat i + 2\hat j + 4\hat k$, $\ \vec b = \hat i + \lambda\hat j + 4\hat k$ and $\vec c = 2\hat i + 4\hat j + (\lambda^2 - 1)\hat k$ be coplanar vectors. Then the non-zero vector $\vec a\times\vec c$ is</stem>
+<opt>$-10\hat i + 5\hat j$</opt>
+<opt>$-10\hat i - 5\hat j$</opt>
+<opt>$10\hat i - 5\hat j$</opt>
+<opt>$5\hat i - 10\hat j$</opt>
+<hint>Coplanar: set the determinant to zero and factorise. Then check which value of $\lambda$ makes $\vec a\times\vec c$ non-zero.</hint>
+<sol><p>$\begin{vmatrix} 1 & 2 & 4 \\ 1 & \lambda & 4 \\ 2 & 4 & \lambda^2 - 1 \end{vmatrix} = \lambda^3 - 2\lambda^2 - 9\lambda + 18 = (\lambda - 2)(\lambda^2 - 9) = 0$, so $\lambda = 2$ or $\pm3$.</p>
+<p>For $\lambda = \pm3$, $\vec c = 2\hat i + 4\hat j + 8\hat k = 2\vec a$, and $\vec a\times\vec c = \vec 0$. So $\lambda = 2$: $\vec c = 2\hat i + 4\hat j + 3\hat k$ and</p>
+<p>$\vec a\times\vec c = (6 - 16)\hat i - (3 - 8)\hat j + (4 - 4)\hat k = -10\hat i + 5\hat j$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2019">
+<stem>Let $\alpha \in \mathbb R$ and the three vectors $\vec a = \alpha\hat i + \hat j + 3\hat k$, $\ \vec b = 2\hat i + \hat j - \alpha\hat k$ and $\vec c = \alpha\hat i - 2\hat j + 3\hat k$. Then the set $S = \{\alpha : \vec a, \vec b \text{ and } \vec c \text{ are coplanar}\}$</stem>
+<opt>is a singleton</opt>
+<opt>is empty</opt>
+<opt>contains exactly two positive numbers</opt>
+<opt>contains exactly two numbers, only one of which is positive</opt>
+<sol><p>$\begin{vmatrix} \alpha & 1 & 3 \\ 2 & 1 & -\alpha \\ \alpha & -2 & 3 \end{vmatrix} = \alpha(3 - 2\alpha) - (6 + \alpha^2) + 3(-4 - \alpha) = -3\alpha^2 - 18 = -3(\alpha^2 + 6)$.</p>
+<p>This is never zero for real $\alpha$, so the vectors are never coplanar. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2020">
+<stem>Let the volume of a parallelepiped whose coterminous edges are given by $\vec u = \hat i + \hat j + \lambda\hat k$, $\ \vec v = \hat i + \hat j + 3\hat k$ and $\vec w = 2\hat i + \hat j + \hat k$ be 1 cu. unit. If $\theta$ is the angle between the edges $\vec u$ and $\vec w$, then $\cos\theta$ can be</stem>
+<opt>$\dfrac{5}{7}$</opt>
+<opt>$\dfrac{7}{6\sqrt3}$</opt>
+<opt>$\dfrac{5}{3\sqrt3}$</opt>
+<opt>$\dfrac{7}{6\sqrt6}$</opt>
+<sol><p>$[\vec u\ \vec v\ \vec w] = \begin{vmatrix} 1 & 1 & \lambda \\ 1 & 1 & 3 \\ 2 & 1 & 1 \end{vmatrix} = 1(1 - 3) - 1(1 - 6) + \lambda(1 - 2) = 3 - \lambda$. Volume 1 means $|3 - \lambda| = 1$: $\lambda = 2$ or $4$.</p>
+<p>$\lambda = 4$: $\cos\theta = \dfrac{2 + 1 + 4}{\sqrt{18}\,\sqrt6} = \dfrac{7}{6\sqrt3}$ ✓. ($\lambda = 2$ gives $\tfrac56$, not offered.) <strong>Answer (B).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Sit tall">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Sit up tall, let your shoulders settle back and down, and take three slow breaths with the ring. Next: the identities that make box products fast.</p>
+</callout>
+
+<card>
+<h2>Identities worth knowing by sight</h2>
+<p>When the three vectors are given as combinations of $\vec a, \vec b, \vec c$, the box product is the determinant of the <strong>coefficients</strong> times $[\vec a\ \vec b\ \vec c]$:</p>
+$$[\,l_1\vec a + m_1\vec b + n_1\vec c\ \ \ l_2\vec a + m_2\vec b + n_2\vec c\ \ \ l_3\vec a + m_3\vec b + n_3\vec c\,] = \begin{vmatrix} l_1 & m_1 & n_1 \\ l_2 & m_2 & n_2 \\ l_3 & m_3 & n_3 \end{vmatrix}[\vec a\ \vec b\ \vec c]$$
+<p>(Expand using “splits over sums” and “a repeated vector gives zero”: only the terms with $\vec a, \vec b, \vec c$ in some order survive, with the signs of a determinant.) Three special cases come up again and again:</p>
+<tbl><table>
+<thead><tr><th>Identity</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>$[\vec a + \vec b\ \ \vec b + \vec c\ \ \vec c + \vec a] = 2[\vec a\ \vec b\ \vec c]$</td><td>coefficient determinant $\begin{vmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{vmatrix} = 2$</td></tr>
+<tr><td>$[\vec a - \vec b\ \ \vec b - \vec c\ \ \vec c - \vec a] = 0$</td><td>the three add up to $\vec 0$, so they are coplanar</td></tr>
+<tr><td>$[\vec a\times\vec b\ \ \vec b\times\vec c\ \ \vec c\times\vec a] = [\vec a\ \vec b\ \vec c]^2$</td><td>proved in Lesson 10 with the vector triple product</td></tr>
+</tbody>
+</table></tbl>
+</card>
+
+<q type="single" answer="B" pyq="JEE Main 2014">
+<stem>If $[\,\vec a\times\vec b\ \ \vec b\times\vec c\ \ \vec c\times\vec a\,] = \lambda\,[\,\vec a\ \vec b\ \vec c\,]^2$, then $\lambda$ is equal to</stem>
+<opt>0</opt>
+<opt>1</opt>
+<opt>2</opt>
+<opt>3</opt>
+<sol><p>The identity in the table: the box product of the three cross products is the square of $[\vec a\ \vec b\ \vec c]$. (Quick check with $\vec a, \vec b, \vec c = \hat i, \hat j, \hat k$: the cross products are $\hat k, \hat i, \hat j$, and $[\hat k\ \hat i\ \hat j] = 1 = 1^2$.) <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="AIEEE 2009">
+<stem>If $\vec u$, $\vec v$, $\vec w$ are non-coplanar vectors and $p$, $q$ are real numbers, then the equality $[3\vec u\ \ p\vec v\ \ p\vec w] - [p\vec v\ \ \vec w\ \ q\vec u] - [2\vec w\ \ q\vec v\ \ q\vec u] = 0$ holds for</stem>
+<opt>exactly one value of $(p, q)$</opt>
+<opt>exactly two values of $(p, q)$</opt>
+<opt>more than two but not all values of $(p, q)$</opt>
+<opt>all values of $(p, q)$</opt>
+<hint>Pull the numbers out, then rearrange each bracket into the order $\vec u, \vec v, \vec w$, counting sign changes.</hint>
+<sol><p>$[3\vec u\ p\vec v\ p\vec w] = 3p^2[\vec u\ \vec v\ \vec w]$. $\;[p\vec v\ \vec w\ q\vec u] = pq[\vec v\ \vec w\ \vec u] = pq[\vec u\ \vec v\ \vec w]$ (cyclic). $\;[2\vec w\ q\vec v\ q\vec u] = 2q^2[\vec w\ \vec v\ \vec u] = -2q^2[\vec u\ \vec v\ \vec w]$ (one swap).</p>
+<p>So the equation is $(3p^2 - pq + 2q^2)[\vec u\ \vec v\ \vec w] = 0$, and since $[\vec u\ \vec v\ \vec w] \ne 0$, $3p^2 - pq + 2q^2 = 0$. As a quadratic in $p$ its discriminant is $q^2 - 24q^2 < 0$ unless $q = 0$, which then forces $p = 0$. Only $(0, 0)$ works. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="integer" answer="1" pyq="JEE Main 2020">
+<stem>If the vectors $\vec p = (a + 1)\hat i + a\hat j + a\hat k$, $\ \vec q = a\hat i + (a + 1)\hat j + a\hat k$ and $\vec r = a\hat i + a\hat j + (a + 1)\hat k$ ($a \in \mathbb R$) are coplanar and $3(\vec p\cdot\vec q)^2 - \lambda|\vec r\times\vec q|^2 = 0$, then the value of $\lambda$ is ______.</stem>
+<hint>Add all three rows of the determinant into the first: a factor $(3a + 1)$ appears.</hint>
+<sol><p>$\begin{vmatrix} a + 1 & a & a \\ a & a + 1 & a \\ a & a & a + 1 \end{vmatrix} = 3a + 1$, so coplanar means $a = -\tfrac13$, giving $\vec p = \tfrac13(2, -1, -1)$, $\vec q = \tfrac13(-1, 2, -1)$, $\vec r = \tfrac13(-1, -1, 2)$.</p>
+<p>$\vec p\cdot\vec q = \tfrac19(-2 - 2 + 1) = -\tfrac13$, so $3(\vec p\cdot\vec q)^2 = \tfrac13$. By Lagrange, $|\vec r\times\vec q|^2 = |\vec r|^2|\vec q|^2 - (\vec r\cdot\vec q)^2 = \tfrac23 \cdot \tfrac23 - \tfrac19 = \tfrac13$. So $\lambda = 1$. <strong>Answer: 1.</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2025">
+<stem>Let $\vec a = 2\hat i - 3\hat j + \hat k$, $\ \vec b = 3\hat i + 2\hat j + 5\hat k$ and a vector $\vec c$ be such that $(\vec a - \vec c)\times\vec b = -18\hat i - 3\hat j + 12\hat k$ and $\vec a\cdot\vec c = 3$. If $\vec b\times\vec c = \vec d$, then $|\vec a\cdot\vec d|$ is equal to</stem>
+<opt>18</opt>
+<opt>9</opt>
+<opt>12</opt>
+<opt>15</opt>
+<hint>You never need $\vec c$ itself. Expand $(\vec a - \vec c)\times\vec b$ to find $\vec c\times\vec b$, hence $\vec d$.</hint>
+<sol><p>$\vec a\times\vec b = (-15 - 2)\hat i - (10 - 3)\hat j + (4 + 9)\hat k = -17\hat i - 7\hat j + 13\hat k$.</p>
+<p>$(\vec a - \vec c)\times\vec b = \vec a\times\vec b - \vec c\times\vec b = -18\hat i - 3\hat j + 12\hat k$ gives $\vec c\times\vec b = \hat i - 4\hat j + \hat k$, so $\vec d = \vec b\times\vec c = -\hat i + 4\hat j - \hat k$.</p>
+<p>$\vec a\cdot\vec d = -2 - 12 - 1 = -15$, so $|\vec a\cdot\vec d| = 15$. (That is $|[\vec a\ \vec b\ \vec c]|$, found without ever finding $\vec c$; the condition $\vec a\cdot\vec c = 3$ was not needed.) <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2023">
+<stem>Let $\vec a = 2\hat i + 7\hat j - \hat k$, $\ \vec b = 3\hat i + 5\hat k$ and $\vec c = \hat i - \hat j + 2\hat k$. Let $\vec d$ be a vector which is perpendicular to both $\vec a$ and $\vec b$, and $\vec c\cdot\vec d = 12$. Then $(-\hat i + \hat j - \hat k)\cdot(\vec c\times\vec d)$ is equal to</stem>
+<opt>48</opt>
+<opt>42</opt>
+<opt>44</opt>
+<opt>24</opt>
+<sol><p>Perpendicular to both $\vec a$ and $\vec b$: $\vec d = t(\vec a\times\vec b)$, and $\vec a\times\vec b = (35 - 0)\hat i - (10 + 3)\hat j + (0 - 21)\hat k = 35\hat i - 13\hat j - 21\hat k$.</p>
+<p>$\vec c\cdot\vec d = t(35 + 13 - 42) = 6t = 12$, so $t = 2$ and $\vec d = 70\hat i - 26\hat j - 42\hat k$.</p>
+<p>The answer is the box product $[\,-\hat i + \hat j - \hat k\ \ \vec c\ \ \vec d\,] = \begin{vmatrix} -1 & 1 & -1 \\ 1 & -1 & 2 \\ 70 & -26 & -42 \end{vmatrix} = -1(42 + 52) - 1(-42 - 140) - 1(-26 + 70) = -94 + 182 - 44 = 44$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<callout kind="recap" label="Mission log" title="Lesson 9 in five lines">
+<p>Vayu’s pod holds $|[\vec a\ \vec b\ \vec c]|$, base $|\vec b\times\vec c|$ times height. $[\vec a\ \vec b\ \vec c] = \vec a\cdot(\vec b\times\vec c)$ = the determinant of the rows; positive for a right-handed set. Cyclic shifts keep it, swaps flip its sign, dot and cross trade places, repeats give 0. Coplanar ⇔ $[\vec a\ \vec b\ \vec c] = 0$; four points via $[\vec{AB}\ \vec{AC}\ \vec{AD}]$; tetrahedron $= \tfrac16$ box. Combinations: coefficient determinant × $[\vec a\ \vec b\ \vec c]$; $[\vec a + \vec b\ \ \vec b + \vec c\ \ \vec c + \vec a] = 2[\vec a\ \vec b\ \vec c]$.</p>
+</callout>

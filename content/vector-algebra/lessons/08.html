@@ -1,0 +1,257 @@
+<q type="single" answer="C" title="Flashback · Lesson 7">
+<stem>The projection of $\vec b$ on $\vec a$ (a number) is</stem>
+<opt>$\dfrac{\vec a\cdot\vec b}{|\vec b|}$</opt>
+<opt>$\dfrac{\vec a\cdot\vec b}{|\vec a|^2}$</opt>
+<opt>$\dfrac{\vec a\cdot\vec b}{|\vec a|}$</opt>
+<opt>$\vec a\cdot\vec b$</opt>
+<sol><p>Divide by the length of the vector you project <em>on</em>: $\vec b\cdot\hat a = \dfrac{\vec a\cdot\vec b}{|\vec a|}$. (B) is the coefficient in the vector projection. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<h2>Straight out of the hillside</h2>
+<p>A village has built a solar farm on a slope above the lake, and Vayu has to photograph it for an inspection. The camera must look <strong>straight down at the slope</strong>, perpendicular to it, or the panels come out squashed. Vayu knows two directions that lie <em>in</em> the slope: $\vec u$ along the rows of panels, and $\vec v$ straight up the hill. It needs a third direction perpendicular to both.</p>
+<?py fig(460, 240,
+  poly2([(30, 215), (330, 65), (330, 240), (30, 240)], 'hill') + seg(30, 215, 330, 65) +
+  ''.join(line(30 + 300 * t0 - 0.447 * 6, 215 - 150 * t0 - 0.894 * 6, 30 + 300 * t1 - 0.447 * 6, 215 - 150 * t1 - 0.894 * 6, 'ln acc', ' style="stroke-width:5"') for t0, t1 in ((0.06, 0.2), (0.25, 0.39), (0.62, 0.76), (0.81, 0.95))) +
+  vec(195, 132.5, 275.5, 92.3, '~v', 'v', 0.6, -14) + vec(195, 132.5, 152.5, 47.6, '~n', 'w', 0.55, -14) + rtm(195, 132.5, 26.57, 116.57, 11) +
+  '<circle class="ln" cx="195" cy="132.5" r="7"/>' + pt(195, 132.5, '', '', r=2.2) + vt(214, 156, '~u', 'a') +
+  drone(140, 30, 0.6, 'va-hover', '--T:2.6s;--d:-3px') + seg(140, 36, 170, 128, '', True, True) + seg(140, 36, 222, 118, '', True, True) +
+  note(395, 120, 'side view of the slope', 'sm') + note(395, 138, 'u runs along the rows,', 'sm') + note(395, 154, 'straight out of the page', 'sm') + note(395, 180, 'n is perpendicular to', 'sm') + note(395, 196, 'both u and v', 'sm'),
+  'The hillside seen from the side. v runs up the slope, u runs along the rows of panels (out of the page), and the camera direction n is perpendicular to both. The cross product builds n from u and v.',
+  'A side view of a slope with solar panels; an arrow v up the slope, a dot-in-circle marking u out of the page, and an arrow n perpendicular to the slope towards a hovering drone') ?>
+<p>The dot product can <em>test</em> whether two vectors are perpendicular, but it doesn’t hand you one. For that we need a second way to multiply vectors, one whose answer is itself a vector.</p>
+</card>
+
+<card>
+<h2>The cross product</h2>
+<p>For vectors $\vec a$ and $\vec b$ with angle $\theta$ between them, the <strong>cross product</strong> or <strong>vector product</strong> is the vector</p>
+$$\vec a\times\vec b = |\vec a|\,|\vec b|\sin\theta\;\hat n$$
+<p>where $\hat n$ is the unit vector perpendicular to both $\vec a$ and $\vec b$, on the side given by the <strong>right-hand rule</strong>: curl the fingers of your right hand from $\vec a$ towards $\vec b$ (through the angle $\theta$), and your thumb points along $\hat n$.</p>
+<?py fig(420, 220,
+  (V := Ob(170, 140, 50, 0.8, 215)).face([(0, 0, 0), (2.2, 0.4, 0), (2.0, 3.0, 0), (-0.2, 2.6, 0)], 'shade') +
+  V.vec((0, 0, 0), (2.2, 0.4, 0), '~a', 'a', 0.75, 14) + V.vec((0, 0, 0), (-0.2, 2.6, 0), '~b', 'v', 0.75, 14) +
+  V.vec((0, 0, 0), (0, 0, 2.1), '~a × ~b', 'w', 0.9, -30) + V.arc((0, 0, 0), (2.2, 0.4, 0), (-0.2, 2.6, 0), 0.9, '', 'w') +
+  V.vec((0, 0, 0), (0, 0, -1.4), '~b × ~a', 'p', 0.95, 30, dash=True) + V.pt((0, 0, 0)) +
+  note(330, 60, 'curl your fingers from a to b:', 'sm') + note(330, 76, 'the thumb gives a × b', 'sm'),
+  'The right-hand rule. a × b stands perpendicular to the plane of a and b; reversing the order, b × a, points the opposite way.',
+  'Vectors a and b in a shaded plane, a curved arrow from a to b, a × b pointing up out of the plane and b × a pointing down') ?>
+<p>Two things make it different from everything so far: the answer is a <strong>vector</strong>, and <strong>order matters</strong>. Curl from $\vec b$ to $\vec a$ instead and your thumb flips: $\vec b\times\vec a = -\,\vec a\times\vec b$.</p>
+</card>
+
+<card>
+<h2>Its length is an area</h2>
+<p>$|\vec a\times\vec b| = |\vec a|\,|\vec b|\sin\theta$ is base times height for the parallelogram on $\vec a$ and $\vec b$:</p>
+<?py fig(400, 180,
+  poly2([(60, 140), (260, 140), (340, 40), (140, 40)], 'shade') + vec(60, 140, 260, 140, '~a', 'a', 0.8, 14) + vec(60, 140, 140, 40, '~b', 'v', 0.5, 14) +
+  seg(260, 140, 340, 40, '', True, True) + seg(140, 40, 340, 40, '', True, True) + seg(140, 40, 140, 140, 'w', True) + rtm(140, 140, 0, 90, 9) +
+  arc(60, 140, 30, 0, 51.3, 'θ', 'w') + note(175, 95, 'height = |b| sin θ', 'sm', 'start') + note(160, 166, 'base = |a|', 'sm'),
+  'The parallelogram on a and b has base |a| and height |b| sin θ, so its area is |a × b|. The triangle on the same two vectors is half of it.',
+  'A parallelogram on vectors a and b, with its height marked as b sin theta') ?>
+<callout kind="intuition" label="Memory hook" title="Dot is a shadow, cross is an area">
+<p>$\vec a\cdot\vec b$ uses $\cos\theta$ and measures how much two vectors <em>agree</em>, a shadow. $|\vec a\times\vec b|$ uses $\sin\theta$ and measures how much they <em>spread apart</em>, an area. Parallel vectors cast the longest shadow and enclose no area; perpendicular ones cast no shadow and enclose the most.</p>
+</callout>
+<callout kind="intuition" label="Listen" title="The wind harp">
+<p>If the ambient sound is on, the soft chord you hear is an Aeolian harp, a set of strings that the wind makes hum. Wind blowing straight <em>along</em> a string does nothing to it; only the part blowing <em>across</em> it, of size $|\vec w|\sin\theta = |\hat s\times\vec w|$ for a string along $\hat s$, sets it singing. A cross product you can hear.</p>
+</callout>
+</card>
+
+<card>
+<h2>The rules</h2>
+<tbl><table>
+<thead><tr><th>Property</th><th>In symbols</th></tr></thead>
+<tbody>
+<tr><td>Anti-commutative</td><td>$\vec b\times\vec a = -\,\vec a\times\vec b$</td></tr>
+<tr><td>A vector with itself</td><td>$\vec a\times\vec a = \vec 0$</td></tr>
+<tr><td>Parallel test</td><td>$\vec a\times\vec b = \vec 0 \iff \vec a \parallel \vec b$ (or one of them is $\vec 0$)</td></tr>
+<tr><td>Distributive</td><td>$\vec a\times(\vec b + \vec c) = \vec a\times\vec b + \vec a\times\vec c$</td></tr>
+<tr><td>Numbers come out</td><td>$(\lambda\vec a)\times\vec b = \lambda(\vec a\times\vec b) = \vec a\times(\lambda\vec b)$</td></tr>
+<tr><td>Perpendicular to both</td><td>$\vec a\cdot(\vec a\times\vec b) = 0 = \vec b\cdot(\vec a\times\vec b)$</td></tr>
+</tbody>
+</table></tbl>
+<callout kind="trap" title="Brackets matter">
+<p>The cross product is <strong>not associative</strong>. $(\hat i\times\hat i)\times\hat j = \vec 0\times\hat j = \vec 0$, but $\hat i\times(\hat i\times\hat j) = \hat i\times\hat k = -\hat j$. Never drop the brackets in a product of three vectors.</p>
+</callout>
+</card>
+
+<card>
+<h2>The $\hat i\,\hat j\,\hat k$ wheel</h2>
+<p>For the axes, $\theta = 90°$ and the right-hand rule gives:</p>
+$$\hat i\times\hat j = \hat k, \qquad \hat j\times\hat k = \hat i, \qquad \hat k\times\hat i = \hat j, \qquad \hat i\times\hat i = \hat j\times\hat j = \hat k\times\hat k = \vec 0$$
+<?py fig(380, 170,
+  '<circle class="ln thin" cx="110" cy="85" r="56"/>' +
+  path('M 133 34 A 56 56 0 0 1 166 90', 'ln acc', ' marker-end="url(#ah-a)"') + path('M 148 127 A 56 56 0 0 1 86 136', 'ln acc', ' marker-end="url(#ah-a)"') + path('M 58 108 A 56 56 0 0 1 82 37', 'ln acc', ' marker-end="url(#ah-a)"') +
+  vt(110, 34, '^i') + vt(162, 122, '^j') + vt(58, 122, '^k') +
+  note(275, 62, 'with the arrows: +', 'sm') + note(275, 80, 'i × j = k,  j × k = i,  k × i = j', 'sm') + note(275, 112, 'against the arrows: −', 'sm') + note(275, 130, 'j × i = −k,  k × j = −i,  i × k = −j', 'sm'),
+  'Write i, j, k round a circle. Crossing two of them in the direction of the arrows gives the third; against the arrows gives minus the third.',
+  'A circle with i, j and k placed around it and arrows going from i to j to k') ?>
+<callout kind="intuition" label="Memory hook" title="Round the wheel">
+<p>i → j → k → i. With the arrows, the answer is $+$ the one you didn’t use; against them, $-$. The same cyclic order shows up again in triple products.</p>
+</callout>
+</card>
+
+<card>
+<h2>The cross product in components</h2>
+<p>Expand $(a_1\hat i + a_2\hat j + a_3\hat k)\times(b_1\hat i + b_2\hat j + b_3\hat k)$ with the wheel; the nine terms collapse into a determinant:</p>
+$$\vec a\times\vec b = \begin{vmatrix} \hat i & \hat j & \hat k \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \end{vmatrix} = (a_2b_3 - a_3b_2)\,\hat i - (a_1b_3 - a_3b_1)\,\hat j + (a_1b_2 - a_2b_1)\,\hat k$$
+<p><strong>A worked example.</strong> $(2\hat i - \hat j + \hat k)\times(\hat i + 3\hat j - 2\hat k)$:</p>
+<ul>
+<li>$\hat i$: cover the $\hat i$ column and cross-multiply what’s left: $(-1)(-2) - (1)(3) = -1$.</li>
+<li>$\hat j$: cover the $\hat j$ column: $(2)(-2) - (1)(1) = -5$, then <strong>change the sign</strong>: $+5$.</li>
+<li>$\hat k$: cover the $\hat k$ column: $(2)(3) - (-1)(1) = 7$.</li>
+</ul>
+<p>So the answer is $-\hat i + 5\hat j + 7\hat k$. Check it: dot it with $2\hat i - \hat j + \hat k$ and you get $-2 - 5 + 7 = 0$ ✓.</p>
+<callout kind="intuition" label="Memory hook" title="Minus in the middle, then check">
+<p>The only sign to remember is the minus in front of $\hat j$. And there is a free check: the answer must have dot product zero with <em>both</em> vectors. Ten seconds, and it catches nearly every slip.</p>
+</callout>
+</card>
+
+<lab sim="va-cross-lab" title="The cross product in 3D">
+<p>$\vec a$ and $\vec b$ lie in the shaded parallelogram; the orange arrow is their cross product. <strong>Try:</strong> (1) Slide $\theta$ from $0°$ to $180°$: the orange arrow grows, peaks at $90°$ and shrinks to nothing. Its length always equals the area. (2) Press <em>Swap the order</em>: same length, opposite direction. (3) Tilt the plane: the cross product tilts with it, always perpendicular; the readout confirms $\vec a\cdot(\vec a\times\vec b) = 0$. (4) Turn the view by dragging the empty space.</p>
+</lab>
+
+<q type="single" answer="A" title="Your turn">
+<stem>$(\hat i + 2\hat j - \hat k)\times(3\hat i - \hat j + 2\hat k)$ equals</stem>
+<opt>$3\hat i - 5\hat j - 7\hat k$</opt>
+<opt>$3\hat i + 5\hat j - 7\hat k$</opt>
+<opt>$-3\hat i + 5\hat j + 7\hat k$</opt>
+<opt>$5\hat i - 3\hat j - 7\hat k$</opt>
+<hint>Cover each column in turn, and don’t forget the minus in front of $\hat j$. Then check your answer against both vectors.</hint>
+<sol><p>$\hat i$: $(2)(2) - (-1)(-1) = 3$. $\hat j$: $(1)(2) - (-1)(3) = 5$, so $-5$. $\hat k$: $(1)(-1) - (2)(3) = -7$. Answer: $3\hat i - 5\hat j - 7\hat k$. Check: $(1, 2, -1)\cdot(3, -5, -7) = 3 - 10 + 7 = 0$ ✓ and $(3, -1, 2)\cdot(3, -5, -7) = 9 + 5 - 14 = 0$ ✓. (B) forgets the middle minus; (C) is $\vec b\times\vec a$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>Back to the hillside</h2>
+<p>A unit vector perpendicular to both $\vec a$ and $\vec b$ is</p>
+$$\pm\frac{\vec a\times\vec b}{|\vec a\times\vec b|}$$
+<p>(two answers, one on each side). Vayu’s camera direction is $\hat n = \dfrac{\vec u\times\vec v}{|\vec u\times\vec v|}$. In the same way, a normal to the plane through three points $A, B, C$ is $\vec{AB}\times\vec{AC}$.</p>
+</card>
+
+<callout kind="breather" title="Look out of a window">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Find the farthest thing you can see and rest your eyes on it for a few breaths. Next: areas, an identity that links dot and cross, and a pair of twin questions nine years apart.</p>
+</callout>
+
+<card>
+<h2>Areas</h2>
+<tbl><table>
+<thead><tr><th>Shape</th><th>Area</th></tr></thead>
+<tbody>
+<tr><td>Parallelogram with adjacent sides $\vec a$, $\vec b$</td><td>$|\vec a\times\vec b|$</td></tr>
+<tr><td>Parallelogram with diagonals $\vec d_1$, $\vec d_2$</td><td>$\tfrac12|\vec d_1\times\vec d_2|$</td></tr>
+<tr><td>Triangle $ABC$</td><td>$\tfrac12|\vec{AB}\times\vec{AC}|$</td></tr>
+<tr><td>Triangle with vertices at $\vec a, \vec b, \vec c$</td><td>$\tfrac12|\vec a\times\vec b + \vec b\times\vec c + \vec c\times\vec a|$</td></tr>
+</tbody>
+</table></tbl>
+<p>The last line comes from $\vec{AB}\times\vec{AC} = (\vec b - \vec a)\times(\vec c - \vec a)$ expanded. It also gives a test: $A, B, C$ are collinear exactly when $\vec a\times\vec b + \vec b\times\vec c + \vec c\times\vec a = \vec 0$.</p>
+</card>
+
+<q type="single" answer="C" title="A triangle in space">
+<stem>The area of the triangle with vertices $A(1, 1, 1)$, $B(1, 2, 3)$ and $C(2, 3, 1)$ is</stem>
+<opt>$\sqrt{21}$</opt>
+<opt>$\tfrac{21}{2}$</opt>
+<opt>$\tfrac{\sqrt{21}}{2}$</opt>
+<opt>$\tfrac{\sqrt{17}}{2}$</opt>
+<sol><p>$\vec{AB} = \hat j + 2\hat k$ and $\vec{AC} = \hat i + 2\hat j$. $\vec{AB}\times\vec{AC} = (0 - 4)\hat i - (0 - 2)\hat j + (0 - 1)\hat k = -4\hat i + 2\hat j - \hat k$, of length $\sqrt{21}$. The triangle is half: $\tfrac{\sqrt{21}}{2}$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="integer" answer="2" pyq="JEE Main 2021">
+<stem>Let $\vec a = \hat i + \alpha\hat j + 3\hat k$ and $\vec b = 3\hat i - \alpha\hat j + \hat k$. If the area of the parallelogram whose adjacent sides are represented by the vectors $\vec a$ and $\vec b$ is $8\sqrt3$ square units, then $\vec a\cdot\vec b$ is equal to ______.</stem>
+<sol><p>$\vec a\times\vec b = (\alpha + 3\alpha)\hat i - (1 - 9)\hat j + (-\alpha - 3\alpha)\hat k = 4\alpha\hat i + 8\hat j - 4\alpha\hat k$.</p>
+<p>$|\vec a\times\vec b|^2 = 32\alpha^2 + 64 = (8\sqrt3)^2 = 192$, so $\alpha^2 = 4$. Then $\vec a\cdot\vec b = 3 - \alpha^2 + 3 = 2$. <strong>Answer: 2.</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2025">
+<stem>Let $ABCD$ be a tetrahedron such that the edges $AB$, $AC$ and $AD$ are mutually perpendicular. Let the areas of the triangles $ABC$, $ACD$ and $ADB$ be 5, 6 and 7 square units respectively. Then the area (in square units) of $\triangle BCD$ is equal to</stem>
+<opt>$\sqrt{110}$</opt>
+<opt>$\sqrt{340}$</opt>
+<opt>$12$</opt>
+<opt>$7\sqrt3$</opt>
+<hint>Put $A$ at the origin, with $B$, $C$, $D$ on the three axes. Write the area of $BCD$ as half a cross product and expand.</hint>
+<sol><p>With $A$ at the origin, $\vec b$, $\vec c$, $\vec d$ are mutually perpendicular. The area of $BCD$ is $\tfrac12|\vec b\times\vec c + \vec c\times\vec d + \vec d\times\vec b|$.</p>
+<p>Those three cross products point along the three different axes (each is perpendicular to two of the edges), so they are mutually perpendicular and Pythagoras applies:</p>
+<p>$[\text{area } BCD]^2 = \left(\tfrac12|\vec b\times\vec c|\right)^2 + \left(\tfrac12|\vec c\times\vec d|\right)^2 + \left(\tfrac12|\vec d\times\vec b|\right)^2 = 5^2 + 6^2 + 7^2 = 110$. (This is de Gua’s theorem, Pythagoras for a corner of a box.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>Lagrange’s identity</h2>
+<p>Square both products and add: $|\vec a|^2|\vec b|^2\sin^2\theta + |\vec a|^2|\vec b|^2\cos^2\theta = |\vec a|^2|\vec b|^2$. So</p>
+$$|\vec a\times\vec b|^2 + (\vec a\cdot\vec b)^2 = |\vec a|^2\,|\vec b|^2$$
+<p>Know any two of $|\vec a|$, $|\vec b|$, $\vec a\cdot\vec b$, $|\vec a\times\vec b|$ and you get the rest without ever finding the vectors.</p>
+</card>
+
+<q type="single" answer="C" pyq="JEE Main 2024">
+<stem>Let $\vec a = \hat i + \alpha\hat j + \beta\hat k$, $\alpha, \beta \in \mathbb R$. Let a vector $\vec b$ be such that the angle between $\vec a$ and $\vec b$ is $\dfrac{\pi}{4}$ and $|\vec b|^2 = 6$. If $\vec a\cdot\vec b = 3\sqrt2$, then the value of $(\alpha^2 + \beta^2)\,|\vec a\times\vec b|^2$ is equal to</stem>
+<opt>95</opt>
+<opt>85</opt>
+<opt>90</opt>
+<opt>75</opt>
+<sol><p>$\vec a\cdot\vec b = |\vec a|\sqrt6\cos\tfrac{\pi}{4} = |\vec a|\sqrt3 = 3\sqrt2$, so $|\vec a| = \sqrt6$ and $1 + \alpha^2 + \beta^2 = 6$: $\alpha^2 + \beta^2 = 5$.</p>
+<p>Lagrange: $|\vec a\times\vec b|^2 = |\vec a|^2|\vec b|^2 - (\vec a\cdot\vec b)^2 = 36 - 18 = 18$. The product is $5 \times 18 = 90$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2019">
+<stem>Let $\vec a = 3\hat i + 2\hat j + x\hat k$ and $\vec b = \hat i - \hat j + \hat k$, for some real $x$. Then $|\vec a\times\vec b| = r$ is possible if</stem>
+<opt>$0 < r \le \sqrt{\tfrac32}$</opt>
+<opt>$\sqrt{\tfrac32} < r \le 3\sqrt{\tfrac32}$</opt>
+<opt>$3\sqrt{\tfrac32} < r < 5\sqrt{\tfrac32}$</opt>
+<opt>$r \ge 5\sqrt{\tfrac32}$</opt>
+<sol><p>$\vec a\times\vec b = (2 + x)\hat i - (3 - x)\hat j - 5\hat k$, so $|\vec a\times\vec b|^2 = (x + 2)^2 + (x - 3)^2 + 25 = 2x^2 - 2x + 38 = 2\left(x - \tfrac12\right)^2 + \tfrac{75}{2}$.</p>
+<p>The smallest value is $\tfrac{75}{2}$, at $x = \tfrac12$, and it grows without bound. So $r \ge \sqrt{\tfrac{75}{2}} = 5\sqrt{\tfrac32}$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2019">
+<stem>The magnitude of the projection of the vector $2\hat i + 3\hat j + \hat k$ on the vector perpendicular to the plane containing the vectors $\hat i + \hat j + \hat k$ and $\hat i + 2\hat j + 3\hat k$ is</stem>
+<opt>$3\sqrt6$</opt>
+<opt>$\sqrt6$</opt>
+<opt>$\dfrac{1}{\sqrt6}$</opt>
+<opt>$\sqrt{\dfrac32}$</opt>
+<sol><p>A normal to the plane: $(\hat i + \hat j + \hat k)\times(\hat i + 2\hat j + 3\hat k) = (3 - 2)\hat i - (3 - 1)\hat j + (2 - 1)\hat k = \hat i - 2\hat j + \hat k$, of length $\sqrt6$.</p>
+<p>Projection: $\dfrac{|2 - 6 + 1|}{\sqrt6} = \dfrac{3}{\sqrt6} = \sqrt{\dfrac32}$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<card>
+<h2>Twins, nine years apart</h2>
+<p>JEE recycles good ideas. Here is a question from 2017, and its almost exact twin from 2026. Solve the first; the second will feel familiar. Spotting a pattern you’ve met before is what makes the exam hall feel calm.</p>
+</card>
+
+<q type="single" answer="B" pyq="JEE Main 2017">
+<stem>Let $\vec a = 2\hat i + \hat j - 2\hat k$ and $\vec b = \hat i + \hat j$. Let $\vec c$ be a vector such that $|\vec c - \vec a| = 3$, $|(\vec a\times\vec b)\times\vec c| = 3$ and the angle between $\vec c$ and $\vec a\times\vec b$ is $30°$. Then $\vec a\cdot\vec c$ is equal to</stem>
+<opt>$\tfrac{25}{8}$</opt>
+<opt>$2$</opt>
+<opt>$5$</opt>
+<opt>$\tfrac18$</opt>
+<hint>Find $|\vec a\times\vec b|$ first. The second condition then gives $|\vec c|$, and squaring the first gives $\vec a\cdot\vec c$.</hint>
+<sol><p>$\vec a\times\vec b = 2\hat i - 2\hat j + \hat k$, of length 3. Then $|(\vec a\times\vec b)\times\vec c| = 3|\vec c|\sin 30° = 3$, so $|\vec c| = 2$.</p>
+<p>$|\vec c - \vec a|^2 = |\vec c|^2 + |\vec a|^2 - 2\,\vec a\cdot\vec c$: $9 = 4 + 9 - 2\,\vec a\cdot\vec c$, so $\vec a\cdot\vec c = 2$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2026">
+<stem>Let $\vec a = 2\hat i + \hat j - 2\hat k$, $\vec b = \hat i + \hat j$ and $\vec c = \vec a\times\vec b$. Let $\vec d$ be a vector such that $|\vec d - \vec a| = \sqrt{11}$, $|\vec c\times\vec d| = 3$ and the angle between $\vec c$ and $\vec d$ is $\dfrac{\pi}{4}$. Then $\vec a\cdot\vec d$ is equal to</stem>
+<opt>11</opt>
+<opt>3</opt>
+<opt>0</opt>
+<opt>1</opt>
+<sol><p>The same $\vec a$, $\vec b$ as in 2017, so $|\vec c| = 3$. Then $3|\vec d|\sin\tfrac{\pi}{4} = 3$ gives $|\vec d| = \sqrt2$.</p>
+<p>$|\vec d - \vec a|^2 = 2 + 9 - 2\,\vec a\cdot\vec d = 11$, so $\vec a\cdot\vec d = 0$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2022">
+<stem>Let $\vec a = \alpha\hat i + 3\hat j - \hat k$, $\ \vec b = 3\hat i - \beta\hat j + 4\hat k$ and $\vec c = \hat i + 2\hat j - 2\hat k$, where $\alpha, \beta \in \mathbb R$, be three vectors. If the projection of $\vec a$ on $\vec c$ is $\dfrac{10}{3}$ and $\vec b\times\vec c = -6\hat i + 10\hat j + 7\hat k$, then the value of $\alpha + \beta$ is equal to</stem>
+<opt>3</opt>
+<opt>4</opt>
+<opt>5</opt>
+<opt>6</opt>
+<sol><p>Projection: $\dfrac{\vec a\cdot\vec c}{|\vec c|} = \dfrac{\alpha + 6 + 2}{3} = \dfrac{10}{3}$, so $\alpha = 2$.</p>
+<p>$\vec b\times\vec c = (2\beta - 8)\hat i - (-6 - 4)\hat j + (6 + \beta)\hat k = (2\beta - 8)\hat i + 10\hat j + (6 + \beta)\hat k$. Matching with $-6\hat i + 10\hat j + 7\hat k$: $\beta = 1$ (both the $\hat i$ and $\hat k$ parts agree). So $\alpha + \beta = 3$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>Turning effect: the moment of a force</h2>
+<p>Push on a door handle and the door turns about its hinges. The turning effect of a force $\vec F$ applied at a point with position vector $\vec r$ (measured from the pivot) is the <strong>moment</strong> or torque</p>
+$$\vec\tau = \vec r\times\vec F$$
+<p>Its size, $|\vec r||\vec F|\sin\theta$, is largest when you push at right angles to the door and zero when you push straight towards the hinges. Its direction is the axis the push tries to turn things about, by the right-hand rule. Vayu’s rotors rely on exactly this.</p>
+</card>
+
+<callout kind="recap" label="Mission log" title="Lesson 8 in five lines">
+<p>Vayu’s camera looks along $\vec u\times\vec v$, perpendicular to the slope. $\vec a\times\vec b = |\vec a||\vec b|\sin\theta\,\hat n$, right-hand rule; $\vec b\times\vec a = -\vec a\times\vec b$; parallel ⇔ $\vec a\times\vec b = \vec 0$; not associative. $\hat i\times\hat j = \hat k$ round the wheel; components by the determinant, minus in the middle, then check with two dot products. $|\vec a\times\vec b|$ = parallelogram area; triangle = half. Lagrange: $|\vec a\times\vec b|^2 + (\vec a\cdot\vec b)^2 = |\vec a|^2|\vec b|^2$. Torque $\vec r\times\vec F$.</p>
+</callout>

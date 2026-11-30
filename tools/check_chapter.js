@@ -64,7 +64,7 @@ const site = 'file://' + path.resolve(__dirname, '..', 'index.html');
       }
       if (shots) {
         const figs = art.locator('figure.fig-wrap');
-        for (let i = 0; i < await figs.count(); i++) { await figs.nth(i).scrollIntoViewIfNeeded(); await figs.nth(i).screenshot({ path: path.join(shots, id + '-L' + l + '-fig' + (i + 1) + '.png') }); }
+        for (let i = 0; i < await figs.count(); i++) { await figs.nth(i).scrollIntoViewIfNeeded(); await page.waitForTimeout(700); await figs.nth(i).screenshot({ path: path.join(shots, id + '-L' + l + '-fig' + (i + 1) + '.png') }); }
       }
 
       // questions: answer each with its own key and expect the app to mark it correct

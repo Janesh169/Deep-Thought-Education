@@ -1,0 +1,170 @@
+<q type="single" answer="A" title="Flashback · Lesson 3">
+<stem>The direction cosines of $\hat i + 2\hat j + 2\hat k$ are</stem>
+<opt>$\tfrac13,\ \tfrac23,\ \tfrac23$</opt>
+<opt>$1,\ 2,\ 2$</opt>
+<opt>$\tfrac19,\ \tfrac29,\ \tfrac29$</opt>
+<opt>$\tfrac15,\ \tfrac25,\ \tfrac25$</opt>
+<sol><p>Divide each component by the length $\sqrt{1 + 4 + 4} = 3$. ($1, 2, 2$ are direction <em>ratios</em>; the cosines must have squares adding to 1: $\tfrac19 + \tfrac49 + \tfrac49 = 1$ ✓.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>A beacon on the line</h2>
+<p>Two radio towers stand on hilltops $A$ and $B$ above the lake. Vayu must drop a relay beacon on the straight line between them, <strong>twice as far from $A$ as from $B$</strong>, so that $AP : PB = 2 : 1$. Base sends the position vectors of the towers. Where exactly is $P$?</p>
+<?py fig(460, 200,
+  path('M0 200 L0 150 Q60 80 120 110 Q170 130 230 150 Q300 120 360 70 Q420 40 460 90 L460 200 Z', 'hill') +
+  line(110, 112, 110, 80, 'ln') + line(102, 80, 118, 80, 'ln') + line(365, 72, 365, 40, 'ln') + line(357, 40, 373, 40, 'ln') +
+  seg(110, 80, 365, 40, 'a', True) + pt(110, 80, 'A', '', -14, -2) + pt(365, 40, 'B', '', 14, -2) +
+  pt(280, 53.3, '', 'a') + vt(280, 80, 'P', 'a') + note(195, 58, '2 parts') + note(322, 36, '1 part') +
+  drone(280, 28, 0.55, 'va-hover', '--T:2.8s'),
+  'P splits AB in the ratio 2 : 1. The section formula turns that ratio into a position vector.',
+  'Two towers on hilltops A and B, a dashed line between them, and a point P two-thirds of the way from A to B') ?>
+<p>The answer is a weighted average of the two position vectors, and the formula for it is the <strong>section formula</strong>.</p>
+</card>
+
+<card>
+<h2>Dividing internally</h2>
+<p>Let $A$ and $B$ have position vectors $\vec a$ and $\vec b$, and let $P$ lie between them with $AP : PB = m : n$. Then $\vec{AP}$ is the fraction $\dfrac{m}{m+n}$ of $\vec{AB}$:</p>
+$$\vec p - \vec a = \frac{m}{m+n}(\vec b - \vec a) \quad\Longrightarrow\quad \vec p = \frac{m\,\vec b + n\,\vec a}{m + n}$$
+<?py fig(430, 190,
+  pt(50, 170, 'O', '', -12, 12) + vec(50, 170, 120, 70, '~a', 'a', 0.5, 13, thin=True) + vec(50, 170, 390, 50, '~b', 'a', 0.6, -14, thin=True) + vec(50, 170, 300, 56.7, '~p', 'v', 0.55, -14) +
+  seg(120, 70, 390, 50) + pt(120, 70, 'A', '', -6, -8) + pt(390, 50, 'B', '', 8, -8) + pt(300, 56.7, 'P', 'v', 0, -10) +
+  vt(208, 52, 'm', 'w') + vt(343, 42, 'n', 'w'),
+  'P divides AB internally in the ratio m : n. Its position vector is a weighted average of a and b, each end weighted by the part of the segment on the other side of P.',
+  'Origin O with position vectors a and b to points A and B; P on segment AB splits it into parts m and n; the position vector p of P') ?>
+<callout kind="intuition" label="Memory hook" title="Weights cross over">
+<p>Each end is weighted by the part on the <em>other</em> side of $P$: $m$ (next to $A$) goes with $\vec b$, and $n$ (next to $B$) goes with $\vec a$. The heavier end pulls $P$ towards it. Check with $2 : 1$: $\vec p = \tfrac{\vec a + 2\vec b}{3}$, closer to $B$, as it should be.</p>
+</callout>
+<p>The <strong>midpoint</strong> is the case $m = n$:</p>
+$$\vec p = \frac{\vec a + \vec b}{2}$$
+<p>In coordinates the formula works on each coordinate separately: $P = \left(\dfrac{m x_2 + n x_1}{m+n},\ \dfrac{m y_2 + n y_1}{m+n},\ \dfrac{m z_2 + n z_1}{m+n}\right)$.</p>
+</card>
+
+<card>
+<h2>Dividing externally</h2>
+<p>$P$ can also lie on the line $AB$ <em>outside</em> the segment, with $AP : PB = m : n$ measured as lengths. Then</p>
+$$\vec p = \frac{m\,\vec b - n\,\vec a}{m - n} \qquad (m \ne n)$$
+<?py fig(430, 110,
+  seg(20, 70, 420, 70, '', True, True) + seg(70, 70, 220, 70) + pt(70, 70, 'A', '', 0, -10) + pt(220, 70, 'B', '', 0, -10) + pt(370, 70, 'P', 'v', 0, -10) +
+  path('M70 82 Q220 112 370 82', 'ln thin wrn') + vt(220, 106, 'm = 2', 'w') + path('M220 58 Q295 30 370 58', 'ln thin wrn') + vt(295, 34, 'n = 1', 'w'),
+  'External division in the ratio 2 : 1: P lies beyond B, twice as far from A as from B. With m > n, P is beyond B; with m < n it is beyond A; m = n has no such point.',
+  'Points A, B and P on a line, P beyond B, with AP marked 2 and PB marked 1') ?>
+<p>It is the internal formula with $n$ replaced by $-n$. If $m > n$, $P$ lies beyond $B$; if $m < n$, beyond $A$. With $m = n$ there is no such point (try it in the lab: $P$ runs away to infinity).</p>
+</card>
+
+<lab sim="va-section-lab" title="Dividing a segment">
+<p><strong>Try:</strong> (1) In <em>Internal</em>, set $m : n = 2 : 1$ and drag $A$ and $B$ about: the check readout always shows $AP : PB = 2 : 1$. (2) Switch to <em>External</em> and bring $m$ and $n$ close together; $P$ flies off, and vanishes at $m = n$. (3) In <em>Centroid</em>, read the ratio along a median: always 2 : 1. (4) In <em>Incentre</em>, notice that $I$ is pulled towards the vertex opposite the <em>longest</em> side.</p>
+</lab>
+
+<q type="single" answer="C" title="Twice as far from A">
+<stem>$A = (1, -2, 3)$ and $B = (4, 1, -3)$. The point dividing $AB$ internally in the ratio $2 : 1$ is</stem>
+<opt>$(2, -1, 1)$</opt>
+<opt>$(\tfrac52, -\tfrac12, 0)$</opt>
+<opt>$(3, 0, -1)$</opt>
+<opt>$(7, 4, -9)$</opt>
+<sol><p>$P = \dfrac{2B + A}{3} = \left(\dfrac{8 + 1}{3},\ \dfrac{2 - 2}{3},\ \dfrac{-6 + 3}{3}\right) = (3, 0, -1)$. Option (A) is the 1 : 2 point (weights swapped), and (B) is the midpoint. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" title="Outside the segment">
+<stem>$A = (-1, 2)$ and $B = (3, -2)$. The point $P$ dividing $AB$ externally in the ratio $3 : 1$ is</stem>
+<opt>$(2, -1)$</opt>
+<opt>$(-3, 4)$</opt>
+<opt>$(4, -3)$</opt>
+<opt>$(5, -4)$</opt>
+<sol><p>$P = \dfrac{3B - A}{3 - 1} = \left(\dfrac{9 + 1}{2},\ \dfrac{-6 - 2}{2}\right) = (5, -4)$. Check: $AP = 6\sqrt2$, $PB = 2\sqrt2$, ratio $3 : 1$ ✓, and $P$ is beyond $B$ because $m > n$. (Option A is the internal $3 : 1$ point.) <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" title="Where a plane cuts a segment">
+<stem>In what ratio does the $yz$-plane divide the segment joining $(-2, 4, 7)$ and $(3, -5, 8)$?</stem>
+<opt>$2 : 3$ internally</opt>
+<opt>$3 : 2$ internally</opt>
+<opt>$2 : 3$ externally</opt>
+<opt>$3 : 2$ externally</opt>
+<hint>Every point of the $yz$-plane has $x = 0$. Put the $x$-coordinate of the section formula equal to zero.</hint>
+<sol><p>With ratio $k : 1$, $x = \dfrac{3k - 2}{k + 1} = 0$ gives $k = \tfrac23$. Positive $k$ means internal division, $2 : 3$. (The $x$-coordinates $-2$ and $3$ have opposite signs, so the plane really does pass between the points.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Hands off the keyboard">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Rest your hands in your lap and take three slow breaths with the ring. Next: the special points of a triangle, each one a section formula.</p>
+</callout>
+
+<card>
+<h2>The centroid</h2>
+<p>A median runs from a vertex to the midpoint of the opposite side. Take the median from $A$ to $D$, the midpoint of $BC$, so $\vec d = \tfrac12(\vec b + \vec c)$. The point dividing $AD$ in the ratio $2 : 1$ is</p>
+$$\vec g = \frac{2\vec d + \vec a}{3} = \frac{\vec a + \vec b + \vec c}{3}$$
+<p>That answer is symmetric in $\vec a, \vec b, \vec c$, so the same point lies two-thirds of the way down <em>every</em> median. One line of algebra proves that the three medians meet, at the <strong>centroid</strong> $G$, and that $G$ divides each of them in the ratio $2 : 1$.</p>
+<?py fig(380, 210,
+  poly2([(60, 180), (330, 170), (190, 30)], 'shade') + path('M60 180 L330 170 L190 30 Z', 'ln') +
+  seg(60, 180, 260, 100, 'v', True) + seg(330, 170, 125, 105, 'v', True) + seg(190, 30, 195, 175, 'v', True) +
+  pt(193.3, 126.7, 'G', 'a', 16, 14) + pt(60, 180, 'A', '', -10, 8) + pt(330, 170, 'B', '', 12, 8) + pt(190, 30, 'C', '', 0, -6) + pt(260, 100, 'D', '', 12, -2) +
+  note(118, 146, '2 parts', 'sm') + note(248, 122, '1', 'sm'),
+  'The three medians meet at the centroid, g = (a + b + c)/3, which sits two-thirds of the way along each median from its vertex.',
+  'A triangle ABC with its three medians drawn dashed, meeting at G') ?>
+<p>The same averaging works in space: the centroid of a tetrahedron with vertices $\vec a, \vec b, \vec c, \vec d$ is $\dfrac{\vec a + \vec b + \vec c + \vec d}{4}$.</p>
+</card>
+
+<card>
+<h2>The incentre</h2>
+<p>The incentre $I$ (the centre of the inscribed circle) is where the angle bisectors meet. Write $a = BC$, $b = CA$, $c = AB$ for the side lengths. Then</p>
+$$\vec I = \frac{a\,\vec a + b\,\vec b + c\,\vec c}{a + b + c}$$
+<p>each vertex weighted by the length of the side <em>opposite</em> it. (Careful: here $a, b, c$ are lengths, while $\vec a, \vec b, \vec c$ are the position vectors of $A, B, C$.)</p>
+<derive tag="Why" title="The incentre from the angle-bisector theorem">
+<p>The bisector of angle $A$ meets $BC$ at $D$ with $BD : DC = AB : AC = c : b$ (the angle-bisector theorem). By the section formula, $\vec d = \dfrac{b\,\vec b + c\,\vec c}{b + c}$.</p>
+<p>The bisector from $B$ cuts $AD$ at $I$ in the ratio $AI : ID = AB : BD$. Since $BD = \dfrac{ac}{b + c}$, that ratio is $(b + c) : a$. So</p>
+$$\vec I = \frac{(b + c)\,\vec d + a\,\vec a}{a + b + c} = \frac{a\,\vec a + b\,\vec b + c\,\vec c}{a + b + c}$$
+<p>Again the answer is symmetric, so all three bisectors pass through it.</p>
+</derive>
+</card>
+
+<q type="single" answer="B" pyq="JEE Main 2013">
+<stem>If the vectors $\vec{AB} = 3\hat i + 4\hat k$ and $\vec{AC} = 5\hat i - 2\hat j + 4\hat k$ are the sides of a triangle $ABC$, then the length of the median through $A$ is</stem>
+<opt>$\sqrt{18}$</opt>
+<opt>$\sqrt{33}$</opt>
+<opt>$\sqrt{45}$</opt>
+<opt>$\sqrt{72}$</opt>
+<hint>Take $A$ as the origin. The median from $A$ goes to the midpoint of $BC$.</hint>
+<sol><p>With $A$ as the origin, $B$ and $C$ have position vectors $\vec{AB}$ and $\vec{AC}$, so the midpoint of $BC$ is at $\tfrac12(\vec{AB} + \vec{AC}) = \tfrac12(8\hat i - 2\hat j + 8\hat k) = 4\hat i - \hat j + 4\hat k$. Its length is $\sqrt{16 + 1 + 16} = \sqrt{33}$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" title="The missing vertex">
+<stem>A triangle has vertices $A(1, 2, 3)$ and $B(-1, 0, 4)$, and its centroid is $G(1, 1, 1)$. The third vertex $C$ is</stem>
+<opt>$(1, 1, -2)$</opt>
+<opt>$(\tfrac13, 1, \tfrac83)$</opt>
+<opt>$(-3, -1, 4)$</opt>
+<opt>$(3, 1, -4)$</opt>
+<sol><p>$\vec g = \tfrac13(\vec a + \vec b + \vec c)$, so $\vec c = 3\vec g - \vec a - \vec b = (3 - 1 + 1,\ 3 - 2 - 0,\ 3 - 3 - 4) = (3, 1, -4)$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" title="The incentre of a 3-4-5 triangle">
+<stem>The incentre of the triangle with vertices $A(0, 0)$, $B(4, 0)$, $C(0, 3)$ is</stem>
+<opt>$(1, 1)$</opt>
+<opt>$(\tfrac43, 1)$</opt>
+<opt>$(2, \tfrac32)$</opt>
+<opt>$(\tfrac12, \tfrac12)$</opt>
+<sol><p>Side lengths: $a = BC = 5$, $b = CA = 3$, $c = AB = 4$. Then $I = \dfrac{5(0, 0) + 3(4, 0) + 4(0, 3)}{5 + 3 + 4} = \dfrac{(12, 12)}{12} = (1, 1)$. (Option B is the centroid, a common mix-up.) The inradius is 1: the incircle touches both axes. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="integer" answer="164" pyq="JEE Main 2025">
+<stem>Let the three sides of a triangle $ABC$ be given by the vectors $2\hat i - \hat j + \hat k$, $\hat i - 3\hat j - 5\hat k$ and $3\hat i - 4\hat j - 4\hat k$. Let $G$ be the centroid of the triangle $ABC$. Then $6\left(|\vec{AG}|^2 + |\vec{BG}|^2 + |\vec{CG}|^2\right)$ is equal to ______.</stem>
+<hint>The first two vectors add up to the third, so take $\vec{AB} = 2\hat i - \hat j + \hat k$, $\vec{BC} = \hat i - 3\hat j - 5\hat k$, $\vec{AC} = 3\hat i - 4\hat j - 4\hat k$, and put $A$ at the origin.</hint>
+<sol><p>With $A$ at the origin, $B = (2, -1, 1)$ and $C = (3, -4, -4)$, so $G = \tfrac13(5, -5, -3)$.</p>
+<p>$|\vec{AG}|^2 = \tfrac{25 + 25 + 9}{9} = \tfrac{59}{9}$; $\;\vec{BG} = \left(-\tfrac13, -\tfrac23, -2\right)$, $|\vec{BG}|^2 = \tfrac{41}{9}$; $\;\vec{CG} = \left(-\tfrac43, \tfrac73, 3\right)$, $|\vec{CG}|^2 = \tfrac{146}{9}$.</p>
+<p>Sum $= \tfrac{246}{9} = \tfrac{82}{3}$, and $6 \times \tfrac{82}{3} = 164$. (A shortcut you’ll be able to prove in Lesson 7: $GA^2 + GB^2 + GC^2 = \tfrac13(AB^2 + BC^2 + CA^2) = \tfrac13(6 + 35 + 41)$.) <strong>Answer: 164.</strong></p></sol>
+</q>
+
+<card>
+<h2>Geometry in three lines</h2>
+<p>Position vectors turn classic theorems into short calculations. Two examples:</p>
+<p><strong>The diagonals of a parallelogram bisect each other.</strong> In parallelogram $ABCD$, $\vec{AB} = \vec{DC}$, so $\vec b - \vec a = \vec c - \vec d$, which rearranges to $\vec a + \vec c = \vec b + \vec d$. Divide by 2: the midpoint of $AC$ is the midpoint of $BD$. Done.</p>
+<p><strong>The midpoint theorem.</strong> If $M$ and $N$ are the midpoints of $AB$ and $AC$, then $\vec{MN} = \tfrac12(\vec a + \vec c) - \tfrac12(\vec a + \vec b) = \tfrac12(\vec c - \vec b) = \tfrac12\vec{BC}$. So $MN$ is parallel to $BC$ and half as long.</p>
+</card>
+
+<q type="reveal" answer="M divides AD in the ratio 1 : 2, so AM = MG = GD." title="Try one yourself">
+<stem>In triangle $ABC$, $D$ is the midpoint of $BC$ and $G$ is the centroid. Let $M$ be the midpoint of $AG$. Express $\vec m$ in terms of $\vec a$ and $\vec d$, and decide where $M$ sits on the median $AD$.</stem>
+<sol><p>$\vec m = \tfrac12(\vec a + \vec g) = \tfrac12\left(\vec a + \dfrac{\vec a + \vec b + \vec c}{3}\right) = \dfrac{4\vec a + \vec b + \vec c}{6}$. Since $\vec b + \vec c = 2\vec d$, this is $\dfrac{4\vec a + 2\vec d}{6} = \dfrac{2\vec a + \vec d}{3}$.</p>
+<p>That is the section formula for the point dividing $AD$ in the ratio $1 : 2$. So $M$ is one-third of the way from $A$ to $D$, and $G$ is two-thirds of the way: the median is cut into three equal pieces, $AM = MG = GD$.</p></sol>
+</q>
+
+<callout kind="recap" label="Mission log" title="Lesson 4 in five lines">
+<p>The beacon goes at $\vec p = \tfrac13(\vec a + 2\vec b)$. Internal $m : n$: $\vec p = \dfrac{m\vec b + n\vec a}{m + n}$ (weights cross over); midpoint $\tfrac12(\vec a + \vec b)$. External: $\dfrac{m\vec b - n\vec a}{m - n}$. Centroid $\tfrac13(\vec a + \vec b + \vec c)$, two-thirds down every median; tetrahedron $\tfrac14(\vec a + \vec b + \vec c + \vec d)$. Incentre $\dfrac{a\vec a + b\vec b + c\vec c}{a + b + c}$, weighted by opposite sides. Theorems become one-line identities.</p>
+</callout>

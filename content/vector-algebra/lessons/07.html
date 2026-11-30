@@ -1,0 +1,189 @@
+<q type="integer" answer="0" title="Flashback · Lesson 6">
+<stem>Find $(3\hat i - 2\hat j + \hat k)\cdot(2\hat i + 4\hat j + 2\hat k)$, and decide what it tells you about the two vectors.</stem>
+<sol><p>$6 - 8 + 2 = 0$: the two vectors are perpendicular. <strong>Answer: 0.</strong></p></sol>
+</q>
+
+<card>
+<h2>Headwind or crosswind?</h2>
+<p>Vayu is flying a straight survey line along the lake when the wind picks up, blowing at an angle to its course. The flight computer needs two numbers. How much of the wind is a <strong>headwind</strong> (along the route, slowing Vayu down), and how much is a <strong>crosswind</strong> (sideways, pushing it off the line)?</p>
+<?py fig(460, 200,
+  seg(20, 150, 440, 150, '', True, True) + note(430, 168, 'the survey line', 'sm', 'end') + drone(120, 150, 0.6) +
+  vec(120, 150, 360, 70, '~w', 'v', 0.55, 14) +
+  vec(120, 150, 360, 150, '', 'w') + vec(360, 150, 360, 70, '', 'p', dash=True) + rtm(360, 150, 180, 90, 10) +
+  note(240, 172, 'along the line (headwind or tailwind)', 'sm') + note(372, 110, 'across: crosswind', 'sm', 'start'),
+  'Every wind splits uniquely into a part along the route and a part perpendicular to it. The dot product finds both.',
+  'A drone on a dashed route line with a wind arrow w at an angle, split into a part along the line and a perpendicular part') ?>
+<p>That split, into a part <em>along</em> a direction and a part <em>across</em> it, is the most useful thing the dot product does.</p>
+</card>
+
+<card>
+<h2>Projections: the shadow of a vector</h2>
+<p>Shine a light straight down onto the line of $\vec a$. The shadow of $\vec b$ on that line has signed length $|\vec b|\cos\theta$. This number is the <strong>scalar projection</strong> (or component) of $\vec b$ on $\vec a$:</p>
+$$\text{projection of } \vec b \text{ on } \vec a \;=\; |\vec b|\cos\theta \;=\; \frac{\vec a\cdot\vec b}{|\vec a|} \;=\; \vec b\cdot\hat a$$
+<?py fig(420, 190,
+  seg(20, 150, 410, 150, 'a', True, True) + pt(60, 150, 'O', '', -10, 16) + vec(60, 150, 230, 150, '~a', 'a', 0.5, 14) +
+  vec(60, 150, 300, 40, '~b', 'v', 0.55, 14) + seg(300, 40, 300, 150, '', True, True) + rtm(300, 150, 180, 90, 9) +
+  '<line class="ln wrn" x1="60" y1="150" x2="300" y2="150" style="stroke-width:6;opacity:.45"/>' +
+  arc(60, 150, 34, 0, 24.6, 'θ', 'w', 48) + note(180, 176, '|b| cos θ = a·b / |a|', 'sm'),
+  'The projection of b on a is the length of b’s shadow on the line of a. It is negative when the angle is obtuse and the shadow falls backwards.',
+  'Vector a along a dashed line and vector b at angle theta; a perpendicular drop from the head of b marks its shadow on the line') ?>
+<p>It is negative when $\theta$ is obtuse. Turn the shadow back into a vector by pointing it along $\hat a$, and you get the <strong>vector projection</strong>:</p>
+$$\vec b_\parallel = \left(\frac{\vec a\cdot\vec b}{|\vec a|^2}\right)\vec a = (\vec b\cdot\hat a)\,\hat a$$
+<callout kind="trap" title="Which one are you projecting ON?">
+<p>The projection of $\vec b$ on $\vec a$ divides by $|\vec a|$; the projection of $\vec a$ on $\vec b$ divides by $|\vec b|$. The dot product on top is the same; the bottom is the length of the vector you project <em>on</em>. Mixing them up is the most common slip in this topic.</p>
+</callout>
+</card>
+
+<q type="single" answer="A" title="A shadow in numbers">
+<stem>The projection of $4\hat i + \hat j + \hat k$ on $\hat i - 2\hat j + 2\hat k$ is</stem>
+<opt>$\tfrac43$</opt>
+<opt>$4$</opt>
+<opt>$\tfrac49$</opt>
+<opt>$\tfrac{4}{3\sqrt2}$</opt>
+<sol><p>$\dfrac{(4)(1) + (1)(-2) + (1)(2)}{|\hat i - 2\hat j + 2\hat k|} = \dfrac{4}{3}$. (Option C divides by the length squared, D by the length of the wrong vector.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>Along and across</h2>
+<p>Whatever is left of $\vec b$ after taking away its part along $\vec a$ is perpendicular to $\vec a$:</p>
+$$\vec b = \underbrace{\frac{\vec a\cdot\vec b}{|\vec a|^2}\,\vec a}_{\text{along }\vec a} \;+\; \underbrace{\left(\vec b - \frac{\vec a\cdot\vec b}{|\vec a|^2}\,\vec a\right)}_{\text{across }\vec a}$$
+<p>Check by dotting the second part with $\vec a$: $\vec a\cdot\vec b - \dfrac{\vec a\cdot\vec b}{|\vec a|^2}|\vec a|^2 = 0$. And because the two parts are perpendicular, Pythagoras holds: $|\vec b|^2 = |\vec b_\parallel|^2 + |\vec b_\perp|^2$. The length of the “across” part is the distance from the head of $\vec b$ to the line of $\vec a$.</p>
+</card>
+
+<lab sim="va-split-lab" title="Along and across">
+<p><strong>Try:</strong> (1) Drag $\vec b$ until the “along” arrow vanishes: that is exactly when $\vec a\cdot\vec b = 0$. (2) Drag $\vec b$ behind $O$: the along-part flips to point backwards (a negative projection). (3) Turn on <em>Swap</em>: projecting $\vec a$ on $\vec b$ gives a different picture and a different number. (4) <em>Bisect the angle</em> comes up two cards from now.</p>
+</lab>
+
+<q type="single" answer="B" pyq="JEE Main 2025">
+<stem>If the components of $\vec a = \alpha\hat i + \beta\hat j + \gamma\hat k$ along and perpendicular to $\vec b = 3\hat i + \hat j - \hat k$ respectively are $\dfrac{16}{11}(3\hat i + \hat j - \hat k)$ and $\dfrac{1}{11}(-4\hat i - 5\hat j - 17\hat k)$, then $\alpha^2 + \beta^2 + \gamma^2$ is equal to</stem>
+<opt>23</opt>
+<opt>26</opt>
+<opt>16</opt>
+<opt>18</opt>
+<sol><p>The two parts add up to $\vec a$: $\vec a = \dfrac{1}{11}\left(48 - 4,\ 16 - 5,\ -16 - 17\right) = \dfrac{1}{11}(44, 11, -33) = 4\hat i + \hat j - 3\hat k$.</p>
+<p>So $\alpha^2 + \beta^2 + \gamma^2 = 16 + 1 + 9 = 26$. (Check: the second part really is perpendicular to $\vec b$: $-12 - 5 + 17 = 0$.) <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2025">
+<stem>Let $\vec u = 3\hat i - \hat j$ and $\vec v = 2\hat i + \hat j - \lambda\hat k$, $\lambda > 0$, and let the angle between them be $\cos^{-1}\!\left(\dfrac{\sqrt5}{2\sqrt7}\right)$. Let $\vec v = \vec v_1 + \vec v_2$, where $\vec v_1$ is parallel to $\vec u$ and $\vec v_2$ is perpendicular to $\vec u$. Then $|\vec v_1|^2 + |\vec v_2|^2$ is equal to</stem>
+<opt>14</opt>
+<opt>10</opt>
+<opt>252</opt>
+<opt>232</opt>
+<hint>The two parts are perpendicular, so $|\vec v_1|^2 + |\vec v_2|^2 = |\vec v|^2$. You only need $\lambda$.</hint>
+<sol><p>$\vec u\cdot\vec v = 6 - 1 = 5$, $|\vec u| = \sqrt{10}$, $|\vec v| = \sqrt{5 + \lambda^2}$. Then $\dfrac{5}{\sqrt{10}\sqrt{5 + \lambda^2}} = \dfrac{\sqrt5}{2\sqrt7}$ gives $\sqrt{50}\sqrt{5 + \lambda^2} = 10\sqrt7$, so $5 + \lambda^2 = 14$.</p>
+<p>By Pythagoras, $|\vec v_1|^2 + |\vec v_2|^2 = |\vec v|^2 = 14$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="AIEEE 2012">
+<stem>Let $ABCD$ be a parallelogram such that $\vec{AB} = \vec q$, $\vec{AD} = \vec p$ and $\angle BAD$ is an acute angle. If $\vec r$ is the vector that coincides with the altitude directed from the vertex $B$ to the side $AD$, then $\vec r$ is given by</stem>
+<opt>$\vec r = 3\vec q - \dfrac{3(\vec p\cdot\vec q)}{\vec p\cdot\vec p}\,\vec p$</opt>
+<opt>$\vec r = -\vec q + \dfrac{\vec p\cdot\vec q}{\vec p\cdot\vec p}\,\vec p$</opt>
+<opt>$\vec r = \vec q - \dfrac{\vec p\cdot\vec q}{\vec p\cdot\vec p}\,\vec p$</opt>
+<opt>$\vec r = -3\vec q + \dfrac{3(\vec p\cdot\vec q)}{\vec p\cdot\vec p}\,\vec p$</opt>
+<hint>Take $A$ as the origin. The foot $F$ of the altitude on $AD$ is the vector projection of $\vec q$ on $\vec p$. Then $\vec r = \vec{BF}$, head minus tail.</hint>
+<sol><p>With $A$ as the origin, $B$ is at $\vec q$ and the foot of the perpendicular from $B$ to line $AD$ is $\vec f = \dfrac{\vec p\cdot\vec q}{\vec p\cdot\vec p}\,\vec p$, the projection of $\vec q$ along $\vec p$.</p>
+<p>The altitude runs from $B$ to $F$: $\vec r = \vec f - \vec q = -\vec q + \dfrac{\vec p\cdot\vec q}{\vec p\cdot\vec p}\,\vec p$. (Option C is the same segment pointing the wrong way, from $F$ to $B$.) <strong>Answer (B).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Shake it out">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Shake out your hands and wrists, then take two slow breaths with the ring. Next: bisectors, and vectors that add up to nothing.</p>
+</callout>
+
+<card>
+<h2>Bisecting an angle</h2>
+<p>Add two <em>unit</em> vectors $\hat a$ and $\hat b$. They have equal lengths, so they form a rhombus, and the diagonal of a rhombus bisects its angle. So $\hat a + \hat b$ points along the <strong>internal bisector</strong> of the angle between $\vec a$ and $\vec b$, and $\hat a - \hat b$ along the <strong>external</strong> one. The two diagonals of a rhombus are perpendicular, and indeed $(\hat a + \hat b)\cdot(\hat a - \hat b) = 1 - 1 = 0$.</p>
+<?py fig(380, 190,
+  poly2([(60, 165), (190, 165), (290.7, 82.8), (160.7, 82.8)], 'shade-w') +
+  vec(60, 165, 300, 165, '', 'a', thin=True) + vec(60, 165, 240, 18, '', 'v', thin=True) + vt(292, 184, '~a', 'a') + vt(234, 16, '~b', 'v', 'end') +
+  vec(60, 165, 190, 165, '^a', 'a', 0.5, -15) + vec(60, 165, 160.7, 82.8, '^b', 'v', 0.5, 14) + seg(190, 165, 290.7, 82.8, '', True, True) + seg(160.7, 82.8, 290.7, 82.8, '', True, True) +
+  vec(60, 165, 290.7, 82.8, '^a + ^b', 'w', 0.82, -16) + arc(60, 165, 44, 0, 19.6, '', 'w') + arc(60, 165, 52, 19.6, 39.2, '', 'w'),
+  'Unit vectors along a and b make a rhombus. Its diagonal, â + b̂, splits the angle between a and b into two equal halves.',
+  'Unit vectors a-hat and b-hat from O forming a rhombus, with the diagonal a-hat plus b-hat bisecting the angle') ?>
+<p>Example: for $\vec a = 2\hat i - \hat j + 2\hat k$ ($|\vec a| = 3$) and $\vec b = 3\hat i + 4\hat k$ ($|\vec b| = 5$), the internal bisector is along $\tfrac13(2, -1, 2) + \tfrac15(3, 0, 4) = \tfrac{1}{15}(19, -5, 22)$, that is, along $19\hat i - 5\hat j + 22\hat k$.</p>
+<callout kind="trap" title="Unit vectors first">
+<p>$\vec a + \vec b$ bisects the angle only when $|\vec a| = |\vec b|$. Always normalise first.</p>
+</callout>
+</card>
+
+<card>
+<h2>When vectors add up to nothing</h2>
+<p>If $\vec a + \vec b + \vec c = \vec 0$, move one vector across and square: $\vec a + \vec b = -\vec c$ gives</p>
+$$|\vec a|^2 + |\vec b|^2 + 2\,\vec a\cdot\vec b = |\vec c|^2$$
+<p>so every dot product is fixed by the three lengths. For three <strong>unit</strong> vectors adding to zero, squaring the whole sum gives $3 + 2(\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a) = 0$, so</p>
+$$\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a = -\tfrac32$$
+<p>and each pair is at $120°$, like the three blades of a ceiling fan, or the sides of an equilateral triangle drawn head to tail.</p>
+</card>
+
+<q type="single" answer="D" pyq="JEE Main 2026">
+<stem>For three unit vectors $\vec a, \vec b, \vec c$ satisfying $|\vec a - \vec b|^2 + |\vec b - \vec c|^2 + |\vec c - \vec a|^2 = 9$ and $|2\vec a + k\vec b + k\vec c| = 3$, the positive value of $k$ is</stem>
+<opt>3</opt>
+<opt>6</opt>
+<opt>4</opt>
+<opt>5</opt>
+<hint>Expand the first condition to find $\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a$. Then look at $|\vec a + \vec b + \vec c|^2$.</hint>
+<sol><p>$|\vec a - \vec b|^2 + |\vec b - \vec c|^2 + |\vec c - \vec a|^2 = 6 - 2(\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a) = 9$, so the sum of dot products is $-\tfrac32$.</p>
+<p>Then $|\vec a + \vec b + \vec c|^2 = 3 + 2\left(-\tfrac32\right) = 0$: $\vec a + \vec b + \vec c = \vec 0$, so $\vec b + \vec c = -\vec a$.</p>
+<p>$|2\vec a + k(\vec b + \vec c)| = |(2 - k)\vec a| = |2 - k| = 3$, so $k = 5$ or $k = -1$. The positive value is 5. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<card>
+<h2>Building a vector to order</h2>
+<p>A favourite JEE pattern: “a vector $\vec u$ lies in the plane of $\vec a$ and $\vec b$, and satisfies two more conditions”. The recipe never changes:</p>
+<ol>
+<li>Coplanar with $\vec a$ and $\vec b$ means $\vec u = x\vec a + y\vec b$ (Lesson 5).</li>
+<li>Turn each condition into an equation by dotting: $\vec u\cdot\vec c = 0$ becomes $x(\vec a\cdot\vec c) + y(\vec b\cdot\vec c) = 0$.</li>
+<li>Solve the two equations for $x$ and $y$. Work out the dot products $\vec a\cdot\vec a$, $\vec a\cdot\vec b$, $\vec b\cdot\vec b$, … once, at the start.</li>
+</ol>
+</card>
+
+<q type="single" answer="A" pyq="JEE Main 2018">
+<stem>Let $\vec u$ be a vector coplanar with the vectors $\vec a = 2\hat i + 3\hat j - \hat k$ and $\vec b = \hat j + \hat k$. If $\vec u$ is perpendicular to $\vec a$ and $\vec u\cdot\vec b = 24$, then $|\vec u|^2$ is equal to</stem>
+<opt>336</opt>
+<opt>315</opt>
+<opt>256</opt>
+<opt>84</opt>
+<sol><p>$\vec a\cdot\vec a = 14$, $\vec a\cdot\vec b = 2$, $\vec b\cdot\vec b = 2$. Write $\vec u = x\vec a + y\vec b$.</p>
+<p>$\vec u\cdot\vec a = 14x + 2y = 0$ and $\vec u\cdot\vec b = 2x + 2y = 24$. So $y = -7x$, then $-12x = 24$: $x = -2$, $y = 14$.</p>
+<p>$\vec u = -2(2, 3, -1) + 14(0, 1, 1) = (-4, 8, 16)$, and $|\vec u|^2 = 16 + 64 + 256 = 336$. (Quicker: $|\vec u|^2 = \vec u\cdot(x\vec a + y\vec b) = x(0) + y(24) = 336$.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="integer" answer="1494" pyq="JEE Main 2021">
+<stem>Let $\vec a = 2\hat i - \hat j + 2\hat k$ and $\vec b = \hat i + 2\hat j - \hat k$. Let a vector $\vec v$ be in the plane containing $\vec a$ and $\vec b$. If $\vec v$ is perpendicular to the vector $3\hat i + 2\hat j - \hat k$ and its projection on $\vec a$ is 19 units, then $|2\vec v|^2$ is equal to ______.</stem>
+<sol><p>Let $\vec c = 3\hat i + 2\hat j - \hat k$. Then $\vec a\cdot\vec c = 2$, $\vec b\cdot\vec c = 8$, $\vec a\cdot\vec a = 9$, $\vec a\cdot\vec b = -2$. Write $\vec v = x\vec a + y\vec b$.</p>
+<p>$\vec v\cdot\vec c = 2x + 8y = 0$, so $x = -4y$. Projection on $\vec a$: $\dfrac{\vec v\cdot\vec a}{3} = 19$, so $9x - 2y = 57$, giving $-38y = 57$: $y = -\tfrac32$, $x = 6$.</p>
+<p>$\vec v = 6(2, -1, 2) - \tfrac32(1, 2, -1) = \left(\tfrac{21}{2}, -9, \tfrac{27}{2}\right)$, so $2\vec v = (21, -18, 27)$ and $|2\vec v|^2 = 441 + 324 + 729 = 1494$. <strong>Answer: 1494.</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2019">
+<stem>Let $\vec a = \hat i + \hat j + \sqrt2\,\hat k$, $\ \vec b = b_1\hat i + b_2\hat j + \sqrt2\,\hat k$ and $\vec c = 5\hat i + \hat j + \sqrt2\,\hat k$ be three vectors such that the projection vector of $\vec b$ on $\vec a$ is $\vec a$. If $\vec a + \vec b$ is perpendicular to $\vec c$, then $|\vec b|$ is equal to</stem>
+<opt>6</opt>
+<opt>4</opt>
+<opt>$\sqrt{22}$</opt>
+<opt>$\sqrt{32}$</opt>
+<sol><p>The projection vector of $\vec b$ on $\vec a$ is $\dfrac{\vec a\cdot\vec b}{|\vec a|^2}\vec a$. It equals $\vec a$, so $\vec a\cdot\vec b = |\vec a|^2 = 4$: $b_1 + b_2 + 2 = 4$.</p>
+<p>$(\vec a + \vec b)\cdot\vec c = 0$: $\vec a\cdot\vec c = 8$ and $\vec b\cdot\vec c = 5b_1 + b_2 + 2$, so $5b_1 + b_2 = -10$.</p>
+<p>Then $b_1 = -3$, $b_2 = 5$, and $|\vec b| = \sqrt{9 + 25 + 2} = 6$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2025">
+<stem>Let $\vec a = \hat i + 2\hat j + \hat k$ and $\vec b = 2\hat i + \hat j - \hat k$. Let $\hat c$ be a unit vector in the plane of the vectors $\vec a$ and $\vec b$ and be perpendicular to $\vec a$. Then such a vector $\hat c$ is</stem>
+<opt>$\dfrac{1}{\sqrt5}(\hat j - 2\hat k)$</opt>
+<opt>$\dfrac{1}{\sqrt3}(\hat i - \hat j + \hat k)$</opt>
+<opt>$\dfrac{1}{\sqrt3}(-\hat i + \hat j - \hat k)$</opt>
+<opt>$\dfrac{1}{\sqrt2}(-\hat i + \hat k)$</opt>
+<sol><p>$\vec c = x\vec a + y\vec b$ with $\vec c\cdot\vec a = 6x + 3y = 0$ (since $\vec a\cdot\vec a = 6$, $\vec a\cdot\vec b = 3$), so $y = -2x$ and $\vec c = x(\vec a - 2\vec b) = x(-3, 0, 3)$.</p>
+<p>Normalising, $\hat c = \pm\dfrac{1}{\sqrt2}(-\hat i + \hat k)$. The other options are perpendicular to $\vec a$ but do not lie in the plane of $\vec a$ and $\vec b$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<card>
+<h2>Geometry with the dot product</h2>
+<p><strong>The angle in a semicircle is a right angle.</strong> Put the centre at the origin, the diameter from $-\vec a$ to $\vec a$, and any point $\vec p$ on the circle, so $|\vec p| = |\vec a|$. Then $(\vec p - \vec a)\cdot(\vec p + \vec a) = |\vec p|^2 - |\vec a|^2 = 0$.</p>
+<p><strong>The cosine rule.</strong> In triangle $ABC$ with $\vec{CA} = \vec b$ and $\vec{CB} = \vec a$, $\;AB^2 = |\vec a - \vec b|^2 = a^2 + b^2 - 2ab\cos C$.</p>
+<p><strong>The centroid identity.</strong> With the centroid at the origin ($\vec a + \vec b + \vec c = \vec 0$), expanding $|\vec a - \vec b|^2 + |\vec b - \vec c|^2 + |\vec c - \vec a|^2$ gives $3(GA^2 + GB^2 + GC^2)$. So $GA^2 + GB^2 + GC^2 = \tfrac13(AB^2 + BC^2 + CA^2)$, the shortcut promised in Lesson 4.</p>
+</card>
+
+<callout kind="recap" label="Mission log" title="Lesson 7 in five lines">
+<p>Vayu splits the wind into headwind $(\vec w\cdot\hat u)\hat u$ and crosswind $\vec w - (\vec w\cdot\hat u)\hat u$. Projection of $\vec b$ on $\vec a$: $\dfrac{\vec a\cdot\vec b}{|\vec a|}$ (divide by the one you project on); vector projection $\dfrac{\vec a\cdot\vec b}{|\vec a|^2}\vec a$; the rest is perpendicular, and Pythagoras holds. $\hat a + \hat b$ bisects the angle, $\hat a - \hat b$ the outside angle. If $\vec a + \vec b + \vec c = \vec 0$, square it. Coplanar with $\vec a, \vec b$: write $x\vec a + y\vec b$ and dot.</p>
+</callout>

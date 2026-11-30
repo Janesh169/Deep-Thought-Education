@@ -1,0 +1,41 @@
+{
+  "id": "vector-algebra",
+  "title": "Vector Algebra",
+  "subject": "Mathematics",
+  "unit": "Vectors & 3D Geometry",
+  "tone": "fjord",
+  "compactVec": true,
+  "tagline": "How does a drone know where to fly, why does a sail catch only part of the wind, and how do you find the one direction that is perpendicular to two others? Arrows you can add, multiply in two different ways and use to measure lengths, angles, areas and volumes: the whole JEE Main syllabus, one idea at a time, with a small drone called Vayu along for the ride.",
+  "sections": [
+    { "title": "Meet the Vector", "lessons": [1, 2] },
+    { "title": "Vectors in Coordinates", "lessons": [3, 4, 5] },
+    { "title": "The Dot Product", "lessons": [6, 7] },
+    { "title": "The Cross Product", "lessons": [8] },
+    { "title": "Products of Three", "lessons": [9, 10] },
+    { "title": "Wrap-up", "lessons": [11] }
+  ],
+  "lessons": [
+    { "n": 1, "minutes": 25, "title": "Arrows That Mean Something",
+      "summary": "Why “fly 300 metres” is not enough for a drone. Scalars and vectors, directed line segments, magnitude and direction, position vectors, and every kind of vector JEE names: zero, unit, equal, negative, collinear, co-initial, coplanar, free and localised." },
+    { "n": 2, "minutes": 30, "title": "Adding Arrows",
+      "summary": "Head to tail: the triangle, parallelogram and polygon laws, subtraction, multiplying by a number, unit vectors, the triangle inequality, and the first geometry proofs done with arrows instead of angles." },
+    { "n": 3, "minutes": 30, "title": "i, j, k: Vectors in Coordinates",
+      "summary": "Components in two and three dimensions, the length of a vector, the vector joining two points, and direction cosines and ratios, with the identity l² + m² + n² = 1 that holds for every direction in space." },
+    { "n": 4, "minutes": 30, "title": "Position Vectors & the Section Formula",
+      "summary": "Dividing a segment internally and externally, midpoints, the centroid of a triangle and of a tetrahedron, the incentre, and proving classic geometry theorems in three lines of vector algebra." },
+    { "n": 5, "minutes": 30, "title": "Linear Combinations: Collinear & Coplanar",
+      "summary": "Building any vector out of others. Collinear points, coplanar vectors and points, linear independence, and comparing coefficients: the quiet move behind a large share of JEE’s vector questions." },
+    { "n": 6, "minutes": 30, "title": "The Dot Product",
+      "summary": "a·b = |a||b| cos θ = a₁b₁ + a₂b₂ + a₃b₃. Angles between vectors, the perpendicularity test, the i·j·k table, expanding |a ± b|², work done by a force, and the bound |a·b| ≤ |a||b|." },
+    { "n": 7, "minutes": 30, "title": "Projections & Dot-Product Tricks",
+      "summary": "Shadows: scalar and vector projections, splitting a vector along and across another, angle bisectors, unit vectors that add up to zero, and geometry proofs that run on the dot product." },
+    { "n": 8, "minutes": 35, "title": "The Cross Product",
+      "summary": "a × b = |a||b| sin θ n̂: the right-hand rule, the determinant, i × j = k, unit vectors perpendicular to two others, areas of parallelograms and triangles, Lagrange’s identity and the moment of a force." },
+    { "n": 9, "minutes": 30, "title": "The Box Product: Scalar Triple Product",
+      "summary": "a·(b × c) as the volume of a box: the determinant, cyclic swaps, the test for coplanar vectors and points, the volume of a tetrahedron, and the identities JEE keeps coming back to." },
+    { "n": 10, "minutes": 35, "title": "Vector Triple Product & Vector Equations",
+      "summary": "a × (b × c) = (a·c)b − (a·b)c, why it always lies in the plane of b and c, products of four vectors, and a reliable method for solving equations like r × a = b with r·a = k." },
+    { "n": 11, "minutes": 40, "title": "Wrap-up: The Vector Toolkit",
+      "summary": "A one-minute memory check, every formula on one page, a which-tool-when map, the traps examiners love, a quick-calculation game called Fjord Run, and two rounds of past papers from 2020 to 2026." }
+  ]
+}

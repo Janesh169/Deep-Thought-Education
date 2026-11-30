@@ -37,10 +37,12 @@ another device or browser. Backups are interchangeable with the single-file vers
 | `tools/add_chapter.py` | Builds one `content/<id>/` chapter into the site (see below) |
 | `tools/chemfig.py`, `tools/tex.js` | Chemistry figures (rings, formulas, reaction arrows) as themed SVG; TeX/mhchem → KaTeX HTML |
 | `tools/physfig.py` | Physics figures (springs, walls, pendulums, waves, pipes, standing-wave envelopes) as themed SVG |
+| `tools/vecfig.py` | Vector figures (arrows with named vectors, angle arcs, right-angle marks, slanted grids, an oblique 3D view for boxes and parallelepipeds) as themed SVG |
 | `tools/check_chapter.js` | Browser check: opens every lesson, makes sure every lab draws, answers every question with its key; optional screenshots |
-| `tools/verify_answers.py` | Re-derives the answer to every question of the physics and physical-chemistry source chapters and compares it with the key |
+| `tools/verify_answers.py` | Re-derives the answer to every question of the physics, physical-chemistry and mathematics source chapters and compares it with the key |
+| `tools/verify_vectors.py` | The Vector Algebra checks used by `verify_answers.py`: builds vectors that meet each question’s conditions, and reads every option’s LaTeX so only the keyed one may match |
 
-The first visit loads about 0.6 MB instead of the whole 16 MB course. Each chapter (1–2.3 MB) loads when
+The first visit loads about 0.6 MB instead of the whole 16 MB course. Each chapter (1–4.1 MB) loads when
 you need it, and opening a chapter overview fetches it in the background.
 
 ## Adding or updating chapters
@@ -61,7 +63,7 @@ The script checks every place it patches and stops with a message if the source 
 
 ### Chapters written as their own source folder
 
-Four chapters live in `content/<id>/` rather than in the single-file app:
+Five chapters live in `content/<id>/` rather than in the single-file app:
 
 | Chapter | Folder | Tone · ambient sound |
 | --- | --- | --- |
@@ -69,13 +71,15 @@ Four chapters live in `content/<id>/` rather than in the single-file app:
 | Oscillations & SHM | `content/simple-harmonic-motion/` | tide · Slow swell |
 | Waves & Sound | `content/waves-and-sound/` | chorus · Resonant hall |
 | Chemical Thermodynamics | `content/chemical-thermodynamics/` | dusk · Evening café |
+| Vector Algebra | `content/vector-algebra/` | fjord · Wind harp |
 
 Their lessons use light markup — `<card>`, `<callout kind="…">`, `<q type="…" answer="…" pyq="…">`, `<lab sim="…">`,
-`$…$` maths with `\ce{…}` chemistry, and `<?py fig(…) ?>` figures drawn with `tools/chemfig.py` and `tools/physfig.py`
+`$…$` maths with `\ce{…}` chemistry, and `<?py fig(…) ?>` figures drawn with `tools/chemfig.py`, `tools/physfig.py` and `tools/vecfig.py`
 (a figure can animate by wrapping parts in `g(…, 'osc-swing' | 'wav-travel' | …)`, classes defined in the chapter's
 `theme.css`). A lab can start in a given state with extra `data-…` attributes on `<lab>`, and a line
-`/* include: shared/rush.js */` in `labs.js` pulls in the shared quick-fire game engine. The full syntax is in the
-docstring of `tools/add_chapter.py`. To build them (or a new chapter written the same way):
+`/* include: shared/rush.js */` in `labs.js` pulls in the shared quick-fire game engine. `"compactVec": true` in
+`chapter.json` (used by Vector Algebra) redraws KaTeX's `\vec` arrows with a lighter, pixel-identical markup, which
+keeps a chapter with thousands of vectors fast. The full syntax is in the docstring of `tools/add_chapter.py`. To build them (or a new chapter written the same way):
 
 ```bash
 (cd tools && npm install)        # once: KaTeX 0.19.1, the version the site's CSS and fonts are for

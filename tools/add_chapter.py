@@ -11,6 +11,9 @@ Add (or rebuild) one chapter that is written as its own source folder, content/<
   ambient.js       (optional) an ambient soundscape: one entry for the Ambient BUILD table
   synonyms.txt     (optional) extra search synonym groups, one "a | b | c" per line
 
+chapter.json may also set "compactVec": true, for chapters with thousands of vector arrows: each KaTeX \\vec is then
+rewritten into a 3-element form drawn by CSS (see compact_vec below), which keeps the page's DOM small.
+
 It writes chapters/<id>.js, puts the chapter into the manifest in index.html, adds its pieces to the
 search index (assets/search-index.js), and patches assets/app.css, assets/app.js and tools/search.js
 between marker comments. Re-running it replaces its own earlier output, so it is safe to run again —
@@ -26,7 +29,7 @@ Authoring markup (everything else is ordinary HTML and passes through untouched)
   <callout kind="story|intuition|trap|key|recap|breather" title="…" [label="…"]> … </callout>
   <derive tag="Derivation" title="…" [predict]> … </derive>    a fold-out block
   <tbl> <table>…</table> </tbl>                                a scrollable table
-  <?py fig(…) ?>                                               a figure drawn with tools/chemfig.py / tools/physfig.py
+  <?py fig(…) ?>                                               a figure drawn with tools/chemfig.py / physfig.py / vecfig.py
   <lab sim="name" title="…" [data-…="…"]> notes </lab>         an interactive lab
   <q type="single|multi|integer|numeric|reveal" answer="…" [tol="…"] [pyq="JEE Main 2014"] [title="…"]>
      <stem>…</stem> <opt>…</opt>… <hint>…</hint> <sol>…</sol>
@@ -44,6 +47,7 @@ sys.path.insert(0, HERE)
 
 import chemfig  # noqa: E402
 import physfig  # noqa: E402
+import vecfig  # noqa: E402
 import search_index  # noqa: E402
 
 APP_NAME = 'Deep Thought Education'
@@ -112,6 +116,7 @@ def figures(src, where):
         try:
             env = dict(chemfig.NAMES)
             env.update(physfig.NAMES)
+            env.update(vecfig.NAMES)
             env['__builtins__'] = {'range': range, 'len': len, 'dict': dict, 'min': min, 'max': max, 'round': round, 'enumerate': enumerate, 'zip': zip, 'str': str,
                                    'abs': abs, 'sum': sum, 'int': int, 'float': float, 'list': list}
             return str(eval(m.group(1), env))
@@ -254,6 +259,26 @@ def marked(text, cid, part, block, anchor_re=None, before=True, comment=('/*', '
     return text[:i] + wrapped + '\n' + text[i:]
 
 
+# KaTeX draws every \vec as a 14-element box with its own copy of the arrow's SVG path. In a chapter with thousands of
+# vectors that triples the page's DOM. compact_vec() rewrites each one as a 3-element grid that draws the same arrow
+# from one CSS mask (content/vector-algebra/theme.css: .katex .kv), keeping KaTeX's own offsets: --y is how far the
+# arrow sits above the baseline, --x the italic skew. Anything that doesn't match the expected shape is left alone.
+VEC_ACCENT = re.compile(
+    r'<span class="mord katex-accent"><span class="vlist-t( vlist-t2)?"><span class="vlist-r"><span class="vlist" style="height:[\d.]+em;">'
+    r'<span style="top:-3em;"><span class="pstrut" style="height:3em;"></span>(?P<base>.*?)</span>'
+    r'<span style="top:(?P<t>-?[\d.]+)em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:(?P<l>-?[\d.]+)em;">'
+    r'<span class="katex-overlay" style="height:0.714em;width:0.471em;"><svg [^>]*viewBox="0 0 471 714"[^>]*><path d="[^"]*"/></svg></span></span></span></span>'
+    r'(?:<span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:[\d.]+em;"><span></span></span></span></span></span>|</span></span></span>)')
+
+
+def compact_vec(html):
+    def one(m):
+        y, x = -(float(m.group('t')) + 3), float(m.group('l')) + 0.2355
+        style = ';'.join(v for v in (('--y:%.4gem' % y) if abs(y) > 1e-4 else '', ('--x:%.4gem' % x) if abs(x) > 1e-4 else '') if v)
+        return '<span class="mord kv">%s<i%s></i></span>' % (m.group('base'), (' style="%s"' % style) if style else '')
+    return VEC_ACCENT.sub(one, html)
+
+
 def read(p):
     with open(p, encoding='utf-8') as f:
         return f.read()
@@ -327,6 +352,8 @@ def build(src_dir, repo=REPO):
     for k, art in enumerate(arts):
         arts[k], docs = search_index.index_article(art, old, ch['lessons'][k]['n'])
         data['docs'] += docs
+    if ch.get('compactVec'):  # after indexing, so search still reads KaTeX's own markup
+        arts = [compact_vec(a) for a in arts]
     out = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
     sizes['assets/search-index.js'] = write(six_p, six[:mm.start(1)] + out + six[mm.end(1):])
     del ci

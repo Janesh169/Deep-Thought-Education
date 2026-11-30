@@ -856,3 +856,54 @@ html.fd-open { overflow: hidden; }
 .motion-off .fig [class*="cth-"] { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .fig [class*="cth-"] { animation: none; } }
 /* chapter:chemical-thermodynamics:theme:end */
+/* chapter:vector-algebra:theme:start */
+/* "fjord" (Vector Algebra): glacier blue over deep water, with fern green on the slopes as the second colour.
+   A fjord is all directions: steep green sides, a long blue line of water, light coming in at an angle. The blue
+   is for the vectors you are given; the green is for the ones you build from them. The background drifts very
+   slowly between pine, teal and cobalt, and stays dim enough for long sessions. */
+[data-tone="fjord"] { --accent: #5ccbf0; --accent-ink: #00202d; --violet: #a5df7a; }
+:root[data-tone="fjord"] { --bg0: #03111a; --c1: #0b4a6c; --c2: #1a5634; --c3: #0b5a5c; --c4: #183c80; --blob-alpha: .5; }
+[data-theme="light"][data-tone="fjord"], [data-theme="light"] [data-tone="fjord"] { --accent: #006f94; --accent-ink: #ffffff; --violet: #3a7413; }
+:root[data-theme="light"][data-tone="fjord"] { --bg0: #eef6f7; --c1: #b3e2f3; --c2: #cdecbd; --c3: #bce9e2; --c4: #c6d5fa; --blob-alpha: .78; }
+:root[data-tone="fjord"] .blob { animation-duration: 96s; }
+
+/* Vector figures: the little arrow (or hat) over a vector's name, faint grid paper, smaller axis letters, and fills
+   in the chapter's two colours. */
+.fig .vh { stroke-width: 1.15; }
+.fig .gridl { stroke: currentColor; stroke-width: .6; opacity: .13; }
+.fig .sm-it { font-size: 13.5px; opacity: .75; }
+.fig .shade-g { fill: var(--violet); fill-opacity: .18; stroke: none; }
+.fig .shade-w { fill: var(--warn); fill-opacity: .16; stroke: none; }
+.fig .fill-a { fill: var(--accent); stroke: none; }
+.fig .fill-g { fill: var(--violet); stroke: none; }
+.fig .water { fill: var(--accent); fill-opacity: .12; stroke: none; }
+.fig .hill { fill: var(--violet); fill-opacity: .16; stroke: none; }
+
+/* Animated lesson figures, all slow: the drone hovers, its rotors blur, a dashed route flows the way it is
+   travelled, an arrow sweeps through a range of angles, a highlight breathes. They stop with the Motion switch and
+   with the system's reduced-motion setting. */
+.fig .va-hover { animation: va-hover var(--T, 3.2s) ease-in-out infinite alternate; }
+@keyframes va-hover { from { transform: translateY(0); } to { transform: translateY(var(--d, -5px)); } }
+.fig .va-flow { stroke-dasharray: 5 7; animation: va-flow var(--T, 1.6s) linear infinite; }
+@keyframes va-flow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.fig .va-sweep { animation: va-sweep var(--T, 7s) cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+@keyframes va-sweep { from { transform: rotate(var(--a0, 0deg)); } to { transform: rotate(var(--a1, -150deg)); } }
+.fig .va-spin { animation: va-spin var(--T, 6s) linear infinite; }
+@keyframes va-spin { from { transform: rotate(0deg); } to { transform: rotate(var(--turn, 360deg)); } }
+.fig .va-pulse { animation: va-pulse var(--T, 3s) ease-in-out infinite alternate; }
+@keyframes va-pulse { from { opacity: var(--o0, .35); } to { opacity: 1; } }
+.motion-off .fig [class*="va-"] { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .fig [class*="va-"] { animation: none; } }
+
+/* A worked "Mission" opener reads a little like a flight log: a thin rule down its left edge. */
+[data-tone="fjord"] .callout--story { border-left-width: 4px; }
+
+/* Compact vector arrows (tools/add_chapter.py: compact_vec, switched on by "compactVec" in chapter.json). Each \vec is a
+   one-cell grid: the letter, plus an empty <i> whose bottom sits on the letter's baseline. The arrow is KaTeX's own
+   \vec path, drawn once as a mask, raised by --y and nudged by --x exactly as KaTeX would place it. */
+.katex .kv { display: inline-grid; justify-items: center; align-items: baseline; line-height: 0; }
+.katex .kv > * { grid-area: 1 / 1; }
+.katex .kv > i { position: relative; width: 0; height: 0; }
+.katex .kv > i::before { content: ""; position: absolute; left: calc(var(--x, 0em) - 0.2355em); bottom: var(--y, 0em); width: 0.471em; height: 0.714em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 471 714' preserveAspectRatio='xMinYMin'%3E%3Cpath d='M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5 3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11 10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63 -1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1 -7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59 H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359 c-16-25.333-24-45-24-59z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 471 714' preserveAspectRatio='xMinYMin'%3E%3Cpath d='M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5 3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11 10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63 -1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1 -7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59 H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359 c-16-25.333-24-45-24-59z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+/* chapter:vector-algebra:theme:end */

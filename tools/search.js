@@ -93,6 +93,9 @@
 /* chapter:chemical-thermodynamics:synonyms:start */
     'enthalpy | heat content | heat of reaction', 'entropy | disorder | randomness', 'gibbs | free energy | gibbs free energy', 'neutralisation | neutralization', 'atomisation | atomization', 'vaporisation | vaporization | evaporation', 'ionisation | ionization', 'sublimation | solid to gas', 'calorimeter | calorimetry', 'calorific | fuel value | calorific value', 'spontaneous | feasible | spontaneity', 'hess | constant heat summation', 'bde | bond dissociation enthalpy | bond enthalpy | bond energy', 'lattice | lattice enthalpy | lattice energy', 'hydration | enthalpy of hydration | hydration enthalpy', 'reversible | quasistatic | quasi static', 'exothermic | releases heat', 'endothermic | absorbs heat', 'extensive | depends on amount', 'intensive | independent of amount',
 /* chapter:chemical-thermodynamics:synonyms:end */
+/* chapter:vector-algebra:synonyms:start */
+    'dot | dot product | scalar product', 'cross | cross product | vector product', 'box | box product | scalar triple product | stp', 'vtp | vector triple product | bac cab', 'projection | shadow | component along', 'collinear | parallel vectors', 'coplanar | in one plane | same plane', 'unit | unit vector', 'pv | position vector | radius vector', 'dc | dcs | direction cosines', 'dr | drs | direction ratios', 'magnitude | modulus | norm | length of a vector', 'perpendicular | orthogonal', 'parallelepiped | parallelopiped', 'tetrahedron | triangular pyramid', 'incentre | incenter', 'centroid | centre of mass', 'resultant | sum of vectors', 'lagrange | lagrange identity', 'cauchy | cauchy schwarz',
+/* chapter:vector-algebra:synonyms:end */
   ];
   var SYN = {}; // stemmed single word → [[stems…], …]
   SYN_GROUPS.forEach(function (g) {

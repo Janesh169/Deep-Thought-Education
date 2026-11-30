@@ -1,0 +1,193 @@
+<q type="single" answer="C" title="Flashback · Lesson 9">
+<stem>$[\,\vec a + \vec b\ \ \vec b + \vec c\ \ \vec c + \vec a\,]$ equals</stem>
+<opt>$0$</opt>
+<opt>$[\vec a\ \vec b\ \vec c]$</opt>
+<opt>$2[\vec a\ \vec b\ \vec c]$</opt>
+<opt>$3[\vec a\ \vec b\ \vec c]$</opt>
+<sol><p>The coefficient determinant $\begin{vmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{vmatrix} = 2$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<h2>The part of the wind that matters</h2>
+<p>Vayu’s rotors spin in a flat disc around an axis $\hat n$. Wind blowing along the axis just adds to or subtracts from the lift; what knocks Vayu sideways is the part of the wind <strong>in the plane of the rotor disc</strong>. The flight computer finds that part with a neat trick: two cross products in a row.</p>
+<?py fig(440, 220,
+  '<ellipse class="shade" cx="170" cy="130" rx="120" ry="34"/><ellipse class="ln thin" cx="170" cy="130" rx="120" ry="34"/>' +
+  drone(170, 130, 0.7) + vec(170, 130, 170, 40, '^n', 'a', 0.6, -14) +
+  vec(170, 130, 330, 70, '~w', 'v', 0.55, 14) + vec(170, 130, 330, 130, '', 'w') + seg(330, 70, 330, 130, '', True, True) +
+  note(250, 186, 'in the rotor plane: n̂ × (w × n̂)', 'sm') + note(345, 96, 'along the axis: (w·n̂) n̂', 'sm', 'start'),
+  'The wind w splits into a part along the rotor axis and a part in the rotor disc. The second part is n̂ × (w × n̂), a vector triple product.',
+  'An elliptical rotor disc with an axis n-hat; a wind arrow w split into a part along the axis and a part lying in the disc') ?>
+<p>The computer works out $\hat n\times(\vec w\times\hat n)$, and that turns out to be exactly $\vec w - (\vec w\cdot\hat n)\hat n$: the wind with its axial part removed. Why two cross products should do that is the subject of this lesson.</p>
+</card>
+
+<card>
+<h2>The vector triple product</h2>
+<p>$\vec a\times(\vec b\times\vec c)$ is a vector. Start with $\vec b\times\vec c$: it sticks straight out of the plane of $\vec b$ and $\vec c$. Crossing it with anything gives a vector perpendicular to <em>it</em>, which means a vector lying back in the plane of $\vec b$ and $\vec c$. So the answer must be a combination of $\vec b$ and $\vec c$, and in fact</p>
+$$\vec a\times(\vec b\times\vec c) = (\vec a\cdot\vec c)\,\vec b - (\vec a\cdot\vec b)\,\vec c$$
+<callout kind="intuition" label="Memory hook" title="BAC − CAB">
+<p>Read the right-hand side aloud with the vector first: $\vec{\mathbf b}(\vec{\mathbf a}\cdot\vec{\mathbf c}) - \vec{\mathbf c}(\vec{\mathbf a}\cdot\vec{\mathbf b})$, “BAC minus CAB”. A second way to remember it that works for <em>both</em> bracketings: <strong>the middle vector gets the plus sign</strong>, multiplied by the dot product of the other two; then subtract the other vector inside the bracket, multiplied by the dot product of the remaining two.</p>
+</callout>
+<p>With the brackets the other way round,</p>
+$$(\vec a\times\vec b)\times\vec c = (\vec a\cdot\vec c)\,\vec b - (\vec b\cdot\vec c)\,\vec a$$
+<p>which lies in the plane of $\vec a$ and $\vec b$. The middle vector $\vec b$ again gets the plus. The two answers are different, which is the clearest proof that the cross product is not associative.</p>
+<?py fig(440, 230,
+  (V := Ob(180, 170, 46, 0.75, 215)).face([(-1.0, -1.2, 0), (2.6, -1.2, 0), (2.6, 3.4, 0), (-1.0, 3.4, 0)], 'shade') +
+  V.vec((0, 0, 0), (2.2, 0.4, 0), '~b', 'a', 0.7, -14) + V.vec((0, 0, 0), (0.3, 2.6, 0), '~c', 'a', 0.75, 14) +
+  V.vec((0, 0, 0), (0, 0, 2.2), '~b × ~c', 'p', 0.9, -26, dash=True) + V.vec((0, 0, 0), (1.0, -0.2, 1.6), '~a', 'v', 0.75, -14) +
+  V.vec((0, 0, 0), (-0.27, -1.37, 0), '', 'w') + V.lab((-0.27, -1.37, 0), '~a × (~b × ~c)', 'w', -8, 18, 'end') +
+  note(360, 34, 'b × c stands up out of the plane;', 'sm') + note(360, 50, 'crossing it again with a', 'sm') + note(360, 66, 'lands back in the plane of b, c', 'sm'),
+  'a × (b × c) is perpendicular to b × c, so it lies in the shaded plane of b and c: it is a combination of b and c, namely (a·c) b − (a·b) c.',
+  'A shaded plane containing b and c, the vector b × c standing up from it, a vector a above the plane, and a × (b × c) lying in the plane') ?>
+<derive tag="Check" title="Why the formula is right">
+<p>Choose axes to make the arithmetic small: $\vec b = (b_1, 0, 0)$ along the $x$-axis, $\vec c = (c_1, c_2, 0)$ in the $xy$-plane, and $\vec a = (a_1, a_2, a_3)$ anything.</p>
+<p>Then $\vec b\times\vec c = (0,\ 0,\ b_1c_2)$ and $\vec a\times(\vec b\times\vec c) = (a_2b_1c_2,\ -a_1b_1c_2,\ 0)$.</p>
+<p>The formula gives $(\vec a\cdot\vec c)\vec b - (\vec a\cdot\vec b)\vec c = (a_1c_1 + a_2c_2)(b_1, 0, 0) - a_1b_1(c_1, c_2, 0) = (a_2c_2b_1,\ -a_1b_1c_2,\ 0)$. The same. Since both sides are built from lengths and angles, not from the choice of axes, the identity holds for all vectors.</p>
+</derive>
+</card>
+
+<lab sim="va-bac-lab" title="Back into the plane">
+<p>$\vec b$ and $\vec c$ lie in the shaded plane; turn $\vec a$ with the sliders. <strong>Try:</strong> (1) However you aim $\vec a$, the orange arrow $\vec a\times(\vec b\times\vec c)$ stays in the plane of $\vec b$ and $\vec c$; the check readout stays at 0. (2) The green dashed arrows build it as $(\vec a\cdot\vec c)\vec b$ followed by $-(\vec a\cdot\vec b)\vec c$, head to tail. (3) Switch to $(\vec a\times\vec b)\times\vec c$: now the shaded plane is the plane of $\vec a$ and $\vec b$, and the answer is different.</p>
+</lab>
+
+<q type="single" answer="B" title="Mind the brackets">
+<stem>$(\hat i\times\hat j)\times\hat j$ equals</stem>
+<opt>$\vec 0$</opt>
+<opt>$-\hat i$</opt>
+<opt>$\hat i$</opt>
+<opt>$\hat k$</opt>
+<sol><p>$\hat i\times\hat j = \hat k$, then $\hat k\times\hat j = -\hat i$ (against the wheel). By the formula: $(\hat i\cdot\hat j)\hat j - (\hat j\cdot\hat j)\hat i = 0 - \hat i$ ✓. Compare $\hat i\times(\hat j\times\hat j) = \hat i\times\vec 0 = \vec 0$, option (A). <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2016">
+<stem>Let $\vec a$, $\vec b$ and $\vec c$ be three unit vectors such that $\vec a\times(\vec b\times\vec c) = \dfrac{\sqrt3}{2}(\vec b + \vec c)$. If $\vec b$ is not parallel to $\vec c$, then the angle between $\vec a$ and $\vec b$ is</stem>
+<opt>$\dfrac{3\pi}{4}$</opt>
+<opt>$\dfrac{\pi}{2}$</opt>
+<opt>$\dfrac{2\pi}{3}$</opt>
+<opt>$\dfrac{5\pi}{6}$</opt>
+<hint>Expand the left side with BAC − CAB, then compare coefficients of $\vec b$ and $\vec c$. Why is comparing allowed here?</hint>
+<sol><p>$(\vec a\cdot\vec c)\vec b - (\vec a\cdot\vec b)\vec c = \tfrac{\sqrt3}{2}\vec b + \tfrac{\sqrt3}{2}\vec c$. Since $\vec b \not\parallel \vec c$, compare coefficients: $\vec a\cdot\vec b = -\tfrac{\sqrt3}{2}$.</p>
+<p>For unit vectors that is $\cos\theta$, so $\theta = \tfrac{5\pi}{6}$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2015">
+<stem>Let $\vec a$, $\vec b$ and $\vec c$ be three non-zero vectors such that no two of them are collinear and $(\vec a\times\vec b)\times\vec c = \dfrac13|\vec b||\vec c|\,\vec a$. If $\theta$ is the angle between the vectors $\vec b$ and $\vec c$, then a value of $\sin\theta$ is</stem>
+<opt>$\dfrac{2\sqrt2}{3}$</opt>
+<opt>$\dfrac{\sqrt2}{3}$</opt>
+<opt>$\dfrac23$</opt>
+<opt>$-\dfrac{2\sqrt2}{3}$</opt>
+<sol><p>$(\vec a\times\vec b)\times\vec c = (\vec a\cdot\vec c)\vec b - (\vec b\cdot\vec c)\vec a = \tfrac13|\vec b||\vec c|\,\vec a$. As $\vec a \not\parallel \vec b$, compare: $\vec a\cdot\vec c = 0$ and $-\vec b\cdot\vec c = \tfrac13|\vec b||\vec c|$.</p>
+<p>So $\cos\theta = -\tfrac13$ and $\sin\theta = \sqrt{1 - \tfrac19} = \tfrac{2\sqrt2}{3}$ (positive, as $0 \le \theta \le \pi$). <strong>Answer (A).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Unclench">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Check your jaw, your shoulders and your hands, and let go of whatever is tight. Three breaths with the ring. Next: the patterns that keep coming back, and a method for solving equations with vectors in them.</p>
+</callout>
+
+<card>
+<h2>Patterns that come back</h2>
+<tbl><table>
+<thead><tr><th>Pattern</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Same vector twice</td><td>$\vec a\times(\vec a\times\vec b) = (\vec a\cdot\vec b)\,\vec a - |\vec a|^2\,\vec b$</td></tr>
+<tr><td>Remove the part along a unit vector</td><td>$\hat n\times(\vec w\times\hat n) = \vec w - (\vec w\cdot\hat n)\,\hat n$ (Vayu’s rotor plane)</td></tr>
+<tr><td>Sum over the axes</td><td>$\hat i\times(\vec a\times\hat i) + \hat j\times(\vec a\times\hat j) + \hat k\times(\vec a\times\hat k) = 2\vec a$</td></tr>
+<tr><td>Jacobi identity</td><td>$\vec a\times(\vec b\times\vec c) + \vec b\times(\vec c\times\vec a) + \vec c\times(\vec a\times\vec b) = \vec 0$</td></tr>
+<tr><td>Dot of two cross products</td><td>$(\vec a\times\vec b)\cdot(\vec c\times\vec d) = (\vec a\cdot\vec c)(\vec b\cdot\vec d) - (\vec a\cdot\vec d)(\vec b\cdot\vec c)$</td></tr>
+<tr><td>Cross of two cross products</td><td>$(\vec a\times\vec b)\times(\vec c\times\vec d) = [\vec a\ \vec b\ \vec d]\,\vec c - [\vec a\ \vec b\ \vec c]\,\vec d$</td></tr>
+</tbody>
+</table></tbl>
+<p>The dot-of-two-crosses rule with $\vec c = \vec a$, $\vec d = \vec b$ is Lagrange’s identity from Lesson 8. It comes from swapping dot and cross: $(\vec a\times\vec b)\cdot(\vec c\times\vec d) = \vec a\cdot\big(\vec b\times(\vec c\times\vec d)\big)$, then BAC − CAB.</p>
+<derive tag="Proof" title="The box of cross products is the square of the box">
+<p>We want $[\vec a\times\vec b\ \ \vec b\times\vec c\ \ \vec c\times\vec a] = (\vec a\times\vec b)\cdot\big((\vec b\times\vec c)\times(\vec c\times\vec a)\big)$.</p>
+<p>Treat $\vec b\times\vec c$ as a single vector $\vec u$ and use the second bracketing: $\vec u\times(\vec c\times\vec a) = (\vec u\cdot\vec a)\vec c - (\vec u\cdot\vec c)\vec a = [\vec a\ \vec b\ \vec c]\,\vec c - 0$.</p>
+<p>So the whole thing is $(\vec a\times\vec b)\cdot\vec c\;[\vec a\ \vec b\ \vec c] = [\vec a\ \vec b\ \vec c]^2$.</p>
+</derive>
+</card>
+
+<q type="single" answer="D" pyq="AIEEE 2011">
+<stem>If $\vec a = \dfrac{1}{\sqrt{10}}(3\hat i + \hat k)$ and $\vec b = \dfrac17(2\hat i + 3\hat j - 6\hat k)$, then the value of $(2\vec a - \vec b)\cdot\big[(\vec a\times\vec b)\times(\vec a + 2\vec b)\big]$ is</stem>
+<opt>5</opt>
+<opt>3</opt>
+<opt>$-3$</opt>
+<opt>$-5$</opt>
+<hint>First find $|\vec a|$, $|\vec b|$ and $\vec a\cdot\vec b$. They are very friendly numbers.</hint>
+<sol><p>$|\vec a| = |\vec b| = 1$ and $\vec a\cdot\vec b = \dfrac{6 + 0 - 6}{7\sqrt{10}} = 0$.</p>
+<p>$(\vec a\times\vec b)\times\vec a = (\vec a\cdot\vec a)\vec b - (\vec b\cdot\vec a)\vec a = \vec b$ and $(\vec a\times\vec b)\times\vec b = (\vec a\cdot\vec b)\vec b - (\vec b\cdot\vec b)\vec a = -\vec a$. So the bracket is $\vec b - 2\vec a$.</p>
+<p>$(2\vec a - \vec b)\cdot(\vec b - 2\vec a) = -|2\vec a - \vec b|^2 = -(4 + 1 - 0) = -5$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2026">
+<stem>Let $\vec a = -\hat i + \hat j + 2\hat k$, $\ \vec b = \hat i - \hat j - 3\hat k$, $\ \vec c = \vec a\times\vec b$ and $\vec d = \vec c\times\vec a$. Then $(\vec a - \vec b)\cdot\vec d$ is equal to</stem>
+<opt>4</opt>
+<opt>$-4$</opt>
+<opt>$-2$</opt>
+<opt>2</opt>
+<sol><p>$\vec d = (\vec a\times\vec b)\times\vec a = (\vec a\cdot\vec a)\vec b - (\vec b\cdot\vec a)\vec a$ (middle vector $\vec b$ gets the plus). Here $|\vec a|^2 = 6$ and $\vec a\cdot\vec b = -1 - 1 - 6 = -8$, so $\vec d = 6\vec b + 8\vec a = -2\hat i + 2\hat j - 2\hat k$.</p>
+<p>$\vec a - \vec b = -2\hat i + 2\hat j + 5\hat k$, and $(\vec a - \vec b)\cdot\vec d = 4 + 4 - 10 = -2$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<h2>Solving equations with vectors in them</h2>
+<p>Many JEE questions give an equation like $\vec r\times\vec a = \vec b$ and ask for $\vec r$. You can’t divide by a vector, but two moves handle almost all of them.</p>
+<p><strong>Move 1: collect and read “parallel”.</strong> If $\vec r\times\vec a = \vec b\times\vec a$, then $(\vec r - \vec b)\times\vec a = \vec 0$, so $\vec r - \vec b$ is parallel to $\vec a$:</p>
+$$\vec r = \vec b + t\,\vec a$$
+<p>One unknown number $t$ is left, and the question always gives one more condition (like $\vec r\cdot\vec c = 0$) to pin it down.</p>
+<p><strong>Move 2: cross with the known vector.</strong> If $\vec a\times\vec r = \vec b$ and $\vec a\cdot\vec r = k$ are given, cross both sides of the first with $\vec a$ and expand:</p>
+$$\vec a\times(\vec a\times\vec r) = \vec a\times\vec b \;\Longrightarrow\; (\vec a\cdot\vec r)\,\vec a - |\vec a|^2\,\vec r = \vec a\times\vec b \;\Longrightarrow\; \vec r = \frac{k\,\vec a - \vec a\times\vec b}{|\vec a|^2}$$
+<callout kind="trap" title="Don’t memorise the final formula">
+<p>Signs flip depending on whether the question says $\vec a\times\vec r$ or $\vec r\times\vec a$. Remember the <em>move</em> (cross with the known vector, then BAC − CAB) and redo the two lines each time. It also only works when the data are consistent: $\vec a\times\vec r = \vec b$ needs $\vec a\cdot\vec b = 0$.</p>
+</callout>
+<p><strong>Move 3: when all else fails, use components.</strong> Write $\vec r = x\hat i + y\hat j + z\hat k$ and turn every condition into an equation in $x, y, z$.</p>
+</card>
+
+<q type="integer" answer="12" pyq="JEE Main 2021">
+<stem>Let $\vec a = \hat i + 2\hat j - \hat k$, $\ \vec b = \hat i - \hat j$ and $\vec c = \hat i - \hat j - \hat k$ be three given vectors. If $\vec r$ is a vector such that $\vec r\times\vec a = \vec c\times\vec a$ and $\vec r\cdot\vec b = 0$, then $\vec r\cdot\vec a$ is equal to ______.</stem>
+<sol><p>Move 1: $(\vec r - \vec c)\times\vec a = \vec 0$, so $\vec r = \vec c + t\vec a = (1 + t,\ -1 + 2t,\ -1 - t)$.</p>
+<p>$\vec r\cdot\vec b = (1 + t) - (-1 + 2t) = 2 - t = 0$, so $t = 2$ and $\vec r = (3, 3, -3)$. Then $\vec r\cdot\vec a = 3 + 6 + 3 = 12$. <strong>Answer: 12.</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2018">
+<stem>Let $\vec a = \hat i + \hat j + \hat k$, $\ \vec c = \hat j - \hat k$ and a vector $\vec b$ be such that $\vec a\times\vec b = \vec c$ and $\vec a\cdot\vec b = 3$. Then $|\vec b|$ equals</stem>
+<opt>$\sqrt{\dfrac{11}{3}}$</opt>
+<opt>$\dfrac{\sqrt{11}}{3}$</opt>
+<opt>$\dfrac{11}{3}$</opt>
+<opt>$\sqrt{\dfrac83}$</opt>
+<sol><p>Move 2: $\vec a\times(\vec a\times\vec b) = \vec a\times\vec c$, so $(\vec a\cdot\vec b)\vec a - |\vec a|^2\vec b = \vec a\times\vec c$, i.e. $3\vec a - 3\vec b = \vec a\times\vec c$.</p>
+<p>$\vec a\times\vec c = (-1 - 1)\hat i - (-1 - 0)\hat j + (1 - 0)\hat k = -2\hat i + \hat j + \hat k$, so $3\vec b = 3\vec a - \vec a\times\vec c = 5\hat i + 2\hat j + 2\hat k$.</p>
+<p>$|\vec b| = \tfrac13\sqrt{25 + 4 + 4} = \tfrac{\sqrt{33}}{3} = \sqrt{\tfrac{11}{3}}$. (A shortcut: Lagrange gives $|\vec b|^2 = \dfrac{|\vec c|^2 + (\vec a\cdot\vec b)^2}{|\vec a|^2} = \dfrac{2 + 9}{3}$.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="AIEEE 2010">
+<stem>Let $\vec a = \hat j - \hat k$ and $\vec c = \hat i - \hat j - \hat k$. Then the vector $\vec b$ satisfying $\vec a\times\vec b + \vec c = \vec 0$ and $\vec a\cdot\vec b = 3$ is</stem>
+<opt>$2\hat i - \hat j + 2\hat k$</opt>
+<opt>$\hat i - \hat j - 2\hat k$</opt>
+<opt>$\hat i + \hat j - 2\hat k$</opt>
+<opt>$-\hat i + \hat j - 2\hat k$</opt>
+<sol><p>Here $\vec a\times\vec b = -\vec c$, and the data are consistent because $\vec a\cdot\vec c = -1 + 1 = 0$.</p>
+<p>Move 2: cross with $\vec a$. $\;\vec a\times(\vec a\times\vec b) = -\vec a\times\vec c$, so $(\vec a\cdot\vec b)\vec a - |\vec a|^2\vec b = -\vec a\times\vec c$, i.e. $3\vec a - 2\vec b = -\vec a\times\vec c$.</p>
+<p>With $\vec a = (0, 1, -1)$ and $\vec c = (1, -1, -1)$: $\vec a\times\vec c = \big((1)(-1) - (-1)(-1)\big)\hat i - \big((0)(-1) - (-1)(1)\big)\hat j + \big((0)(-1) - (1)(1)\big)\hat k = -2\hat i - \hat j - \hat k$.</p>
+<p>So $2\vec b = 3\vec a + \vec a\times\vec c = (0, 3, -3) + (-2, -1, -1) = (-2, 2, -4)$, and $\vec b = -\hat i + \hat j - 2\hat k$. Check: $\vec a\cdot\vec b = 1 + 2 = 3$ ✓. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="integer" answer="24" pyq="JEE Main 2024">
+<stem>Let $\vec a = \hat i + 2\hat j + \hat k$ and $\vec b = 3(\hat i - \hat j + \hat k)$. Let $\vec c$ be the vector such that $\vec a\times\vec c = \vec b$ and $\vec a\cdot\vec c = 3$. Then $\vec a\cdot\big((\vec c\times\vec b) - \vec b - \vec c\big)$ is equal to ______.</stem>
+<hint>You don’t need $\vec c$. Split the bracket: $\vec a\cdot(\vec c\times\vec b)$ is a box product, so swap dot and cross.</hint>
+<sol><p>$\vec a\cdot(\vec c\times\vec b) = (\vec a\times\vec c)\cdot\vec b = \vec b\cdot\vec b = 27$. Next, $\vec a\cdot\vec b = 3(1 - 2 + 1) = 0$, and $\vec a\cdot\vec c = 3$ is given.</p>
+<p>So the answer is $27 - 0 - 3 = 24$. (If you do want $\vec c$: Move 2 gives $\vec c = -\hat i + \hat j + 2\hat k$.) <strong>Answer: 24.</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2026">
+<stem>Let $\vec a = -\hat i + 2\hat j + 2\hat k$, $\ \vec b = 8\hat i + 7\hat j - 3\hat k$ and $\vec c$ be a vector such that $\vec a\times\vec c = \vec b$. If $\vec c\cdot(\hat i + \hat j + \hat k) = 4$, then $|\vec a + \vec c|^2$ is equal to</stem>
+<opt>33</opt>
+<opt>30</opt>
+<opt>35</opt>
+<opt>27</opt>
+<sol><p>Move 2 with $\vec a\cdot\vec c = s$ (unknown for now): $s\,\vec a - 9\vec c = \vec a\times\vec b$, and $\vec a\times\vec b = (-6 - 14)\hat i - (3 - 16)\hat j + (-7 - 16)\hat k = -20\hat i + 13\hat j - 23\hat k$.</p>
+<p>So $\vec c = \tfrac19\big(s\vec a - \vec a\times\vec b\big) = \tfrac19(20 - s,\ 2s - 13,\ 2s + 23)$. The sum of its components is $\tfrac{3s + 30}{9} = 4$, so $s = 2$ and $\vec c = 2\hat i - \hat j + 3\hat k$.</p>
+<p>$\vec a + \vec c = \hat i + \hat j + 5\hat k$, so $|\vec a + \vec c|^2 = 27$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<callout kind="recap" label="Mission log" title="Lesson 10 in five lines">
+<p>Vayu’s rotor feels $\hat n\times(\vec w\times\hat n) = \vec w - (\vec w\cdot\hat n)\hat n$. $\vec a\times(\vec b\times\vec c) = (\vec a\cdot\vec c)\vec b - (\vec a\cdot\vec b)\vec c$ (BAC − CAB; the middle vector gets the plus) lies in the plane of $\vec b, \vec c$; $(\vec a\times\vec b)\times\vec c = (\vec a\cdot\vec c)\vec b - (\vec b\cdot\vec c)\vec a$. $(\vec a\times\vec b)\cdot(\vec c\times\vec d) = (\vec a\cdot\vec c)(\vec b\cdot\vec d) - (\vec a\cdot\vec d)(\vec b\cdot\vec c)$. Equations: $\vec r\times\vec a = \vec b\times\vec a \Rightarrow \vec r = \vec b + t\vec a$; otherwise cross with the known vector and expand.</p>
+</callout>

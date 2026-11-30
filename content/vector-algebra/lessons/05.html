@@ -1,0 +1,156 @@
+<q type="single" answer="C" title="Flashback · Lesson 4">
+<stem>The centroid of the triangle with vertices $(2, 1, 0)$, $(4, 5, 3)$ and $(0, 3, -6)$ is</stem>
+<opt>$(3, 4, -\tfrac32)$</opt>
+<opt>$(6, 9, -3)$</opt>
+<opt>$(2, 3, -1)$</opt>
+<opt>$(2, 3, 1)$</opt>
+<sol><p>Average the coordinates: $\left(\tfrac{2 + 4 + 0}{3},\ \tfrac{1 + 5 + 3}{3},\ \tfrac{0 + 3 - 6}{3}\right) = (2, 3, -1)$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<h2>Two thrusters, one lake</h2>
+<p>Vayu’s steering motor has failed. It can still fly, but only by firing two fixed thrusters: one pushes it along $\vec a$, the other along $\vec b$, and each burst moves it by exactly that vector (forwards or backwards). Can it still reach every point of the lake?</p>
+<?py fig(440, 210,
+  path('M0 210 L0 60 Q110 20 230 40 Q350 60 440 30 L440 210 Z', 'water') +
+  lattice(80, 180, (70, -26), (40, -60), (0, 0, 440, 210)) +
+  vec(80, 180, 150, 154, '~a', 'a', 0.6, -14) + vec(80, 180, 120, 120, '~b', 'v', 0.5, 14) +
+  vec(80, 180, 290, 102, '', 'a', thin=True) + vec(290, 102, 330, 42, '', 'v', thin=True) + pt(330, 42, 'T', 'w', 12, 2) +
+  drone(40, 196, 0.5) + note(330, 190, 'T = 3a + b'),
+  'With two thrusters along a and b (not parallel), Vayu moves on a slanted grid of whole-number combinations, and fractions of bursts fill in the gaps: every point of the plane is x a + y b for exactly one pair x, y.',
+  'A lake with a slanted grid made of lines parallel to a and to b, and a path of three a-steps and one b-step reaching a target T') ?>
+<p>Yes, as long as $\vec a$ and $\vec b$ are not parallel. Every spot is some combination $x\vec a + y\vec b$. If the two thrusters happened to point along the same line, Vayu would be stuck on that line forever. This lesson is about exactly that difference.</p>
+</card>
+
+<card>
+<h2>Linear combinations</h2>
+<p>A vector of the form $x\vec a + y\vec b + z\vec c$, with $x, y, z$ real numbers, is a <strong>linear combination</strong> of $\vec a, \vec b, \vec c$. Three questions drive this whole lesson:</p>
+<ol>
+<li>When is one vector a multiple of another? (collinear)</li>
+<li>When can every vector in a plane be built from two given ones? (a basis of the plane)</li>
+<li>When are three vectors stuck in one plane? (coplanar)</li>
+</ol>
+</card>
+
+<card>
+<h2>Collinear vectors and collinear points</h2>
+<p>Two vectors are collinear exactly when one is a multiple of the other: $\vec b = \lambda\vec a$ (for $\vec a \ne \vec 0$).</p>
+<p>Three <strong>points</strong> $A, B, C$ are collinear when the arrows $\vec{AB}$ and $\vec{AC}$ are collinear: $\vec{AC} = t\,\vec{AB}$. Rearranged with position vectors, this gives three equivalent tests:</p>
+<tbl><table>
+<thead><tr><th>Test for collinear points $A, B, C$</th><th>Where it is handy</th></tr></thead>
+<tbody>
+<tr><td>$\vec{AC} = t\,\vec{AB}$ for some $t$</td><td>numbers given: check that the components are proportional</td></tr>
+<tr><td>$\vec c = (1 - t)\,\vec a + t\,\vec b$</td><td>$C$ on the line through $A$ and $B$</td></tr>
+<tr><td>$x\vec a + y\vec b + z\vec c = \vec 0$ with $x + y + z = 0$, not all zero</td><td>vectors given only as letters</td></tr>
+</tbody>
+</table></tbl>
+<?py fig(400, 110,
+  seg(20, 90, 390, 20, '', True, True) + pt(70, 80.5, 'A', '', 0, 16) + pt(200, 56, 'B', '', 0, 16) + pt(330, 31.4, 'C', '', 0, 16) +
+  vec(70, 80.5, 200, 56, '~AB', 'a', 0.5, 15) + vec(200, 56, 330, 31.4, '', 'a', 0.5, 15, dash=True) + note(300, 80, 'AC = 2 AB', 'sm'),
+  'A, B and C lie on one line exactly when AC is a multiple of AB.',
+  'Three points on a dashed line, with arrows from A to B and from B to C') ?>
+</card>
+
+<q type="integer" answer="4" title="On the line?">
+<stem>The points $A(1, 2, 3)$, $B(2, 4, 1)$ and $C(x, 8, -3)$ are collinear. Find $x$.</stem>
+<sol><p>$\vec{AB} = \hat i + 2\hat j - 2\hat k$ and $\vec{AC} = (x - 1)\hat i + 6\hat j - 6\hat k$. The $\hat j$ and $\hat k$ components say $\vec{AC} = 3\vec{AB}$, so $x - 1 = 3$ and $x = 4$. <strong>Answer: 4.</strong></p></sol>
+</q>
+
+<q type="single" answer="B" title="A very old favourite">
+<stem>The points with position vectors $60\hat i + 3\hat j$, $40\hat i - 8\hat j$ and $a\hat i - 52\hat j$ are collinear. Then $a$ equals</stem>
+<opt>$40$</opt>
+<opt>$-40$</opt>
+<opt>$20$</opt>
+<opt>$-20$</opt>
+<sol><p>$\vec{AB} = -20\hat i - 11\hat j$ and $\vec{AC} = (a - 60)\hat i - 55\hat j$. The $\hat j$ components give $\vec{AC} = 5\vec{AB}$, so $a - 60 = -100$ and $a = -40$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<card>
+<h2>Two directions fill a plane</h2>
+<p>Take two non-collinear vectors $\vec a$ and $\vec b$. Any vector $\vec r$ in their plane can be written as</p>
+$$\vec r = x\,\vec a + y\,\vec b$$
+<p>in <strong>exactly one</strong> way. To see it, draw lines through the head of $\vec r$ parallel to $\vec a$ and $\vec b$: they cut off $x\vec a$ and $y\vec b$, and the parallelogram does the rest.</p>
+<?py fig(380, 190,
+  pt(50, 165, 'O', '', -10, 12) + vec(50, 165, 140, 140, '~a', 'a', 0.5, 14) + vec(50, 165, 90, 105, '~b', 'v', 0.45, -14) +
+  vec(50, 165, 260, 106, '', 'a', thin=True) + vec(50, 165, 110, 75, '', 'v', thin=True) + seg(260, 106, 320, 16, 'v', True) + seg(110, 75, 320, 16, 'a', True) +
+  vec(50, 165, 320, 16, '~r', 'w', 0.6, 14) + vt(232, 130, 'x~a', 'a') + vt(60, 100, 'y~b', 'v'),
+  'Lines through the tip of r, parallel to a and b, split r into x a + y b. With a and b not parallel, the split is unique.',
+  'A vector r from O with its parallelogram decomposition into x a along a and y b along b') ?>
+<p><strong>Why only one way?</strong> If $x\vec a + y\vec b = x'\vec a + y'\vec b$, then $(x - x')\vec a = (y' - y)\vec b$. A multiple of $\vec a$ equal to a multiple of $\vec b$, with $\vec a \not\parallel \vec b$, is only possible if both multiples are zero. So $x = x'$ and $y = y'$.</p>
+</card>
+
+<lab sim="va-golf-lab" title="Vector Golf">
+<p>Seven holes. On each one, choose whole numbers $x$ and $y$ so that $x\vec a + y\vec b$ lands on the flag, then press <em>Putt</em>. Write the two component equations first and you’ll get holes in one. <strong>One hole is impossible:</strong> when you find it, press <em>Unreachable!</em>. <em>Show the a–b grid</em> draws the slanted grid Vayu flies on; on the impossible hole, watch what happens to it.</p>
+</lab>
+
+<q type="single" answer="A" title="Build it from two">
+<stem>Write $7\hat i + \hat j$ in the form $x\vec a + y\vec b$, where $\vec a = \hat i + \hat j$ and $\vec b = 2\hat i - \hat j$.</stem>
+<opt>$3\vec a + 2\vec b$</opt>
+<opt>$2\vec a + 3\vec b$</opt>
+<opt>$5\vec a + \vec b$</opt>
+<opt>$\vec a + 3\vec b$</opt>
+<sol><p>$x(1, 1) + y(2, -1) = (7, 1)$: $x + 2y = 7$ and $x - y = 1$. Subtracting, $3y = 6$, so $y = 2$ and $x = 3$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Roll your neck">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Let your head drop gently to one side, then the other. One breath with the ring. Next: the same idea in three dimensions.</p>
+</callout>
+
+<card>
+<h2>Independence, and three dimensions</h2>
+<p>Vectors $\vec a, \vec b, \vec c$ are <strong>linearly independent</strong> if the only way to make $x\vec a + y\vec b + z\vec c = \vec 0$ is $x = y = z = 0$. Otherwise they are <strong>dependent</strong>: one of them can be built from the others.</p>
+<tbl><table>
+<thead><tr><th>Number of vectors</th><th>Dependent exactly when…</th></tr></thead>
+<tbody>
+<tr><td>two</td><td>they are collinear</td></tr>
+<tr><td>three</td><td>they are coplanar (all parallel to one plane)</td></tr>
+<tr><td>four or more, in space</td><td>always: there is no room for a fourth independent direction</td></tr>
+</tbody>
+</table></tbl>
+<?py fig(420, 220,
+  (V := Ob(175, 120, 40, 0.95, 205)).face([(-1.6, -0.6, 0), (2.4, -0.6, 0), (2.4, 4.0, 0), (-1.6, 4.0, 0)], 'shade') +
+  V.vec((0, 0, 0), (2.0, 0.3, 0), '~a', 'a', 0.6, -13) + V.vec((0, 0, 0), (-0.6, 3.0, 0), '~b', 'a', 0.6, 13) + V.vec((0, 0, 0), (1.3, 3.2, 0), '~c', 'v', 0.75, -14) +
+  V.vec((0, 0, 0), (0.2, 1.0, 2.4), '~d', 'w', 0.75, 13) + V.pt((0, 0, 0)) + note(355, 30, 'a, b, c lie in one plane:', 'sm') + note(355, 46, 'coplanar, so dependent', 'sm') + note(355, 72, 'd sticks out of it', 'sm'),
+  'a, b and c are coplanar: c is a combination of a and b. d is not in their plane, so a, b and d are independent and every vector in space is built from them.',
+  'A shaded plane containing three arrows a, b and c, and a fourth arrow d rising out of the plane') ?>
+<p>In space, any three <strong>non-coplanar</strong> vectors $\vec a, \vec b, \vec c$ play the role $\hat i, \hat j, \hat k$ play: every vector is $\vec r = x\vec a + y\vec b + z\vec c$ for exactly one triple $(x, y, z)$. That uniqueness gives the most useful move in the chapter.</p>
+<callout kind="key" title="Comparing coefficients">
+<p>If $\vec a, \vec b, \vec c$ are non-coplanar and $x\vec a + y\vec b + z\vec c = x'\vec a + y'\vec b + z'\vec c$, then $x = x'$, $y = y'$ and $z = z'$. One vector equation becomes three ordinary equations.</p>
+</callout>
+<callout kind="trap" title="Only for independent vectors">
+<p>You may compare coefficients only when the vectors are independent (non-collinear in the plane, non-coplanar in space). With $\vec b = 2\vec a$, the equation $3\vec a + \vec b = \vec a + 2\vec b$ is true, yet $3 \ne 1$.</p>
+</callout>
+<p>The same thinking handles <strong>coplanar points</strong>: $A, B, C, D$ lie in one plane exactly when $\vec{AD} = x\,\vec{AB} + y\,\vec{AC}$ for some $x, y$. Lesson 9 turns this into a single determinant.</p>
+</card>
+
+<q type="integer" answer="-1" title="Compare coefficients">
+<stem>$\vec a$ and $\vec b$ are non-collinear, and $(2x - 1)\vec a + (y + 2)\vec b = 3\vec a - \vec b$. Find $x + y$.</stem>
+<sol><p>Since $\vec a \not\parallel \vec b$, compare coefficients: $2x - 1 = 3$ and $y + 2 = -1$, so $x = 2$, $y = -3$ and $x + y = -1$. <strong>Answer: −1.</strong></p></sol>
+</q>
+
+<q type="multi" answer="A,C" title="Dependent or not?">
+<stem>Which of these sets of vectors are linearly <strong>dependent</strong>?</stem>
+<opt>$\{\vec a,\ 2\vec a\}$ for any vector $\vec a$</opt>
+<opt>$\{\hat i,\ \hat j\}$</opt>
+<opt>$\{\hat i,\ \hat j,\ \hat i + \hat j\}$</opt>
+<opt>$\{\hat i,\ \hat j,\ \hat k\}$</opt>
+<sol><p>(A) $2\vec a - (2\vec a) = \vec 0$ with non-zero coefficients: dependent. (B) $\hat i$, $\hat j$ are not parallel: independent. (C) $\hat i + \hat j - (\hat i + \hat j) = \vec 0$, all three lie in the $xy$-plane: dependent. (D) the axes are not coplanar: independent. <strong>Answer: A, C.</strong></p></sol>
+</q>
+
+<q type="integer" answer="2" pyq="JEE Main 2023">
+<stem>Let $\vec a$, $\vec b$ and $\vec c$ be three non-zero non-coplanar vectors. Let the position vectors of four points $A$, $B$, $C$ and $D$ be $\vec a - \vec b + \vec c$, $\ \lambda\vec a - 3\vec b + 4\vec c$, $\ -\vec a + 2\vec b - 3\vec c$ and $\ 2\vec a - 4\vec b + 6\vec c$ respectively. If $\vec{AB}$, $\vec{AC}$ and $\vec{AD}$ are coplanar, then $\lambda$ is equal to ______.</stem>
+<hint>Coplanar means $\vec{AD} = x\,\vec{AC} + y\,\vec{AB}$. Find the three arrows by head minus tail, then compare the coefficients of $\vec b$ and $\vec c$ first: they don’t involve $\lambda$.</hint>
+<sol><p>$\vec{AB} = (\lambda - 1)\vec a - 2\vec b + 3\vec c$, $\ \vec{AC} = -2\vec a + 3\vec b - 4\vec c$, $\ \vec{AD} = \vec a - 3\vec b + 5\vec c$.</p>
+<p>Write $\vec{AD} = x\,\vec{AB} + y\,\vec{AC}$ and compare coefficients (allowed, since $\vec a, \vec b, \vec c$ are non-coplanar):</p>
+<p>$\vec b$: $-3 = -2x + 3y$; $\ \vec c$: $5 = 3x - 4y$. These give $y = 1$, $x = 3$.</p>
+<p>$\vec a$: $1 = (\lambda - 1)x - 2y = 3(\lambda - 1) - 2$, so $\lambda = 2$. <strong>Answer: 2.</strong></p></sol>
+</q>
+
+<q type="reveal" answer="No. They are independent, so not coplanar." title="Think, then reveal">
+<stem>Are the vectors $\hat i + \hat j$, $\ \hat j + \hat k$ and $\ \hat k + \hat i$ coplanar? Decide before you reveal.</stem>
+<sol><p>Suppose $x(\hat i + \hat j) + y(\hat j + \hat k) + z(\hat k + \hat i) = \vec 0$. Comparing components: $x + z = 0$, $x + y = 0$, $y + z = 0$. Adding all three, $x + y + z = 0$, and then each one is zero. Only the trivial combination works, so the three vectors are independent and <strong>not</strong> coplanar.</p></sol>
+</q>
+
+<callout kind="recap" label="Mission log" title="Lesson 5 in five lines">
+<p>With non-parallel thrusters $\vec a$, $\vec b$, Vayu reaches every point of the lake: $\vec r = x\vec a + y\vec b$, uniquely. Collinear vectors: $\vec b = \lambda\vec a$; collinear points: $\vec{AC} = t\,\vec{AB}$. Two vectors are dependent iff collinear; three iff coplanar; four in space always. Three non-coplanar vectors build everything in space, uniquely, so you can compare coefficients, but only for independent vectors. Coplanar points: $\vec{AD} = x\,\vec{AB} + y\,\vec{AC}$.</p>
+</callout>

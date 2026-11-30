@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 """
-Re-derive the answers to the numerical questions of the physics and physical-chemistry chapters written as source
-folders, and compare them with the answer keys stored in the lessons.
+Re-derive the answers to the numerical questions of the physics, physical-chemistry and mathematics chapters written
+as source folders, and compare them with the answer keys stored in the lessons.
 
     python3 tools/verify_answers.py
 
 Every number below is computed from scratch (no copying from the solutions). For a numeric or integer question the
 computed value must fall inside the question's own tolerance; for a single-correct question the keyed option must
 contain the computed value (as text); for questions whose answer is a fact or a shape, there is a short note instead.
+Vector Algebra is checked more strictly, by tools/verify_vectors.py: every option of a single-correct question is
+read from its LaTeX and only the keyed one may equal the computed value, and multi-correct keys are worked out too.
 Exit code 1 on any mismatch, or if a question has no check at all.
 """
 import math
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import verify_vectors as vv  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pi, sqrt, log10, sin, cos, asin, exp = math.pi, math.sqrt, math.log10, math.sin, math.cos, math.asin, math.exp
@@ -248,7 +253,8 @@ def questions(cid):
 
 def main():
     bad, n = [], 0
-    for cid, table in (('simple-harmonic-motion', S), ('waves-and-sound', W), ('chemical-thermodynamics', T)):
+    chapters = (('simple-harmonic-motion', S), ('waves-and-sound', W), ('chemical-thermodynamics', T), ('vector-algebra', vv.table()))
+    for cid, table in chapters:
         qs = questions(cid)
         for qid, (a, opts) in qs.items():
             n += 1
@@ -262,6 +268,22 @@ def main():
                 tol = float(a.get('tol', '0')) or 0.5e-9
                 if abs(float(a['answer']) - val) > tol + 1e-9:
                     bad.append('%s: key %s, computed %.4f (tolerance %s)' % (where, a['answer'], val, a.get('tol', '0')))
+            elif kind == 'val':
+                if a.get('type') != 'single':
+                    bad.append(where + ': expected a single-correct question'); continue
+                parsed = [vv.value(o) for o in opts]
+                want = val if isinstance(val, list) else [val]
+                hits = [i for i, p in enumerate(parsed) if p is not None and any(vv.close(p, w) for w in want)]
+                if None in parsed:
+                    bad.append('%s: option %s could not be read as a value' % (where, ', '.join(chr(65 + i) for i, p in enumerate(parsed) if p is None)))
+                elif hits != [ord(a['answer']) - 65]:
+                    bad.append('%s: computed %r matches option(s) %s, key is %s' % (where, val, ''.join(chr(65 + i) for i in hits) or 'none', a['answer']))
+            elif kind == 'key':
+                if a.get('answer') != val:
+                    bad.append('%s: key %s, worked out %s' % (where, a.get('answer'), val))
+            elif kind == 'multi':
+                if set(a.get('answer', '').split(',')) != set(val):
+                    bad.append('%s: key %s, worked out %s' % (where, a.get('answer'), ','.join(sorted(val))))
             elif kind == 'opt':
                 keyed = opts[ord(a['answer']) - 65] if a.get('type') == 'single' else ''
                 plain = re.sub(r'\\[a-z]+\{|[{}$\\]|\\,', '', keyed).replace('\\ ', ' ')
@@ -270,7 +292,7 @@ def main():
         for qid in table:
             if qid not in qs:
                 bad.append('%s %s: check for a question that does not exist' % (cid, qid))
-    print('%d questions checked across 3 chapters.' % n)
+    print('%d questions checked across %d chapters.' % (n, len(chapters)))
     if bad:
         print('\n'.join(bad))
         return 1

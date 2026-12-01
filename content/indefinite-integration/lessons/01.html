@@ -1,0 +1,153 @@
+<card>
+<h2>The computer that could not see</h2>
+<p>In July 1969, Apollo 11 crossed nearly four lakh kilometres of empty space to reach the Moon. It had no GPS and no landmarks, and its guidance computer could not see where it was. What the computer <em>could</em> do was feel. Three accelerometers, held steady by gyroscopes, reported how hard the spacecraft was being pushed, and during every engine burn the computer turned those readings into a new velocity and a new position, once every two seconds.</p>
+<p>From acceleration back to velocity, and from velocity back to position: each step <strong>undoes a derivative</strong>. That undoing is called <strong>integration</strong>, and it is what this chapter is about.</p>
+<p>There was a catch, and the engineers knew it well. You can feel every push perfectly and <em>still</em> not know where you are unless someone tells you where you started. Mission Control radioed the starting position and velocity up to the spacecraft, and only then did the accelerometer readings mean anything. That missing starting value has a name in this chapter: the <strong>constant of integration</strong>, the “+ C” at the end of every answer.</p>
+<callout kind="story" title="The plan for this chapter">
+<p>Lessons 1–2 build the idea and the basic table. Lessons 3–5 are <strong>substitution</strong>, the tool you will use most. Lesson 6 covers the <strong>special forms</strong> the syllabus names one by one. Lessons 7–8 are <strong>integration by parts</strong> and its clever cousin, the product rule run in reverse. Lessons 9–10 are <strong>partial fractions</strong> and <strong>trigonometric integrals</strong>, and Lesson 11 puts it all on one decision map, with a game. Each lesson takes about half an hour, with a breather in the middle. From Lesson 2 on, each one ends with an <strong>Exam corner</strong> of past papers: optional on a first read, essential before the exam.</p>
+</callout>
+</card>
+
+<card>
+<h2>Undoing a derivative</h2>
+<p>You already know how to go forwards: $\dfrac{d}{dx}\,x^3 = 3x^2$. Integration asks the question backwards: <em>which function has $3x^2$ as its derivative?</em></p>
+<callout kind="key" title="Antiderivative">
+<p>If $F'(x) = f(x)$ for every $x$ in an interval, then $F$ is an <strong>antiderivative</strong> (or <strong>primitive</strong>) of $f$ on that interval, and we write</p>
+$$\int f(x)\,dx = F(x) + C$$
+<p>$f(x)$ is the <strong>integrand</strong>, $x$ is the <strong>variable of integration</strong> (the $dx$ says which letter it is), and $C$ is the <strong>constant of integration</strong>. The whole thing is called the <strong>indefinite integral</strong> of $f$.</p>
+</callout>
+<p>So $\int 3x^2\,dx = x^3 + C$. But $x^3 + 5$, $x^3 - \pi$ and $x^3 + 2026$ also have derivative $3x^2$, because a constant disappears when you differentiate. The “+ C” stands for all of them at once.</p>
+<p>The long S is Leibniz’s. In a manuscript dated 29 October 1675 he decided that it would be useful to write ∫ for <em>omn.</em> (Latin <em>omnia</em>, “all”): a stretched S, for <em>summa</em>. The sum he had in mind, of infinitely many thin strips, is the story of the next chapter, Definite Integration. Here we use only the “undo the derivative” half of the idea.</p>
+</card>
+
+<q type="multi" answer="A,B,C" title="Three different-looking answers">
+<stem>Which of these are antiderivatives of $\sin 2x$?</stem>
+<opt>$\sin^2 x$</opt>
+<opt>$-\cos^2 x$</opt>
+<opt>$-\frac{1}{2}\cos 2x$</opt>
+<opt>$\cos^2 x$</opt>
+<hint>Don’t integrate anything. Differentiate each option and see which ones give back $\sin 2x$.</hint>
+<sol><p>$\frac{d}{dx}\sin^2 x = 2\sin x\cos x = \sin 2x$ ✓. $\frac{d}{dx}(-\cos^2 x) = 2\cos x\sin x = \sin 2x$ ✓. $\frac{d}{dx}\left(-\frac12\cos 2x\right) = \sin 2x$ ✓. $\frac{d}{dx}\cos^2 x = -\sin 2x$ ✗.</p>
+<p>Three answers that look nothing alike are all correct. They differ only by constants: $\sin^2 x = \frac12 - \frac12\cos 2x$ and $-\cos^2 x = -\frac12 - \frac12\cos 2x$. <strong>Answer: A, B, C.</strong> Expect this to happen often in this chapter: your answer and the book’s can both be right.</p></sol>
+</q>
+
+<card>
+<h2>Why “+ C” — and why nothing more</h2>
+<p>An hourglass shows why. Suppose sand falls through the neck at a steady 2 grams per second. Knowing that <strong>rate</strong> tells you how the amount in the lower bulb <em>changes</em>, but not how much is there. If the lower bulb already held 4 g when you started watching, it holds $2t + 4$ grams after $t$ seconds; if it was empty, $2t$. Every possibility is $2t + C$, where $C$ is the sand that was already there.</p>
+<?py fig(620, 230,
+  hourglass(78, 112, 74, 150, top=0.6, bottom=0.42) + note(78, 214, 'rate in: 2 g every second') +
+  graph(170, 6, 440, 222, (0, 6), (0, 18),
+    family(lambda t: 2 * t, [0, 4, 8], hl=4, labels=True, lx=4.6),
+    lab(1.2, 15.5, 'all slopes = 2', 'sm', 'start'),
+    xl='t', yl='m', xt=[1, 2, 3, 4, 5], yt=[4, 8, 12, 16]),
+  'Amount of sand fallen against time: every line has the same slope (the rate), and they differ only by where they start. That starting amount is the constant of integration.',
+  'An hourglass, and a graph of three parallel lines of slope 2 starting at 0, 4 and 8 grams') ?>
+<p>Could there be some other antiderivative that isn’t one of these? No. Suppose $F$ and $G$ are both antiderivatives of $f$ on an interval. Then $(G - F)' = f - f = 0$ everywhere on the interval, and a function whose slope is zero at every point never rises or falls: it is a constant. So $G = F + C$.</p>
+<callout kind="trap" title="“On an interval” matters">
+<p>The argument needs an unbroken interval. $f(x) = 1/x$ is defined on two separate pieces, $x < 0$ and $x > 0$, and on each piece the constant can be different: the function equal to $\ln|x| + 1$ for $x > 0$ and $\ln|x| - 7$ for $x < 0$ is a perfectly good antiderivative of $1/x$. By convention we still write a single $+C$. JEE rarely tests this, but when a question gives you a value on one side of a gap, don’t carry the constant across the gap.</p>
+</callout>
+</card>
+
+<card>
+<h2>A family of curves</h2>
+<p>Draw every antiderivative of $f(x) = 2x$ at once and you get a stack of parabolas, $y = x^2 + C$, each one the previous one slid straight up or down. At any given $x$, every member of the family has the same slope $2x$, so their tangents there are <strong>parallel</strong>. The integrand fixes the <em>shape</em>; the constant only fixes the <em>height</em>.</p>
+<?py fig(460, 250, graph(0, 0, 460, 250, (-2.6, 2.6), (-2.2, 6),
+    family(lambda x: x * x, [-2, 0, 2, 4], cls='ln thin'),
+    anim(fn(lambda x: x * x + 1, 'ln acc'), 'ii-lift', '--T:7s;--y0:26px;--y1:-26px'),
+    tangent(lambda x: x * x - 2, 1, half=0.7), tangent(lambda x: x * x, 1, half=0.7), tangent(lambda x: x * x + 2, 1, half=0.7), tangent(lambda x: x * x + 4, 1, half=0.7),
+    vline(1, 'ln thin dash'), lab(1.08, -1.7, 'x = 1: every tangent has slope 2', 'sm', 'start'),
+    xt=[-2, -1, 1, 2], yt=[2, 4]),
+  'y = x² + C for several values of C. At x = 1 every curve has slope 2, so all the tangents there are parallel. The gold curve drifts up and down: changing C moves the graph but never changes its slope at any x.',
+  'Several parabolas stacked vertically, with parallel tangent segments where x = 1') ?>
+<p>To pick out <strong>one</strong> member of the family you need one extra fact, usually a point the curve passes through (an <em>initial condition</em>). For the curve through $(1, 3)$: $1^2 + C = 3$, so $C = 2$ and the curve is $y = x^2 + 2$. That was Mission Control’s job for Apollo: supplying the point.</p>
+</card>
+
+<lab sim="ii-family-lab" title="Build an antiderivative">
+<p>Short dashes show the slope $f(x)$ at every point: a <em>slope field</em>. Every antiderivative is a curve that follows the dashes. <strong>Drag the gold point</strong> and the curve through it is drawn; the readout shows the $C$ you have chosen.</p>
+<p><strong>Try these, in order:</strong></p>
+<ol>
+<li>With $f(x) = 2x$, drag the point straight up and down. The curve slides, but the dashes it follows never change.</li>
+<li>Turn on <em>Show the family</em>. Drag the turquoise marker along the $x$-axis: all the tangents at that $x$ are parallel.</li>
+<li>Switch to $f(x) = 1/x$. Put the point on the left of the axis, then on the right. Each side is its own family: the constant on one side has nothing to do with the other.</li>
+</ol>
+</lab>
+
+<q type="integer" answer="9" title="Find the member">
+<stem>A curve $y = F(x)$ has slope $3x^2 - 2$ at every point and passes through $(1, 4)$. Find $F(2)$.</stem>
+<hint>Write the whole family first, then use the point to find $C$.</hint>
+<sol><p>$F(x) = x^3 - 2x + C$. Through $(1, 4)$: $1 - 2 + C = 4$, so $C = 5$. Then $F(2) = 8 - 4 + 5 = 9$.</p></sol>
+</q>
+
+<callout kind="breather" title="Sand, not water">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Look at something far away and take three slow breaths with the ring.</p>
+<p>Here is why clocks used sand and not water: water drains faster when the vessel is full, because the pressure at the hole is higher. Sand doesn’t. Grains jam into arches above the neck, and the flow stays the same whether the bulb is full or nearly empty. That makes sand flow one of the rare <em>constant</em> rates in everyday life, which is exactly what you want from a clock.</p>
+</callout>
+
+<card>
+<h2>Forwards, backwards, and the rules</h2>
+<p>Differentiation and integration undo each other, with one asymmetry:</p>
+$$\frac{d}{dx}\int f(x)\,dx = f(x) \qquad\qquad \int f'(x)\,dx = f(x) + C$$
+<p>Integrate then differentiate, and you are exactly back where you started. Differentiate then integrate, and you are back <em>up to a constant</em>, because differentiation destroyed the constant and integration can’t know what it was.</p>
+<p>Because differentiation is linear, so is integration. For constants $a$ and $b$,</p>
+$$\int \big(a f(x) + b g(x)\big)\,dx = a\int f(x)\,dx + b\int g(x)\,dx$$
+<p>So you may split a sum into pieces and pull constant factors outside the integral sign. That is all you may do, though.</p>
+<callout kind="trap" title="Products and quotients do not split">
+<p>$\int f g\,dx$ is <strong>not</strong> $\int f\,dx \cdot \int g\,dx$. Check with $f = g = x$: $\int x\cdot x\,dx = \frac{x^3}{3}$, but $\int x\,dx\cdot\int x\,dx = \frac{x^4}{4}$. The same goes for quotients. Products need real techniques, which is what Lessons 3–10 are for. Only <em>constant</em> factors come out for free.</p>
+</callout>
+</card>
+
+<q type="single" answer="A" pyq="JEE Main 2013 (9 Apr, morning)">
+<stem>If $\displaystyle\int \frac{dx}{x + x^7} = p(x)$, then $\displaystyle\int \frac{x^6}{x + x^7}\,dx$ is equal to</stem>
+<opt>$\ln|x| - p(x) + c$</opt>
+<opt>$\ln|x| + p(x) + c$</opt>
+<opt>$x - p(x) + c$</opt>
+<opt>$x + p(x) + c$</opt>
+<hint>Don’t try to find $p(x)$. Add the two integrands together.</hint>
+<sol><p>By linearity,</p>
+$$\int \frac{dx}{x + x^7} + \int \frac{x^6\,dx}{x + x^7} = \int \frac{1 + x^6}{x(1 + x^6)}\,dx = \int \frac{dx}{x} = \ln|x| + c$$
+<p>So the integral asked for is $\ln|x| - p(x) + c$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>Differentiation always works. Integration doesn’t.</h2>
+<p>Any function built from powers, exponentials, logs and trigonometric functions can be differentiated by following rules: product rule, quotient rule, chain rule, done. There is no such machine for going backwards. Worse, some innocent-looking functions have antiderivatives that cannot be written with those building blocks at all. $\int e^{-x^2}\,dx$, the area under the bell curve of statistics, is one; $\int \frac{\sin x}{x}\,dx$ is another. In the 1830s Joseph Liouville proved that no amount of cleverness will ever produce a formula for them.</p>
+<p>So integrating by hand is a craft of <strong>recognising shapes</strong>: knowing which derivative an integrand came from, or which change of variable turns it into something you know. JEE only asks integrals that can be done, and the rest of this chapter is the toolkit plus the habit of choosing the right tool.</p>
+<callout kind="key" title="The golden habit: differentiate your answer">
+<p>Finding an antiderivative can be hard; checking one never is. Differentiate your answer and see whether you get the integrand back. It catches sign slips, missing factors of ½ and wrong formulas, and in a multiple-choice question it often finds the answer outright: differentiate the options instead of integrating the question.</p>
+</callout>
+</card>
+
+<q type="reveal" answer="Yes: d/dx (x ln x − x) = ln x + 1 − 1 = ln x." title="Check, don’t derive">
+<stem>A friend claims $\displaystyle\int \ln x\,dx = x\ln x - x + C$. You haven’t learnt how to integrate $\ln x$ yet (that is Lesson 7). Can you still decide whether they are right?</stem>
+<sol><p>Differentiate their answer with the product rule: $\frac{d}{dx}(x\ln x - x) = 1\cdot\ln x + x\cdot\frac1x - 1 = \ln x$. That is the integrand, so they are right, and you proved it without integrating anything.</p></sol>
+</q>
+
+<q type="single" answer="C" title="Who is right?">
+<stem>Asha says $\displaystyle\int 2\tan x\sec^2 x\,dx = \tan^2 x + C$. Bilal says it is $\sec^2 x + C$. Who is right?</stem>
+<opt>Only Asha</opt>
+<opt>Only Bilal</opt>
+<opt>Both of them</opt>
+<opt>Neither of them</opt>
+<hint>Differentiate both answers. And remember that $\sec^2 x - \tan^2 x$ is a constant.</hint>
+<sol><p>$\frac{d}{dx}\tan^2 x = 2\tan x\sec^2 x$ ✓, and $\frac{d}{dx}\sec^2 x = 2\sec x\cdot\sec x\tan x = 2\tan x\sec^2 x$ ✓. Both are right, because $\sec^2 x = \tan^2 x + 1$: the two answers differ by the constant 1, which the $+C$ absorbs. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="integer" answer="4" title="Apollo in one dimension">
+<stem>A cart moves along a track with velocity $v(t) = 3t^2 - 4t + 1$ m/s. At $t = 0$ it is at $x = 2$ m. Where is it, in metres, at $t = 2$ s?</stem>
+<hint>Position is an antiderivative of velocity. The starting position fixes the constant.</hint>
+<sol><p>$x(t) = \int (3t^2 - 4t + 1)\,dt = t^3 - 2t^2 + t + C$. At $t = 0$, $x = C = 2$. So $x(2) = 8 - 8 + 2 + 2 = 4$ m. Exactly what Apollo’s computer did, in three dimensions and every two seconds.</p></sol>
+</q>
+
+<card>
+<callout kind="recap">
+<ul>
+<li>$\int f(x)\,dx = F(x) + C$ means $F' = f$. Integration undoes differentiation.</li>
+<li>Any two antiderivatives on an interval differ by a constant, so “+ C” captures all of them. Answers that look different can both be right.</li>
+<li>Geometrically: a family of curves, vertical shifts of each other, with parallel tangents at each $x$. One point picks out one curve.</li>
+<li>$\frac{d}{dx}\int f = f$; $\int f' = f + C$. Sums split and constants come out; products and quotients do not split.</li>
+<li>Some integrals ($e^{-x^2}$, $\frac{\sin x}{x}$) have no elementary answer. The ones you meet are built to be done, so look for the shape.</li>
+<li><strong>Always check by differentiating.</strong></li>
+</ul>
+</callout>
+</card>

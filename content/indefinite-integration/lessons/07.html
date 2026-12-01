@@ -1,0 +1,237 @@
+<card>
+<h2>A trade</h2>
+<p>Substitution undid the chain rule. This lesson undoes the other big rule of differentiation, the product rule, and the result works like a trade: you hand over an integral you can’t do and receive one you can.</p>
+<p>Try $\int x e^x\,dx$ with what you know. There is no inside function whose derivative is lying around, and no identity turns $xe^x$ into a sum. Yet the product rule says $\frac{d}{dx}(xe^x) = e^x + xe^x$, so $xe^x$ is <em>almost</em> a derivative: it is $\frac{d}{dx}(xe^x) - e^x$. Integrate both sides and</p>
+$$\int xe^x\,dx = xe^x - \int e^x\,dx = xe^x - e^x + C$$
+<p>That is integration by parts in miniature.</p>
+</card>
+
+<card>
+<h2>The product rule, run backwards</h2>
+<p>For two functions $u$ and $v$, $(uv)' = u'v + uv'$. Integrate and rearrange:</p>
+<callout kind="key" title="Integration by parts">
+$$\int u\,v'\,dx = uv - \int u'\,v\,dx \qquad\text{or, in Leibniz’s shorthand,}\qquad \int u\,dv = uv - \int v\,du$$
+<p>In words, for a product of a <strong>first</strong> function $f$ and a <strong>second</strong> function $g$:</p>
+$$\int f g\,dx = f\int g\,dx - \int\left(f'\int g\,dx\right)dx$$
+<p><em>First times the integral of the second, minus the integral of (derivative of the first times the integral of the second).</em></p>
+</callout>
+<p>The trade pays off when the new integral, $\int u'v\,dx$, is easier than the old one. That happens when $u$ gets simpler as you differentiate it (powers of $x$ go down, $\ln x$ turns into $\frac1x$), and $v'$ doesn’t get worse as you integrate it ($e^x$, $\sin x$, $\cos x$ stay the same size).</p>
+</card>
+
+<card>
+<h2>Which one is the first function?</h2>
+<p>A rule of thumb tells you which factor to call $u$ (the first function, the one you differentiate). Take whichever comes <strong>earlier</strong> in this list:</p>
+<tbl><table>
+<thead><tr><th>I</th><th>L</th><th>A</th><th>T</th><th>E</th></tr></thead>
+<tbody><tr><td>Inverse trig<br>$\tan^{-1}x$, $\sin^{-1}x$</td><td>Logarithmic<br>$\ln x$</td><td>Algebraic<br>$x^2$, $\sqrt x$</td><td>Trigonometric<br>$\sin x$, $\cos x$</td><td>Exponential<br>$e^x$, $2^x$</td></tr></tbody>
+</table></tbl>
+<p>Inverse trig and logs come first because they are <em>hard to integrate</em> but turn into simple algebraic functions when differentiated. Exponentials and trig functions come last because they are effortless to integrate. So in $\int x\sin x\,dx$, $u = x$; in $\int x^2\ln x\,dx$, $u = \ln x$; in $\int x\tan^{-1}x\,dx$, $u = \tan^{-1}x$.</p>
+<callout kind="intuition" title="A rule of thumb, not a law">
+<p>The ordering was proposed (as “LIATE”) in a one-page note in the <em>American Mathematical Monthly</em> in 1983. It is a guide to which choice usually works, not a theorem. When it fails, swap. A good test: after one step, is the new integral simpler? If not, you chose the wrong $u$.</p>
+</callout>
+</card>
+
+<q type="single" answer="B" title="The first trade">
+<stem>$\displaystyle\int x\cos x\,dx$ is equal to</stem>
+<opt>$x\sin x - \cos x + C$</opt>
+<opt>$x\sin x + \cos x + C$</opt>
+<opt>$\frac{x^2}{2}\sin x + C$</opt>
+<opt>$-x\sin x + \cos x + C$</opt>
+<sol><p>$u = x$, $dv = \cos x\,dx$: $v = \sin x$, so $\int x\cos x\,dx = x\sin x - \int\sin x\,dx = x\sin x + \cos x + C$. Check: $\sin x + x\cos x - \sin x = x\cos x$ ✓. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<card>
+<h2>Only one function? Multiply by 1</h2>
+<p>Integration by parts works even when there is just one factor, as long as that factor is easy to differentiate and hard to integrate. Write it as (the function) × 1 and let 1 be $v'$:</p>
+$$\int\ln x\,dx = x\ln x - \int x\cdot\frac1x\,dx = x\ln x - x + C$$
+$$\int\tan^{-1}x\,dx = x\tan^{-1}x - \int\frac{x}{1 + x^2}\,dx = x\tan^{-1}x - \frac12\ln(1 + x^2) + C$$
+$$\int\sin^{-1}x\,dx = x\sin^{-1}x - \int\frac{x}{\sqrt{1 - x^2}}\,dx = x\sin^{-1}x + \sqrt{1 - x^2} + C$$
+<p>This is how every inverse function is integrated, and it is why logs and inverse trig sit at the front of ILATE: they become algebraic the moment you differentiate them.</p>
+</card>
+
+<q type="single" answer="D" title="Times one">
+<stem>$\displaystyle\int x\tan^{-1}x\,dx$ is equal to</stem>
+<opt>$\frac{x^2}{2}\tan^{-1}x - \frac{1}{2}\ln(1 + x^2) + C$</opt>
+<opt>$\frac{x^2 + 1}{2}\tan^{-1}x + \frac{x}{2} + C$</opt>
+<opt>$\frac{x^2}{2}\tan^{-1}x + \frac{x}{2} + C$</opt>
+<opt>$\frac{x^2 + 1}{2}\tan^{-1}x - \frac{x}{2} + C$</opt>
+<hint>ILATE: $u = \tan^{-1}x$, $v = \frac{x^2}{2}$. The new integral is $\int\frac{x^2}{2(1 + x^2)}\,dx$: add and subtract 1.</hint>
+<sol><p>$\displaystyle\int x\tan^{-1}x\,dx = \frac{x^2}{2}\tan^{-1}x - \frac12\int\frac{x^2}{1 + x^2}\,dx = \frac{x^2}{2}\tan^{-1}x - \frac12\left(x - \tan^{-1}x\right) + C = \frac{x^2 + 1}{2}\tan^{-1}x - \frac x2 + C$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<card>
+<h2>Repeated parts: the DI table</h2>
+<p>$\int x^3e^{2x}\,dx$ needs three rounds of parts, each one lowering the power of $x$. Writing every round out in full is slow and error-prone. The <strong>DI table</strong> does all the rounds at once:</p>
+<ol>
+<li>Column <strong>D</strong>: $u$ and its successive Derivatives, until you reach 0.</li>
+<li>Column <strong>I</strong>: $v'$ and its successive Integrals, the same number of rows.</li>
+<li>Signs alternate down the rows: $+, -, +, -, \ldots$</li>
+<li>Multiply each D entry by the I entry <strong>one row below</strong> (the diagonals), with that row’s sign, and add.</li>
+</ol>
+<p>For $\int x^3e^{2x}\,dx$ the D column is $x^3, 3x^2, 6x, 6, 0$ and the I column is $e^{2x}, \frac{e^{2x}}{2}, \frac{e^{2x}}{4}, \frac{e^{2x}}{8}, \frac{e^{2x}}{16}$, so</p>
+$$\int x^3e^{2x}\,dx = \frac{x^3e^{2x}}{2} - \frac{3x^2e^{2x}}{4} + \frac{6xe^{2x}}{8} - \frac{6e^{2x}}{16} + C$$
+</card>
+
+<lab sim="ii-di-lab" title="The DI table">
+<p>Pick an integral and press <strong>Next row</strong>. Each new row differentiates the D column and integrates the I column, and the diagonal arrow adds a term to the answer with the sign shown.</p>
+<p><strong>Three ways a table can end:</strong> the D column hits <strong>0</strong> (polynomials), the integral <strong>reappears</strong> (an $e^x$ with a $\sin$ or $\cos$), or a row’s product is <strong>easy to integrate directly</strong> (a $\ln x$ that turned into $\frac1x$). Try one of each and watch what the last row does.</p>
+</lab>
+<template class="ii-data">
+<span data-k="q0">$\displaystyle\int x^3e^{2x}\,dx$</span>
+<span data-k="q0.d0">$x^3$</span><span data-k="q0.d1">$3x^2$</span><span data-k="q0.d2">$6x$</span><span data-k="q0.d3">$6$</span><span data-k="q0.d4">$0$</span>
+<span data-k="q0.i0">$e^{2x}$</span><span data-k="q0.i1">$\frac{1}{2}e^{2x}$</span><span data-k="q0.i2">$\frac{1}{4}e^{2x}$</span><span data-k="q0.i3">$\frac{1}{8}e^{2x}$</span><span data-k="q0.i4">$\frac{1}{16}e^{2x}$</span>
+<span data-k="q0.ans">$e^{2x}\left(\dfrac{x^3}{2} - \dfrac{3x^2}{4} + \dfrac{3x}{4} - \dfrac{3}{8}\right) + C$</span>
+<span data-k="q1">$\displaystyle\int x^3\sin x\,dx$</span>
+<span data-k="q1.d0">$x^3$</span><span data-k="q1.d1">$3x^2$</span><span data-k="q1.d2">$6x$</span><span data-k="q1.d3">$6$</span><span data-k="q1.d4">$0$</span>
+<span data-k="q1.i0">$\sin x$</span><span data-k="q1.i1">$-\cos x$</span><span data-k="q1.i2">$-\sin x$</span><span data-k="q1.i3">$\cos x$</span><span data-k="q1.i4">$\sin x$</span>
+<span data-k="q1.ans">$-x^3\cos x + 3x^2\sin x + 6x\cos x - 6\sin x + C$</span>
+<span data-k="q2">$\displaystyle\int e^x\cos x\,dx$</span>
+<span data-k="q2.d0">$\cos x$</span><span data-k="q2.d1">$-\sin x$</span><span data-k="q2.d2">$-\cos x$</span>
+<span data-k="q2.i0">$e^x$</span><span data-k="q2.i1">$e^x$</span><span data-k="q2.i2">$e^x$</span>
+<span data-k="q2.ans">$I = e^x\cos x + e^x\sin x - I$, so $I = \tfrac{1}{2}e^x(\sin x + \cos x) + C$</span>
+<span data-k="q3">$\displaystyle\int x^2\ln x\,dx$</span>
+<span data-k="q3.d0">$\ln x$</span><span data-k="q3.d1">$\frac{1}{x}$</span>
+<span data-k="q3.i0">$x^2$</span><span data-k="q3.i1">$\frac{x^3}{3}$</span>
+<span data-k="q3.ans">$\dfrac{x^3}{3}\ln x - \displaystyle\int\frac{1}{x}\cdot\frac{x^3}{3}\,dx = \dfrac{x^3}{3}\ln x - \dfrac{x^3}{9} + C$</span>
+</template>
+
+<q type="single" answer="B" pyq="JEE Main 2025 (23 Jan, evening)">
+<stem>Let $\displaystyle\int x^3\sin x\,dx = g(x) + C$, where $C$ is the constant of integration. If $8\left(g\left(\frac{\pi}{2}\right) + g'\left(\frac{\pi}{2}\right)\right) = \alpha\pi^3 + \beta\pi^2 + \gamma$, $\alpha, \beta, \gamma \in \mathbb{Z}$, then $\alpha + \beta - \gamma$ equals</stem>
+<opt>$47$</opt>
+<opt>$55$</opt>
+<opt>$62$</opt>
+<opt>$48$</opt>
+<hint>The DI table gives $g$. And $g'$ needs no work at all: it is the integrand.</hint>
+<sol><p>From the table, $g(x) = -x^3\cos x + 3x^2\sin x + 6x\cos x - 6\sin x$ (with no constant: that belongs to the $C$). At $\frac\pi2$: $\cos = 0$, $\sin = 1$, so $g\left(\frac\pi2\right) = \frac{3\pi^2}{4} - 6$. And $g'\left(\frac\pi2\right) = \left(\frac\pi2\right)^3\sin\frac\pi2 = \frac{\pi^3}{8}$.</p>
+<p>$8\left(\frac{\pi^3}{8} + \frac{3\pi^2}{4} - 6\right) = \pi^3 + 6\pi^2 - 48$, so $\alpha = 1$, $\beta = 6$, $\gamma = -48$ and $\alpha + \beta - \gamma = 55$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Unclench">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Stretch your fingers wide, then make a loose fist, three times. Breathe with the ring.</p>
+<p>The next idea feels like a magic trick the first time: an integral that, after two rounds of parts, turns back into itself, and that is exactly how you solve it.</p>
+</callout>
+
+<card>
+<h2>Integrals that bite their own tail</h2>
+<p>Try $I = \int e^x\sin x\,dx$. Parts once ($u = \sin x$): $I = e^x\sin x - \int e^x\cos x\,dx$. Parts again on the new integral ($u = \cos x$): $\int e^x\cos x\,dx = e^x\cos x + \int e^x\sin x\,dx = e^x\cos x + I$. So</p>
+$$I = e^x\sin x - e^x\cos x - I \quad\Longrightarrow\quad I = \tfrac12e^x(\sin x - \cos x) + C$$
+<p>The original integral came back, with a minus sign, and you solved for it like an unknown in an equation. Keep the <strong>same type</strong> of function as $u$ in both rounds (trig both times, or exponential both times), or the second round simply undoes the first. In general:</p>
+<callout kind="key" title="The cyclic pair">
+$$\int e^{ax}\sin bx\,dx = \frac{e^{ax}}{a^2 + b^2}\left(a\sin bx - b\cos bx\right) + C \qquad \int e^{ax}\cos bx\,dx = \frac{e^{ax}}{a^2 + b^2}\left(a\cos bx + b\sin bx\right) + C$$
+</callout>
+<p>The same trick gives $\int\sec^3x\,dx = \frac12\left(\sec x\tan x + \ln|\sec x + \tan x|\right) + C$, and the root formulas promised in Lesson 6:</p>
+<derive tag="Derivation" title="∫ √(x² + a²) dx by parts">
+<p>Let $I = \int\sqrt{x^2 + a^2}\cdot 1\,dx$. Parts with $u = \sqrt{x^2 + a^2}$:</p>
+$$I = x\sqrt{x^2 + a^2} - \int\frac{x^2}{\sqrt{x^2 + a^2}}\,dx = x\sqrt{x^2 + a^2} - \int\frac{(x^2 + a^2) - a^2}{\sqrt{x^2 + a^2}}\,dx = x\sqrt{x^2 + a^2} - I + a^2\int\frac{dx}{\sqrt{x^2 + a^2}}$$
+<p>The integral came back. Solving: $2I = x\sqrt{x^2 + a^2} + a^2\ln|x + \sqrt{x^2 + a^2}|$, which is the formula. $\sqrt{x^2 - a^2}$ goes the same way, with $-a^2$.</p>
+</derive>
+</card>
+
+<q type="single" answer="C" pyq="JEE Main 2019 (12 Jan, morning)">
+<stem>The integral $\displaystyle\int\cos(\log_e x)\,dx$ is equal to (where $C$ is a constant of integration)</stem>
+<opt>$\frac{x}{2}\left[\sin(\log_e x) - \cos(\log_e x)\right] + C$</opt>
+<opt>$x\left[\cos(\log_e x) + \sin(\log_e x)\right] + C$</opt>
+<opt>$\frac{x}{2}\left[\cos(\log_e x) + \sin(\log_e x)\right] + C$</opt>
+<opt>$x\left[\cos(\log_e x) - \sin(\log_e x)\right] + C$</opt>
+<hint>Put $x = e^t$: the integral becomes $\int e^t\cos t\,dt$, a cyclic pair.</hint>
+<sol><p>With $x = e^t$, $dx = e^t\,dt$: $\int e^t\cos t\,dt = \frac{e^t}{2}(\cos t + \sin t) + C$ (the formula with $a = b = 1$). Back in $x$: $\frac x2\left[\cos(\log_e x) + \sin(\log_e x)\right] + C$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<h2>Reduction formulas</h2>
+<p>For a whole family like $I_n = \int\sin^n x\,dx$, one round of parts doesn’t finish the job, but it relates $I_n$ to a smaller member of the family. Applied again and again, it walks the power down to something you know. Three you should be able to derive:</p>
+<ul>
+<li>$\displaystyle\int\sin^n x\,dx = -\frac{\sin^{n-1}x\cos x}{n} + \frac{n - 1}{n}\int\sin^{n-2}x\,dx$ (and similarly for $\cos^n x$).</li>
+<li>$\displaystyle\int(\ln x)^n\,dx = x(\ln x)^n - n\int(\ln x)^{n-1}\,dx$.</li>
+<li>$\displaystyle\int\tan^n x\,dx = \frac{\tan^{n-1}x}{n - 1} - \int\tan^{n-2}x\,dx$. This one needs no parts at all: write $\tan^n = \tan^{n-2}(\sec^2 - 1)$, and the $\tan^{n-2}\sec^2$ piece is a power times its own derivative.</li>
+</ul>
+<p>The last one is a JEE favourite in the form $I_n + I_{n-2} = \dfrac{\tan^{n-1}x}{n - 1}$.</p>
+</card>
+
+<q type="single" answer="A" pyq="JEE Main 2017 (offline)">
+<stem>Let $I_n = \displaystyle\int\tan^n x\,dx$, $(n > 1)$. If $I_4 + I_6 = a\tan^5 x + bx^5 + C$, where $C$ is a constant of integration, then the ordered pair $(a, b)$ is equal to</stem>
+<opt>$\left(\frac{1}{5}, 0\right)$</opt>
+<opt>$\left(\frac{1}{5}, -1\right)$</opt>
+<opt>$\left(-\frac{1}{5}, 0\right)$</opt>
+<opt>$\left(-\frac{1}{5}, 1\right)$</opt>
+<sol><p>$I_6 + I_4 = \int\tan^4 x(\tan^2 x + 1)\,dx = \int\tan^4 x\sec^2 x\,dx = \frac{\tan^5 x}{5} + C$. So $a = \frac15$ and $b = 0$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<callout kind="recap">
+<ul>
+<li>$\int u\,dv = uv - \int v\,du$. Choose $u$ by ILATE (inverse trig, log, algebraic, trig, exponential); check that the new integral is simpler.</li>
+<li>One function alone: multiply by 1. That is how $\ln x$, $\tan^{-1}x$ and $\sin^{-1}x$ are integrated.</li>
+<li>Repeated parts: the DI table, with alternating signs and diagonal products; stop at 0, at a repeat, or at an easy row.</li>
+<li>Cyclic: $\int e^{ax}\sin bx$, $\int e^{ax}\cos bx$, $\int\sec^3 x$, $\int\sqrt{x^2 \pm a^2}$: the integral returns, so solve for it.</li>
+<li>Reduction formulas walk $n$ down; $I_n + I_{n-2} = \frac{\tan^{n-1}x}{n-1}$ for $\int\tan^n x$.</li>
+</ul>
+</callout>
+</card>
+
+<card>
+<h2 class="ii-corner">Exam corner <small>past papers</small></h2>
+<p>Six past-paper questions on parts. Two combine it with a substitution first, which is the usual JEE twist.</p>
+</card>
+
+<q type="single" answer="C" pyq="JEE Main 2013 (offline)">
+<stem>If $\displaystyle\int f(x)\,dx = \psi(x)$, then $\displaystyle\int x^5f(x^3)\,dx$ is equal to</stem>
+<opt>$\frac{1}{3}\left[x^3\psi(x^3) - \int x^2\psi(x^3)\,dx\right] + C$</opt>
+<opt>$\frac{1}{3}x^3\psi(x^3) - 3\int x^3\psi(x^3)\,dx + C$</opt>
+<opt>$\frac{1}{3}x^3\psi(x^3) - \int x^2\psi(x^3)\,dx + C$</opt>
+<opt>$\frac{1}{3}\left[x^3\psi(x^3) - \int x^3\psi(x^3)\,dx\right] + C$</opt>
+<hint>Substitute $t = x^3$ first, then parts with $u = t$.</hint>
+<sol><p>With $t = x^3$, $x^2\,dx = \frac{dt}{3}$: $\int x^5f(x^3)\,dx = \frac13\int tf(t)\,dt = \frac13\left[t\psi(t) - \int\psi(t)\,dt\right]$.</p>
+<p>To compare with the options, change the last integral back to $x$: $\int\psi(t)\,dt = \int\psi(x^3)\cdot 3x^2\,dx$. So the answer is $\frac13x^3\psi(x^3) - \int x^2\psi(x^3)\,dx + C$. <strong>Answer (C).</strong> (A) forgets that $dt = 3x^2\,dx$.</p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2019 (10 Jan, evening)">
+<stem>If $\displaystyle\int x^5e^{-4x^3}\,dx = \frac{1}{48}e^{-4x^3}f(x) + C$, where $C$ is a constant of integration, then $f(x)$ is equal to</stem>
+<opt>$-2x^3 - 1$</opt>
+<opt>$-2x^3 + 1$</opt>
+<opt>$4x^3 + 1$</opt>
+<opt>$-4x^3 - 1$</opt>
+<sol><p>$t = x^3$: $\frac13\int te^{-4t}\,dt$. Parts: $\int te^{-4t}\,dt = -\frac{te^{-4t}}{4} - \frac{e^{-4t}}{16}$. So the integral is $-\frac{e^{-4t}}{48}(4t + 1) + C = \frac{1}{48}e^{-4x^3}(-4x^3 - 1) + C$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2014 (11 Apr, morning)">
+<stem>The integral $\displaystyle\int x\cos^{-1}\left(\frac{1 - x^2}{1 + x^2}\right)dx$ $(x > 0)$ is equal to</stem>
+<opt>$-x + (1 + x^2)\tan^{-1}x + c$</opt>
+<opt>$x - (1 + x^2)\cot^{-1}x + c$</opt>
+<opt>$-x + (1 + x^2)\cot^{-1}x + c$</opt>
+<opt>$x - (1 + x^2)\tan^{-1}x + c$</opt>
+<hint>Simplify the inverse function first (Lesson 2): for $x > 0$, $\cos^{-1}\frac{1 - x^2}{1 + x^2} = 2\tan^{-1}x$.</hint>
+<sol><p>The integral is $\int 2x\tan^{-1}x\,dx$, which you met above: $2\left(\frac{x^2 + 1}{2}\tan^{-1}x - \frac x2\right) = (1 + x^2)\tan^{-1}x - x + c$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2020 (3 Sep, evening)">
+<stem>If $\displaystyle\int\sin^{-1}\left(\sqrt{\frac{x}{1 + x}}\right)dx = A(x)\tan^{-1}\left(\sqrt{x}\right) + B(x) + C$, where $C$ is a constant of integration, then the ordered pair $(A(x), B(x))$ can be</stem>
+<opt>$\left(x + 1,\ -\sqrt{x}\right)$</opt>
+<opt>$\left(x + 1,\ \sqrt{x}\right)$</opt>
+<opt>$\left(x - 1,\ -\sqrt{x}\right)$</opt>
+<opt>$\left(x - 1,\ \sqrt{x}\right)$</opt>
+<hint>If $\sin\theta = \sqrt{\frac{x}{1+x}}$, what is $\tan\theta$? Then multiply by 1 and use parts.</hint>
+<sol><p>If $\sin\theta = \sqrt{\frac{x}{1 + x}}$ then $\cos\theta = \frac{1}{\sqrt{1 + x}}$ and $\tan\theta = \sqrt x$: the integrand is $\tan^{-1}\sqrt x$. Parts with $u = \tan^{-1}\sqrt x$: $x\tan^{-1}\sqrt x - \int\frac{x}{1 + x}\cdot\frac{1}{2\sqrt x}\,dx = x\tan^{-1}\sqrt x - \frac12\int\frac{\sqrt x}{1 + x}\,dx$.</p>
+<p>With $t = \sqrt x$: $\frac12\int\frac{2t^2\,dt}{1 + t^2} = t - \tan^{-1}t$. Altogether $(x + 1)\tan^{-1}\sqrt x - \sqrt x + C$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2023 (6 Apr, morning)">
+<stem>Let $I(x) = \displaystyle\int\frac{x^2(x\sec^2x + \tan x)}{(x\tan x + 1)^2}\,dx$. If $I(0) = 0$, then $I\left(\frac{\pi}{4}\right)$ is equal to</stem>
+<opt>$\log_e\dfrac{(\pi + 4)^2}{32} - \dfrac{\pi^2}{4(\pi + 4)}$</opt>
+<opt>$\log_e\dfrac{(\pi + 4)^2}{16} - \dfrac{\pi^2}{4(\pi + 4)}$</opt>
+<opt>$\log_e\dfrac{(\pi + 4)^2}{16} + \dfrac{\pi^2}{4(\pi + 4)}$</opt>
+<opt>$\log_e\dfrac{(\pi + 4)^2}{32} + \dfrac{\pi^2}{4(\pi + 4)}$</opt>
+<hint>$\frac{d}{dx}(x\tan x + 1) = x\sec^2 x + \tan x$. So take $u = x^2$ and $dv = \frac{(x\tan x + 1)'}{(x\tan x + 1)^2}\,dx$.</hint>
+<sol><p>With $u = x^2$, $v = -\dfrac{1}{x\tan x + 1}$:</p>
+$$I = -\frac{x^2}{x\tan x + 1} + \int\frac{2x\,dx}{x\tan x + 1} = -\frac{x^2}{x\tan x + 1} + \int\frac{2x\cos x\,dx}{x\sin x + \cos x}$$
+<p>The last integrand is $2\times$ (derivative of $x\sin x + \cos x$) over itself, so it gives $2\ln|x\sin x + \cos x|$. $I(0) = 0$ makes the constant 0. At $\frac\pi4$: $x\tan x + 1 = \frac{\pi + 4}{4}$ and $x\sin x + \cos x = \frac{\pi + 4}{4\sqrt2}$, so $I = -\frac{\pi^2}{4(\pi + 4)} + \ln\frac{(\pi + 4)^2}{32}$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="integer" answer="1" pyq="JEE Main 2024 (4 Apr, evening)">
+<stem>If $\displaystyle\int\operatorname{cosec}^5 x\,dx = \alpha\cot x\operatorname{cosec} x\left(\operatorname{cosec}^2 x + \frac{3}{2}\right) + \beta\log_e\left|\tan\frac{x}{2}\right| + C$, where $\alpha, \beta \in \mathbb{R}$ and $C$ is the constant of integration, then the value of $8(\alpha + \beta)$ equals ______.</stem>
+<hint>Reduction: write $\operatorname{cosec}^5 = \operatorname{cosec}^3\cdot\operatorname{cosec}^2$ and use parts with $dv = \operatorname{cosec}^2 x\,dx$. You will also need $\int\operatorname{cosec}^3 x\,dx$, the cosec twin of $\int\sec^3 x$.</hint>
+<sol><p>Parts gives the reduction formula $\int\operatorname{cosec}^n x\,dx = -\frac{\cot x\operatorname{cosec}^{n-2}x}{n - 1} + \frac{n - 2}{n - 1}\int\operatorname{cosec}^{n-2}x\,dx$.</p>
+<p>$n = 5$: $\int\operatorname{cosec}^5 = -\frac14\cot x\operatorname{cosec}^3 x + \frac34\int\operatorname{cosec}^3$. $n = 3$: $\int\operatorname{cosec}^3 = -\frac12\cot x\operatorname{cosec} x + \frac12\ln\left|\tan\frac x2\right|$.</p>
+<p>Together: $-\frac14\cot x\operatorname{cosec} x\left(\operatorname{cosec}^2x + \frac32\right) + \frac38\ln\left|\tan\frac x2\right|$. So $\alpha = -\frac14$, $\beta = \frac38$, and $8(\alpha + \beta) = 8\cdot\frac18 = 1$.</p></sol>
+</q>

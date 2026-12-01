@@ -1,0 +1,305 @@
+<card>
+<h2>One map for the whole chapter</h2>
+<p>Ten lessons, one skill underneath: <strong>looking at an integrand and knowing what to try first</strong>. Here is that skill as a map. Ask the questions in order, top to bottom. The first “yes” tells you the tool, and the lesson where you learnt it.</p>
+<?py fig(660, 640,
+  ''.join(node(10, 14 + 72 * i, 330, 54, q, qs) + node(404, 14 + 72 * i, 246, 54, a, al, fill='shade') +
+          arr(340, 41 + 72 * i, 402, 41 + 72 * i, 'ln thin') + note(371, 35 + 72 * i, 'yes') +
+          (arr(175, 68 + 72 * i, 175, 84 + 72 * i, 'ln thin') + note(190, 80 + 72 * i, 'no', 'sm', 'start') if i < 7 else '')
+          for i, (q, qs, a, al) in enumerate([
+            ('On the table after a make-over?', 'expand · divide · identities · e^ln · inverse trig of trig', 'Integrate term by term', 'Lessons 1–2'),
+            ('A function next to its derivative?', 'x² & x · sin & cos · ln x & 1/x · tan & sec²', 'Substitute u = the inside', 'Lesson 3'),
+            ('Big brackets, fractional powers?', '(…)ⁿ crowded with x · (x − a)ᵐ(x − b)ⁿ, m + n = 2', 'Pull out the highest power', 'Lesson 4'),
+            ('A root of a² ± x², x² − a², a quadratic?', 'or a quadratic in a denominator', 'Complete the square · triangles', 'Lessons 5–6'),
+            ('eᵍ⁽ˣ⁾ times a fussy bracket?', 'or a squared denominator', 'Reverse product / quotient rule', 'Lesson 8'),
+            ('A product of two different kinds?', 'x·eˣ · x·sin x · ln x · tan⁻¹ x alone', 'By parts · ILATE · DI table', 'Lesson 7'),
+            ('A polynomial over a polynomial?', 'perhaps after t = eˣ, sin x, x²', 'Divide, then partial fractions', 'Lesson 9'),
+            ('Sines and cosines?', 'powers · in a denominator · num over den', 'tan x for squares, tan(x/2) for linear', 'Lesson 10')])) +
+  node(10, 590, 640, 40, 'Still stuck? Differentiate the options, or rewrite the integrand and go round again.', '', 'ln dash'),
+  'The decision map. Most exam integrals are caught by the first three questions; the order matters because the early tools are the fastest.',
+  'A flowchart of eight yes-or-no questions, each leading to an integration technique and the lesson that teaches it') ?>
+<callout kind="intuition" title="Why this order?">
+<p>The cheap checks come first. A make-over or a substitution takes seconds, partial fractions takes minutes, and $t = \tan\frac x2$ always works but is always slow. The fingerprint question (the fifth) sits before integration by parts on purpose: an $e^x(f + f')$ integral <em>can</em> be done by parts, but spotting the pattern is ten times faster.</p>
+</callout>
+</card>
+
+<card>
+<h2>Every formula on one page</h2>
+<p>Each $+\,C$. Read the left half of each box and say the right half before you look.</p>
+<div class="ii-sheet">
+<div>$\displaystyle\int x^n\,dx = \frac{x^{n+1}}{n + 1}\ (n \ne -1),\quad \int\frac{dx}{x} = \ln|x|$</div>
+<div>$\displaystyle\int a^x\,dx = \frac{a^x}{\ln a},\quad \int f(ax + b)\,dx = \frac1aF(ax + b)$</div>
+<div>$\displaystyle\int\tan x = \ln|\sec x|,\quad \int\cot x = \ln|\sin x|$</div>
+<div>$\displaystyle\int\sec x = \ln|\sec x + \tan x|,\quad \int\operatorname{cosec} x = \ln\left|\tan\tfrac x2\right|$</div>
+<div>$\displaystyle\int\frac{f'}{f} = \ln|f|,\quad \int\frac{f'}{\sqrt f} = 2\sqrt f,\quad \int f^nf' = \frac{f^{n+1}}{n+1}$</div>
+<div>$\displaystyle\int\frac{dx}{a^2 + x^2} = \frac1a\tan^{-1}\frac xa,\quad \int\frac{dx}{\sqrt{a^2 - x^2}} = \sin^{-1}\frac xa$</div>
+<div>$\displaystyle\int\frac{dx}{x^2 - a^2} = \frac{1}{2a}\ln\left|\frac{x - a}{x + a}\right|,\quad \int\frac{dx}{a^2 - x^2} = \frac{1}{2a}\ln\left|\frac{a + x}{a - x}\right|$</div>
+<div>$\displaystyle\int\frac{dx}{\sqrt{x^2 \pm a^2}} = \ln\left|x + \sqrt{x^2 \pm a^2}\right|$</div>
+<div>$\displaystyle\int\sqrt{a^2 - x^2} = \frac x2\sqrt{a^2 - x^2} + \frac{a^2}{2}\sin^{-1}\frac xa$</div>
+<div>$\displaystyle\int\sqrt{x^2 \pm a^2} = \frac x2\sqrt{x^2 \pm a^2} \pm \frac{a^2}{2}\ln\left|x + \sqrt{x^2 \pm a^2}\right|$</div>
+<div>$\displaystyle\int u\,dv = uv - \int v\,du\quad\text{(ILATE for }u)$</div>
+<div>$\displaystyle\int e^x(f + f') = e^xf,\quad \int e^{g}(g'f + f') = e^{g}f$</div>
+<div>$\displaystyle\int e^{ax}\sin bx = \frac{e^{ax}(a\sin bx - b\cos bx)}{a^2 + b^2}$</div>
+<div>$\displaystyle\int e^{ax}\cos bx = \frac{e^{ax}(a\cos bx + b\sin bx)}{a^2 + b^2}$</div>
+<div>$\displaystyle\int\frac{dx}{(x^2 + a^2)^2} = \frac{1}{2a^2}\left(\frac{x}{x^2 + a^2} + \frac1a\tan^{-1}\frac xa\right)$</div>
+<div>$\displaystyle\int\tan^n = \frac{\tan^{n-1}x}{n - 1} - \int\tan^{n-2}$</div>
+<div>$t = \tan\frac x2$: $\sin x = \frac{2t}{1 + t^2}$, $\cos x = \frac{1 - t^2}{1 + t^2}$, $dx = \frac{2\,dt}{1 + t^2}$</div>
+<div>$\displaystyle\int\frac{dx}{a^2\sin^2x + b^2\cos^2x} = \frac{1}{ab}\tan^{-1}\left(\frac{a\tan x}{b}\right)$</div>
+</div>
+</card>
+
+<card>
+<h2>The traps, all in one place</h2>
+<callout kind="trap" title="What examiners count on you to forget">
+<ol>
+<li><strong>The absolute value</strong> in $\ln|x|$, $\ln|\sec x|$ and friends; and $\sqrt{u^2} = |u|$, not $u$.</li>
+<li><strong>Dividing by the inside’s derivative</strong> is legal only for a linear inside: $\int e^{x^2}dx \ne \frac{e^{x^2}}{2x}$.</li>
+<li><strong>The coefficient of $x^2$</strong> must be 1 before you read off $a$; with a negative $x^2$, take the minus out first.</li>
+<li><strong>$\frac1a$ belongs to $\tan^{-1}$</strong> but not to $\sin^{-1}$; the log forms carry $\frac{1}{2a}$.</li>
+<li><strong>The minus sign</strong> in $\int\sqrt{x^2 - a^2}$.</li>
+<li><strong>Improper fractions</strong> must be divided before partial fractions; cover-up works only for non-repeated factors (and the top power of a repeated one).</li>
+<li><strong>Different-looking answers can both be right</strong> ($\sin^2x$ vs $-\frac12\cos 2x$; $\sin^{-1}x$ vs $-\cos^{-1}x$; $x + \alpha$ vs $x - \alpha$). Compare by differentiating, not by staring.</li>
+<li><strong>Constants across a gap</strong> in the domain (like $x = 0$ for $\frac1x$) are independent.</li>
+<li><strong>Products don’t split</strong>: $\int fg \ne \int f\cdot\int g$.</li>
+<li><strong>Finding a constant</strong> from a condition uses the <em>same</em> antiderivative you will evaluate later. Never mix two forms that differ by a constant.</li>
+</ol>
+</callout>
+</card>
+
+<card>
+<h2>First move?</h2>
+<p>Four integrals. Don’t solve them; just decide what to do first. In an exam, that decision is most of the work.</p>
+</card>
+
+<q type="single" answer="B" title="First move · 1">
+<stem>What is the best first move for $\displaystyle\int x^2e^{3x}\,dx$?</stem>
+<opt>Substitute $u = 3x$</opt>
+<opt>Integration by parts (a DI table)</opt>
+<opt>Partial fractions</opt>
+<opt>Look for $e^x(f + f')$</opt>
+<sol><p>A power of $x$ times an exponential: two different kinds, with the algebraic part dying out on differentiation. A DI table with D: $x^2, 2x, 2, 0$ and I: $e^{3x}, \frac{e^{3x}}{3}, \frac{e^{3x}}{9}, \frac{e^{3x}}{27}$ finishes it in three lines. <strong>Answer (B).</strong> (Substituting $u = 3x$ only rescales; nothing simplifies.)</p></sol>
+</q>
+
+<q type="single" answer="D" title="First move · 2">
+<stem>What is the best first move for $\displaystyle\int e^x\,\frac{x + 2}{(x + 3)^2}\,dx$?</stem>
+<opt>Partial fractions on $\frac{x + 2}{(x + 3)^2}$, then integrate each piece times $e^x$</opt>
+<opt>Integration by parts with $u = \frac{x + 2}{(x + 3)^2}$</opt>
+<opt>Substitute $u = x + 3$</opt>
+<opt>Look for $e^x(f + f')$</opt>
+<sol><p>An $e^x$ times a fraction with a squared denominator: the fingerprint. $\frac{x + 2}{(x + 3)^2} = \frac{1}{x + 3} - \frac{1}{(x + 3)^2} = f + f'$ with $f = \frac{1}{x + 3}$, so the integral is $\frac{e^x}{x + 3} + C$. <strong>Answer (D).</strong> (A) splits correctly but leaves $\int\frac{e^x}{x + 3}dx$, which has no elementary answer on its own. The pieces only integrate together.</p></sol>
+</q>
+
+<q type="single" answer="C" title="First move · 3">
+<stem>What is the best first move for $\displaystyle\int\frac{x + 3}{x^2 + 4x + 13}\,dx$?</stem>
+<opt>Partial fractions over the factors of $x^2 + 4x + 13$</opt>
+<opt>Integration by parts</opt>
+<opt>Write $x + 3 = \frac12(2x + 4) + 1$, then complete the square</opt>
+<opt>Substitute $t = \tan\frac x2$</opt>
+<sol><p>The denominator has no real roots (discriminant $16 - 52 < 0$), so there is nothing to factor. Split the numerator against the derivative of the bottom: $\frac12\ln(x^2 + 4x + 13) + \int\frac{dx}{(x + 2)^2 + 9} = \frac12\ln(x^2 + 4x + 13) + \frac13\tan^{-1}\frac{x + 2}{3} + C$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" title="First move · 4">
+<stem>What is the best first move for $\displaystyle\int\frac{\sin x\cos x}{\sin^4 x + \cos^4 x}\,dx$?</stem>
+<opt>Divide top and bottom by $\cos^4 x$ and put $t = \tan^2 x$</opt>
+<opt>Put $t = \tan\frac{x}{2}$</opt>
+<opt>Integration by parts</opt>
+<opt>Partial fractions in $\sin x$</opt>
+<sol><p>Every term has even total degree (2 on top, 4 below): a “squares only” integrand, so think $\tan x$, not $\tan\frac x2$. Dividing by $\cos^4 x$: $\frac{\tan x\sec^2 x}{\tan^4 x + 1}$, and $t = \tan^2 x$ makes it $\frac12\int\frac{dt}{t^2 + 1} = \frac12\tan^{-1}(\tan^2 x) + C$. <strong>Answer (A).</strong> $t = \tan\frac x2$ would also work, after a page of algebra.</p></sol>
+</q>
+
+<callout kind="breather" title="Victory lap">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>You have reached the end of the chapter’s new material. Stand up, walk to the far side of the room and back, and let the sand run for a minute.</p>
+<p>When you sit down, the next thing is a game. It is meant to be quick, so it goes better with fresh eyes.</p>
+</callout>
+
+<lab sim="ii-pairs-lab" title="Antiderivative Pairs">
+<p>Twelve cards: six integrals (gold edge) and their six antiderivatives (turquoise edge), shuffled. <strong>Tap an integral, then the answer that goes with it.</strong> A right pair fades out; a wrong one shakes. Some pairs are deliberately close: $\tan x$ and $\tan^2 x$, $\frac{1}{x^2 - 1}$ and $\frac{1}{x(x+1)}$.</p>
+<p><strong>How to use it:</strong> play one round without looking anything up, and differentiate in your head when you are unsure. That is the golden habit from Lesson 1. Then press <em>New round</em> for six fresh pairs. Your best time is kept on this device.</p>
+</lab>
+<template class="ii-data">
+<span data-k="pa0.f">$\displaystyle\int xe^x\,dx$</span><span data-k="pa0.F">$\displaystyle (x - 1)e^x$</span>
+<span data-k="pa1.f">$\displaystyle\int\ln x\,dx$</span><span data-k="pa1.F">$\displaystyle x\ln x - x$</span>
+<span data-k="pa2.f">$\displaystyle\int\tan x\,dx$</span><span data-k="pa2.F">$\displaystyle \ln|\sec x|$</span>
+<span data-k="pa3.f">$\displaystyle\int\tan^2 x\,dx$</span><span data-k="pa3.F">$\displaystyle \tan x - x$</span>
+<span data-k="pa4.f">$\displaystyle\int\frac{1}{1 + x^2}\,dx$</span><span data-k="pa4.F">$\displaystyle \tan^{-1}x$</span>
+<span data-k="pa5.f">$\displaystyle\int\frac{1}{\sqrt{1 - x^2}}\,dx$</span><span data-k="pa5.F">$\displaystyle \sin^{-1}x$</span>
+<span data-k="pa6.f">$\displaystyle\int 2xe^{x^2}\,dx$</span><span data-k="pa6.F">$\displaystyle e^{x^2}$</span>
+<span data-k="pa7.f">$\displaystyle\int\cos^2 x\,dx$</span><span data-k="pa7.F">$\displaystyle \frac{x}{2} + \frac{\sin 2x}{4}$</span>
+<span data-k="pa8.f">$\displaystyle\int\frac{1}{x^2 - 1}\,dx$</span><span data-k="pa8.F">$\displaystyle \frac{1}{2}\ln\left|\frac{x - 1}{x + 1}\right|$</span>
+<span data-k="pa9.f">$\displaystyle\int\frac{1}{x(x + 1)}\,dx$</span><span data-k="pa9.F">$\displaystyle \ln\left|\frac{x}{x + 1}\right|$</span>
+<span data-k="pa10.f">$\displaystyle\int\frac{1}{\sqrt{x^2 + 1}}\,dx$</span><span data-k="pa10.F">$\displaystyle \ln\left|x + \sqrt{x^2 + 1}\right|$</span>
+<span data-k="pa11.f">$\displaystyle\int e^x(\sin x + \cos x)\,dx$</span><span data-k="pa11.F">$\displaystyle e^x\sin x$</span>
+<span data-k="pa12.f">$\displaystyle\int\frac{\ln x}{x}\,dx$</span><span data-k="pa12.F">$\displaystyle \frac{1}{2}(\ln x)^2$</span>
+<span data-k="pa13.f">$\displaystyle\int x\cos x\,dx$</span><span data-k="pa13.F">$\displaystyle x\sin x + \cos x$</span>
+<span data-k="pa14.f">$\displaystyle\int\sec^2 x\tan x\,dx$</span><span data-k="pa14.F">$\displaystyle \frac{1}{2}\tan^2 x$</span>
+<span data-k="pa15.f">$\displaystyle\int\frac{1}{x\ln x}\,dx$</span><span data-k="pa15.F">$\displaystyle \ln|\ln x|$</span>
+<span data-k="pa16.f">$\displaystyle\int\frac{x}{1 + x^2}\,dx$</span><span data-k="pa16.F">$\displaystyle \frac{1}{2}\ln(1 + x^2)$</span>
+<span data-k="pa17.f">$\displaystyle\int\sqrt{x}\,dx$</span><span data-k="pa17.F">$\displaystyle \frac{2}{3}x^{3/2}$</span>
+<span data-k="pa18.f">$\displaystyle\int\frac{e^x(x - 1)}{x^2}\,dx$</span><span data-k="pa18.F">$\displaystyle \frac{e^x}{x}$</span>
+<span data-k="pa19.f">$\displaystyle\int\tan^{-1}x\,dx$</span><span data-k="pa19.F">$\displaystyle x\tan^{-1}x - \frac{1}{2}\ln(1 + x^2)$</span>
+<span data-k="pa20.f">$\displaystyle\int\frac{1}{1 + \cos x}\,dx$</span><span data-k="pa20.F">$\displaystyle \tan\frac{x}{2}$</span>
+<span data-k="pa21.f">$\displaystyle\int\sin x\cos x\,dx$</span><span data-k="pa21.F">$\displaystyle \frac{1}{2}\sin^2 x$</span>
+<span data-k="pa22.f">$\displaystyle\int e^x\sin x\,dx$</span><span data-k="pa22.F">$\displaystyle \frac{1}{2}e^x(\sin x - \cos x)$</span>
+<span data-k="pa23.f">$\displaystyle\int\sec x\,dx$</span><span data-k="pa23.F">$\displaystyle \ln|\sec x + \tan x|$</span>
+</template>
+
+<card>
+<h2 class="ii-corner">Past papers · round 1 <small>2004 – 2026</small></h2>
+<p>Seven single-correct questions from across twenty-two years of papers, in no particular order of topic. Before each one, place it on the decision map. Aim for about three minutes a question, roughly exam pace.</p>
+</card>
+
+<q type="single" answer="A" pyq="AIEEE 2004">
+<stem>$\displaystyle\int\frac{dx}{\cos x - \sin x}$ is equal to</stem>
+<opt>$\frac{1}{\sqrt2}\log\left|\tan\left(\frac{x}{2} + \frac{3\pi}{8}\right)\right| + C$</opt>
+<opt>$\frac{1}{\sqrt2}\log\left|\cot\frac{x}{2}\right| + C$</opt>
+<opt>$\frac{1}{\sqrt2}\log\left|\tan\left(\frac{x}{2} - \frac{3\pi}{8}\right)\right| + C$</opt>
+<opt>$\frac{1}{\sqrt2}\log\left|\tan\left(\frac{x}{2} - \frac{\pi}{8}\right)\right| + C$</opt>
+<sol><p>$\cos x - \sin x = \sqrt2\cos\left(x + \frac\pi4\right) = \sqrt2\sin\left(x + \frac{3\pi}{4}\right)$. So the integral is $\frac{1}{\sqrt2}\int\operatorname{cosec}\left(x + \frac{3\pi}4\right)dx = \frac{1}{\sqrt2}\log\left|\tan\left(\frac x2 + \frac{3\pi}{8}\right)\right| + C$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2013 (23 Apr, morning)">
+<stem>The integral $\displaystyle\int\frac{x\,dx}{2 - x^2 + \sqrt{2 - x^2}}$ equals</stem>
+<opt>$\log\left|1 + \sqrt{2 + x^2}\right| + c$</opt>
+<opt>$-\log\left|1 + \sqrt{2 - x^2}\right| + c$</opt>
+<opt>$-x\log\left|1 - \sqrt{2 - x^2}\right| + c$</opt>
+<opt>$x\log\left|1 - \sqrt{2 + x^2}\right| + c$</opt>
+<sol><p>Put $t = \sqrt{2 - x^2}$: $t\,dt = -x\,dx$ and the denominator is $t^2 + t$. So $\displaystyle\int\frac{-t\,dt}{t(t + 1)} = -\ln|1 + t| + c = -\log\left|1 + \sqrt{2 - x^2}\right| + c$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2015 (10 Apr, morning)">
+<stem>The integral $\displaystyle\int\frac{dx}{(x + 1)^{\frac34}(x - 2)^{\frac54}}$ is equal to</stem>
+<opt>$4\left(\dfrac{x + 1}{x - 2}\right)^{\frac14} + C$</opt>
+<opt>$4\left(\dfrac{x - 2}{x + 1}\right)^{\frac14} + C$</opt>
+<opt>$-\dfrac{4}{3}\left(\dfrac{x + 1}{x - 2}\right)^{\frac14} + C$</opt>
+<opt>$-\dfrac{4}{3}\left(\dfrac{x - 2}{x + 1}\right)^{\frac14} + C$</opt>
+<sol><p>The powers add to 2 (Lesson 4, Move 2). With $t = \frac{x + 1}{x - 2}$, $dt = \frac{-3}{(x - 2)^2}dx$ and the denominator is $t^{3/4}(x - 2)^2$: $-\frac13\int t^{-3/4}\,dt = -\frac43t^{1/4} + C$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2018 (16 Apr, morning)">
+<stem>If $\displaystyle\int\frac{\tan x}{1 + \tan x + \tan^2 x}\,dx = x - \frac{K}{\sqrt A}\tan^{-1}\left(\frac{K\tan x + 1}{\sqrt A}\right) + C$ ($C$ is a constant of integration), then the ordered pair $(K, A)$ is equal to</stem>
+<opt>$(2, 1)$</opt>
+<opt>$(-2, 3)$</opt>
+<opt>$(2, 3)$</opt>
+<opt>$(-2, 1)$</opt>
+<hint>$\frac{\tan x}{1 + \tan x + \tan^2 x} = 1 - \frac{1 + \tan^2 x}{1 + \tan x + \tan^2 x}$, and $1 + \tan^2 x = \sec^2 x$.</hint>
+<sol><p>The second piece is $\displaystyle\int\frac{\sec^2 x\,dx}{1 + \tan x + \tan^2 x}$; with $t = \tan x$ it is $\displaystyle\int\frac{dt}{(t + \frac12)^2 + \frac34} = \frac{2}{\sqrt3}\tan^{-1}\frac{2t + 1}{\sqrt3}$. So the integral is $x - \frac{2}{\sqrt3}\tan^{-1}\frac{2\tan x + 1}{\sqrt3} + C$: $(K, A) = (2, 3)$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2020 (5 Sep, morning)">
+<stem>If $\displaystyle\int\left(e^{2x} + 2e^x - e^{-x} - 1\right)e^{\left(e^x + e^{-x}\right)}\,dx = g(x)\,e^{\left(e^x + e^{-x}\right)} + c$, where $c$ is a constant of integration, then $g(0)$ is equal to</stem>
+<opt>$1$</opt>
+<opt>$2$</opt>
+<opt>$e$</opt>
+<opt>$e^2$</opt>
+<sol><p>The exponent is $h = e^x + e^{-x}$, $h' = e^x - e^{-x}$. Try $g = e^x + 1$: $h'g + g' = (e^x - e^{-x})(e^x + 1) + e^x = e^{2x} + e^x - 1 - e^{-x} + e^x$ ✓. So $g(x) = e^x + 1$ and $g(0) = 2$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2022 (26 Jul, evening)">
+<stem>The integral $\displaystyle\int\frac{\left(1 - \frac{1}{\sqrt3}\right)(\cos x - \sin x)}{1 + \frac{2}{\sqrt3}\sin 2x}\,dx$ is equal to</stem>
+<opt>$\frac{1}{2}\log_e\left|\dfrac{\tan\left(\frac{x}{2} + \frac{\pi}{12}\right)}{\tan\left(\frac{x}{2} + \frac{\pi}{6}\right)}\right| + C$</opt>
+<opt>$\frac{1}{2}\log_e\left|\dfrac{\tan\left(\frac{x}{2} + \frac{\pi}{6}\right)}{\tan\left(\frac{x}{2} + \frac{\pi}{3}\right)}\right| + C$</opt>
+<opt>$\log_e\left|\dfrac{\tan\left(\frac{x}{2} + \frac{\pi}{6}\right)}{\tan\left(\frac{x}{2} + \frac{\pi}{12}\right)}\right| + C$</opt>
+<opt>$\frac{1}{2}\log_e\left|\dfrac{\tan\left(\frac{x}{2} - \frac{\pi}{12}\right)}{\tan\left(\frac{x}{2} - \frac{\pi}{6}\right)}\right| + C$</opt>
+<hint>Guess the shape of the answer from the options: each is a difference of two $\ln|\tan(\frac x2 + \ldots)|$, i.e. of two $\int\operatorname{cosec}$. Try to write the integrand as $\frac12\left[\operatorname{cosec}\left(x + \frac\pi6\right) - \operatorname{cosec}\left(x + \frac\pi3\right)\right]$.</hint>
+<sol><p>Combine $\operatorname{cosec}A - \operatorname{cosec}B = \dfrac{\sin B - \sin A}{\sin A\sin B}$ with $A = x + \frac\pi6$, $B = x + \frac\pi3$:</p>
+<ul>
+<li>top: $\sin B - \sin A = 2\cos\left(x + \frac\pi4\right)\sin\frac{\pi}{12} = \sqrt2(\cos x - \sin x)\sin\frac{\pi}{12}$;</li>
+<li>bottom: $2\sin A\sin B = \cos\frac\pi6 - \cos\left(2x + \frac\pi2\right) = \frac{\sqrt3}{2} + \sin 2x$.</li>
+</ul>
+<p>So $\frac12(\operatorname{cosec}A - \operatorname{cosec}B) = \dfrac{\sqrt2\sin\frac\pi{12}(\cos x - \sin x)}{\frac{\sqrt3}{2} + \sin 2x} = \dfrac{\frac{2\sqrt2}{\sqrt3}\sin\frac\pi{12}\,(\cos x - \sin x)}{1 + \frac{2}{\sqrt3}\sin 2x}$, and $\frac{2\sqrt2}{\sqrt3}\cdot\frac{\sqrt6 - \sqrt2}{4} = 1 - \frac{1}{\sqrt3}$. That is exactly the integrand.</p>
+<p>Since $\int\operatorname{cosec}\theta\,d\theta = \ln\left|\tan\frac\theta2\right|$, the integral is $\frac12\log_e\left|\dfrac{\tan\left(\frac x2 + \frac\pi{12}\right)}{\tan\left(\frac x2 + \frac\pi6\right)}\right| + C$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2026 (28 Jan, morning)">
+<stem>If $\displaystyle\int\left(\frac{1 - 5\cos^2 x}{\sin^5 x\cos^2 x}\right)dx = f(x) + C$, where $C$ is the constant of integration, then $f\left(\frac{\pi}{6}\right) - f\left(\frac{\pi}{4}\right)$ is equal to</stem>
+<opt>$\frac{1}{\sqrt3}\left(26 - \sqrt3\right)$</opt>
+<opt>$\frac{4}{\sqrt3}\left(8 - \sqrt6\right)$</opt>
+<opt>$\frac{1}{\sqrt3}\left(26 + \sqrt3\right)$</opt>
+<opt>$\frac{2}{\sqrt3}\left(4 + \sqrt6\right)$</opt>
+<hint>Think like the setter: which simple product of powers of $\sin x$ and $\cos x$, differentiated, gives $\sin^5 x\cos^2 x$ downstairs? Try $\frac{1}{\sin^4 x\cos x}$.</hint>
+<sol><p>$\dfrac{d}{dx}\left(\sin^{-4}x\cos^{-1}x\right) = -4\sin^{-5}x\cos x\cdot\cos^{-1}x + \sin^{-4}x\cdot\sin x\cos^{-2}x = \dfrac{-4\cos^2 x + \sin^2 x}{\sin^5 x\cos^2 x} = \dfrac{1 - 5\cos^2 x}{\sin^5 x\cos^2 x}$ ✓.</p>
+<p>So $f = \frac{1}{\sin^4 x\cos x}$: $f\left(\frac\pi6\right) = \frac{1}{\frac{1}{16}\cdot\frac{\sqrt3}{2}} = \frac{32}{\sqrt3}$ and $f\left(\frac\pi4\right) = \frac{1}{\frac14\cdot\frac{1}{\sqrt2}} = 4\sqrt2$. The difference is $\frac{32}{\sqrt3} - 4\sqrt2 = \frac{4}{\sqrt3}(8 - \sqrt6)$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Half-time">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Three breaths with the ring, then look out of a window for a few seconds.</p>
+<p>Round 2 is numerical answers: no options to differentiate, so the technique has to be right. Take your time.</p>
+</callout>
+
+<card>
+<h2 class="ii-corner">Past papers · round 2 <small>numerical and multi-correct</small></h2>
+<p>Five integer-answer questions from 2021 to 2026, and one “more than one correct”.</p>
+</card>
+
+<q type="integer" answer="16" pyq="JEE Main 2026 (22 Jan, morning)">
+<stem>If $\displaystyle\int(\sin x)^{-\frac{11}{2}}(\cos x)^{-\frac{5}{2}}\,dx = -\frac{p_1}{q_1}(\cot x)^{\frac92} - \frac{p_2}{q_2}(\cot x)^{\frac52} - \frac{p_3}{q_3}(\cot x)^{\frac12} + \frac{p_4}{q_4}(\cot x)^{-\frac32} + C$, where $p_i$ and $q_i$ are positive integers with $\gcd(p_i, q_i) = 1$ for $i = 1, 2, 3, 4$ and $C$ is the constant of integration, then $\dfrac{15p_1p_2p_3p_4}{q_1q_2q_3q_4}$ is equal to ______.</stem>
+<hint>The powers add to $-8$, a negative even integer. The answer is in powers of $\cot x$, so put $t = \cot x$.</hint>
+<sol><p>With $t = \cot x$: $dt = -\operatorname{cosec}^2 x\,dx$, and $\sin^{-11/2}x\cos^{-5/2}x = \operatorname{cosec}^8 x\cdot\cot^{-5/2}x = (1 + t^2)^3t^{-5/2}\operatorname{cosec}^2 x$. So the integral is</p>
+$$-\int(1 + t^2)^3t^{-5/2}\,dt = -\int\left(t^{-5/2} + 3t^{-1/2} + 3t^{3/2} + t^{7/2}\right)dt = \frac23t^{-3/2} - 6t^{1/2} - \frac65t^{5/2} - \frac29t^{9/2} + C$$
+<p>So $\frac{p_1}{q_1} = \frac29$, $\frac{p_2}{q_2} = \frac65$, $\frac{p_3}{q_3} = 6$, $\frac{p_4}{q_4} = \frac23$, and $\dfrac{15\cdot 2\cdot 6\cdot 6\cdot 2}{9\cdot 5\cdot 1\cdot 3} = \dfrac{2160}{135} = 16$.</p></sol>
+</q>
+
+<q type="integer" answer="379" pyq="JEE Main 2025 (4 Apr, evening)">
+<stem>If $\displaystyle\int\frac{\left(\sqrt{1 + x^2} + x\right)^{10}}{\left(\sqrt{1 + x^2} - x\right)^9}\,dx = \frac{1}{m}\left(\left(\sqrt{1 + x^2} + x\right)^n\left(n\sqrt{1 + x^2} - x\right)\right) + C$, where $C$ is the constant of integration and $m, n \in \mathbb{N}$, then $m + n$ is equal to ______.</stem>
+<hint>$\left(\sqrt{1 + x^2} - x\right)\left(\sqrt{1 + x^2} + x\right) = 1$. Then put $t = \sqrt{1 + x^2} + x$.</hint>
+<sol><p>The integrand is $\left(\sqrt{1 + x^2} + x\right)^{19}$. With $t = \sqrt{1 + x^2} + x$: $\frac1t = \sqrt{1 + x^2} - x$, so $x = \frac12\left(t - \frac1t\right)$ and $dx = \frac12\left(1 + \frac{1}{t^2}\right)dt$. Then</p>
+$$\int t^{19}\cdot\tfrac12\left(1 + t^{-2}\right)dt = \frac{t^{20}}{40} + \frac{t^{18}}{36} = \frac{t^{19}}{360}\left(9t + \frac{10}{t}\right)$$
+<p>Now $9t + \frac{10}{t} = 9(\sqrt{1+x^2} + x) + 10(\sqrt{1+x^2} - x) = 19\sqrt{1 + x^2} - x$. So the answer is $\frac{1}{360}t^{19}\left(19\sqrt{1 + x^2} - x\right)$: $m = 360$, $n = 19$, and $m + n = 379$.</p></sol>
+</q>
+
+<q type="integer" answer="7" pyq="JEE Main 2024 (8 Apr, evening)">
+<stem>If $\displaystyle\int\frac{1}{\sqrt[5]{(x - 1)^4(x + 3)^6}}\,dx = A\left(\frac{\alpha x - 1}{\beta x + 3}\right)^B + C$, where $C$ is the constant of integration, then the value of $\alpha + \beta + 20AB$ is ______.</stem>
+<sol><p>The powers are $\frac45$ and $\frac65$, which add to 2. With $t = \frac{x - 1}{x + 3}$, $dt = \frac{4}{(x + 3)^2}dx$ and the denominator is $t^{4/5}(x + 3)^2$:</p>
+$$\frac14\int t^{-4/5}\,dt = \frac54t^{1/5} + C = \frac54\left(\frac{x - 1}{x + 3}\right)^{1/5} + C$$
+<p>So $\alpha = \beta = 1$, $A = \frac54$, $B = \frac15$, and $\alpha + \beta + 20AB = 2 + 5 = 7$.</p></sol>
+</q>
+
+<q type="integer" answer="64" pyq="JEE Main 2023 (12 Apr, morning)">
+<stem>Let $I(x) = \displaystyle\int\sqrt{\frac{x + 7}{x}}\,dx$ and $I(9) = 12 + 7\log_e 7$. If $I(1) = \alpha + 7\log_e\left(1 + 2\sqrt2\right)$, then $\alpha^4$ is equal to ______.</stem>
+<hint>$\sqrt{\frac{x + 7}{x}} = \frac{x + 7}{\sqrt{x^2 + 7x}}$: a linear numerator over the root of a quadratic (Lesson 6).</hint>
+<sol><p>Write $x + 7 = \frac12(2x + 7) + \frac72$. Then $I = \sqrt{x^2 + 7x} + \frac72\ln\left|x + \frac72 + \sqrt{x^2 + 7x}\right| + C$.</p>
+<p>At $x = 9$: $\sqrt{144} = 12$ and $\frac72\ln\left(\frac{25}{2} + 12\right) = \frac72\ln\frac{49}{2} = 7\ln 7 - \frac72\ln 2$. So $C = \frac72\ln 2$.</p>
+<p>At $x = 1$: $\sqrt8 + \frac72\ln\left(\frac92 + 2\sqrt2\right) + \frac72\ln 2 = 2\sqrt2 + \frac72\ln\left(9 + 4\sqrt2\right) = 2\sqrt2 + 7\ln\left(1 + 2\sqrt2\right)$, since $(1 + 2\sqrt2)^2 = 9 + 4\sqrt2$. So $\alpha = 2\sqrt2$ and $\alpha^4 = 64$.</p></sol>
+</q>
+
+<q type="integer" answer="3" pyq="JEE Main 2021 (31 Aug, evening)">
+<stem>If $\displaystyle\int\frac{\sin x}{\sin^3 x + \cos^3 x}\,dx = \alpha\log_e|1 + \tan x| + \beta\log_e|1 - \tan x + \tan^2 x| + \gamma\tan^{-1}\left(\frac{2\tan x - 1}{\sqrt3}\right) + C$, where $C$ is constant of integration, then the value of $18\left(\alpha + \beta + \gamma^2\right)$ is ______.</stem>
+<hint>Divide top and bottom by $\cos^3 x$, put $t = \tan x$, then partial fractions over $(1 + t)(1 - t + t^2)$.</hint>
+<sol><p>Dividing by $\cos^3 x$: $\dfrac{\tan x\sec^2 x}{\tan^3 x + 1}$, so with $t = \tan x$ the integral is $\displaystyle\int\frac{t\,dt}{(1 + t)(1 - t + t^2)}$.</p>
+<p>Cover-up at $t = -1$: $\frac{-1}{3}$. So $\frac{t}{(1 + t)(t^2 - t + 1)} = \frac{-1/3}{1 + t} + \frac{\frac13t + \frac13}{t^2 - t + 1}$, and $\frac13(t + 1) = \frac16(2t - 1) + \frac12$. Integrating: $-\frac13\ln|1 + t| + \frac16\ln|t^2 - t + 1| + \frac12\cdot\frac{2}{\sqrt3}\tan^{-1}\frac{2t - 1}{\sqrt3}$.</p>
+<p>So $\alpha = -\frac13$, $\beta = \frac16$, $\gamma = \frac{1}{\sqrt3}$, and $18\left(-\frac13 + \frac16 + \frac13\right) = 18\cdot\frac16 = 3$.</p></sol>
+</q>
+
+<q type="multi" answer="C,D" pyq="JEE Main 2019 (9 Jan, morning)">
+<stem>For $x^2 \ne n\pi + 1$, $n \in \mathbb{N}$ (the set of natural numbers), the integral $\displaystyle\int x\sqrt{\frac{2\sin(x^2 - 1) - \sin 2(x^2 - 1)}{2\sin(x^2 - 1) + \sin 2(x^2 - 1)}}\,dx$ is equal to (where $c$ is a constant of integration)</stem>
+<opt>$\log_e\left|\frac{1}{2}\sec^2(x^2 - 1)\right| + c$</opt>
+<opt>$\frac{1}{2}\log_e\left|\sec(x^2 - 1)\right| + c$</opt>
+<opt>$\frac{1}{2}\log_e\left|\sec^2\left(\frac{x^2 - 1}{2}\right)\right| + c$</opt>
+<opt>$\log_e\left|\sec\left(\frac{x^2 - 1}{2}\right)\right| + c$</opt>
+<hint>With $u = x^2 - 1$: $\frac{2\sin u - \sin 2u}{2\sin u + \sin 2u} = \frac{1 - \cos u}{1 + \cos u}$.</hint>
+<sol><p>$\dfrac{2\sin u(1 - \cos u)}{2\sin u(1 + \cos u)} = \tan^2\frac u2$, so (where $\tan\frac u2 > 0$) the integrand is $x\tan\frac{x^2 - 1}{2}$. With $s = \frac{x^2 - 1}{2}$, $ds = x\,dx$: $\int\tan s\,ds = \ln|\sec s|$. So the answer is $\log_e\left|\sec\frac{x^2 - 1}{2}\right| + c$, which is (D), and (C) is the same thing, since $\frac12\ln\sec^2 = \ln|\sec|$. <strong>Answer: C, D.</strong></p></sol>
+</q>
+
+<card>
+<h2>What integration can’t do, and what comes next</h2>
+<p>Lesson 1 promised that some integrals have no answer in terms of familiar functions, and you met two more along the way: $\int\frac{dx}{\ln x}$ and $\int\frac{e^x}{x}\,dx$. Liouville’s theory explains exactly which integrals are like this, and in 1969 Robert Risch turned it into an algorithm that decides, for any elementary integrand, whether an elementary antiderivative exists. Versions of it sit inside the computer-algebra systems that integrate symbolically today. For you, the practical upshot is simple: an exam integral always has an answer, so if the road you’ve chosen produces something impossible, you are on the wrong road. Go back to the map.</p>
+<p>And the other half of Leibniz’s long S, the <strong>sum</strong>, is the next chapter. Definite integration adds up infinitely many thin strips to find areas, and the Fundamental Theorem of Calculus says the answer is just $F(b) - F(a)$, where $F$ is any antiderivative, the thing you can now find. The “+ C” disappears there, subtracted away, which is why the sand that was already in the bottom bulb never mattered for how much fell.</p>
+</card>
+
+<card>
+<callout kind="recap" title="Ten things to say in your sleep">
+<ol>
+<li>$\int f = F + C$ means $F' = f$. Check every answer by differentiating it.</li>
+<li>Different-looking answers can both be right: they differ by a constant.</li>
+<li>Make-over first: expand, divide, identities, $e^{\ln}$, inverse trig of trig. $\int f(ax + b) = \frac1aF(ax + b)$ only for linear insides.</li>
+<li>Substitution: a function next to its derivative; $\frac{f'}{f}\to\ln|f|$. Every $x$ must go.</li>
+<li>Power moves: pull out the highest power; $(x - a)^m(x - b)^n$ with $m + n = 2$ → $t = \frac{x - a}{x - b}$; roots of $x$ → $x = t^{\text{LCM}}$.</li>
+<li>$\sqrt{a^2 - x^2}$, $\sqrt{a^2 + x^2}$, $\sqrt{x^2 - a^2}$: $x = a\sin\theta$, $a\tan\theta$, $a\sec\theta$, and back via the triangle.</li>
+<li>Quadratics: complete the square; $px + q = A(\text{derivative}) + B$; know the twelve forms and their $\frac1a$, $\frac1{2a}$ and signs.</li>
+<li>By parts with ILATE; DI table; cyclic integrals solve for themselves; $\int e^x(f + f') = e^xf$ and its cousins.</li>
+<li>Partial fractions: proper first; cover-up; $y = x^2$; $\frac{x^2 \pm 1}{x^4 + kx^2 + 1}$ → divide by $x^2$.</li>
+<li>Trig: odd power peel, even half-angle, $m + n$ negative even → $\tan x$; squares → $\tan x$; linear → $\tan\frac x2$; numerator $= A\cdot$den $+ B\cdot$den′.</li>
+</ol>
+</callout>
+</card>

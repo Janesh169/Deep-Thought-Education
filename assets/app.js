@@ -1098,6 +1098,9 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
 /* chapter:vector-algebra:scene:start */
       harp: { name: "Wind harp", note: "A breeze over a green hillside above still water, and an Aeolian harp whose strings hum soft overtones only when the wind blows across them." },
 /* chapter:vector-algebra:scene:end */
+/* chapter:indefinite-integration:scene:start */
+      hourglass: { name: "Hourglass", note: "A warm, quiet study at night and the soft, endless trickle of sand through an hourglass — tiny grains adding up, which is all an integral is. Now and then the glass runs out and is quietly turned over." },
+/* chapter:indefinite-integration:scene:end */
 /* chapter:emi:scene:start */
       substation: { name: "Night substation", note: "A still summer night beside a small substation: soft air, and the transformers’ warm 100 Hz hum, its overtones drifting slowly as the town’s load rises and falls." },
 /* chapter:emi:scene:end */
@@ -1106,6 +1109,9 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
 /* chapter:emi:map:start */
     MAP["emi"] = 'substation';
 /* chapter:emi:map:end */
+/* chapter:indefinite-integration:map:start */
+    MAP["indefinite-integration"] = 'hourglass';
+/* chapter:indefinite-integration:map:end */
 /* chapter:vector-algebra:map:start */
     MAP["vector-algebra"] = 'harp';
 /* chapter:vector-algebra:map:end */
@@ -1386,6 +1392,65 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
         return finish(out, stops, 1.05);
       },
 /* chapter:vector-algebra:build:end */
+/* chapter:indefinite-integration:build:start */
+      hourglass: function (c) {
+        var out = c.createGain(), stops = [], sr = c.sampleRate;
+        // The room: warm, low and very steady, breathing slowly.
+        var room = loop(c, noise('brown', 9), stops), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 400;
+        var g = c.createGain(); g.gain.value = 0.46; room.connect(lp); lp.connect(g); g.connect(out); lfo(c, 0.019, 0.045, g.gain, stops);
+        // Night air through a half-open window: soft, dark and almost still.
+        var air = loop(c, noise('pink', 7), stops), bpa = c.createBiquadFilter(); bpa.type = 'lowpass'; bpa.frequency.value = 820; bpa.Q.value = 0.3;
+        var ga = c.createGain(); ga.gain.value = 0.06; air.connect(bpa); bpa.connect(ga); ga.connect(out); lfo(c, 0.031, 0.025, ga.gain, stops, 2.1);
+        // Sand: a loop of thousands of tiny grain-ticks (each a 0.3–1.4 ms decaying burst of random size), made once.
+        // Grains arrive at random — never in a rhythm — so the ear hears one soft, continuous trickle. Real sand runs
+        // through the neck at a constant rate whatever its height (which is why hourglasses keep time), so the flow is
+        // steady; only a very slow swell in brightness keeps it from sounding mechanical.
+        function grains(secs, rate, seed) {
+          var L = Math.floor(secs * sr), F = Math.floor(0.3 * sr), buf = c.createBuffer(2, L, sr);
+          for (var ch = 0; ch < 2; ch++) {
+            var d = new Float32Array(L + F), n = Math.floor((L + F) / sr * rate);
+            for (var k = 0; k < n; k++) {
+              var at = Math.floor(Math.random() * (L + F)), len = Math.floor((0.0003 + Math.random() * 0.0011) * sr);
+              var amp = Math.pow(Math.random(), 2.4) * (Math.random() < 0.5 ? -1 : 1) * seed;
+              for (var j = 0; j < len && at + j < L + F; j++) d[at + j] += amp * (Math.random() * 2 - 1) * Math.exp(-5 * j / len);
+            }
+            var o = buf.getChannelData(ch);
+            for (var i = 0; i < L; i++) o[i] = d[i];
+            for (i = 0; i < F; i++) { var a = i / F; o[i] = d[i] * Math.sqrt(a) + d[L + i] * Math.sqrt(1 - a); } // seamless loop
+          }
+          return buf;
+        }
+        var stream = c.createBufferSource(); stream.buffer = grains(6.3, 1500, 1); stream.loop = true; stream.start(c.currentTime, Math.random() * 6);
+        stops.push(function () { try { stream.stop(); } catch (e) { /* stopped */ } });
+        var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
+        var sl = c.createBiquadFilter(); sl.type = 'lowpass'; sl.frequency.value = 5200; sl.Q.value = 0.4;
+        var breath = c.createGain(), flow = c.createGain(); breath.gain.value = 0.18; flow.gain.value = 1;
+        stream.connect(hp); hp.connect(sl); sl.connect(breath); breath.connect(flow); connectPanned(c, flow, out, 0.12);
+        lfo(c, 0.023, 0.03, breath.gain, stops); lfo(c, 0.011, 900, sl.frequency, stops, 1.2);
+        // The pile below: the same grains landing on sand, duller and softer, a little to the other side.
+        var pile = c.createBufferSource(); pile.buffer = grains(7.1, 650, 0.8); pile.loop = true; pile.start(c.currentTime, Math.random() * 7);
+        stops.push(function () { try { pile.stop(); } catch (e) { /* stopped */ } });
+        var pl = c.createBiquadFilter(); pl.type = 'lowpass'; pl.frequency.value = 1500;
+        var pg = c.createGain(), pflow = c.createGain(); pg.gain.value = 0.11; pflow.gain.value = 1;
+        pile.connect(pl); pl.connect(pg); pg.connect(pflow); connectPanned(c, pflow, out, -0.18);
+        // Every few minutes the glass runs out: the trickle thins away over several seconds, there is a moment of
+        // plain room, a soft muffled knock as the glass is set down the other way up, and the sand starts again.
+        // Every change is a long glide — nothing ever starts with a click.
+        var t0 = c.currentTime;
+        function turn(t) {
+          if (t - t0 < 90) return; // never in the first minute and a half
+          flow.gain.setTargetAtTime(0.0001, t, 2.2); pflow.gain.setTargetAtTime(0.0001, t + 0.8, 2.4);
+          var k = t + 11, o = c.createOscillator(), e = c.createGain(), f = c.createBiquadFilter();
+          o.type = 'sine'; o.frequency.setValueAtTime(150, k); o.frequency.exponentialRampToValueAtTime(92, k + 0.22);
+          f.type = 'lowpass'; f.frequency.value = 420;
+          e.gain.setValueAtTime(0.0001, k); e.gain.exponentialRampToValueAtTime(0.05, k + 0.025); e.gain.exponentialRampToValueAtTime(0.0001, k + 0.42);
+          o.connect(f); f.connect(e); connectPanned(c, e, out, 0.05); o.start(k); o.stop(k + 0.5);
+          flow.gain.setTargetAtTime(1, k + 1.4, 1.6); pflow.gain.setTargetAtTime(1, k + 2.6, 1.8);
+        }
+        stops.push(scheduler(c, 1 / 210, turn));
+        return finish(out, stops, 0.9);
+      },
+/* chapter:indefinite-integration:build:end */
 /* chapter:emi:build:start */
       substation: function (c) {
         var out = c.createGain(), stops = [];
@@ -2294,6 +2359,9 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
 /* chapter:vector-algebra:synonyms:start */
     'dot | dot product | scalar product', 'cross | cross product | vector product', 'box | box product | scalar triple product | stp', 'vtp | vector triple product | bac cab', 'projection | shadow | component along', 'collinear | parallel vectors', 'coplanar | in one plane | same plane', 'unit | unit vector', 'pv | position vector | radius vector', 'dc | dcs | direction cosines', 'dr | drs | direction ratios', 'magnitude | modulus | norm | length of a vector', 'perpendicular | orthogonal', 'parallelepiped | parallelopiped', 'tetrahedron | triangular pyramid', 'incentre | incenter', 'centroid | centre of mass', 'resultant | sum of vectors', 'lagrange | lagrange identity', 'cauchy | cauchy schwarz',
 /* chapter:vector-algebra:synonyms:end */
+/* chapter:indefinite-integration:synonyms:start */
+    'antiderivative | primitive | indefinite integral | integral', 'constant of integration | +c | arbitrary constant', 'by parts | integration by parts | ilate | liate | product rule backwards', 'di table | tabular method | tabular integration | repeated by parts', 'substitution | change of variable | u substitution | u-sub', 'partial fractions | partial fraction decomposition | cover up | heaviside', 'weierstrass | tan half angle | t = tan x/2 | sneakiest substitution', 'trig substitution | trigonometric substitution | reference triangle', 'completing the square | complete the square', 'reduction formula | reduction', 'f + f prime | e^x f plus f prime | reverse product rule', 'ln | log | natural log | logarithm', 'tan inverse | arctan | inverse tangent', 'sin inverse | arcsin | inverse sine', 'cosec | csc | cosecant', 'cot | cotangent', 'sec | secant', 'sqrt | root | square root', 'family of curves | slope field | direction field', 'cyclic integral | e^ax sin bx | integral that comes back',
+/* chapter:indefinite-integration:synonyms:end */
 /* chapter:emi:synonyms:start */
     'emi | electromagnetic induction | induction', 'emf | electromotive force | induced emf | induced voltage', 'flux | magnetic flux | phi | weber | wb', 'flux linkage | n phi | linkage', 'faraday | faradays law | faraday law', 'lenz | lenzs law | lenz law | opposes the change', 'motional emf | bvl | moving rod | rod on rails', 'eddy | eddy current | eddy currents | foucault current', 'induced electric field | curly field | non conservative field | nonconservative', 'self inductance | inductance | back emf | l di dt | henry', 'mutual inductance | mutual induction | coupling', 'coupling coefficient | coefficient of coupling | k sqrt l1 l2', 'transformer | step up | step down | turns ratio', 'generator | dynamo | ac generator | alternator', 'lr circuit | rl circuit | time constant | l/r | tau', 'magnetic energy | energy stored in inductor | half l i squared | energy density', 'terminal velocity | magnetic braking | magnetic drag', 'faraday disc | homopolar | rotating disc', 'rotating rod | half b omega l squared', 'induced charge | delta phi by r | charge flown',
 /* chapter:emi:synonyms:end */

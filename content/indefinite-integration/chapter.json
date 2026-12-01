@@ -1,0 +1,40 @@
+{
+  "id": "indefinite-integration",
+  "title": "Indefinite Integration",
+  "subject": "Mathematics",
+  "unit": "Calculus",
+  "tone": "dune",
+  "tagline": "A speedometer tells you how fast, never where. Integration gets the where back: the derivative run in reverse, plus one constant you can never quite escape. Every technique and special form on the JEE Main syllabus, the patterns examiners keep reusing, and labs where you watch antiderivatives being built.",
+  "sections": [
+    { "title": "Running Backwards", "lessons": [1, 2] },
+    { "title": "Substitution", "lessons": [3, 4, 5] },
+    { "title": "The Special Forms", "lessons": [6] },
+    { "title": "The Product Rule in Reverse", "lessons": [7, 8] },
+    { "title": "Fractions & Trigonometry", "lessons": [9, 10] },
+    { "title": "Wrap-up", "lessons": [11] }
+  ],
+  "lessons": [
+    { "n": 1, "minutes": 25, "title": "Running the Film Backwards",
+      "summary": "How Apollo 11 knew where it was from nothing but its accelerometers. Antiderivatives, the constant of integration and why it is unavoidable, families of curves, and the one habit that makes every answer checkable." },
+    { "n": 2, "minutes": 30, "title": "The Table and the Make-over",
+      "summary": "The derivative table read backwards, the hole in the power rule that the logarithm fills, the f(ax + b) shortcut, and the art of rewriting an integrand with algebra and trigonometry until it is on the table." },
+    { "n": 3, "minutes": 30, "title": "Substitution: Find the Inside",
+      "summary": "The chain rule run backwards. Spot an inside function whose derivative is already sitting next to it, change variable, and watch the integral shrink. Plus the integrals of tan, cot, sec and cosec." },
+    { "n": 4, "minutes": 35, "title": "Substitution Power Moves",
+      "summary": "The integrals JEE setters love because they look impossible: pull out the highest power, the (x − a)ᵐ(x − b)ⁿ trick, roots of x, and the substitutions that make square roots disappear." },
+    { "n": 5, "minutes": 30, "title": "Triangles Inside Square Roots",
+      "summary": "Every √(a² − x²) is secretly a circle. Trigonometric substitution with a triangle to translate back, and where the inverse-trig and logarithm formulas really come from." },
+    { "n": 6, "minutes": 30, "title": "The Quadratic Family",
+      "summary": "Complete the square the way al-Khwārizmī did twelve centuries ago, and every integral the syllabus lists by name — quadratics under a fraction, under a root, with a linear numerator — falls to the same three moves." },
+    { "n": 7, "minutes": 35, "title": "Integration by Parts",
+      "summary": "The product rule backwards: a trade of one integral for an easier one. ILATE, the DI table for repeated parts, integrals that come back to bite their own tail, and reduction formulas." },
+    { "n": 8, "minutes": 30, "title": "Think Like the Setter",
+      "summary": "Every exam integral was born as a derivative. Learn to see the fingerprints: eˣ(f + f′), the product and quotient rules hiding in plain sight, and why ‘too neat’ integrands are a clue." },
+    { "n": 9, "minutes": 30, "title": "Partial Fractions",
+      "summary": "Split a rational function into pieces you already know. The cover-up method, repeated and quadratic factors, the x² = y shortcut, and the x⁴ + 1 integral that even Leibniz got wrong." },
+    { "n": 10, "minutes": 35, "title": "Trigonometric Integrals",
+      "summary": "Powers of sine and cosine, the world’s sneakiest substitution t = tan(x/2), numerator = A·(denominator) + B·(its derivative), and the tan-substitution that tames a sin² + b cos²." },
+    { "n": 11, "minutes": 40, "title": "Wrap-up: The Decision Map",
+      "summary": "Which technique, when: one map for the whole chapter, every formula on a page, the traps examiners set, a matching game called Antiderivative Pairs, and two rounds of past papers up to 2026." }
+  ]
+}

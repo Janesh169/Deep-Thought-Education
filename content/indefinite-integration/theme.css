@@ -1,0 +1,109 @@
+/* "dune" (Indefinite Integration): sand gold under a desert-night indigo, with oasis turquoise as the second colour.
+   An integral is accumulation — grain by grain, like sand settling in an hourglass — and this chapter's sound is
+   an hourglass in a quiet room. Gold is for what you are given (the integrand, the rate); turquoise is for what you
+   build from it (the antiderivative, the amount). The base gold warning colour is moved to a desert-clay orange so
+   traps never look like the accent. The background drifts very slowly and stays dim for long sessions. */
+[data-tone="dune"] { --accent: #f2c063; --accent-ink: #2a1800; --violet: #5fd6c6; --warn: #ff9b6e; }
+:root[data-tone="dune"] { --bg0: #0b0a14; --c1: #5a3a14; --c2: #0f4048; --c3: #272263; --c4: #57203a; --blob-alpha: .5; }
+[data-theme="light"][data-tone="dune"], [data-theme="light"] [data-tone="dune"] { --accent: #8a5800; --accent-ink: #ffffff; --violet: #0b7568; --warn: #b8461a; }
+:root[data-theme="light"][data-tone="dune"] { --bg0: #f8f2e4; --c1: #f6d9a0; --c2: #bfe8e0; --c3: #d9d3f6; --c4: #f5cbc4; --blob-alpha: .8; }
+:root[data-tone="dune"] .blob { animation-duration: 88s; }
+
+/* A key result reads like a line ruled in gold leaf; a story opener like a page in an old ledger. */
+[data-tone="dune"] .callout--key { background-image: linear-gradient(90deg, color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%); }
+[data-tone="dune"] .callout--story { border-left-width: 3px; border-left-style: double; }
+
+/* ── Figures ── */
+.fig .sand { fill: var(--accent); fill-opacity: .55; stroke: none; }
+.fig .sand-v { fill: var(--violet); fill-opacity: .2; stroke: none; }
+.fig .vio-f { fill: var(--violet); stroke: none; }
+.fig .gridl { stroke: currentColor; stroke-width: .6; opacity: .12; }
+.fig .sm-it { font-size: 13.5px; opacity: .78; }
+.fig .t-v { fill: var(--violet); }
+.fig .fill-a { fill: var(--accent); stroke: none; }
+/* Animated figures, all slow: sand falls through the neck of an hourglass, a curve drifts up and down (the + C),
+   a dashed line flows, a highlight breathes. They pause with the Motion switch and the reduced-motion setting. */
+.fig .ii-fall { animation: ii-fall 1.1s linear infinite; }
+@keyframes ii-fall { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateY(var(--fall, 40px)); opacity: 0; } }
+.fig .ii-lift { animation: ii-lift var(--T, 6s) cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+@keyframes ii-lift { from { transform: translateY(var(--y0, 22px)); } to { transform: translateY(var(--y1, -22px)); } }
+.fig .ii-flow { stroke-dasharray: 5 7; animation: ii-flow var(--T, 1.8s) linear infinite; }
+@keyframes ii-flow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.fig .ii-pulse { animation: ii-pulse var(--T, 3s) ease-in-out infinite alternate; }
+@keyframes ii-pulse { from { opacity: var(--o0, .3); } to { opacity: 1; } }
+.fig .ii-slide { animation: ii-slide var(--T, 7s) cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+@keyframes ii-slide { from { transform: translateX(var(--x0, 0px)); } to { transform: translateX(var(--x1, 120px)); } }
+.motion-off .fig [class*="ii-"] { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .fig [class*="ii-"] { animation: none; } }
+
+/* ── Step-through: a worked example revealed one line at a time (wired up in labs.js). Lines not yet reached are
+   blurred, not hidden, so the page never jumps and search can still land on them. ── */
+.ii-steps { position: relative; margin: 1.2em 0; padding: 18px 20px 14px; border-radius: var(--r-lg, 18px); background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); }
+.ii-steps::before { content: attr(data-title); display: block; font-size: .72rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.ii-steps > p:first-of-type { color: var(--ink); }
+.ii-steps ol { margin: .4em 0 0; padding-left: 1.4em; counter-reset: none; }
+.ii-steps li { margin: .55em 0; transition: filter .45s ease, opacity .45s ease; }
+.ii-steps.is-live li:not(.is-on) { filter: blur(5px); opacity: .32; user-select: none; }
+.ii-steps li.is-new { animation: ii-arrive .5s ease; }
+@keyframes ii-arrive { from { background: color-mix(in srgb, var(--violet) 22%, transparent); } to { background: transparent; } }
+.ii-steps__bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ii-steps__bar .btn { min-height: 38px; padding: 6px 16px; font-size: .84rem; }
+.ii-steps__count { align-self: center; font-size: .78rem; font-weight: 650; color: var(--ink-3); margin-left: auto; }
+.motion-off .ii-steps li { transition: none; } .motion-off .ii-steps li.is-new { animation: none; }
+
+/* "Exam corner": the past papers that close each lesson. */
+.ii-corner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ii-corner small { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); padding: 3px 10px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+
+/* A compact two-column formula sheet. */
+.ii-sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 6px 22px; margin: .6em 0 1em; }
+.ii-sheet > div { padding: 8px 12px; border-radius: 12px; background: var(--glass-2); border: 1px solid var(--edge); overflow-x: auto; }
+.ii-sheet .katex { font-size: 1.02em; }
+
+/* ── Lab parts drawn in HTML (so maths can be typeset with KaTeX inside a lab) ── */
+.ii-panel { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: var(--glass-2); border: 1px solid var(--edge); color: var(--ink-2); font-size: .95rem; overflow-x: auto; }
+.ii-panel .katex-display { margin: .4em 0; }
+.ii-panel b { color: var(--ink); }
+.ii-panel .ii-ok { color: var(--ok); font-weight: 700; } .ii-panel .ii-no { color: var(--bad); font-weight: 700; }
+.ii-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.ii-chip { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 14px; border-radius: 14px; background: var(--glass-2); border: 1px solid var(--edge);
+  color: var(--ink); font-size: .95rem; transition: background .2s, border-color .2s, transform .2s; }
+.ii-chip:hover { background: var(--glass-3); }
+.ii-chip:active { transform: scale(.97); }
+.ii-chip[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 20%, transparent); border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.ii-chip.is-right { background: color-mix(in srgb, var(--ok) 18%, transparent); border-color: color-mix(in srgb, var(--ok) 60%, transparent); }
+.ii-chip.is-wrong { background: color-mix(in srgb, var(--bad) 16%, transparent); border-color: color-mix(in srgb, var(--bad) 55%, transparent); }
+.ii-label { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-right: 4px; }
+.ii-big { font-size: 1.15em; }
+
+/* The DI table of integration by parts: three columns; the lab draws the diagonal arrows on the canvas behind. */
+.ii-di { position: absolute; inset: 0; display: grid; grid-template-columns: 56px 1fr 1fr; align-content: start; gap: 6px 10px; padding: 16px 18px; pointer-events: none; }
+.ii-di > div { display: flex; align-items: center; min-height: 38px; color: var(--ink); opacity: 0; transform: translateY(6px); transition: opacity .45s, transform .45s; }
+.ii-di > div.is-on { opacity: 1; transform: none; }
+.ii-di .ii-di__h { font-size: .74rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); min-height: 22px; opacity: 1; transform: none; }
+.ii-di .ii-di__s { font-weight: 800; font-size: 1.05rem; justify-content: center; }
+.ii-di .ii-di__s.p { color: var(--ok); } .ii-di .ii-di__s.m { color: var(--bad); }
+.ii-di .ii-di__d { color: var(--accent); } .ii-di .ii-di__i { color: var(--violet); }
+.motion-off .ii-di > div { transition: none; }
+
+/* Antiderivative Pairs: a grid of cards laid over the lab's canvas. */
+.ii-pairs { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 10px; padding: 14px; }
+.ii-card { position: relative; display: flex; align-items: center; justify-content: center; padding: 6px 8px; border-radius: 14px; background: var(--glass);
+  border: 1px solid var(--edge); color: var(--ink); font-size: .92rem; overflow: hidden; transition: background .25s, border-color .25s, opacity .4s, transform .25s; cursor: pointer; }
+.ii-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.ii-card::before { content: attr(data-side); position: absolute; top: 5px; left: 8px; font-size: .62rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.ii-card.is-f { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 70%, transparent); }
+.ii-card.is-F { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--violet) 70%, transparent); }
+.ii-card.is-sel { background: color-mix(in srgb, var(--accent) 22%, var(--glass)); border-color: var(--accent); transform: translateY(-2px); }
+.ii-card.is-done { opacity: .28; cursor: default; background: color-mix(in srgb, var(--ok) 14%, var(--glass)); }
+.ii-card.is-bad { animation: ii-shake .4s; border-color: var(--bad); }
+@keyframes ii-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.ii-card .katex { font-size: 1em; }
+.motion-off .ii-card { transition: none; } .motion-off .ii-card.is-bad { animation: none; }
+@media (max-width: 560px) { .ii-pairs { grid-template-columns: repeat(3, 1fr); gap: 7px; padding: 10px; } .ii-card { font-size: .8rem; padding: 14px 4px 4px; } .ii-card .katex { font-size: .88em; } }
+
+/* Substitution spotter: the integrand with its candidate "insides" as tappable chips. */
+.ii-integrand { font-size: 1.2em; text-align: center; padding: 6px 0 2px; color: var(--ink); overflow-x: auto; }
+.ii-hidden { display: none !important; }

@@ -102,7 +102,7 @@
 @keyframes ii-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 .ii-card .katex { font-size: 1em; }
 .motion-off .ii-card { transition: none; } .motion-off .ii-card.is-bad { animation: none; }
-@media (max-width: 560px) { .ii-pairs { grid-template-columns: repeat(3, 1fr); gap: 7px; padding: 10px; } .ii-card { font-size: .8rem; } }
+@media (max-width: 560px) { .ii-pairs { grid-template-columns: repeat(3, 1fr); gap: 7px; padding: 10px; } .ii-card { font-size: .8rem; padding: 14px 4px 4px; } .ii-card .katex { font-size: .88em; } }
 
 /* Substitution spotter: the integrand with its candidate "insides" as tappable chips. */
 .ii-integrand { font-size: 1.2em; text-align: center; padding: 6px 0 2px; color: var(--ink); overflow-x: auto; }

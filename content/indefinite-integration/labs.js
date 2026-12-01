@@ -557,7 +557,7 @@ Sim.register('ii-circle-lab', function (stage) {
   'use strict';
   var R = 2.1, cx = -1.2, cy = 0, P = stage.handle({ x: cx + R * Math.cos(1), y: cy + R * Math.sin(1), radius: 12 });
   P.onDrag = function () { var a = Math.atan2(P.y - cy, P.x - cx); a = II.clamp(a, -2.95, 2.95); P.x = cx + R * Math.cos(a); P.y = cy + R * Math.sin(a); };
-  var outX = stage.readout('Angle x'), outT = stage.readout('t = tan(x/2)'), outS = stage.readout('sin x  vs  2t/(1 + t²)'), outC = stage.readout('cos x  vs  (1 − t²)/(1 + t²)');
+  var outX = stage.readout('Angle x'), outT = stage.readout('t = tan(x/2)'), outS = stage.readout('sin x'), outC = stage.readout('cos x');
   stage.draw(function (ctx, s) {
     var t = s.theme, x = Math.atan2(P.y - cy, P.x - cx), tt = Math.tan(x / 2), O = s.toScreen(cx, cy), sc = s.scale, i;
     var W = function (u, v) { return s.toScreen(cx + R * u, cy + R * v); };   // unit-circle coordinates → screen
@@ -592,8 +592,8 @@ Sim.register('ii-circle-lab', function (stage) {
     }
     outX(II.num(x * 180 / Math.PI, 1) + '°', '−180° < x < 180°');
     outT(II.num(tt, 3), Math.abs(tt) > 20 ? 'heading off to infinity' : 'where the turquoise line meets the y-axis');
-    outS(II.num(Math.sin(x), 3) + '  =  ' + II.num(sx, 3), 'always equal');
-    outC(II.num(Math.cos(x), 3) + '  =  ' + II.num(cxv, 3), 'always equal');
+    outS(II.num(Math.sin(x), 3), '2t/(1 + t²) = ' + II.num(sx, 3));
+    outC(II.num(Math.cos(x), 3), '(1 − t²)/(1 + t²) = ' + II.num(cxv, 3));
   });
 }, { unitsWide: 9, aspect: 0.56, minHeight: 320, hint: 'Drag the gold point around the circle' });
 

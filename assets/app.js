@@ -1418,7 +1418,7 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
         stops.push(function () { try { stream.stop(); } catch (e) { /* stopped */ } });
         var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
         var sl = c.createBiquadFilter(); sl.type = 'lowpass'; sl.frequency.value = 5200; sl.Q.value = 0.4;
-        var breath = c.createGain(), flow = c.createGain(); breath.gain.value = 0.15; flow.gain.value = 1;
+        var breath = c.createGain(), flow = c.createGain(); breath.gain.value = 0.18; flow.gain.value = 1;
         stream.connect(hp); hp.connect(sl); sl.connect(breath); breath.connect(flow); connectPanned(c, flow, out, 0.12);
         lfo(c, 0.023, 0.03, breath.gain, stops); lfo(c, 0.011, 900, sl.frequency, stops, 1.2);
         // The pile below: the same grains landing on sand, duller and softer, a little to the other side.
@@ -1442,7 +1442,7 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
           flow.gain.setTargetAtTime(1, k + 1.4, 1.6); pflow.gain.setTargetAtTime(1, k + 2.6, 1.8);
         }
         stops.push(scheduler(c, 1 / 210, turn));
-        return finish(out, stops, 0.86);
+        return finish(out, stops, 0.9);
       },
 /* chapter:indefinite-integration:build:end */
       focus: function (c) {

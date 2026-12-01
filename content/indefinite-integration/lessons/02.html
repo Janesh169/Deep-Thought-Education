@@ -7,7 +7,7 @@ $$\int x^n\,dx = \frac{x^{n+1}}{n+1} + C \qquad (n \ne -1)$$
 $$\int \frac{dx}{x} = \ln|x| + C$$
 <?py fig(460, 230, graph(0, 0, 460, 230, (-4.2, 4.2), (-3, 3),
     fn(lambda x: 1 / x, 'ln acc'), fn(lambda x: log(abs(x)) if x != 0 else None, 'ln vio'),
-    lab(1.05, 2.35, 'y = 1/x', 'it t-a', 'start'), lab(2.6, 1.35, 'y = ln|x|', 'it t-v', 'start'), lab(-2.6, 1.35, 'y = ln|x|', 'it t-v', 'end'),
+    lab(0.62, 2.45, 'y = 1/x', 'rm t-a', 'start'), lab(2.35, 1.75, 'y = ln|x|', 'rm t-v', 'start'), lab(-2.35, 1.75, 'y = ln|x|', 'rm t-v', 'end'),
     xt=[-3, -2, -1, 1, 2, 3], yt=[-2, -1, 1, 2]),
   'The gold curve is the integrand 1/x; the turquoise curve is ln|x|. On the left the turquoise curve falls, and so its slope is negative, just like 1/x there.',
   'Graphs of 1/x, with two branches, and of ln of the absolute value of x, a curve symmetric about the y-axis') ?>

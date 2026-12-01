@@ -1,0 +1,185 @@
+<card>
+<h2>Completing a square, literally</h2>
+<p>Around 820 CE, in Baghdad, Muḥammad ibn Mūsā al-Khwārizmī wrote a short book on solving equations. Its title gave us the word <em>algebra</em>, and his own name gave us <em>algorithm</em>. One of his examples: <em>a square and ten of its roots make thirty-nine</em>. In our notation, $x^2 + 10x = 39$.</p>
+<p>He had no symbols, so he drew it. Take a square of side $x$. Split the $10x$ into two strips of $5 \times x$ and lay them along two sides. The figure is almost a bigger square, missing only a $5 \times 5$ corner. Add those 25 to both sides: the big square now has area $39 + 25 = 64$, so its side is 8 and $x = 3$.</p>
+<?py fig(360, 230,
+  '<rect class="sand" x="60" y="60" width="120" height="120" rx="2"/>' +
+  '<rect class="sand-v" x="180" y="60" width="50" height="120"/><rect class="sand-v" x="60" y="10" width="120" height="50"/>' +
+  '<rect class="ln" x="60" y="60" width="120" height="120"/><rect class="ln" x="180" y="60" width="50" height="120"/><rect class="ln" x="60" y="10" width="120" height="50"/>' +
+  '<rect class="ln dash" x="180" y="10" width="50" height="50"/>' +
+  var(120, 125, 'x²') + var(205, 125, '5x') + var(120, 40, '5x') + lbl(205, 40, '25', 'rm t-a') +
+  var(120, 198, 'x') + var(205, 198, '5') + var(44, 125, 'x') + var(44, 40, '5') +
+  note(290, 90, 'x² + 10x = 39', 'sm', 'middle') + note(290, 110, 'add the missing 25:', 'sm', 'middle') + note(290, 130, '(x + 5)² = 64', 'sm', 'middle'),
+  'Al-Khwārizmī’s picture: a square of side x, two 5 × x strips, and the 5 × 5 corner that completes the bigger square of side x + 5.',
+  'A square of side x with two rectangles 5 by x attached, and a dashed 5 by 5 corner square completing a larger square') ?>
+<p>Twelve centuries later this one move is still the key to a whole family of integrals. Any quadratic $ax^2 + bx + c$ can be rewritten as a constant times $(x - h)^2 \pm m^2$, and after that it is one of the six standard forms from Lesson 5.</p>
+</card>
+
+<card>
+<h2>Complete the square, then recognise</h2>
+<p>Take out the coefficient of $x^2$, then complete the square inside:</p>
+$$ax^2 + bx + c = a\left[\left(x + \frac{b}{2a}\right)^2 + \frac{4ac - b^2}{4a^2}\right]$$
+<p>Whether the leftover constant is positive or negative decides which formula you land on. Three examples, one for each kind of integral:</p>
+<ul>
+<li>$\displaystyle\int\frac{dx}{x^2 + 4x + 13} = \int\frac{dx}{(x + 2)^2 + 3^2} = \frac13\tan^{-1}\frac{x + 2}{3} + C$</li>
+<li>$\displaystyle\int\frac{dx}{\sqrt{3 + 2x - x^2}} = \int\frac{dx}{\sqrt{2^2 - (x - 1)^2}} = \sin^{-1}\frac{x - 1}{2} + C$</li>
+<li>$\displaystyle\int\frac{dx}{x^2 - 6x + 5} = \int\frac{dx}{(x - 3)^2 - 2^2} = \frac14\ln\left|\frac{x - 5}{x - 1}\right| + C$</li>
+</ul>
+<callout kind="trap" title="Negative x² under a root">
+<p>For $3 + 2x - x^2$, take the minus sign out <em>first</em>: $-(x^2 - 2x - 3) = -[(x - 1)^2 - 4] = 4 - (x - 1)^2$. Students who complete the square without pulling out the minus end up with $(x - 1)^2 - 4$ under the root, and a logarithm where an inverse sine belongs.</p>
+</callout>
+</card>
+
+<lab sim="ii-quad-lab" title="The quadratic formula-finder">
+<p>Set $a$, $b$ and $c$ with the sliders and choose the kind of integral. The lab completes the square, draws the parabola with its vertex at $(h, k)$, and names the standard form you land on, with the answer.</p>
+<p><strong>Try these:</strong> (1) With $\frac{1}{(\ldots)}$, move $c$ until the parabola just touches the $x$-axis. What happens to the answer as you cross that point? (2) Switch to $\frac{1}{\sqrt{(\ldots)}}$ and make $a$ negative: when is there no answer at all, and why? (3) Find $a, b, c$ for which the answer is an inverse sine.</p>
+</lab>
+
+<q type="single" answer="A" title="tan⁻¹ or log?">
+<stem>$\displaystyle\int\frac{dx}{x^2 + 4x + 13}$ is equal to</stem>
+<opt>$\frac{1}{3}\tan^{-1}\frac{x + 2}{3} + C$</opt>
+<opt>$\tan^{-1}\frac{x + 2}{3} + C$</opt>
+<opt>$\frac{1}{3}\tan^{-1}\frac{x - 2}{3} + C$</opt>
+<opt>$\frac{1}{6}\ln\left|\dfrac{x - 1}{x + 5}\right| + C$</opt>
+<sol><p>$x^2 + 4x + 13 = (x + 2)^2 + 9$: a sum of squares, so an inverse tangent with $a = 3$: $\frac13\tan^{-1}\frac{x + 2}{3} + C$. <strong>Answer (A).</strong> (D) would need $(x + 2)^2 - 9$.</p></sol>
+</q>
+
+<q type="single" answer="C" title="Minus first">
+<stem>$\displaystyle\int\frac{dx}{\sqrt{3 + 2x - x^2}}$ is equal to</stem>
+<opt>$\sin^{-1}\frac{x + 1}{2} + C$</opt>
+<opt>$\ln\left|x - 1 + \sqrt{3 + 2x - x^2}\right| + C$</opt>
+<opt>$\sin^{-1}\frac{x - 1}{2} + C$</opt>
+<opt>$\frac{1}{2}\sin^{-1}\frac{x - 1}{2} + C$</opt>
+<sol><p>$3 + 2x - x^2 = 4 - (x - 1)^2$, so the integral is $\sin^{-1}\frac{x - 1}{2} + C$. <strong>Answer (C).</strong> (B) is what you get if you forget to pull out the minus sign; (D) wrongly copies the $\frac1a$ from the $\tan^{-1}$ formula, which the $\sin^{-1}$ formula doesn’t have.</p></sol>
+</q>
+
+<card>
+<h2>A linear numerator: split it in two</h2>
+<p>For $\displaystyle\int\frac{px + q}{ax^2 + bx + c}\,dx$, make the numerator contain the derivative of the denominator. Write</p>
+$$px + q = A\cdot\frac{d}{dx}(ax^2 + bx + c) + B = A(2ax + b) + B$$
+<p>and find $A$ and $B$ by comparing coefficients of $x$ and the constants. The integral splits into an $A\int\frac{f'}{f}$ part, which is $A\ln|ax^2 + bx + c|$, and a $B\int\frac{dx}{ax^2 + bx + c}$ part, which you complete the square on. The same split works under a root, where the first part gives $2A\sqrt{ax^2 + bx + c}$, and in front of a root, where it gives $\frac23A(ax^2 + bx + c)^{3/2}$.</p>
+<div class="ii-steps" data-title="Worked example">
+<p>Find $\displaystyle\int\frac{3x + 5}{x^2 + 2x + 5}\,dx$.</p>
+<ol>
+<li>The derivative of the bottom is $2x + 2$. Write $3x + 5 = A(2x + 2) + B$. Comparing $x$: $2A = 3$, so $A = \frac32$. Comparing constants: $2A + B = 5$, so $B = 2$.</li>
+<li>So the integral is $\displaystyle\frac32\int\frac{2x + 2}{x^2 + 2x + 5}\,dx + 2\int\frac{dx}{x^2 + 2x + 5}$.</li>
+<li>The first part is $\frac32\ln(x^2 + 2x + 5)$; no bars are needed because $x^2 + 2x + 5$ is always positive.</li>
+<li>For the second, $x^2 + 2x + 5 = (x + 1)^2 + 2^2$, so $2\cdot\frac12\tan^{-1}\frac{x + 1}{2} = \tan^{-1}\frac{x + 1}{2}$.</li>
+<li>Answer: $\frac32\ln(x^2 + 2x + 5) + \tan^{-1}\frac{x + 1}{2} + C$.</li>
+</ol>
+</div>
+</card>
+
+<q type="single" answer="B" pyq="JEE Main 2018 (15 Apr, evening)">
+<stem>If $\displaystyle\int\frac{2x + 5}{\sqrt{7 - 6x - x^2}}\,dx = A\sqrt{7 - 6x - x^2} + B\sin^{-1}\left(\frac{x + 3}{4}\right) + C$ (where $C$ is a constant of integration), then the ordered pair $(A, B)$ is equal to</stem>
+<opt>$(2, 1)$</opt>
+<opt>$(-2, -1)$</opt>
+<opt>$(-2, 1)$</opt>
+<opt>$(2, -1)$</opt>
+<sol><p>The derivative of $7 - 6x - x^2$ is $-6 - 2x$, and $2x + 5 = -(-6 - 2x) - 1$. So</p>
+$$\int\frac{2x + 5}{\sqrt{7 - 6x - x^2}}\,dx = -2\sqrt{7 - 6x - x^2} - \int\frac{dx}{\sqrt{16 - (x + 3)^2}} = -2\sqrt{7 - 6x - x^2} - \sin^{-1}\frac{x + 3}{4} + C$$
+<p><strong>Answer (B).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="A pause for your neck">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Slowly tilt your head towards one shoulder, then the other, and breathe with the ring.</p>
+<p>Al-Khwārizmī also gave geometric proofs for equations like $x^2 + 21 = 10x$. They had two solutions, 3 and 7, and he noted that one could check both. A quadratic with two roots: the same reason our $\frac{1}{x^2 - 6x + 5}$ above split into a logarithm.</p>
+</callout>
+
+<card>
+<h2>Roots on top: the last three formulas</h2>
+<p>The square roots themselves, integrated, complete the list. The first you met as a triangle plus a sector; the other two come from integration by parts in the next lesson.</p>
+<callout kind="key" title="Integrals of the three roots">
+$$\int\sqrt{a^2 - x^2}\,dx = \frac x2\sqrt{a^2 - x^2} + \frac{a^2}{2}\sin^{-1}\frac xa + C$$
+$$\int\sqrt{x^2 + a^2}\,dx = \frac x2\sqrt{x^2 + a^2} + \frac{a^2}{2}\ln\left|x + \sqrt{x^2 + a^2}\right| + C$$
+$$\int\sqrt{x^2 - a^2}\,dx = \frac x2\sqrt{x^2 - a^2} - \frac{a^2}{2}\ln\left|x + \sqrt{x^2 - a^2}\right| + C$$
+</callout>
+<callout kind="intuition" label="Memory hook" title="Half x times the root, plus half the constant times one-over-root">
+<p>All three have the same shape: $\frac x2\cdot(\text{the root}) + \frac{k}{2}\cdot\int\frac{dx}{\text{root}}$, where $k$ is the constant term inside the root, <em>with its sign</em>: $+a^2$, $+a^2$, $-a^2$. That last minus sign is the one people forget.</p>
+</callout>
+<p>With a quadratic under the root, complete the square first. For example,</p>
+$$\int\sqrt{x^2 + 2x + 5}\,dx = \int\sqrt{(x + 1)^2 + 2^2}\,dx = \frac{x + 1}{2}\sqrt{x^2 + 2x + 5} + 2\ln\left|x + 1 + \sqrt{x^2 + 2x + 5}\right| + C$$
+</card>
+
+<card>
+<h2>The whole family on one page</h2>
+<p>These are the integrals the JEE Main syllabus lists by name. Every one is a standard form, or a standard form after completing the square, or after splitting a linear numerator:</p>
+<tbl><table>
+<thead><tr><th>Integral</th><th>Move</th><th>Lands on</th></tr></thead>
+<tbody>
+<tr><td>$\int\frac{dx}{x^2 \pm a^2}$, $\int\frac{dx}{a^2 - x^2}$</td><td>formula</td><td>$\frac1a\tan^{-1}$ / $\frac{1}{2a}\ln$</td></tr>
+<tr><td>$\int\frac{dx}{\sqrt{x^2 \pm a^2}}$, $\int\frac{dx}{\sqrt{a^2 - x^2}}$</td><td>formula</td><td>$\ln|x + \sqrt{\ \cdot\ }|$ / $\sin^{-1}$</td></tr>
+<tr><td>$\int\frac{dx}{ax^2 + bx + c}$, $\int\frac{dx}{\sqrt{ax^2 + bx + c}}$</td><td>complete the square</td><td>one of the above</td></tr>
+<tr><td>$\int\frac{(px + q)\,dx}{ax^2 + bx + c}$, $\int\frac{(px + q)\,dx}{\sqrt{ax^2 + bx + c}}$</td><td>$px + q = A(2ax + b) + B$</td><td>$\ln$ or $2\sqrt{\ \cdot\ }$, plus one of the above</td></tr>
+<tr><td>$\int\sqrt{a^2 \pm x^2}\,dx$, $\int\sqrt{x^2 - a^2}\,dx$</td><td>formula</td><td>$\frac x2\sqrt{\ \cdot\ } + \frac k2\int\frac{dx}{\sqrt{\ \cdot\ }}$</td></tr>
+</tbody>
+</table></tbl>
+<p>One more spin on the same idea: if a trigonometric or exponential integrand reduces to a quadratic in $\sin x$, $e^x$ or $x^2$ after a substitution, you are back in this table. The next two questions do exactly that.</p>
+</card>
+
+<q type="single" answer="B" pyq="JEE Main 2021 (24 Feb, morning)">
+<stem>If $\displaystyle\int\frac{\cos x - \sin x}{\sqrt{8 - \sin 2x}}\,dx = a\sin^{-1}\left(\frac{\sin x + \cos x}{b}\right) + c$, where $c$ is a constant of integration, then the ordered pair $(a, b)$ is equal to</stem>
+<opt>$(-1, 3)$</opt>
+<opt>$(1, 3)$</opt>
+<opt>$(1, -3)$</opt>
+<opt>$(3, 1)$</opt>
+<hint>$(\sin x + \cos x)^2 = 1 + \sin 2x$, and the top is the derivative of $\sin x + \cos x$.</hint>
+<sol><p>Let $t = \sin x + \cos x$, so $dt = (\cos x - \sin x)\,dx$ and $\sin 2x = t^2 - 1$. Then $8 - \sin 2x = 9 - t^2$ and the integral is $\displaystyle\int\frac{dt}{\sqrt{9 - t^2}} = \sin^{-1}\frac t3 + c$. So $(a, b) = (1, 3)$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" title="Root on top">
+<stem>$\displaystyle\int\sqrt{x^2 + 2x + 5}\,dx$ is equal to</stem>
+<opt>$\frac{x + 1}{2}\sqrt{x^2 + 2x + 5} - 2\ln\left|x + 1 + \sqrt{x^2 + 2x + 5}\right| + C$</opt>
+<opt>$\frac{x}{2}\sqrt{x^2 + 2x + 5} + 2\ln\left|x + 1 + \sqrt{x^2 + 2x + 5}\right| + C$</opt>
+<opt>$\frac{x + 1}{2}\sqrt{x^2 + 2x + 5} + 2\ln\left|x + 1 + \sqrt{x^2 + 2x + 5}\right| + C$</opt>
+<opt>$\frac{x + 1}{2}\sqrt{x^2 + 2x + 5} + 4\ln\left|x + 1 + \sqrt{x^2 + 2x + 5}\right| + C$</opt>
+<sol><p>$x^2 + 2x + 5 = (x + 1)^2 + 2^2$. Use $\int\sqrt{t^2 + a^2}\,dt$ with $t = x + 1$, $a = 2$: $\frac t2\sqrt{t^2 + 4} + \frac42\ln|t + \sqrt{t^2 + 4}|$. <strong>Answer (C).</strong> (B) forgets that the “$x$” in the formula is now $x + 1$; (A) uses the minus sign that belongs only to $\sqrt{x^2 - a^2}$; (D) forgets to halve $a^2$.</p></sol>
+</q>
+
+<card>
+<callout kind="recap">
+<ul>
+<li>Complete the square: $ax^2 + bx + c = a\left[(x + \frac{b}{2a})^2 + \frac{4ac - b^2}{4a^2}\right]$. When $a < 0$, take the minus out first.</li>
+<li>Then read it as $t^2 + m^2$ ($\tan^{-1}$, or $\ln$ with a root), $t^2 - m^2$ ($\ln$) or $m^2 - t^2$ ($\ln$, or $\sin^{-1}$ with a root).</li>
+<li>Linear numerator: $px + q = A\cdot(\text{derivative of the quadratic}) + B$; the $A$ part is $\ln$, $2\sqrt{\ }$ or $\frac23(\ )^{3/2}$, the $B$ part a standard form.</li>
+<li>$\int\sqrt{\ \cdot\ } = \frac x2\sqrt{\ \cdot\ } + \frac k2\int\frac{dx}{\sqrt{\ \cdot\ }}$ with $k = +a^2, +a^2, -a^2$.</li>
+<li>Substitutions that produce a quadratic ($t = \sin x$, $e^x$, $x^2$, $\sin x + \cos x$) bring you back to this table.</li>
+</ul>
+</callout>
+</card>
+
+<card>
+<h2 class="ii-corner">Exam corner <small>past papers</small></h2>
+<p>Three past-paper questions. In each, look for the quadratic that a substitution or a split is hiding.</p>
+</card>
+
+<q type="single" answer="C" pyq="JEE Main 2020 (5 Sep, evening)">
+<stem>If $\displaystyle\int\frac{\cos\theta}{5 + 7\sin\theta - 2\cos^2\theta}\,d\theta = A\log_e|B(\theta)| + C$, where $C$ is a constant of integration, then $\dfrac{B(\theta)}{A}$ can be</stem>
+<opt>$\dfrac{2\sin\theta + 1}{5(\sin\theta + 3)}$</opt>
+<opt>$\dfrac{2\sin\theta - 1}{\sin\theta + 3}$</opt>
+<opt>$\dfrac{5(2\sin\theta + 1)}{\sin\theta + 3}$</opt>
+<opt>$\dfrac{5(\sin\theta + 3)}{2\sin\theta + 1}$</opt>
+<hint>Put $t = \sin\theta$. The denominator becomes a quadratic in $t$ that factorises.</hint>
+<sol><p>With $t = \sin\theta$: $5 + 7t - 2(1 - t^2) = 2t^2 + 7t + 3 = (2t + 1)(t + 3)$. Then</p>
+$$\int\frac{dt}{(2t + 1)(t + 3)} = \frac15\int\left(\frac{2}{2t + 1} - \frac{1}{t + 3}\right)dt = \frac15\ln\left|\frac{2t + 1}{t + 3}\right| + C$$
+<p>So $A = \frac15$, $B = \frac{2\sin\theta + 1}{\sin\theta + 3}$ and $\frac BA = \frac{5(2\sin\theta + 1)}{\sin\theta + 3}$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2023 (25 Jan, morning)">
+<stem>Let $f(x) = \displaystyle\int\frac{2x}{(x^2 + 1)(x^2 + 3)}\,dx$. If $f(3) = \frac{1}{2}(\log_e 5 - \log_e 6)$, then $f(4)$ is equal to</stem>
+<opt>$\log_e 19 - \log_e 20$</opt>
+<opt>$\log_e 17 - \log_e 18$</opt>
+<opt>$\frac{1}{2}(\log_e 19 - \log_e 17)$</opt>
+<opt>$\frac{1}{2}(\log_e 17 - \log_e 19)$</opt>
+<sol><p>Put $t = x^2$: $f = \displaystyle\int\frac{dt}{(t + 1)(t + 3)} = \int\frac{dt}{(t + 2)^2 - 1} = \frac12\ln\frac{t + 1}{t + 3} + C$. At $x = 3$: $\frac12\ln\frac{10}{12} = \frac12(\ln 5 - \ln 6)$, so $C = 0$. Then $f(4) = \frac12\ln\frac{17}{19}$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="integer" answer="16" pyq="JEE Main 2025 (24 Jan, evening)">
+<stem>If $\displaystyle\int\frac{2x^2 + 5x + 9}{\sqrt{x^2 + x + 1}}\,dx = x\sqrt{x^2 + x + 1} + \alpha\sqrt{x^2 + x + 1} + \beta\log_e\left|x + \frac{1}{2} + \sqrt{x^2 + x + 1}\right| + C$, where $C$ is the constant of integration, then $\alpha + 2\beta$ is equal to ______.</stem>
+<hint>Write the top as $2(x^2 + x + 1) + (3x + 7)$: the first part is $2\sqrt{x^2 + x + 1}$ inside the integral, a root on top.</hint>
+<sol><p>$\dfrac{2x^2 + 5x + 9}{\sqrt Q} = 2\sqrt Q + \dfrac{3x + 7}{\sqrt Q}$, with $Q = x^2 + x + 1 = \left(x + \frac12\right)^2 + \frac34$.</p>
+<p>$2\int\sqrt Q\,dx = \left(x + \frac12\right)\sqrt Q + \frac34\ln\left|x + \frac12 + \sqrt Q\right|$.</p>
+<p>$3x + 7 = \frac32(2x + 1) + \frac{11}{2}$, so $\int\frac{3x + 7}{\sqrt Q}\,dx = 3\sqrt Q + \frac{11}{2}\ln\left|x + \frac12 + \sqrt Q\right|$.</p>
+<p>Altogether: $x\sqrt Q + \left(\frac12 + 3\right)\sqrt Q + \left(\frac34 + \frac{11}{2}\right)\ln|\ldots|$, so $\alpha = \frac72$, $\beta = \frac{25}{4}$ and $\alpha + 2\beta = \frac72 + \frac{25}{2} = 16$.</p></sol>
+</q>

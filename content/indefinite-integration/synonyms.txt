@@ -1,0 +1,21 @@
+# search synonyms for this chapter: one group per line
+antiderivative | primitive | indefinite integral | integral
+constant of integration | +c | arbitrary constant
+by parts | integration by parts | ilate | liate | product rule backwards
+di table | tabular method | tabular integration | repeated by parts
+substitution | change of variable | u substitution | u-sub
+partial fractions | partial fraction decomposition | cover up | heaviside
+weierstrass | tan half angle | t = tan x/2 | sneakiest substitution
+trig substitution | trigonometric substitution | reference triangle
+completing the square | complete the square
+reduction formula | reduction
+f + f prime | e^x f plus f prime | reverse product rule
+ln | log | natural log | logarithm
+tan inverse | arctan | inverse tangent
+sin inverse | arcsin | inverse sine
+cosec | csc | cosecant
+cot | cotangent
+sec | secant
+sqrt | root | square root
+family of curves | slope field | direction field
+cyclic integral | e^ax sin bx | integral that comes back

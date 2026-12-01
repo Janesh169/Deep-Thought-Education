@@ -1,0 +1,232 @@
+<card>
+<h2>The hole in the power rule</h2>
+<p>Read the power rule of differentiation backwards and you get the first entry of every integral table:</p>
+$$\int x^n\,dx = \frac{x^{n+1}}{n+1} + C \qquad (n \ne -1)$$
+<p>It works for negative and fractional powers too: $\int \sqrt{x}\,dx = \int x^{1/2}\,dx = \frac{2}{3}x^{3/2} + C$, and $\int \frac{dx}{x^2} = \int x^{-2}\,dx = -\frac{1}{x} + C$. Rewrite roots and reciprocals as powers first, and the rule does the rest.</p>
+<p>But at $n = -1$ the formula divides by zero, and for a while nobody knew what $\int \frac{dx}{x}$ should be. The answer came from the hyperbola $y = 1/x$. In 1647 the Flemish Jesuit Grégoire de Saint-Vincent noticed something odd about the area under it: the area from 1 to 2 equals the area from 2 to 4, and from 4 to 8. <em>Multiplying</em> the endpoints <em>adds</em> to the area. Two years later his student Alphonse de Sarasa pointed out that only one kind of function turns multiplication into addition: a <strong>logarithm</strong>.</p>
+$$\int \frac{dx}{x} = \ln|x| + C$$
+<?py fig(460, 230, graph(0, 0, 460, 230, (-4.2, 4.2), (-3, 3),
+    fn(lambda x: 1 / x, 'ln acc'), fn(lambda x: log(abs(x)) if x != 0 else None, 'ln vio'),
+    lab(1.05, 2.35, 'y = 1/x', 'it t-a', 'start'), lab(2.6, 1.35, 'y = ln|x|', 'it t-v', 'start'), lab(-2.6, 1.35, 'y = ln|x|', 'it t-v', 'end'),
+    xt=[-3, -2, -1, 1, 2, 3], yt=[-2, -1, 1, 2]),
+  'The gold curve is the integrand 1/x; the turquoise curve is ln|x|. On the left the turquoise curve falls, and so its slope is negative, just like 1/x there.',
+  'Graphs of 1/x, with two branches, and of ln of the absolute value of x, a curve symmetric about the y-axis') ?>
+<callout kind="intuition" title="Why the absolute value?">
+<p>$\ln x$ only exists for $x > 0$, but $1/x$ also lives on $x < 0$. There, $\frac{d}{dx}\ln(-x) = \frac{-1}{-x} = \frac{1}{x}$. So $\ln|x|$ covers both sides in one formula. Drop the bars and you have silently thrown away half the domain. Examiners like options that differ only by them.</p>
+</callout>
+</card>
+
+<card>
+<h2>The table, read backwards</h2>
+<p>Every line comes from a derivative you already know. Learn the left column by recognising it in the right column of your differentiation table.</p>
+<tbl><table>
+<thead><tr><th>Integral</th><th>Answer (+ C)</th><th>because</th></tr></thead>
+<tbody>
+<tr><td>$\int x^n\,dx$</td><td>$\dfrac{x^{n+1}}{n+1}$, $n \ne -1$</td><td>power rule</td></tr>
+<tr><td>$\int \frac{1}{x}\,dx$</td><td>$\ln|x|$</td><td>above</td></tr>
+<tr><td>$\int e^x\,dx$</td><td>$e^x$</td><td>$(e^x)' = e^x$</td></tr>
+<tr><td>$\int a^x\,dx$</td><td>$\dfrac{a^x}{\ln a}$ ($a > 0$, $a \ne 1$)</td><td>$(a^x)' = a^x\ln a$</td></tr>
+<tr><td>$\int \sin x\,dx$</td><td>$-\cos x$</td><td>$(\cos x)' = -\sin x$</td></tr>
+<tr><td>$\int \cos x\,dx$</td><td>$\sin x$</td><td></td></tr>
+<tr><td>$\int \sec^2 x\,dx$</td><td>$\tan x$</td><td></td></tr>
+<tr><td>$\int \operatorname{cosec}^2 x\,dx$</td><td>$-\cot x$</td><td>$(\cot x)' = -\operatorname{cosec}^2 x$</td></tr>
+<tr><td>$\int \sec x\tan x\,dx$</td><td>$\sec x$</td><td></td></tr>
+<tr><td>$\int \operatorname{cosec} x\cot x\,dx$</td><td>$-\operatorname{cosec} x$</td><td></td></tr>
+<tr><td>$\int \frac{dx}{\sqrt{1 - x^2}}$</td><td>$\sin^{-1} x$ &nbsp;or&nbsp; $-\cos^{-1} x$</td><td></td></tr>
+<tr><td>$\int \frac{dx}{1 + x^2}$</td><td>$\tan^{-1} x$ &nbsp;or&nbsp; $-\cot^{-1} x$</td><td></td></tr>
+<tr><td>$\int \frac{dx}{x\sqrt{x^2 - 1}}$</td><td>$\sec^{-1} x$ &nbsp;or&nbsp; $-\operatorname{cosec}^{-1} x$ ($x > 1$)</td><td></td></tr>
+</tbody>
+</table></tbl>
+<callout kind="intuition" label="Memory hook" title="The minus signs live with the “co-” functions">
+<p>Differentiating cos, cot and cosec gives a minus sign, and nothing else does. So the integrals that <em>produce</em> a co-function, $\int \sin x$, $\int\operatorname{cosec}^2 x$ and $\int\operatorname{cosec} x\cot x$, each carry a minus. And both answers in the last three rows are right: $\sin^{-1}x$ and $-\cos^{-1}x$ differ by the constant $\frac{\pi}{2}$.</p>
+</callout>
+</card>
+
+<q type="single" answer="A" title="Straight from the table">
+<stem>$\displaystyle\int\left(3x^2 - \frac{4}{x} + 2e^x - \frac{1}{\sqrt{x}}\right)dx$ is equal to</stem>
+<opt>$x^3 - 4\ln|x| + 2e^x - 2\sqrt{x} + C$</opt>
+<opt>$x^3 + \frac{4}{x^2} + 2e^x - 2\sqrt{x} + C$</opt>
+<opt>$x^3 - 4\ln|x| + 2e^x - \frac{1}{2}\sqrt{x} + C$</opt>
+<opt>$6x - 4\ln|x| + 2e^x - 2\sqrt{x} + C$</opt>
+<hint>Split the sum, pull out the constants, and write $\frac{1}{\sqrt x}$ as $x^{-1/2}$.</hint>
+<sol><p>Term by term: $\int 3x^2 = x^3$; $\int\frac{4}{x} = 4\ln|x|$; $\int 2e^x = 2e^x$; $\int x^{-1/2} = \frac{x^{1/2}}{1/2} = 2\sqrt x$. <strong>Answer (A).</strong> (B) treats $\frac1x$ with the power rule, the one case where it fails; (D) differentiates the first term instead of integrating it.</p></sol>
+</q>
+
+<card>
+<h2>A linear inside: f(ax + b)</h2>
+<p>If you know $\int f(x)\,dx = F(x) + C$, then for constants $a \ne 0$ and $b$</p>
+$$\int f(ax + b)\,dx = \frac{1}{a}\,F(ax + b) + C$$
+<p>Check by differentiating: the chain rule brings out a factor $a$, and the $\frac1a$ cancels it. So $\int e^{3x - 1}\,dx = \frac13 e^{3x-1}$, $\int\cos(2x + 5)\,dx = \frac12\sin(2x+5)$, $\int\frac{dx}{2x + 3} = \frac12\ln|2x + 3|$ and $\int (4x + 1)^5\,dx = \frac{(4x+1)^6}{24}$, each $+\,C$.</p>
+<callout kind="trap" title="Only for a linear inside">
+<p>“Divide by the derivative of the inside” works <em>only</em> because that derivative, $a$, is a constant. $\int e^{x^2}dx$ is <strong>not</strong> $\frac{e^{x^2}}{2x}$: differentiate that and you won’t get $e^{x^2}$ back (and, as Lesson 1 said, there is no elementary answer at all). When the inside isn’t linear, you need substitution: Lesson 3.</p>
+</callout>
+</card>
+
+<q type="single" answer="B" title="Watch the sign">
+<stem>$\displaystyle\int \frac{dx}{3 - 2x}$ is equal to</stem>
+<opt>$\frac{1}{2}\ln|3 - 2x| + C$</opt>
+<opt>$-\frac{1}{2}\ln|3 - 2x| + C$</opt>
+<opt>$-2\ln|3 - 2x| + C$</opt>
+<opt>$\ln|3 - 2x| + C$</opt>
+<sol><p>Here $a = -2$, so divide by $-2$: $\int\frac{dx}{3 - 2x} = \frac{1}{-2}\ln|3 - 2x| + C$. Check: $\frac{d}{dx}\left(-\frac12\ln|3 - 2x|\right) = -\frac12\cdot\frac{-2}{3 - 2x} = \frac{1}{3 - 2x}$ ✓. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="multi" answer="A,B,D" title="Which shortcuts are legal?">
+<stem>Which of these are correct? (Each answer is $+\,C$.)</stem>
+<opt>$\int e^{3x}\,dx = \frac{1}{3}e^{3x}$</opt>
+<opt>$\int (2x + 1)^5\,dx = \frac{1}{12}(2x + 1)^6$</opt>
+<opt>$\int e^{x^2}\,dx = \dfrac{e^{x^2}}{2x}$</opt>
+<opt>$\int \sin \pi x\,dx = -\dfrac{\cos \pi x}{\pi}$</opt>
+<sol><p>(A), (B) and (D) have linear insides: divide by 3, by 2 (with $\frac{(2x+1)^6}{6}$ from the power rule, giving $\frac1{12}$), and by $\pi$. (C) has the inside $x^2$, which isn’t linear, so the shortcut is illegal. Differentiating $\frac{e^{x^2}}{2x}$ gives $e^{x^2} - \frac{e^{x^2}}{2x^2}$, not $e^{x^2}$. <strong>Answer: A, B, D.</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Shoulders down">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Drop your shoulders, unclench your jaw, and breathe with the ring three times.</p>
+<p>You now know the whole table. The rest of this lesson is a different skill: rewriting an integrand that is <em>not</em> on the table until it is. Most of integration is that.</p>
+</callout>
+
+<card>
+<h2>The make-over: algebra first</h2>
+<p>Many integrals only look hard. Before reaching for any technique, try to rewrite the integrand as a sum of table entries:</p>
+<ul>
+<li><strong>Expand</strong> products and powers: $\displaystyle\int\frac{(x + 1)^2}{\sqrt x}\,dx = \int\left(x^{3/2} + 2x^{1/2} + x^{-1/2}\right)dx$.</li>
+<li><strong>Divide</strong> when the top has degree ≥ the bottom: $\displaystyle\frac{x^2}{x + 1} = x - 1 + \frac{1}{x + 1}$.</li>
+<li><strong>Add and subtract</strong> to make the top contain the bottom: $\displaystyle\frac{x^2}{1 + x^2} = \frac{(1 + x^2) - 1}{1 + x^2} = 1 - \frac{1}{1 + x^2}$.</li>
+<li><strong>Rationalise</strong>: $\displaystyle\frac{1}{\sqrt{x + 1} + \sqrt{x}} = \sqrt{x + 1} - \sqrt{x}$ (multiply above and below by $\sqrt{x+1} - \sqrt x$).</li>
+<li><strong>Use exponent laws</strong>: $2^x 3^x = 6^x$, $e^{3\ln x} = x^3$, $\dfrac{e^{2x} - 1}{e^x - 1} = e^x + 1$.</li>
+</ul>
+<div class="ii-steps" data-title="Worked example">
+<p>Find $\displaystyle\int \frac{x^4}{1 + x^2}\,dx$.</p>
+<ol>
+<li>The top has higher degree than the bottom, so divide first. Add and subtract 1 to make $x^4 - 1$, which factorises: $\dfrac{x^4}{1 + x^2} = \dfrac{(x^4 - 1) + 1}{1 + x^2}$.</li>
+<li>$x^4 - 1 = (x^2 - 1)(x^2 + 1)$, so the first part cancels: $\dfrac{x^4}{1 + x^2} = x^2 - 1 + \dfrac{1}{1 + x^2}$.</li>
+<li>Every piece is now on the table: $\displaystyle\int \frac{x^4}{1 + x^2}\,dx = \frac{x^3}{3} - x + \tan^{-1}x + C$.</li>
+<li>Check by differentiating: $x^2 - 1 + \frac{1}{1+x^2} = \frac{(x^2-1)(1+x^2) + 1}{1 + x^2} = \frac{x^4}{1+x^2}$ ✓.</li>
+</ol>
+</div>
+</card>
+
+<card>
+<h2>The make-over: trigonometry</h2>
+<p>Powers and products of trigonometric functions are rarely on the table, but identities turn them into sums that are. The ones you’ll use most:</p>
+<tbl><table>
+<thead><tr><th>Rewrite</th><th>as</th></tr></thead>
+<tbody>
+<tr><td>$\sin^2 x$, $\cos^2 x$</td><td>$\frac{1 - \cos 2x}{2}$, $\frac{1 + \cos 2x}{2}$</td></tr>
+<tr><td>$\tan^2 x$, $\cot^2 x$</td><td>$\sec^2 x - 1$, $\operatorname{cosec}^2 x - 1$</td></tr>
+<tr><td>$\sin^3 x$, $\cos^3 x$</td><td>$\frac{3\sin x - \sin 3x}{4}$, $\frac{3\cos x + \cos 3x}{4}$</td></tr>
+<tr><td>$2\sin A\cos B$</td><td>$\sin(A + B) + \sin(A - B)$</td></tr>
+<tr><td>$2\cos A\cos B$, $2\sin A\sin B$</td><td>$\cos(A - B) + \cos(A + B)$, $\cos(A - B) - \cos(A + B)$</td></tr>
+<tr><td>$1 + \cos x$, $1 - \cos x$</td><td>$2\cos^2\frac x2$, $2\sin^2\frac x2$</td></tr>
+<tr><td>$\frac{1}{\sin^2 x\cos^2 x}$</td><td>$\frac{\sin^2 x + \cos^2 x}{\sin^2 x\cos^2 x} = \sec^2 x + \operatorname{cosec}^2 x$</td></tr>
+</tbody>
+</table></tbl>
+<p>So $\int \sin^2 x\,dx = \frac{x}{2} - \frac{\sin 2x}{4} + C$ and $\int\tan^2 x\,dx = \tan x - x + C$. For $\int\frac{dx}{1 + \sin x}$, multiply above and below by $1 - \sin x$: the bottom becomes $\cos^2 x$, and $\frac{1 - \sin x}{\cos^2 x} = \sec^2 x - \sec x\tan x$, which integrates to $\tan x - \sec x + C$.</p>
+<callout kind="trap" title="Square roots of squares">
+<p>$\sqrt{1 + \sin 2x} = \sqrt{(\sin x + \cos x)^2} = |\sin x + \cos x|$, not $\sin x + \cos x$. Similarly $\sqrt{1 - \cos 2x} = \sqrt2\,|\sin x|$. Inside the interval a question gives you, decide the sign, then drop the bars.</p>
+</callout>
+</card>
+
+<q type="multi" answer="A,B,C" title="Same integral, three faces">
+<stem>Which of these are antiderivatives of $\dfrac{1}{1 + \cos x}$ on $0 < x < \pi$?</stem>
+<opt>$\tan\frac{x}{2}$</opt>
+<opt>$\operatorname{cosec} x - \cot x$</opt>
+<opt>$\dfrac{1 - \cos x}{\sin x}$</opt>
+<opt>$\sec x + \tan x$</opt>
+<hint>$1 + \cos x = 2\cos^2\frac x2$. Then compare the options with each other using half-angle formulas.</hint>
+<sol><p>$\frac{1}{1 + \cos x} = \frac12\sec^2\frac x2$, which integrates to $\tan\frac x2$. And $\tan\frac x2 = \frac{2\sin^2(x/2)}{2\sin(x/2)\cos(x/2)} = \frac{1 - \cos x}{\sin x} = \operatorname{cosec}x - \cot x$, so (A), (B) and (C) are the same function written three ways. (D) is the antiderivative of $\sec x(\sec x + \tan x)$, a different integrand. <strong>Answer: A, B, C.</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2019 (8 Apr, morning)">
+<stem>$\displaystyle\int \frac{\sin\frac{5x}{2}}{\sin\frac{x}{2}}\,dx$ is equal to (where $c$ is a constant of integration)</stem>
+<opt>$2x + \sin x + 2\sin 2x + c$</opt>
+<opt>$x + 2\sin x + \sin 2x + c$</opt>
+<opt>$x + 2\sin x + 2\sin 2x + c$</opt>
+<opt>$2x + \sin x + \sin 2x + c$</opt>
+<hint>Multiply top and bottom by $2\cos\frac x2$, or, quicker: what is $\sin\frac x2\,(1 + 2\cos x + 2\cos 2x)$?</hint>
+<sol><p>Use $2\sin A\cos B = \sin(A+B) + \sin(A-B)$ on $\sin\frac x2(1 + 2\cos x + 2\cos 2x)$:</p>
+$$\sin\tfrac x2 + \left(\sin\tfrac{3x}{2} - \sin\tfrac x2\right) + \left(\sin\tfrac{5x}{2} - \sin\tfrac{3x}{2}\right) = \sin\tfrac{5x}{2}$$
+<p>The sum telescopes, so $\dfrac{\sin(5x/2)}{\sin(x/2)} = 1 + 2\cos x + 2\cos 2x$, which integrates to $x + 2\sin x + \sin 2x + c$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<card>
+<h2>Inverse functions in disguise</h2>
+<p>Sometimes the make-over is to <em>undo</em> an inverse function sitting on top of a trigonometric one. On the right interval each of these collapses to something simple:</p>
+<ul>
+<li>$\sin^{-1}(\sin x) = x$ for $-\frac\pi2 \le x \le \frac\pi2$, and $\tan^{-1}(\tan x) = x$ for $-\frac\pi2 < x < \frac\pi2$.</li>
+<li>$\tan^{-1}\!\left(\dfrac{1 - \cos x}{\sin x}\right) = \tan^{-1}\!\left(\tan\frac x2\right) = \frac x2$ for $0 < x < \pi$.</li>
+<li>$\cos^{-1}\!\left(\dfrac{1 - x^2}{1 + x^2}\right) = 2\tan^{-1}x$ for $x \ge 0$ (put $x = \tan\theta$).</li>
+<li>$e^{\ln f(x)} = f(x)$, so $e^{3\ln x} = x^3$ and $e^{\ln\sin x} = \sin x$.</li>
+</ul>
+<p>The tell-tale sign is an inverse function whose argument is a familiar trigonometric expression. Simplify first, then integrate.</p>
+</card>
+
+<q type="single" answer="C" pyq="JEE Main 2020 (9 Jan, morning)">
+<stem>If $f'(x) = \tan^{-1}(\sec x + \tan x)$, $-\frac{\pi}{2} < x < \frac{\pi}{2}$, and $f(0) = 0$, then $f(1)$ is equal to</stem>
+<opt>$\frac{1}{4}$</opt>
+<opt>$\frac{\pi - 1}{4}$</opt>
+<opt>$\frac{\pi + 1}{4}$</opt>
+<opt>$\frac{\pi + 2}{4}$</opt>
+<hint>Write $\sec x + \tan x = \dfrac{1 + \sin x}{\cos x}$ in terms of half-angles. It is the tangent of something.</hint>
+<sol><p>$\sec x + \tan x = \dfrac{1 + \sin x}{\cos x} = \dfrac{(\cos\frac x2 + \sin\frac x2)^2}{\cos^2\frac x2 - \sin^2\frac x2} = \dfrac{1 + \tan\frac x2}{1 - \tan\frac x2} = \tan\left(\dfrac\pi4 + \dfrac x2\right)$.</p>
+<p>For $-\frac\pi2 < x < \frac\pi2$ the angle $\frac\pi4 + \frac x2$ lies in $(0, \frac\pi2)$, so $f'(x) = \frac\pi4 + \frac x2$. Then $f(x) = \frac{\pi x}{4} + \frac{x^2}{4} + C$, and $f(0) = 0$ gives $C = 0$. So $f(1) = \frac{\pi + 1}{4}$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<callout kind="recap">
+<ul>
+<li>Power rule backwards for every $n \ne -1$; $\int\frac{dx}{x} = \ln|x|$, with the bars. Know the table both ways round.</li>
+<li>$\int f(ax + b)\,dx = \frac1a F(ax + b)$, but <strong>only</strong> for a linear inside.</li>
+<li>Rewrite before you integrate: expand, divide, add and subtract, rationalise, use exponent laws.</li>
+<li>Trig: square and cube formulas, products to sums, $1 \pm \cos x$ to half-angles, and $\frac{1}{\sin^2\cos^2} = \sec^2 + \operatorname{cosec}^2$. Watch the absolute value in $\sqrt{(\ldots)^2}$.</li>
+<li>Simplify inverse-trig-of-trig and $e^{\ln}$ before integrating.</li>
+</ul>
+</callout>
+</card>
+
+<card>
+<h2 class="ii-corner">Exam corner <small>past papers</small></h2>
+<p>Four questions from past papers, all solvable with this lesson alone. Each one hides a table integral behind a make-over.</p>
+</card>
+
+<q type="single" answer="A" pyq="AIEEE 2012 (19 May, online)">
+<stem>If $f(x) = \displaystyle\int\left(\frac{x^2 + \sin^2 x}{1 + x^2}\right)\sec^2 x\,dx$ and $f(0) = 0$, then $f(1)$ equals</stem>
+<opt>$\tan 1 - \frac{\pi}{4}$</opt>
+<opt>$\tan 1 + 1$</opt>
+<opt>$\frac{\pi}{4}$</opt>
+<opt>$1 - \frac{\pi}{4}$</opt>
+<hint>Write $\sin^2 x = 1 - \cos^2 x$ and look for a $1 + x^2$ on top.</hint>
+<sol><p>$\dfrac{x^2 + \sin^2 x}{1 + x^2} = \dfrac{(1 + x^2) - \cos^2 x}{1 + x^2} = 1 - \dfrac{\cos^2 x}{1 + x^2}$. Multiplying by $\sec^2 x$, the integrand is $\sec^2 x - \dfrac{1}{1 + x^2}$. So $f(x) = \tan x - \tan^{-1}x + C$, $f(0) = 0$ gives $C = 0$, and $f(1) = \tan 1 - \frac\pi4$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2014 (9 Apr, morning)">
+<stem>$\displaystyle\int \frac{\sin^8 x - \cos^8 x}{1 - 2\sin^2 x\cos^2 x}\,dx$ is equal to</stem>
+<opt>$\frac{1}{2}\sin 2x + c$</opt>
+<opt>$-\frac{1}{2}\sin 2x + c$</opt>
+<opt>$-\frac{1}{2}\sin x + c$</opt>
+<opt>$-\sin^2 x + c$</opt>
+<hint>Factor the top as a difference of squares twice. What is $\sin^4 x + \cos^4 x$?</hint>
+<sol><p>$\sin^8 - \cos^8 = (\sin^4 + \cos^4)(\sin^2 + \cos^2)(\sin^2 - \cos^2) = (\sin^4 x + \cos^4 x)(-\cos 2x)$. And $\sin^4 x + \cos^4 x = (\sin^2 + \cos^2)^2 - 2\sin^2\cos^2 = 1 - 2\sin^2 x\cos^2 x$, which is exactly the denominator. So the integrand is $-\cos 2x$, and the integral is $-\frac12\sin 2x + c$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2013 (25 Apr, morning)">
+<stem>If $\displaystyle\int \frac{\cos 8x + 1}{\cot 2x - \tan 2x}\,dx = A\cos 8x + k$, where $k$ is an arbitrary constant, then $A$ is equal to</stem>
+<opt>$-\frac{1}{16}$</opt>
+<opt>$\frac{1}{16}$</opt>
+<opt>$\frac{1}{8}$</opt>
+<opt>$-\frac{1}{8}$</opt>
+<sol><p>$\cot 2x - \tan 2x = \dfrac{\cos^2 2x - \sin^2 2x}{\sin 2x\cos 2x} = \dfrac{\cos 4x}{\frac12\sin 4x}$, and $1 + \cos 8x = 2\cos^2 4x$. So the integrand is $2\cos^2 4x\cdot\dfrac{\sin 4x}{2\cos 4x} = \sin 4x\cos 4x = \frac12\sin 8x$, whose integral is $-\frac{1}{16}\cos 8x + k$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="AIEEE 2012 (7 May, online)">
+<stem><p>Let $f(x)$ be an indefinite integral of $\cos^3 x$.</p>
+<p>Statement 1: $f(x)$ is a periodic function of period $\pi$.<br>Statement 2: $\cos^3 x$ is a periodic function.</p></stem>
+<opt>Statement 1 is true, Statement 2 is false.</opt>
+<opt>Both statements are true, but Statement 2 is not the correct explanation of Statement 1.</opt>
+<opt>Both statements are true, and Statement 2 is the correct explanation of Statement 1.</opt>
+<opt>Statement 1 is false, Statement 2 is true.</opt>
+<hint>Find $f$ with the cube formula. Is its period $\pi$ or $2\pi$?</hint>
+<sol><p>$\cos^3 x = \frac{3\cos x + \cos 3x}{4}$, so $f(x) = \frac34\sin x + \frac{1}{12}\sin 3x + C$. That has period $2\pi$, not $\pi$: $f(x + \pi) = -\frac34\sin x - \frac1{12}\sin 3x + C \ne f(x)$. Statement 1 is false; Statement 2 is true ($\cos^3 x$ has period $2\pi$). <strong>Answer (D).</strong></p>
+<p>Worth remembering: an antiderivative of a periodic function is periodic only when the function averages to zero over a period. $\int (1 + \cos x)\,dx = x + \sin x$ keeps growing.</p></sol>
+</q>

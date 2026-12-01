@@ -10,6 +10,8 @@ computed value must fall inside the question's own tolerance; for a single-corre
 contain the computed value (as text); for questions whose answer is a fact or a shape, there is a short note instead.
 Vector Algebra is checked more strictly, by tools/verify_vectors.py: every option of a single-correct question is
 read from its LaTeX and only the keyed one may equal the computed value, and multi-correct keys are worked out too.
+Indefinite Integration is checked by tools/verify_integrals.py: every option is read from its LaTeX as a function and
+differentiated numerically, and only the keyed antiderivative may have the integrand as its derivative.
 Exit code 1 on any mismatch, or if a question has no check at all.
 """
 import math
@@ -19,6 +21,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import verify_vectors as vv  # noqa: E402
+import verify_integrals as vi  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pi, sqrt, log10, sin, cos, asin, exp = math.pi, math.sqrt, math.log10, math.sin, math.cos, math.asin, math.exp
@@ -253,7 +256,7 @@ def questions(cid):
 
 def main():
     bad, n = [], 0
-    chapters = (('simple-harmonic-motion', S), ('waves-and-sound', W), ('chemical-thermodynamics', T), ('vector-algebra', vv.table()))
+    chapters = (('simple-harmonic-motion', S), ('waves-and-sound', W), ('chemical-thermodynamics', T), ('vector-algebra', vv.table()), ('indefinite-integration', vi.table()))
     for cid, table in chapters:
         qs = questions(cid)
         for qid, (a, opts) in qs.items():
@@ -261,6 +264,11 @@ def main():
             where = '%s %s' % (cid, qid)
             if qid not in table:
                 bad.append(where + ': no check written'); continue
+            if callable(table[qid]):  # Indefinite Integration: the check reads and tests the options itself
+                err = table[qid](a, opts)
+                if err:
+                    bad.append('%s: %s' % (where, err))
+                continue
             kind, val = table[qid]
             if kind == 'num':
                 if a.get('type') not in ('numeric', 'integer'):

@@ -1,0 +1,205 @@
+<card>
+<h2>Every √(a² − x²) is a circle in disguise</h2>
+<p>Square both sides of $y = \sqrt{a^2 - x^2}$ and you get $x^2 + y^2 = a^2$: the upper half of a circle of radius $a$. So whenever $\sqrt{a^2 - x^2}$ appears in an integral, there is a circle nearby, and circles are best described with angles. That is the idea of this whole lesson: <strong>trade the variable $x$ for an angle $\theta$</strong> so the square root becomes a single trigonometric function.</p>
+<p>Here is the payoff, before any technique. The area under the semicircle from $0$ to $x$ splits into a triangle and a sector of the circle:</p>
+<?py fig(440, 250, graph(0, 0, 440, 250, (-2.6, 2.6), (-0.35, 2.5),
+    fn(lambda x: sqrt(max(0, 4 - x * x)), 'ln', -2, 2),
+    polyd([(0, 0), (1.2, 0), (1.2, 1.6)], 'sand'),
+    sectord(0, 0, 2, 53.13, 90, 'sand-v'),
+    cseg(0, 0, 1.2, 1.6, 'ln acc'), cseg(1.2, 0, 1.2, 1.6, 'ln thin'), cseg(0, 0, 0, 2, 'ln thin'),
+    dotp(1.2, 1.6, 'P', 6, -6), lab(0.17, 0.62, 'θ', 'it t-v'), lab(0.62, 0.3, 'triangle', 'sm', 'middle'),
+    lab(0.34, 1.5, 'sector', 'sm', 'middle'), lab(1.2, -0.25, 'x', 'it'), lab(1.36, 0.8, '√(a² − x²)', 'it', 'start'), lab(0.6, 1.0, 'a', 'it t-a'),
+    xl='', yl='', xt=[(-2, '−a'), (2, 'a')]),
+  'The area under y = √(a² − x²) from 0 to x is the gold triangle plus the turquoise sector. The triangle has area ½·x·√(a² − x²); the sector has angle θ with sin θ = x/a, so its area is ½a²θ.',
+  'A semicircle of radius a with a point P above x; the region under the arc from 0 to x is split into a triangle and a circular sector') ?>
+<p>The triangle has area $\frac12 x\sqrt{a^2 - x^2}$, and the sector, with angle $\theta = \sin^{-1}\frac{x}{a}$, has area $\frac12a^2\theta$. So without any calculus,</p>
+$$\int\sqrt{a^2 - x^2}\,dx = \frac{x}{2}\sqrt{a^2 - x^2} + \frac{a^2}{2}\sin^{-1}\frac{x}{a} + C$$
+<p>That formula is on the syllabus, and now you know where it comes from. The substitution below gets the same answer by algebra, for this root and its two cousins.</p>
+</card>
+
+<card>
+<h2>Three roots, three triangles</h2>
+<p>Each kind of square root has a substitution that turns it into one trigonometric function, thanks to $1 - \sin^2\theta = \cos^2\theta$, $1 + \tan^2\theta = \sec^2\theta$ and $\sec^2\theta - 1 = \tan^2\theta$:</p>
+<tbl><table>
+<thead><tr><th>Root</th><th>Substitute</th><th>Then the root is</th><th>and $dx$ is</th></tr></thead>
+<tbody>
+<tr><td>$\sqrt{a^2 - x^2}$</td><td>$x = a\sin\theta$</td><td>$a\cos\theta$</td><td>$a\cos\theta\,d\theta$</td></tr>
+<tr><td>$\sqrt{a^2 + x^2}$</td><td>$x = a\tan\theta$</td><td>$a\sec\theta$</td><td>$a\sec^2\theta\,d\theta$</td></tr>
+<tr><td>$\sqrt{x^2 - a^2}$</td><td>$x = a\sec\theta$</td><td>$a\tan\theta$</td><td>$a\sec\theta\tan\theta\,d\theta$</td></tr>
+</tbody>
+</table></tbl>
+<p>At the end you need to get back from $\theta$ to $x$. Don’t fight with identities: draw the <strong>reference triangle</strong>. The substitution tells you two sides, Pythagoras gives the third, and every trigonometric function of $\theta$ can be read straight off it.</p>
+<?py fig(680, 200,
+  rtri(22, 140, 132, 92, '√(a² − x²)', 'x', 'a') + note(88, 186, 'x = a sin θ') +
+  rtri(258, 140, 132, 92, 'a', 'x', '√(a² + x²)') + note(324, 186, 'x = a tan θ') +
+  rtri(468, 140, 132, 92, 'a', '√(x² − a²)', 'x') + note(534, 186, 'x = a sec θ'),
+  'The three reference triangles. In each, θ is the angle at the left; the substitution fixes two sides and Pythagoras gives the third.',
+  'Three right triangles labelled for the substitutions x equals a sine theta, a tan theta and a sec theta') ?>
+</card>
+
+<lab sim="ii-triangle-lab" title="Triangles inside square roots">
+<p>Pick a square root and <strong>drag the gold point</strong>. The triangle is the reference triangle for that substitution: the panel shows $x$, the angle $\theta$, what the root becomes, and how to read $\sin\theta$, $\cos\theta$ and $\tan\theta$ back in terms of $x$.</p>
+<p><strong>Try:</strong> (1) In $\sqrt{a^2 - x^2}$, push $x$ towards $a$: the root shrinks to 0 as $\theta \to 90°$. Can $x$ ever pass $a$? (2) In $\sqrt{x^2 - a^2}$, why must $x$ stay at least $a$? (3) Change $a$ with the slider: the triangle grows but $\theta$ for a given $x/a$ doesn’t change.</p>
+</lab>
+
+<card>
+<h2>Where the standard formulas come from</h2>
+<p>Run the three substitutions on the simplest integrals with these roots and you get most of the special formulas on the syllabus. For instance, $x = a\sin\theta$ in $\int\frac{dx}{\sqrt{a^2 - x^2}}$ gives $\int\frac{a\cos\theta\,d\theta}{a\cos\theta} = \theta = \sin^{-1}\frac xa$. And $x = a\tan\theta$ in $\int\frac{dx}{a^2 + x^2}$ gives $\int\frac{a\sec^2\theta\,d\theta}{a^2\sec^2\theta} = \frac\theta a = \frac1a\tan^{-1}\frac xa$.</p>
+<div class="ii-steps" data-title="Derivation">
+<p>Show that $\displaystyle\int\frac{dx}{\sqrt{x^2 + a^2}} = \ln\left|x + \sqrt{x^2 + a^2}\right| + C$.</p>
+<ol>
+<li>The root is $\sqrt{a^2 + x^2}$, so put $x = a\tan\theta$: $dx = a\sec^2\theta\,d\theta$ and $\sqrt{x^2 + a^2} = a\sec\theta$.</li>
+<li>The integral becomes $\displaystyle\int\frac{a\sec^2\theta\,d\theta}{a\sec\theta} = \int\sec\theta\,d\theta = \ln|\sec\theta + \tan\theta| + C_1$ (Lesson 3).</li>
+<li>From the reference triangle: $\tan\theta = \frac xa$ and $\sec\theta = \frac{\sqrt{x^2 + a^2}}{a}$. So the answer is $\ln\left|\dfrac{x + \sqrt{x^2 + a^2}}{a}\right| + C_1$.</li>
+<li>$\ln\left|\dfrac{x + \sqrt{x^2+a^2}}{a}\right| = \ln\left|x + \sqrt{x^2+a^2}\right| - \ln a$, and $-\ln a$ is a constant: absorb it into $C$. Done.</li>
+</ol>
+</div>
+<p>The two integrals <em>without</em> a root, $\int\frac{dx}{x^2 - a^2}$ and $\int\frac{dx}{a^2 - x^2}$, are easier by splitting the fraction (a preview of Lesson 9): $\frac{1}{x^2 - a^2} = \frac{1}{2a}\left(\frac{1}{x - a} - \frac{1}{x + a}\right)$. Together:</p>
+<callout kind="key" title="The six standard integrals">
+<tbl><table>
+<tbody>
+<tr><td>$\displaystyle\int\frac{dx}{\sqrt{a^2 - x^2}} = \sin^{-1}\frac{x}{a}$</td><td>$\displaystyle\int\frac{dx}{a^2 + x^2} = \frac1a\tan^{-1}\frac{x}{a}$</td></tr>
+<tr><td>$\displaystyle\int\frac{dx}{\sqrt{x^2 + a^2}} = \ln\left|x + \sqrt{x^2 + a^2}\right|$</td><td>$\displaystyle\int\frac{dx}{\sqrt{x^2 - a^2}} = \ln\left|x + \sqrt{x^2 - a^2}\right|$</td></tr>
+<tr><td>$\displaystyle\int\frac{dx}{x^2 - a^2} = \frac{1}{2a}\ln\left|\frac{x - a}{x + a}\right|$</td><td>$\displaystyle\int\frac{dx}{a^2 - x^2} = \frac{1}{2a}\ln\left|\frac{a + x}{a - x}\right|$</td></tr>
+</tbody>
+</table></tbl>
+<p>(each $+\,C$). The three with roots, $\int\sqrt{a^2 - x^2}$, $\int\sqrt{x^2 + a^2}$ and $\int\sqrt{x^2 - a^2}$, complete the set in Lesson 6.</p>
+</callout>
+<callout kind="intuition" label="Memory hook" title="Minus with a root is a sine; plus without a root is a tan; everything else is a log">
+<p>$a^2 - x^2$ under a root: $\sin^{-1}$. $a^2 + x^2$ with no root: $\tan^{-1}$. Every other combination, $x^2 \pm a^2$ under a root or $x^2 - a^2$, $a^2 - x^2$ without one, gives a logarithm. In the two root-logs the $x$ stands outside the root: $\ln|x + \sqrt{\ \cdot\ }|$. In the two fraction-logs the coefficient is always $\frac{1}{2a}$, and whichever letter comes first in the denominator also comes first in both brackets of the log: $x^2 - a^2$ gives $\frac{x - a}{x + a}$, and $a^2 - x^2$ gives $\frac{a + x}{a - x}$.</p>
+</callout>
+</card>
+
+<q type="single" answer="A" title="Rescale first">
+<stem>$\displaystyle\int\frac{dx}{4 + 9x^2}$ is equal to</stem>
+<opt>$\frac{1}{6}\tan^{-1}\frac{3x}{2} + C$</opt>
+<opt>$\frac{1}{3}\tan^{-1}\frac{3x}{2} + C$</opt>
+<opt>$\frac{1}{6}\tan^{-1}\frac{2x}{3} + C$</opt>
+<opt>$\frac{1}{2}\tan^{-1}\frac{3x}{2} + C$</opt>
+<hint>Take out the 9 so that $x^2$ stands alone: $4 + 9x^2 = 9\left(\frac49 + x^2\right)$, with $a = \frac23$.</hint>
+<sol><p>$\displaystyle\int\frac{dx}{4 + 9x^2} = \frac19\int\frac{dx}{(2/3)^2 + x^2} = \frac19\cdot\frac{1}{2/3}\tan^{-1}\frac{x}{2/3} = \frac16\tan^{-1}\frac{3x}{2} + C$. <strong>Answer (A).</strong> Always make the coefficient of $x^2$ equal to 1 before reading off $a$.</p></sol>
+</q>
+
+<q type="single" answer="C" title="A log, not an inverse sine">
+<stem>$\displaystyle\int\frac{dx}{\sqrt{4x^2 + 9}}$ is equal to</stem>
+<opt>$\frac{1}{2}\sin^{-1}\frac{2x}{3} + C$</opt>
+<opt>$\ln\left|2x + \sqrt{4x^2 + 9}\right| + C$</opt>
+<opt>$\frac{1}{2}\ln\left|2x + \sqrt{4x^2 + 9}\right| + C$</opt>
+<opt>$\frac{1}{3}\tan^{-1}\frac{2x}{3} + C$</opt>
+<sol><p>A <em>plus</em> under a root gives a log. Write $\sqrt{4x^2 + 9} = 2\sqrt{x^2 + \frac94}$:</p>
+$$\frac12\int\frac{dx}{\sqrt{x^2 + (3/2)^2}} = \frac12\ln\left|x + \sqrt{x^2 + \tfrac94}\right| + C = \frac12\ln\left|2x + \sqrt{4x^2 + 9}\right| + C'$$
+<p>(the factor $\frac12$ inside the log just shifts the constant). <strong>Answer (C).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="A short walk for your eyes">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Trace the outline of the farthest window or door you can see with your eyes, slowly, once around. Then three breaths with the ring.</p>
+<p>Splitting an area under a circle into a triangle and a sector, the picture at the top of this lesson, is a very old idea: Greek geometers were measuring circular regions this way two thousand years before anyone wrote $dx$.</p>
+</callout>
+
+<card>
+<h2>When the root is squared away: powers of x on top</h2>
+<p>Trigonometric substitution is not only for the standard forms. Any integrand with one of the three roots, whatever else is around it, can be tried. For example, with $x = \sin\theta$:</p>
+$$\int\frac{x^2\,dx}{\sqrt{1 - x^2}} = \int\frac{\sin^2\theta\cos\theta\,d\theta}{\cos\theta} = \int\sin^2\theta\,d\theta = \frac\theta2 - \frac{\sin 2\theta}{4} + C$$
+<p>and with $\sin 2\theta = 2\sin\theta\cos\theta = 2x\sqrt{1 - x^2}$ (from the triangle), the answer is $\frac12\sin^{-1}x - \frac12x\sqrt{1 - x^2} + C$.</p>
+<p>Squares in the denominator are handled the same way: $\int\frac{dx}{(x^2 + a^2)^2}$ becomes $\frac{1}{a^3}\int\cos^2\theta\,d\theta$ with $x = a\tan\theta$, which gives</p>
+$$\int\frac{dx}{(x^2 + a^2)^2} = \frac{1}{2a^2}\left(\frac{x}{x^2 + a^2} + \frac1a\tan^{-1}\frac xa\right) + C$$
+</card>
+
+<q type="single" answer="A" title="An x² on top">
+<stem>$\displaystyle\int\frac{x^2}{\sqrt{1 - x^2}}\,dx$ is equal to</stem>
+<opt>$\frac{1}{2}\sin^{-1}x - \frac{1}{2}x\sqrt{1 - x^2} + C$</opt>
+<opt>$\frac{1}{2}\sin^{-1}x + \frac{1}{2}x\sqrt{1 - x^2} + C$</opt>
+<opt>$\sin^{-1}x - x\sqrt{1 - x^2} + C$</opt>
+<opt>$-\frac{1}{2}x\sqrt{1 - x^2} + C$</opt>
+<sol><p>That is the computation in the card: $\frac12\sin^{-1}x - \frac12x\sqrt{1 - x^2} + C$. <strong>Answer (A).</strong> (B) is $\int\sqrt{1 - x^2}\,dx$, the semicircle area, a natural slip because the two look so alike.</p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2019 (10 Apr, morning)">
+<stem>If $\displaystyle\int\frac{dx}{(x^2 - 2x + 10)^2} = A\left(\tan^{-1}\left(\frac{x - 1}{3}\right) + \frac{f(x)}{x^2 - 2x + 10}\right) + C$, where $C$ is a constant of integration, then</stem>
+<opt>$A = \frac{1}{54}$ and $f(x) = 9(x - 1)^2$</opt>
+<opt>$A = \frac{1}{54}$ and $f(x) = 3(x - 1)$</opt>
+<opt>$A = \frac{1}{81}$ and $f(x) = 3(x - 1)$</opt>
+<opt>$A = \frac{1}{27}$ and $f(x) = 9(x - 1)^2$</opt>
+<hint>$x^2 - 2x + 10 = (x - 1)^2 + 9$. Put $x - 1 = 3\tan\theta$.</hint>
+<sol><p>With $x - 1 = 3\tan\theta$: $x^2 - 2x + 10 = 9\sec^2\theta$, $dx = 3\sec^2\theta\,d\theta$, so</p>
+$$\int\frac{3\sec^2\theta\,d\theta}{81\sec^4\theta} = \frac{1}{27}\int\cos^2\theta\,d\theta = \frac{1}{54}\left(\theta + \sin\theta\cos\theta\right) + C$$
+<p>From the triangle (opposite $x - 1$, adjacent 3, hypotenuse $\sqrt{x^2 - 2x + 10}$), $\sin\theta\cos\theta = \dfrac{3(x - 1)}{x^2 - 2x + 10}$. So $A = \frac{1}{54}$ and $f(x) = 3(x - 1)$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<card>
+<h2>Roots of fractions: two more substitutions</h2>
+<p>Two other shapes have substitutions worth knowing, because they make a ratio under a root collapse:</p>
+<ul>
+<li>$\sqrt{\dfrac{a - x}{a + x}}$: put $x = a\cos 2\theta$. Then $\dfrac{a - x}{a + x} = \dfrac{1 - \cos 2\theta}{1 + \cos 2\theta} = \tan^2\theta$.</li>
+<li>$\sqrt{\dfrac{x - \alpha}{\beta - x}}$ or $\sqrt{(x - \alpha)(\beta - x)}$: put $x = \alpha\cos^2\theta + \beta\sin^2\theta$. Then $x - \alpha = (\beta - \alpha)\sin^2\theta$ and $\beta - x = (\beta - \alpha)\cos^2\theta$, so both brackets become perfect squares. (With $\alpha = 0$, this is $x = \beta\sin^2\theta$.)</li>
+</ul>
+<p>Often there is a quicker route: multiply above and below by the numerator to move the root into the denominator. For instance $\sqrt{\frac{1 - x}{1 + x}} = \frac{1 - x}{\sqrt{1 - x^2}} = \frac{1}{\sqrt{1 - x^2}} - \frac{x}{\sqrt{1 - x^2}}$, and both pieces are standard.</p>
+</card>
+
+<q type="single" answer="A" title="A root of a ratio">
+<stem>$\displaystyle\int\sqrt{\frac{1 - x}{1 + x}}\,dx$, for $-1 < x < 1$, is equal to</stem>
+<opt>$\sin^{-1}x + \sqrt{1 - x^2} + C$</opt>
+<opt>$\sin^{-1}x - \sqrt{1 - x^2} + C$</opt>
+<opt>$\cos^{-1}x + \sqrt{1 - x^2} + C$</opt>
+<opt>$\frac{1}{2}\sin^{-1}x + \sqrt{1 - x^2} + C$</opt>
+<sol><p>$\sqrt{\frac{1 - x}{1 + x}} = \frac{1}{\sqrt{1 - x^2}} - \frac{x}{\sqrt{1 - x^2}}$. The first integrates to $\sin^{-1}x$; the second is $\frac{f'}{\sqrt f}$-shaped with $f = 1 - x^2$: $\int\frac{x\,dx}{\sqrt{1 - x^2}} = -\sqrt{1 - x^2}$. So the integral is $\sin^{-1}x + \sqrt{1 - x^2} + C$. <strong>Answer (A).</strong> (C) is wrong because $\cos^{-1}x = \frac\pi2 - \sin^{-1}x$ flips the sign of the first term.</p></sol>
+</q>
+
+<card>
+<callout kind="recap">
+<ul>
+<li>$\sqrt{a^2 - x^2}$: $x = a\sin\theta$. $\sqrt{a^2 + x^2}$: $x = a\tan\theta$. $\sqrt{x^2 - a^2}$: $x = a\sec\theta$. Return through the <strong>reference triangle</strong>.</li>
+<li>Six standard integrals: $\sin^{-1}\frac xa$; $\frac1a\tan^{-1}\frac xa$; $\ln|x + \sqrt{x^2 \pm a^2}|$; $\frac1{2a}\ln\left|\frac{x - a}{x + a}\right|$; $\frac1{2a}\ln\left|\frac{a + x}{a - x}\right|$.</li>
+<li>Make the coefficient of $x^2$ equal to 1 before reading off $a$.</li>
+<li>$\int\frac{dx}{(x^2 + a^2)^2} = \frac1{2a^2}\left(\frac{x}{x^2+a^2} + \frac1a\tan^{-1}\frac xa\right)$.</li>
+<li>$\sqrt{\frac{a - x}{a + x}}$: $x = a\cos 2\theta$, or multiply by the numerator. $\sqrt{(x - \alpha)(\beta - x)}$: $x = \alpha\cos^2\theta + \beta\sin^2\theta$.</li>
+</ul>
+</callout>
+</card>
+
+<card>
+<h2 class="ii-corner">Exam corner <small>past papers</small></h2>
+<p>Four past-paper questions where a square root, or a square, gives way to the right triangle.</p>
+</card>
+
+<q type="single" answer="B" pyq="JEE Main 2020 (4 Sep, morning)">
+<stem>Let $f(x) = \displaystyle\int\frac{\sqrt{x}}{(1 + x)^2}\,dx$ $(x \ge 0)$. Then $f(3) - f(1)$ is equal to</stem>
+<opt>$-\frac{\pi}{12} + \frac{1}{2} + \frac{\sqrt3}{4}$</opt>
+<opt>$\frac{\pi}{12} + \frac{1}{2} - \frac{\sqrt3}{4}$</opt>
+<opt>$-\frac{\pi}{6} + \frac{1}{2} + \frac{\sqrt3}{4}$</opt>
+<opt>$\frac{\pi}{6} + \frac{1}{2} - \frac{\sqrt3}{4}$</opt>
+<hint>Put $x = \tan^2\theta$, so that $1 + x = \sec^2\theta$.</hint>
+<sol><p>$x = \tan^2\theta$, $dx = 2\tan\theta\sec^2\theta\,d\theta$: $\displaystyle\int\frac{\tan\theta\cdot 2\tan\theta\sec^2\theta}{\sec^4\theta}\,d\theta = 2\int\sin^2\theta\,d\theta = \theta - \sin\theta\cos\theta + C$.</p>
+<p>$x = 1$ gives $\theta = \frac\pi4$, and $x = 3$ gives $\theta = \frac\pi3$. So $f(3) - f(1) = \left(\frac\pi3 - \frac{\sqrt3}{4}\right) - \left(\frac\pi4 - \frac12\right) = \frac\pi{12} + \frac12 - \frac{\sqrt3}{4}$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2016 (10 Apr, morning)">
+<stem>The integral $\displaystyle\int\frac{dx}{(1 + \sqrt{x})\sqrt{x - x^2}}$ is equal to (where $C$ is a constant of integration)</stem>
+<opt>$-2\sqrt{\dfrac{1 + \sqrt{x}}{1 - \sqrt{x}}} + C$</opt>
+<opt>$-2\sqrt{\dfrac{1 - \sqrt{x}}{1 + \sqrt{x}}} + C$</opt>
+<opt>$-\sqrt{\dfrac{1 - \sqrt{x}}{1 + \sqrt{x}}} + C$</opt>
+<opt>$2\sqrt{\dfrac{1 + \sqrt{x}}{1 - \sqrt{x}}} + C$</opt>
+<hint>$\sqrt{x - x^2} = \sqrt{x}\sqrt{1 - x}$. Put $x = \sin^2\theta$, or $x = \cos^2 2\theta$ to land on half-angles directly.</hint>
+<sol><p>With $x = \sin^2\theta$ ($0 < \theta < \frac\pi2$): $dx = 2\sin\theta\cos\theta\,d\theta$ and $\sqrt{x - x^2} = \sin\theta\cos\theta$, so the integral is $\displaystyle\int\frac{2\,d\theta}{1 + \sin\theta}$. Multiply by $1 - \sin\theta$: $2\int(\sec^2\theta - \sec\theta\tan\theta)\,d\theta = 2(\tan\theta - \sec\theta) = -2\,\frac{1 - \sin\theta}{\cos\theta}$.</p>
+<p>And $\dfrac{1 - \sin\theta}{\cos\theta} = \sqrt{\dfrac{(1 - \sin\theta)^2}{1 - \sin^2\theta}} = \sqrt{\dfrac{1 - \sin\theta}{1 + \sin\theta}} = \sqrt{\dfrac{1 - \sqrt x}{1 + \sqrt x}}$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2022 (26 Jun, evening)">
+<stem>If $\displaystyle\int\frac{1}{x}\sqrt{\frac{1 - x}{1 + x}}\,dx = g(x) + c$ and $g(1) = 0$, then $g\left(\frac{1}{2}\right)$ is equal to</stem>
+<opt>$\log_e\left(\dfrac{\sqrt3 - 1}{\sqrt3 + 1}\right) + \dfrac{\pi}{3}$</opt>
+<opt>$\log_e\left(\dfrac{\sqrt3 + 1}{\sqrt3 - 1}\right) + \dfrac{\pi}{3}$</opt>
+<opt>$\log_e\left(\dfrac{\sqrt3 + 1}{\sqrt3 - 1}\right) - \dfrac{\pi}{3}$</opt>
+<opt>$\frac{1}{2}\log_e\left(\dfrac{\sqrt3 - 1}{\sqrt3 + 1}\right) - \dfrac{\pi}{6}$</opt>
+<hint>Multiply by the numerator: $\frac1x\cdot\frac{1 - x}{\sqrt{1 - x^2}} = \frac{1}{x\sqrt{1 - x^2}} - \frac{1}{\sqrt{1 - x^2}}$.</hint>
+<sol><p>The second piece gives $-\sin^{-1}x$. For the first, put $x = \sin\theta$: $\int\frac{\cos\theta\,d\theta}{\sin\theta\cos\theta} = \int\operatorname{cosec}\theta\,d\theta = \ln\left|\tan\frac\theta2\right|$. So $g(x) = \ln\left|\tan\frac\theta2\right| - \theta + c'$ with $\theta = \sin^{-1}x$.</p>
+<p>$g(1) = 0$: $\theta = \frac\pi2$, $\tan\frac\pi4 = 1$, so $0 - \frac\pi2 + c' = 0$, $c' = \frac\pi2$. At $x = \frac12$: $\theta = \frac\pi6$, $\tan\frac\pi{12} = 2 - \sqrt3 = \frac{\sqrt3 - 1}{\sqrt3 + 1}$. So $g\left(\frac12\right) = \ln\frac{\sqrt3 - 1}{\sqrt3 + 1} - \frac\pi6 + \frac\pi2 = \ln\frac{\sqrt3 - 1}{\sqrt3 + 1} + \frac\pi3$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="integer" answer="15" pyq="JEE Main 2021 (27 Aug, morning)">
+<stem>If $\displaystyle\int\frac{dx}{(x^2 + x + 1)^2} = a\tan^{-1}\left(\frac{2x + 1}{\sqrt3}\right) + b\left(\frac{2x + 1}{x^2 + x + 1}\right) + C$, $x > 0$, where $C$ is the constant of integration, then the value of $9\left(\sqrt3a + b\right)$ is equal to ______.</stem>
+<hint>$x^2 + x + 1 = \left(x + \frac12\right)^2 + \frac34$. Use the formula for $\int\frac{dt}{(t^2 + a^2)^2}$ from this lesson.</hint>
+<sol><p>With $t = x + \frac12$ and $a = \frac{\sqrt3}{2}$ ($a^2 = \frac34$):</p>
+$$\int\frac{dt}{(t^2 + a^2)^2} = \frac{1}{2a^2}\left(\frac{t}{t^2 + a^2} + \frac1a\tan^{-1}\frac ta\right) = \frac23\left(\frac{x + \frac12}{x^2 + x + 1} + \frac{2}{\sqrt3}\tan^{-1}\frac{2x + 1}{\sqrt3}\right)$$
+<p>So $b\cdot(2x + 1) = \frac23\left(x + \frac12\right)$, i.e. $b = \frac13$, and $a = \frac{4}{3\sqrt3}$. Then $9(\sqrt3a + b) = 9\left(\frac43 + \frac13\right) = 15$.</p></sol>
+</q>

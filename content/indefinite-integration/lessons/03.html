@@ -1,0 +1,225 @@
+<card>
+<h2>Pure D-ism</h2>
+<p>Newton and Leibniz invented calculus independently, and wrote it differently. Newton put a dot over a letter for its rate of change: $\dot x$. Leibniz wrote $\frac{dx}{dt}$, a ratio of two tiny quantities, and treated the little $d$’s almost like numbers you could multiply and cancel.</p>
+<p>After a bitter quarrel over who had come first, British mathematicians loyally kept Newton’s dots for over a century, while the continent raced ahead with Leibniz’s $d$’s. In 1812 a group of Cambridge students led by Charles Babbage, later the designer of the first mechanical computers, formed the Analytical Society to bring the $d$’s home. Babbage joked that they stood for “the principles of pure D-ism in opposition to the Dot-age of the University”.</p>
+<p>They were right to fight for it, and this lesson shows why. In Leibniz’s notation the chain rule looks like cancelling fractions, $\frac{du}{dx}\,dx = du$, and that one line <em>is</em> the method of substitution.</p>
+</card>
+
+<card>
+<h2>The chain rule, run backwards</h2>
+<p>The chain rule says $\frac{d}{dx}F(g(x)) = F'(g(x))\,g'(x)$. Read it backwards: if an integrand looks like <em>a function of an inside function, times the derivative of the inside</em>, then it is the derivative of $F(g(x))$.</p>
+<callout kind="key" title="Integration by substitution">
+<p>Put $u = g(x)$, so that $du = g'(x)\,dx$. Then</p>
+$$\int f\big(g(x)\big)\,g'(x)\,dx = \int f(u)\,du$$
+<p>Integrate in $u$, then put $u = g(x)$ back in.</p>
+</callout>
+<p>Take $\int 2x\cos(x^2)\,dx$. The inside is $x^2$, and its derivative $2x$ is sitting right there. With $u = x^2$, $du = 2x\,dx$, the whole integral becomes $\int\cos u\,du = \sin u + C = \sin(x^2) + C$. Differentiate to check: $\cos(x^2)\cdot 2x$ ✓.</p>
+<div class="ii-steps" data-title="Worked example">
+<p>Find $\displaystyle\int x^3\cos(x^4 + 2)\,dx$.</p>
+<ol>
+<li>The inside function is $x^4 + 2$. Its derivative is $4x^3$, and $x^3$ is present. Only the 4 is missing, and a constant is no problem.</li>
+<li>Put $u = x^4 + 2$: $du = 4x^3\,dx$, so $x^3\,dx = \frac14\,du$.</li>
+<li>The integral becomes $\displaystyle\int\cos u\cdot\tfrac14\,du = \tfrac14\sin u + C$.</li>
+<li>Put $x$ back: $\tfrac14\sin(x^4 + 2) + C$. Check: $\tfrac14\cos(x^4+2)\cdot 4x^3 = x^3\cos(x^4 + 2)$ ✓.</li>
+</ol>
+</div>
+<callout kind="trap" title="A missing constant is fine. A missing x is fatal.">
+<p>In the example, the 4 of $4x^3$ was missing and we simply divided by it. But you can’t do that with a variable. $\int\cos(x^4)\,dx$ has no $x^3$ in it, and “dividing by $4x^3$” is not allowed, because $x$ is not a constant. After substituting, <strong>every</strong> $x$ must be gone. If one is left over, either write it in terms of $u$ or choose a different $u$.</p>
+</callout>
+</card>
+
+<lab sim="ii-sub-lab" title="Find the inside">
+<p>Each integral comes with a few candidates for $u$. <strong>Tap one</strong>: the lab works out $du$ and tells you whether the integral can be rewritten entirely in $u$. The picture shows why substitution is honest bookkeeping: each thin strip of width $dx$ on the left becomes a strip of width $du = g'(x)\,dx$ on the right, and the two shaded areas are always equal.</p>
+<p><strong>Try these:</strong> (1) For each integral, guess before tapping. (2) On the second integral two different choices of $u$ both work. Find them. (3) Notice what every failing choice has in common: an $x$ that refuses to leave.</p>
+</lab>
+<template class="ii-data">
+<span data-k="p0">$\displaystyle\int 2x\cos(x^2)\,dx$</span>
+<span data-k="p0.0">$u = x^2$</span><span data-k="p0.0.r">$du = 2x\,dx$ is exactly what is there: $\displaystyle\int\cos u\,du = \sin u = \sin(x^2) + C$</span>
+<span data-k="p0.1">$u = \cos(x^2)$</span><span data-k="p0.1.r">$du = -2x\sin(x^2)\,dx$, but there is no $\sin(x^2)$ in the integral. An $x$ is left over.</span>
+<span data-k="p0.2">$u = 2x$</span><span data-k="p0.2.r">$du = 2\,dx$, which leaves $\cos(x^2) = \cos\frac{u^2}{4}$, and $\int u\cos\frac{u^2}{4}\,\frac{du}{2}$ is no easier.</span>
+<span data-k="p1">$\displaystyle\int x^2 e^{x^3}\,dx$</span>
+<span data-k="p1.0">$u = x^3$</span><span data-k="p1.0.r">$du = 3x^2\,dx$: $\displaystyle\int e^u\,\tfrac{du}{3} = \tfrac13 e^{x^3} + C$</span>
+<span data-k="p1.1">$u = e^{x^3}$</span><span data-k="p1.1.r">$du = 3x^2e^{x^3}\,dx$ — the whole integrand! $\displaystyle\int\tfrac{du}{3} = \tfrac13 e^{x^3} + C$. Same answer, a second road.</span>
+<span data-k="p1.2">$u = x^2$</span><span data-k="p1.2.r">$du = 2x\,dx$, but the integrand has $x^2$, not $x$, in front: an $x$ is left over (and $e^{x^3} = e^{u^{3/2}}$ is worse).</span>
+<span data-k="p2">$\displaystyle\int\frac{\ln x}{x}\,dx$</span>
+<span data-k="p2.0">$u = \ln x$</span><span data-k="p2.0.r">$du = \frac{dx}{x}$: $\displaystyle\int u\,du = \tfrac12(\ln x)^2 + C$</span>
+<span data-k="p2.1">$u = \frac1x$</span><span data-k="p2.1.r">$du = -\frac{dx}{x^2}$; the integrand has only one $x$ downstairs, so a factor $x$ is left over.</span>
+<span data-k="p2.2">$u = x$</span><span data-k="p2.2.r">Renaming $x$ changes nothing: the integral looks exactly the same in $u$.</span>
+<span data-k="p3">$\displaystyle\int\cos^4 x\,\sin x\,dx$</span>
+<span data-k="p3.0">$u = \cos x$</span><span data-k="p3.0.r">$du = -\sin x\,dx$: $\displaystyle -\!\int u^4\,du = -\tfrac15\cos^5 x + C$</span>
+<span data-k="p3.1">$u = \sin x$</span><span data-k="p3.1.r">$du = \cos x\,dx$ uses up one $\cos x$ but leaves $\cos^3 x\sin x = (1 - u^2)^{3/2}u$: worse, not better.</span>
+<span data-k="p3.2">$u = \cos^4 x$</span><span data-k="p3.2.r">$du = -4\cos^3 x\sin x\,dx$, so a $\cos x$ is left over, which in $u$ is $u^{1/4}$: $-\frac14\int u^{1/4}\,du$ works, but only after extra algebra. $u = \cos x$ is the clean choice.</span>
+<span data-k="p4">$\displaystyle\int\frac{e^x}{1 + e^{2x}}\,dx$</span>
+<span data-k="p4.0">$u = e^x$</span><span data-k="p4.0.r">$du = e^x\,dx$ and $e^{2x} = u^2$: $\displaystyle\int\frac{du}{1 + u^2} = \tan^{-1}(e^x) + C$</span>
+<span data-k="p4.1">$u = 1 + e^{2x}$</span><span data-k="p4.1.r">$du = 2e^{2x}\,dx$, but the top is only $e^x$: a factor $e^x$ (an $x$!) is missing.</span>
+<span data-k="p4.2">$u = e^{2x}$</span><span data-k="p4.2.r">$du = 2e^{2x}\,dx$: again one $e^x$ short. Choose the smaller piece, $e^x$, whose square is $e^{2x}$.</span>
+<span data-k="p5">$\displaystyle\int x\sqrt{x + 1}\,dx$</span>
+<span data-k="p5.0">$u = x + 1$</span><span data-k="p5.0.r">$du = dx$ and the leftover $x$ is $u - 1$: $\displaystyle\int(u - 1)\sqrt u\,du = \tfrac25(x+1)^{5/2} - \tfrac23(x+1)^{3/2} + C$</span>
+<span data-k="p5.1">$u = \sqrt{x + 1}$</span><span data-k="p5.1.r">$x = u^2 - 1$, $dx = 2u\,du$: $\displaystyle\int(u^2 - 1)\,u\cdot 2u\,du$, a polynomial. Same answer.</span>
+<span data-k="p5.2">$u = x$</span><span data-k="p5.2.r">Nothing changes. The trouble is the root; take $u$ to be what is inside it (or the root itself).</span>
+</template>
+
+<q type="single" answer="C" title="Spot the inside">
+<stem>$\displaystyle\int\frac{x}{(1 + x^2)^2}\,dx$ is equal to</stem>
+<opt>$\dfrac{1}{2(1 + x^2)} + C$</opt>
+<opt>$-\dfrac{1}{1 + x^2} + C$</opt>
+<opt>$-\dfrac{1}{2(1 + x^2)} + C$</opt>
+<opt>$\frac{1}{2}\ln(1 + x^2) + C$</opt>
+<sol><p>$u = 1 + x^2$, $du = 2x\,dx$: $\displaystyle\int\frac{x\,dx}{(1+x^2)^2} = \frac12\int u^{-2}\,du = -\frac{1}{2u} + C = -\frac{1}{2(1 + x^2)} + C$. <strong>Answer (C).</strong> (D) would be right for $\frac{x}{1 + x^2}$, without the square.</p></sol>
+</q>
+
+<q type="single" answer="A" title="A root inside">
+<stem>$\displaystyle\int\frac{\sin\sqrt{x}}{\sqrt{x}}\,dx$ is equal to</stem>
+<opt>$-2\cos\sqrt{x} + C$</opt>
+<opt>$-\frac{1}{2}\cos\sqrt{x} + C$</opt>
+<opt>$2\cos\sqrt{x} + C$</opt>
+<opt>$-\cos\sqrt{x} + C$</opt>
+<hint>What is the derivative of $\sqrt x$, and is it in the integrand?</hint>
+<sol><p>$u = \sqrt x$, $du = \frac{dx}{2\sqrt x}$, so $\frac{dx}{\sqrt x} = 2\,du$: $\displaystyle\int\sin u\cdot 2\,du = -2\cos u + C = -2\cos\sqrt x + C$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>Shapes to recognise on sight</h2>
+<p>Three substitutions come up so often that it pays to skip the $u$ and write the answer straight down:</p>
+<tbl><table>
+<thead><tr><th>Shape</th><th>Answer (+ C)</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>$\displaystyle\int\frac{f'(x)}{f(x)}\,dx$</td><td>$\ln|f(x)|$</td><td>$\int\frac{2x + 3}{x^2 + 3x + 1}dx = \ln|x^2 + 3x + 1|$</td></tr>
+<tr><td>$\displaystyle\int [f(x)]^n f'(x)\,dx$</td><td>$\dfrac{[f(x)]^{n+1}}{n + 1}$, $n \ne -1$</td><td>$\int\sin^3 x\cos x\,dx = \frac{\sin^4 x}{4}$</td></tr>
+<tr><td>$\displaystyle\int\frac{f'(x)}{\sqrt{f(x)}}\,dx$</td><td>$2\sqrt{f(x)}$</td><td>$\int\frac{e^x\,dx}{\sqrt{e^x + 1}} = 2\sqrt{e^x + 1}$</td></tr>
+<tr><td>$\displaystyle\int e^{f(x)}f'(x)\,dx$</td><td>$e^{f(x)}$</td><td>$\int e^{\sin x}\cos x\,dx = e^{\sin x}$</td></tr>
+</tbody>
+</table></tbl>
+<p>The first shape is the one to look for whenever there is a fraction: <em>is the top the derivative of the bottom</em>, or a constant multiple of it? It gives the four trigonometric integrals that were missing from the table:</p>
+$$\int\tan x\,dx = \int\frac{\sin x}{\cos x}\,dx = -\ln|\cos x| = \ln|\sec x| + C \qquad \int\cot x\,dx = \ln|\sin x| + C$$
+$$\int\sec x\,dx = \ln|\sec x + \tan x| + C \qquad \int\operatorname{cosec} x\,dx = \ln|\operatorname{cosec} x - \cot x| + C$$
+<derive tag="Derivation" title="Where ∫ sec x dx comes from">
+<p>Multiply above and below by $\sec x + \tan x$:</p>
+$$\int\sec x\,dx = \int\frac{\sec x(\sec x + \tan x)}{\sec x + \tan x}\,dx = \int\frac{\sec^2 x + \sec x\tan x}{\sec x + \tan x}\,dx$$
+<p>The top is exactly the derivative of the bottom, so the answer is $\ln|\sec x + \tan x| + C$. The same trick with $\operatorname{cosec} x - \cot x$ gives the cosec integral. Using half-angle formulas, these can also be written $\ln\left|\tan\left(\frac\pi4 + \frac x2\right)\right|$ and $\ln\left|\tan\frac x2\right|$. Options in JEE use both forms.</p>
+</derive>
+</card>
+
+<q type="multi" answer="A,B,C" title="One integral, many disguises">
+<stem>On $0 < x < \frac{\pi}{2}$, which of these are antiderivatives of $\sec x$?</stem>
+<opt>$\ln|\sec x + \tan x|$</opt>
+<opt>$\ln\left|\tan\left(\frac{\pi}{4} + \frac{x}{2}\right)\right|$</opt>
+<opt>$-\ln|\sec x - \tan x|$</opt>
+<opt>$\ln|\operatorname{cosec} x - \cot x|$</opt>
+<hint>$(\sec x + \tan x)(\sec x - \tan x) = \sec^2 x - \tan^2 x = 1$.</hint>
+<sol><p>(A) is the formula. (B) is the same function: $\sec x + \tan x = \frac{1 + \sin x}{\cos x} = \tan\left(\frac\pi4 + \frac x2\right)$ (the identity from the last lesson’s 2020 question). (C): since $(\sec x + \tan x)(\sec x - \tan x) = 1$, $-\ln|\sec x - \tan x| = \ln|\sec x + \tan x|$. (D) is $\int\operatorname{cosec} x\,dx$. <strong>Answer: A, B, C.</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Look out, then back">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Find the farthest thing you can see, a window, a door, the end of a corridor, and rest your eyes on it for three breaths.</p>
+<p>Babbage’s Analytical Society won, by the way: within a generation Cambridge was teaching Leibniz’s notation, and you have used it ever since.</p>
+</callout>
+
+<card>
+<h2>When an x is left over: write it in u</h2>
+<p>Sometimes the inside is obvious but an extra $x$ remains. If the inside is <strong>linear</strong>, solve for $x$ and the leftover becomes harmless. For $\int x\sqrt{x + 1}\,dx$, put $u = x + 1$; then $x = u - 1$ and</p>
+$$\int(u - 1)\sqrt u\,du = \int\left(u^{3/2} - u^{1/2}\right)du = \tfrac25(x + 1)^{5/2} - \tfrac23(x + 1)^{3/2} + C$$
+<p>With a square root of a linear expression it is often neater to call the <strong>whole root</strong> $t$: for $\sqrt{2x - 1}$, put $t^2 = 2x - 1$, so $2t\,dt = 2\,dx$, i.e. $dx = t\,dt$, and $x = \frac{t^2 + 1}{2}$. The root disappears and you are left with a polynomial in $t$.</p>
+</card>
+
+<q type="single" answer="B" pyq="JEE Main 2019 (11 Jan, evening)">
+<stem>If $\displaystyle\int\frac{x + 1}{\sqrt{2x - 1}}\,dx = f(x)\sqrt{2x - 1} + C$, where $C$ is a constant of integration, then $f(x)$ is equal to</stem>
+<opt>$\frac{2}{3}(x - 4)$</opt>
+<opt>$\frac{1}{3}(x + 4)$</opt>
+<opt>$\frac{1}{3}(x + 1)$</opt>
+<opt>$\frac{2}{3}(x + 2)$</opt>
+<hint>Put $t = \sqrt{2x - 1}$: then $dx = t\,dt$ and $x + 1 = \frac{t^2 + 3}{2}$.</hint>
+<sol><p>With $t = \sqrt{2x-1}$: $\displaystyle\int\frac{(t^2 + 3)/2}{t}\,t\,dt = \frac12\int(t^2 + 3)\,dt = \frac{t^3}{6} + \frac{3t}{2} = t\cdot\frac{t^2 + 9}{6}$.</p>
+<p>Since $t^2 = 2x - 1$, $\frac{t^2 + 9}{6} = \frac{2x + 8}{6} = \frac{x + 4}{3}$. So $f(x) = \frac13(x + 4)$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2021 (18 Mar, morning)">
+<stem>The integral $\displaystyle\int\frac{(2x - 1)\cos\sqrt{(2x - 1)^2 + 5}}{\sqrt{4x^2 - 4x + 6}}\,dx$ is equal to (where $c$ is a constant of integration)</stem>
+<opt>$\frac{1}{2}\sin\sqrt{(2x - 1)^2 + 5} + c$</opt>
+<opt>$\frac{1}{2}\cos\sqrt{(2x + 1)^2 + 5} + c$</opt>
+<opt>$\frac{1}{2}\cos\sqrt{(2x - 1)^2 + 5} + c$</opt>
+<opt>$\frac{1}{2}\sin\sqrt{(2x + 1)^2 + 5} + c$</opt>
+<hint>$4x^2 - 4x + 6 = (2x - 1)^2 + 5$. So the same root appears twice.</hint>
+<sol><p>Let $t = \sqrt{(2x - 1)^2 + 5} = \sqrt{4x^2 - 4x + 6}$. Then $dt = \dfrac{2(2x - 1)\cdot 2}{2t}\,dx = \dfrac{2(2x - 1)}{t}\,dx$, so $\dfrac{(2x - 1)\,dx}{t} = \dfrac{dt}{2}$. The integral is $\frac12\int\cos t\,dt = \frac12\sin\sqrt{(2x - 1)^2 + 5} + c$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>Choosing u: a short checklist</h2>
+<ol>
+<li><strong>Look for a function and its derivative</strong> (up to a constant) sitting side by side: $x^2$ and $x$, $\sin x$ and $\cos x$, $\ln x$ and $\frac1x$, $\tan x$ and $\sec^2 x$, $e^x$ and $e^x$.</li>
+<li><strong>Try the inside of the ugliest part</strong>: what is under the root, in the exponent, inside the log, raised to a power.</li>
+<li><strong>In a fraction, ask whether the top is the derivative of the bottom</strong> (that’s a log) or of something inside the bottom.</li>
+<li><strong>After substituting, check that no $x$ is left.</strong> If one is, express it in $u$ (easy when the inside is linear) or change your choice.</li>
+</ol>
+<p>And if a choice of $u$ makes the integral <em>longer</em>, abandon it quickly. A good substitution makes the problem visibly shorter within one line.</p>
+</card>
+
+<card>
+<callout kind="recap">
+<ul>
+<li>$\int f(g(x))g'(x)\,dx = \int f(u)\,du$ with $u = g(x)$, $du = g'(x)\,dx$. Every $x$ must disappear.</li>
+<li>A missing <em>constant</em> factor is fine; a missing $x$ is not.</li>
+<li>On sight: $\int\frac{f'}{f} = \ln|f|$, $\int f^n f' = \frac{f^{n+1}}{n+1}$, $\int\frac{f'}{\sqrt f} = 2\sqrt f$, $\int e^f f' = e^f$.</li>
+<li>$\int\tan = \ln|\sec|$, $\int\cot = \ln|\sin|$, $\int\sec = \ln|\sec + \tan| = \ln|\tan(\frac\pi4 + \frac x2)|$, $\int\operatorname{cosec} = \ln|\operatorname{cosec} - \cot| = \ln|\tan\frac x2|$.</li>
+<li>Linear inside with a leftover $x$: solve for $x$. Root of a linear expression: call the whole root $t$.</li>
+</ul>
+</callout>
+</card>
+
+<card>
+<h2 class="ii-corner">Exam corner <small>past papers</small></h2>
+<p>Five more, each a substitution in disguise. For every one, the first job is to find the inside.</p>
+</card>
+
+<q type="single" answer="B" pyq="JEE Main 2021 (25 Feb, evening)">
+<stem>The integral $\displaystyle\int\frac{e^{3\log_e 2x} + 5e^{2\log_e 2x}}{e^{4\log_e x} + 5e^{3\log_e x} - 7e^{2\log_e x}}\,dx$, $x > 0$, is equal to (where $c$ is a constant of integration)</stem>
+<opt>$\log_e\sqrt{x^2 + 5x - 7} + c$</opt>
+<opt>$4\log_e|x^2 + 5x - 7| + c$</opt>
+<opt>$\frac{1}{4}\log_e|x^2 + 5x - 7| + c$</opt>
+<opt>$\log_e|x^2 + 5x - 7| + c$</opt>
+<hint>$e^{k\ln y} = y^k$. Make the integrand an honest rational function first.</hint>
+<sol><p>The top is $(2x)^3 + 5(2x)^2 = 8x^3 + 20x^2$ and the bottom is $x^4 + 5x^3 - 7x^2$. Cancel $x^2$: $\dfrac{8x + 20}{x^2 + 5x - 7} = 4\cdot\dfrac{2x + 5}{x^2 + 5x - 7}$, which is 4 times (derivative of bottom)/(bottom). So the integral is $4\log_e|x^2 + 5x - 7| + c$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2024 (8 Apr, morning)">
+<stem>Let $I(x) = \displaystyle\int\frac{6}{\sin^2 x\,(1 - \cot x)^2}\,dx$. If $I(0) = 3$, then $I\left(\frac{\pi}{12}\right)$ is equal to</stem>
+<opt>$\sqrt{3}$</opt>
+<opt>$2\sqrt{3}$</opt>
+<opt>$6\sqrt{3}$</opt>
+<opt>$3\sqrt{3}$</opt>
+<hint>What is the derivative of $1 - \cot x$?</hint>
+<sol><p>Put $u = 1 - \cot x$: $du = \operatorname{cosec}^2 x\,dx = \dfrac{dx}{\sin^2 x}$. So $I = \displaystyle\int\frac{6\,du}{u^2} = -\frac{6}{u} + C = -\frac{6}{1 - \cot x} + C = -\frac{6\sin x}{\sin x - \cos x} + C$.</p>
+<p>At $x = 0$ the last form is $0 + C = 3$, so $C = 3$. At $x = \frac\pi{12}$: $\sin 15° - \cos 15° = -\frac{1}{\sqrt2}$ and $\sin 15° = \frac{\sqrt6 - \sqrt2}{4}$, so $-\dfrac{6\sin 15°}{\sin 15° - \cos 15°} = \dfrac{6\sqrt2(\sqrt6 - \sqrt2)}{4} = 3\sqrt3 - 3$. Hence $I\left(\frac\pi{12}\right) = 3\sqrt3 - 3 + 3 = 3\sqrt3$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2015 (11 Apr, morning)">
+<stem>If $\displaystyle\int\frac{\log\left(t + \sqrt{1 + t^2}\right)}{\sqrt{1 + t^2}}\,dt = \frac{1}{2}\big(g(t)\big)^2 + C$, where $C$ is a constant, then $g(2)$ is equal to</stem>
+<opt>$2\log(2 + \sqrt5)$</opt>
+<opt>$\log(2 + \sqrt5)$</opt>
+<opt>$\frac{1}{\sqrt5}\log(2 + \sqrt5)$</opt>
+<opt>$\frac{1}{2}\log(2 + \sqrt5)$</opt>
+<hint>Differentiate $\log\left(t + \sqrt{1 + t^2}\right)$. You will get something very familiar.</hint>
+<sol><p>$\dfrac{d}{dt}\log\left(t + \sqrt{1+t^2}\right) = \dfrac{1 + \frac{t}{\sqrt{1+t^2}}}{t + \sqrt{1+t^2}} = \dfrac{1}{\sqrt{1 + t^2}}$. So with $u = \log(t + \sqrt{1+t^2})$, the integral is $\int u\,du = \frac12u^2 + C$. Hence $g(t) = \log(t + \sqrt{1 + t^2})$ and $g(2) = \log(2 + \sqrt5)$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="AIEEE 2012 (12 May, online)">
+<stem>The integral of $\dfrac{x^2 - x}{x^3 - x^2 + x - 1}$ with respect to $x$ is</stem>
+<opt>$\frac{1}{2}\log(x^2 + 1) + c$</opt>
+<opt>$\frac{1}{2}\log|x^2 - 1| + c$</opt>
+<opt>$\log(x^2 + 1) + c$</opt>
+<opt>$\log|x^2 - 1| + c$</opt>
+<hint>Factorise both the top and the bottom before doing anything else.</hint>
+<sol><p>$x^3 - x^2 + x - 1 = x^2(x - 1) + (x - 1) = (x - 1)(x^2 + 1)$ and $x^2 - x = x(x - 1)$. Cancelling, the integrand is $\dfrac{x}{x^2 + 1}$, which is half of (derivative of bottom)/(bottom). So the integral is $\frac12\log(x^2 + 1) + c$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2017 (8 Apr, morning)">
+<stem>The integral $\displaystyle\int\sqrt{1 + 2\cot x(\operatorname{cosec} x + \cot x)}\,dx$, $\left(0 < x < \frac{\pi}{2}\right)$, is equal to (where $C$ is a constant of integration)</stem>
+<opt>$4\log\left(\sin\frac{x}{2}\right) + C$</opt>
+<opt>$2\log\left(\sin\frac{x}{2}\right) + C$</opt>
+<opt>$2\log\left(\cos\frac{x}{2}\right) + C$</opt>
+<opt>$4\log\left(\cos\frac{x}{2}\right) + C$</opt>
+<hint>Replace the 1 by $\operatorname{cosec}^2 x - \cot^2 x$. The expression under the root becomes a perfect square.</hint>
+<sol><p>$1 + 2\cot x\operatorname{cosec} x + 2\cot^2 x = \operatorname{cosec}^2 x + 2\cot x\operatorname{cosec} x + \cot^2 x = (\operatorname{cosec} x + \cot x)^2$, and on $(0, \frac\pi2)$ this is positive, so the root is $\operatorname{cosec} x + \cot x = \dfrac{1 + \cos x}{\sin x} = \cot\frac x2$.</p>
+<p>$\displaystyle\int\cot\frac x2\,dx = 2\log\left|\sin\frac x2\right| + C$, and $\sin\frac x2 > 0$ here. <strong>Answer (B).</strong></p></sol>
+</q>

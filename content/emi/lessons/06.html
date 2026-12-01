@@ -1,0 +1,179 @@
+<card>
+<h2>A copper disc and a crank</h2>
+<callout kind="story" label="28 October 1831 · London" title="The first generator">
+<p>Pushing a magnet in and out of a coil gives a flick of current, then nothing. Faraday wanted a current that kept flowing. Two months after the iron ring, he mounted a copper disc on an axle between the poles of the Royal Society’s large horseshoe magnet, pressed one sliding contact against the axle and another against the rim, and turned a handle. As long as the disc turned, a steady current flowed through his galvanometer.</p>
+</callout>
+<?py fig(460, 216,
+  g(bfield(20, 14, 260, 172, 'in', 28, False) +
+  circ(150, 100, 78, 'cu thick') +
+  g(''.join(line(150, 100, 150 + 78 * cos(radians(a)), 100 - 78 * sin(radians(a)), 'ln acc thin') for a in range(0, 360, 45)), 'emi-spin', '--T:5s;transform-origin:150px 100px') +
+  dot(150, 100, 5, 'dot') + '<rect class="dot-a" x="222" y="96" width="14" height="8" rx="2"/>' +
+  wire([(150, 100), (150, 194), (330, 194), (330, 126)]) + wire([(236, 100), (330, 100), (330, 112)]) + meter(330, 119, 12, 'G') +
+  turn(150, 100, 92, 'cw', 140, 70, 'ln', 'ah') + note(152, 8, 'turned by hand') +
+  note(360, 60, 'axle and rim:', 'sm', 'start') + note(360, 74, 'sliding contacts', 'sm', 'start') + note(360, 150, 'a steady current,', 'sm', 'start') + note(360, 164, 'for as long', 'sm', 'start') + note(360, 178, 'as it turns', 'sm', 'start'), '', '', ' transform="translate(0 16)"'),
+  'Faraday’s disc: every radius of the spinning disc is a rod moving through the field, so there is a steady emf between the axle and the rim.',
+  'A copper disc spins in a field into the page, with sliding contacts at its axle and rim connected through a galvanometer') ?>
+<p>Every power station on Earth is a descendant of that disc. This lesson covers the two ways of turning motion into a steady supply of emf: spinning a <strong>rod</strong> (or a disc, which is a crowd of rods), and spinning a <strong>coil</strong>, which is what real generators do.</p>
+</card>
+
+<card>
+<h2>A spinning rod: ½Bωl²</h2>
+<p>A rod of length $l$ rotates at angular speed $\omega$ about one end, in a plane perpendicular to a uniform field $B$. It is a motional-emf problem, but different parts of the rod move at different speeds: the piece at distance $r$ from the pivot moves at $v = \omega r$.</p>
+<?py fig(440, 200,
+  bfield(20, 10, 200, 180, 'in', 30) +
+  circ(120, 100, 76, 'ln thin dash') +
+  g(line(120, 100, 196, 100, 'cu thick') + arr(196, 100, 196, 128, 'ln', 'ah'), 'emi-spin', '--T:6s;transform-origin:120px 100px') +
+  dot(120, 100, 4.5, 'dot') + note(110, 92, 'O', 'sm', 'end') +
+  note(250, 50, 'A piece dr at distance r moves', 'sm', 'start') + note(250, 64, 'at ωr, so its emf is B(ωr)dr.', 'sm', 'start') +
+  note(250, 96, 'Add them from 0 to l:', 'sm', 'start') + var(250, 124, 'ε = ∫ Bωr dr = ½ Bωl²', 'it', 'start') +
+  note(250, 160, 'Here (clockwise, B into the page)', 'sm', 'start') + note(250, 174, 'the tip is positive.', 'sm', 'start'),
+  'A rod turning about one end. Every point moves along a circle; the outer parts move fastest and contribute most of the emf.',
+  'A rod rotates clockwise about one end O in a field into the page. Its tip is marked positive.') ?>
+$$\varepsilon = \int_0^l B\,\omega r\,dr = \tfrac12 B\omega l^2.$$
+<p>Flux-cutting gives the same answer at once: each second the rod sweeps a sector of area $\tfrac12 l^2\omega$, so it cuts a flux $\tfrac12 Bl^2\omega$ per second. Which end is positive? Use $\vec v\times\vec B$ at any point of the rod, as in Lesson 4: it points along the rod either towards the pivot or away from it, depending on the sense of rotation and the field.</p>
+<ul>
+<li><strong>About its centre:</strong> each half gives $\tfrac12B\omega(l/2)^2$ from the centre outwards, so the two tips are at the <em>same</em> potential: the emf between the tips is <strong>zero</strong>. Between the centre and a tip it is $\tfrac18 B\omega l^2$.</li>
+<li><strong>About a point dividing it into lengths $a$ and $b$:</strong> the emf between the ends is $\tfrac12 B\omega\,(b^2 - a^2)$.</li>
+<li><strong>A disc of radius $R$</strong> (Faraday’s) is many rods side by side, all with the same emf between centre and rim: $\tfrac12 B\omega R^2$. They are in parallel, so the emf is the same, only the internal resistance is lower.</li>
+</ul>
+</card>
+
+<q type="single" answer="C" pyq="AIEEE 2004">
+<stem>A metal conductor of length $1$ m rotates vertically about one of its ends at an angular velocity of $5$ rad/s. If the horizontal component of the Earth’s magnetic field is $0.2 \times 10^{-4}$ T, the emf developed between the two ends of the conductor is</stem>
+<opt>$5\ \mu\text{V}$</opt>
+<opt>$50\ \text{mV}$</opt>
+<opt>$50\ \mu\text{V}$</opt>
+<opt>$5\ \text{mV}$</opt>
+<sol><p>Rotating in a vertical plane, the rod cuts the horizontal component (take the plane of rotation perpendicular to it). $\varepsilon = \tfrac12 B_H\omega l^2 = \tfrac12 \times 0.2\times10^{-4} \times 5 \times 1^2 = 5\times10^{-5}\ \text{V} = 50\ \mu$V. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2013">
+<stem>A metallic rod of length $l$ is tied to a string of length $2l$ and made to rotate with angular speed $\omega$ on a horizontal table, with the other end of the string fixed. If there is a vertical magnetic field $B$ in the region, the emf induced across the ends of the rod is</stem>
+<opt>$\dfrac{9B\omega l^2}{2}$</opt>
+<opt>$\dfrac{5B\omega l^2}{2}$</opt>
+<opt>$\dfrac{B\omega l^2}{2}$</opt>
+<opt>$2B\omega l^2$</opt>
+<sol><p>The rod stretches from $r = 2l$ to $r = 3l$ from the centre of rotation. $\varepsilon = \displaystyle\int_{2l}^{3l} B\omega r\,dr = \tfrac12 B\omega\left(9l^2 - 4l^2\right) = \tfrac52 B\omega l^2$. The distractors are the usual slips: $\tfrac92$ treats the string as part of the rod, $\tfrac12$ pretends the rod turns about its own end, and $2$ uses only the inner radius. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="multi" answer="A,D" title="Spun about the middle">
+<stem>A conducting rod of length $l$ spins at $\omega$ about a perpendicular axis through its <strong>centre</strong>, in a uniform field $B$ along that axis. Which statements are correct?</stem>
+<opt>The emf between the two tips is zero.</opt>
+<opt>The emf between the two tips is $\tfrac12B\omega l^2$.</opt>
+<opt>The emf between the centre and a tip is $\tfrac12B\omega l^2$.</opt>
+<opt>The emf between the centre and a tip is $\tfrac18B\omega l^2$.</opt>
+<sol><p>Each half is a rod of length $l/2$ turning about one end: $\tfrac12B\omega(l/2)^2 = \tfrac18B\omega l^2$ from the centre to each tip, the same way round in both halves. So the two tips are at the same potential. <strong>Answer: A, D.</strong></p></sol>
+</q>
+
+<card>
+<h2>A spinning coil: the AC generator</h2>
+<p>Faraday’s disc gives a steady emf, but a small one: the emf of a single “rod”. To get a large emf you want many turns of wire, and the way to use many turns is to spin a <strong>coil</strong>. Take a coil of $N$ turns, each of area $A$, turning at $\omega$ about an axis perpendicular to a uniform field $B$. If $\theta = \omega t$ is the angle between the coil’s area vector and the field,</p>
+$$\Phi = BA\cos\omega t, \qquad e = -N\frac{d\Phi}{dt} = NBA\omega\sin\omega t = e_0\sin\omega t, \qquad e_0 = NBA\omega.$$
+<?py fig(440, 190,
+  '<rect class="mag-n" x="20" y="30" width="70" height="130" rx="6"/>' + txt(55, 100, 'N', 'wh-t', formula=False) +
+  '<rect class="mag-s" x="350" y="30" width="70" height="130" rx="6"/>' + txt(385, 100, 'S', 'wh-t', formula=False) +
+  flines(92, 348, [50, 95, 140]) + line(220, 18, 220, 178, 'ln thin dash') +
+  g('<rect class="cu thick" x="160" y="44" width="120" height="102" rx="2" fill="none"/>', 'emi-turn', '--T:4s;transform-origin:220px 95px') +
+  note(220, 12, 'axis') + note(220, 186, 'coil turning about the axis'),
+  'A coil turning between two poles. As it turns, the flux through it swings from +BA through zero to −BA and back, and the emf follows the rate of that swing.',
+  'A rectangular coil turns about a vertical axis between the N and S poles of a magnet; field lines run from N to S') ?>
+<p>Two positions to know by heart:</p>
+<ul>
+<li><strong>Coil face-on to the field</strong> (its plane perpendicular to $B$, $\theta = 0°$): the flux is at its maximum, but it is momentarily not changing. $e = 0$.</li>
+<li><strong>Coil edge-on to the field</strong> (its plane parallel to $B$, $\theta = 90°$): the flux is zero, but it is changing fastest. $e = e_0$, its maximum.</li>
+</ul>
+<p>This catches people out because it is backwards from what you’d guess: <strong>most flux, no emf; no flux, most emf</strong>. It is just Lesson 2’s rule that the emf follows the slope of the flux, not its height.</p>
+<p>To take the current off a spinning coil, each end of the coil is joined to a <strong>slip ring</strong> on the axle, with a carbon brush pressing on it: the output is alternating, $e_0\sin\omega t$, reversing every half turn. Replace the two rings with a single <strong>split ring</strong> (a commutator), which swaps the connections every half turn, and the output never reverses: a bumpy direct current, $|e_0\sin\omega t|$. Connected to a resistance $R$, the generator delivers an average power $e_0^2/2R$.</p>
+</card>
+
+<lab sim="emi-generator-lab" title="Build a generator">
+<p>Things to try. <strong>(1)</strong> Watch the cyan flux curve and the copper emf curve together: the emf peaks where the flux crosses zero. <strong>(2)</strong> Double the speed: the emf’s peak doubles <em>and</em> it comes round twice as often. (That is why a generator’s voltage and frequency rise together.) <strong>(3)</strong> Switch on the <strong>commutator</strong> and watch the negative half-cycles flip up. <strong>(4)</strong> Choose <em>Turn it by hand</em> and crank it yourself: turn slowly and the bulb barely glows.</p>
+</lab>
+
+<div class="emi-slip">
+<div class="emi-slip__head"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Spot the slip</div>
+<p>A 100-turn coil of area $0.02\ \text{m}^2$ spins at 50 revolutions per second in a field of $0.5$ T. Find its peak emf. One line is wrong.</p>
+<ol>
+<li>The peak emf is $e_0 = NBA\omega$.</li>
+<li>It makes 50 revolutions per second, so $\omega = 50$ rad/s.</li>
+<li>$e_0 = 100 \times 0.5 \times 0.02 \times 50 = 50$ V.</li>
+<li>The emf is zero at the instants when the plane of the coil is perpendicular to the field.</li>
+</ol>
+<details><summary>Show the slip</summary><div><p><strong>Line 2.</strong> 50 revolutions per second is a frequency: $\omega = 2\pi f = 314$ rad/s, so $e_0 = 100 \times 0.5 \times 0.02 \times 314 = 314$ V. Line 4 is right: face-on to the field means the most flux and no emf.</p></div></details>
+</div>
+
+<q type="single" answer="B" pyq="JEE Main 2020">
+<stem>A planar loop of wire rotates in a uniform magnetic field. Initially, at $t = 0$, the plane of the loop is perpendicular to the magnetic field. If it rotates with a period of $10$ s about an axis in its plane, the magnitude of the induced emf will be maximum and minimum, respectively, at</stem>
+<opt>$5.0$ s and $10.0$ s</opt>
+<opt>$2.5$ s and $5.0$ s</opt>
+<opt>$2.5$ s and $7.5$ s</opt>
+<opt>$5.0$ s and $7.5$ s</opt>
+<sol><p>At $t = 0$ the loop is face-on to the field: maximum flux, zero emf. So $|e| \propto |\sin(2\pi t/10)|$: largest at $t = 2.5$ s (a quarter turn, edge-on) and zero again at $t = 5.0$ s (half a turn, face-on again). <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="integer" answer="440" pyq="JEE Main 2022">
+<stem>A circular coil of $1000$ turns, each of area $1\ \text{m}^2$, is rotated about its vertical diameter at one revolution per second in a uniform horizontal magnetic field of $0.07$ T. The maximum voltage generated is ____ V (to the nearest whole number).</stem>
+<sol><p>$\omega = 2\pi \times 1 = 2\pi$ rad/s. $e_0 = NBA\omega = 1000 \times 0.07 \times 1 \times 2\pi = 140\pi \approx 439.8 \approx 440$ V. <strong>Answer: 440.</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="AIEEE 2004">
+<stem>In a uniform magnetic field of induction $B$, a wire in the form of a semicircle of radius $r$ rotates about the diameter of the circle with angular frequency $\omega$. The axis of rotation is perpendicular to the field. If the total resistance of the circuit is $R$, the mean power generated per period of rotation is</stem>
+<opt>$\dfrac{(B\pi r^2\omega)^2}{8R}$</opt>
+<opt>$\dfrac{(B\pi r^2\omega)^2}{2R}$</opt>
+<opt>$\dfrac{B\pi r^2\omega}{2R}$</opt>
+<opt>$\dfrac{(B\pi r\omega)^2}{8R}$</opt>
+<sol><p>The semicircle and its diameter enclose an area $\pi r^2/2$, so $e_0 = B\,(\pi r^2/2)\,\omega$. Mean power $= e_0^2/2R = \dfrac{(B\pi r^2\omega)^2}{4 \times 2R} = \dfrac{(B\pi r^2\omega)^2}{8R}$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Fifty times a second">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Let your hands rest in your lap and breathe with the ring for a few rounds.</p>
+<p>The electricity in an Indian wall socket reverses direction a hundred times a second, because the big generators that feed the grid turn exactly fifty times a second. All of them, across the country, turn in step, like one enormous machine.</p>
+</callout>
+
+<card>
+<h2>From a disc to a grid</h2>
+<div class="emi-nums">
+<div><b>3000 rpm</b><span>a steam turbine’s generator with two poles, turning 50 times a second for 50 Hz</span></div>
+<div><b>1897</b><span>India’s first hydroelectric station opens at Sidrapong, near Darjeeling</span></div>
+<div><b>≈ 200 rpm</b><span>a slow hydro generator with dozens of poles, still giving 50 Hz</span></div>
+<div><b>6 V, 3 W</b><span>a bicycle hub dynamo: a ring of magnets in the turning hub, round a fixed coil</span></div>
+</div>
+<p>In big generators it is usually the <em>magnet</em> (an electromagnet called the rotor) that spins, inside fixed coils. Only relative motion matters, and fixed coils are much easier to connect to thick cables carrying thousands of amperes.</p>
+<div class="emi-try">
+<b><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg>Try it</b>
+<p>On a bicycle with a dynamo light, or with a wind-up torch, turn it with the light disconnected, then with it on. With the light on, it is noticeably harder work. The current in the coils feels a force in the magnet’s field that opposes the turning: Lenz’s law, in your legs. The harder you make it work (the more current you draw), the harder it is to turn.</p>
+</div>
+</card>
+
+<q type="single" answer="C" title="A rod falling over">
+<stem>A conducting rod of length $l$ is hinged at one end and can swing freely in a vertical plane, in a uniform horizontal magnetic field perpendicular to that plane. It is released from the horizontal. When it has turned through an angle $\theta$, the emf between its ends is proportional to</stem>
+<opt>$l^2\sin\theta$</opt>
+<opt>$l^{1/2}\sin\theta$</opt>
+<opt>$l^{3/2}\sqrt{\sin\theta}$</opt>
+<opt>$l^2\sqrt{\sin\theta}$</opt>
+<hint>First find $\omega$ from energy conservation (moment of inertia $ml^2/3$ about the hinge), then use $\tfrac12B\omega l^2$.</hint>
+<sol><p>After turning through $\theta$, the centre of mass has dropped $\tfrac l2\sin\theta$: $\tfrac12\cdot\tfrac{ml^2}{3}\omega^2 = mg\,\tfrac l2\sin\theta$, so $\omega = \sqrt{3g\sin\theta/l}$. Then $\varepsilon = \tfrac12B\omega l^2 = \tfrac12B l^2\sqrt{3g\sin\theta/l} \propto l^{3/2}\sqrt{\sin\theta}$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<h2>Myth or physics?</h2>
+<div class="emi-myths">
+<details class="emi-myth"><summary>A generator’s emf is greatest when the most flux passes through its coil.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>The emf follows the <em>rate</em> of change. The flux is largest when the coil faces the field, and that is exactly when it stops changing for an instant: zero emf.</p></div></details>
+<details class="emi-myth"><summary>A generator makes electric charge.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>The charge was in the wires already. A generator is a pump: it pushes charges round the circuit, and the energy comes from whatever turns it.</p></div></details>
+<details class="emi-myth"><summary>If the magnet in Faraday’s disc is glued to the disc and spins along with it, there is still an emf.</summary><div><p><span class="verdict verdict--true">Physics</span></p><p>A famous puzzle, “Faraday’s paradox”. A cylindrical magnet’s field doesn’t change when you spin the magnet about its axis, so what matters is that the copper moves through the field, and it still does. Faraday tried it himself and found the current.</p></div></details>
+<details class="emi-myth"><summary>Hydroelectric generators turn more slowly than coal-fired ones, but still give 50 Hz.</summary><div><p><span class="verdict verdict--true">Physics</span></p><p>A rotor with $p$ pairs of poles gives $p$ cycles per turn. A slow water turbine at 200 rpm needs about fifteen pairs of poles to make 50 Hz.</p></div></details>
+</div>
+</card>
+
+<card>
+<callout kind="recap" title="Lesson 6 in five lines">
+<ul>
+<li>Rod turning about one end: $\varepsilon = \tfrac12B\omega l^2$. About its centre: zero tip to tip, $\tfrac18B\omega l^2$ centre to tip. From $r = a$ to $b$: $\tfrac12B\omega(b^2 - a^2)$.</li>
+<li>Faraday’s disc: $\tfrac12B\omega R^2$ between axle and rim, a steady (DC) emf.</li>
+<li>Coil generator: $\Phi = NBA\cos\omega t$, $e = NBA\omega\sin\omega t$, peak $e_0 = NBA\omega$, with $\omega = 2\pi f$.</li>
+<li>Face-on to $B$: most flux, zero emf. Edge-on to $B$: zero flux, peak emf.</li>
+<li>Slip rings give AC; a split-ring commutator gives pulsing DC. Average power into $R$: $e_0^2/2R$. Drawing current makes a generator harder to turn.</li>
+</ul>
+</callout>
+</card>

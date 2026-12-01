@@ -1,0 +1,192 @@
+<card>
+<h2>The diode on every relay board</h2>
+<callout kind="story" label="Every relay board" title="A tiny part that saves the chip">
+<p>Look closely at a relay module, the kind people plug into an Arduino to switch a lamp or a pump. Next to the relay’s coil sits a small black diode, wired across the coil “backwards”, so that it carries no current at all in normal use. Engineers call it a <strong>flyback diode</strong>, and boards without one tend to die.</p>
+<p>Lesson 8 explains why. When the transistor switches the coil off, the coil’s current can’t stop in an instant; it raises whatever voltage it takes to keep going, enough to destroy the transistor. The diode gives that current somewhere to go: round and round through the coil and the diode, dying away smoothly over a few milliseconds. How fast it dies, and how fast the current grows when the relay switches on (relays always click a little late), is the subject of this lesson.</p>
+</callout>
+<?py fig(420, 190,
+  wire([(80, 20), (220, 20), (220, 44)]) + inductor(220, 44, 220, 124, 4, 10) + wire([(220, 124), (220, 150)]) +
+  switch(220, 150, 220, 186, False, 22) + note(236, 172, 'transistor', 'sm', 'start') + note(236, 184, '(switching off)', 'sm', 'start') +
+  wire([(220, 32), (300, 32), (300, 70)]) + path('M290 92 L310 92 L300 74 Z', 'ln') + line(290, 72, 310, 72, 'ln') + wire([(300, 92), (300, 136), (220, 136)]) +
+  flow([(220, 32), (220, 136), (300, 136), (300, 32), (220, 32)], 'ln okk emi-flow', 1.4) +
+  note(320, 84, 'flyback diode', 'sm', 'start') + note(180, 84, 'relay coil', 'sm', 'end') + note(80, 12, '+5 V', 'sm', 'start'),
+  'When the transistor switches off, the coil’s current carries on round the small loop through the diode (green), and dies away gently.',
+  'A relay coil connected between +5 V and a transistor switch, with a diode across the coil. A green loop of current circulates through the coil and the diode.') ?>
+</card>
+
+<card>
+<h2>Switching on: the current grows</h2>
+<p>A cell of emf $E$, a resistance $R$ and an inductance $L$ in series. At $t = 0$ the switch closes. Kirchhoff’s loop rule, with the inductor’s back emf:</p>
+$$E = IR + L\frac{dI}{dt}.$$
+<derive tag="Derivation" title="Solving it" predict>
+<p>Separate the variables: $\dfrac{dI}{E/R - I} = \dfrac{R}{L}\,dt$. Integrate from $I = 0$ at $t = 0$: $-\ln\!\left(1 - \dfrac{IR}{E}\right) = \dfrac{Rt}{L}$, so $I = \dfrac{E}{R}\left(1 - e^{-Rt/L}\right)$.</p>
+</derive>
+$$I = I_0\left(1 - e^{-t/\tau}\right), \qquad I_0 = \frac{E}{R}, \qquad \tau = \frac{L}{R}.$$
+<?py fig(440, 170,
+  axes(40, 140, 380, 124, 0, 't', 'I') +
+  poly([(40 + 70 * u, 140 - 108 * (1 - exp(-u))) for u in [k / 10 for k in range(0, 54)]], 'ln acc') +
+  line(40, 32, 420, 32, 'ln thin dash') + note(424, 36, 'E/R', 'sm', 'start') +
+  line(110, 140, 110, 140 - 108 * 0.632, 'ln thin dash') + line(40, 140 - 108 * 0.632, 110, 140 - 108 * 0.632, 'ln thin dash') +
+  note(110, 156, 'τ') + note(180, 156, '2τ') + note(250, 156, '3τ') + note(390, 156, '5τ') + note(34, 140 - 108 * 0.632 + 4, '63%', 'sm', 'end') +
+  line(40, 140, 110, 32, 'ln thin dash') + note(122, 28, 'initial slope E/L', 'sm', 'start'),
+  'The current rises quickly at first, at E/L amperes per second, then levels off at E/R. After one time constant it has reached 63% of the way. (If it kept its starting rate, it would reach E/R at exactly t = τ.)',
+  'Graph of current against time rising from zero towards E over R, reaching 63 percent at one time constant') ?>
+<ul>
+<li>$\tau = L/R$ is the <strong>time constant</strong>. Check the units: $\text{H}/\Omega = (\text{V s/A})/(\text{V/A}) = $ s.</li>
+<li>After $\tau$ the current has reached $1 - e^{-1} = 63\%$ of $I_0$; after $2\tau$, 86%; after $3\tau$, 95%; after $5\tau$, more than 99%: “done”, for practical purposes.</li>
+<li>At the very start the current is zero but rising at $E/L$: the inductor takes the whole of $E$. Then $V_L = Ee^{-t/\tau}$ dies away while $V_R = E(1 - e^{-t/\tau})$ grows; they always add to $E$.</li>
+<li>Bigger $L$, more electrical inertia: slower. Bigger $R$: a smaller final current, reached sooner.</li>
+</ul>
+</card>
+
+<card>
+<h2>Switching off: the current dies</h2>
+<p>Now let the current be $I_0$, and at $t = 0$ take the cell out of the loop without breaking it (short-circuit it, or let a flyback diode take over). With no $E$, the loop rule is $0 = IR + L\,dI/dt$:</p>
+$$I = I_0\,e^{-t/\tau}, \qquad \tau = \frac{L}{R}.$$
+<p>Same time constant, mirror-image shape: after $\tau$ the current has fallen to 37% of $I_0$. While it dies, the inductor is the only source in the loop, so $V_L = -V_R$ at every instant.</p>
+</card>
+
+<lab sim="emi-lr-lab" title="An LR circuit on a scope">
+<p>Things to try. <strong>(1)</strong> <em>Switch to the cell</em> and watch the current trace climb past the τ mark at 63%. <strong>(2)</strong> Double $L$: the curve looks the same, because the time axis is in units of τ, but the readout shows τ doubled. <strong>(3)</strong> Watch the voltage traces: at the first instant, all of $E$ is across $L$ and none across $R$. <strong>(4)</strong> <em>Switch to the short</em>: the current dies with the same τ, and the inductor’s voltage flips sign, because it is now driving the current.</p>
+</lab>
+
+<q type="single" answer="A" pyq="JEE Main 2019">
+<stem>A coil of self-inductance $10$ mH and resistance $0.1\ \Omega$ is connected through a switch to a battery of internal resistance $0.9\ \Omega$. After the switch is closed, the time taken for the current to reach 80% of its saturation value is ($\ln 5 = 1.6$)</stem>
+<opt>$0.016\ \text{s}$</opt>
+<opt>$0.002\ \text{s}$</opt>
+<opt>$0.324\ \text{s}$</opt>
+<opt>$0.103\ \text{s}$</opt>
+<hint>The battery’s internal resistance is part of the circuit, so it is part of $R$.</hint>
+<sol><p>$R = 0.1 + 0.9 = 1\ \Omega$, so $\tau = 10\ \text{mH}/1\ \Omega = 0.01$ s. $1 - e^{-t/\tau} = 0.8 \Rightarrow e^{-t/\tau} = 0.2 \Rightarrow t = \tau\ln 5 = 0.016$ s. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2015">
+<stem><p>An inductor ($L = 0.03$ H) and a resistor ($R = 0.15$ kΩ) are connected in series to a battery of emf $15$ V, as shown. Key $K_1$ has been closed for a long time. Then at $t = 0$, $K_1$ is opened and key $K_2$ is closed at the same moment. At $t = 1$ ms, the current in the circuit will be ($e^5 \approx 150$)</p>
+<?py fig(360, 150,
+  wire([(40, 30), (130, 30)]) + inductor(130, 30, 230, 30, 4, 9) + var(180, 18, 'L') + wire([(230, 30), (320, 30), (320, 50)]) + resistor(320, 50, 320, 120, 30, 6) + var(336, 90, 'R', 'it', 'start') +
+  wire([(320, 120), (320, 130), (40, 130), (40, 112)]) + cell(40, 112, 40, 82, 6, 22, 11, True) + var(24, 100, '15 V', 'rm', 'end') + switch(40, 82, 40, 30, False, 26) + var(24, 58, 'K₁', 'rm', 'end') +
+  wire([(130, 30), (130, 66)]) + switch(130, 66, 130, 130, False, 26) + var(146, 102, 'K₂', 'rm', 'start'),
+  '', 'A battery with key K1 in series with an inductor L and resistor R; key K2 can short the battery branch so the loop contains only L and R') ?></stem>
+<opt>$6.7\ \text{mA}$</opt>
+<opt>$0.67\ \text{mA}$</opt>
+<opt>$100\ \text{mA}$</opt>
+<opt>$67\ \text{mA}$</opt>
+<sol><p>Before: $I_0 = 15/150 = 0.1$ A. After, $L$ and $R$ form a closed loop with no source: $\tau = 0.03/150 = 0.2$ ms. At $t = 1$ ms $= 5\tau$: $I = 0.1\,e^{-5} = 0.1/150 = 6.7\times10^{-4}$ A $= 0.67$ mA. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2014">
+<stem>In an LR circuit, a switch C is kept connected to point A (the battery) until the current becomes constant. Then, at $t = 0$, C is disconnected from A and connected to point B, which closes the L–R loop without the battery. The ratio of the voltage across the resistance to the voltage across the inductor at $t = L/R$ is</stem>
+<opt>$e$</opt>
+<opt>$\dfrac{e}{1 - e}$</opt>
+<opt>$1$</opt>
+<opt>$-1$</opt>
+<sol><p>With the battery gone, the loop contains only $L$ and $R$, so at every instant $V_R + V_L = 0$: the inductor’s voltage is exactly what drives the current through $R$. The ratio is $-1$, at $t = L/R$ or any other time. (The time given is a distraction.) <strong>Answer (D).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Five time constants">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Breathe in as the ring grows and out as it shrinks, for five slow breaths: five time constants.</p>
+<p>After the first breath, you are 63% of the way to calm; after five, more than 99%. The breathing ring is an exponential too: nothing relaxes all at once.</p>
+</callout>
+
+<card>
+<h2>Two rules for any circuit</h2>
+<p>Real questions often have several branches. You don’t need to solve differential equations for them: two rules give the start and the end, and one more gives the time in between.</p>
+<callout kind="key" title="First instant, long after, and τ">
+<ul>
+<li><strong>Just after a switch moves:</strong> the current through each inductor is exactly what it was just before. An inductor that had no current acts as an <strong>open circuit</strong>; one carrying $I_0$ acts as a source holding $I_0$.</li>
+<li><strong>Long after (steady DC):</strong> currents stop changing, so $L\,dI/dt = 0$. An ideal inductor acts as a <strong>plain wire</strong>.</li>
+<li><strong>In between:</strong> every current moves exponentially from its first value to its final one with $\tau = L/R_{\text{eq}}$, where $R_{\text{eq}}$ is the resistance the inductor “sees” between its two ends, with the cell replaced by a wire (or by its internal resistance).</li>
+</ul>
+</callout>
+<?py fig(360, 150,
+  cell(40, 120, 40, 30, 7, 24, 12, True) + var(22, 80, 'E', 'it', 'end') +
+  wire([(40, 30), (90, 30)]) + resistor(90, 30, 180, 30, 34, 6) + var(135, 18, 'R₁', 'it') + wire([(180, 30), (300, 30)]) +
+  wire([(220, 30), (220, 50)]) + inductor(220, 50, 220, 110, 3, 9) + var(206, 84, 'L', 'it', 'end') + wire([(220, 110), (220, 130)]) +
+  wire([(300, 30), (300, 50)]) + resistor(300, 50, 300, 110, 30, 6) + var(316, 84, 'R₂', 'it', 'start') + wire([(300, 110), (300, 130)]) +
+  wire([(40, 120), (40, 130), (300, 130)]),
+  'A common shape: a cell and R₁ feeding an inductor and a resistor R₂ in parallel.',
+  'A cell in series with resistor R1, then an inductor L and a resistor R2 connected in parallel') ?>
+<p>For the circuit above, just after closing: the inductor is open, so the cell drives $E/(R_1 + R_2)$ through $R_1$ and $R_2$. Long after: the inductor is a wire, shorting $R_2$; the inductor carries $E/R_1$. In between, $\tau = L/(R_1\,\|\,R_2)$: looking back from the inductor’s ends, with the cell replaced by a wire, it sees $R_1$ and $R_2$ in parallel.</p>
+</card>
+
+<q type="numeric" answer="1" tol="0.01" title="Which resistance?">
+<stem>In the circuit above, $E = 12$ V (ideal), $R_1 = 4\ \Omega$, $R_2 = 4\ \Omega$ and $L = 2$ H. The switch is closed at $t = 0$. The time constant with which the inductor’s current grows is ____ s.</stem>
+<sol><p>Seen from the inductor, with the cell replaced by a wire, $R_1$ and $R_2$ are in parallel: $R_{\text{eq}} = 2\ \Omega$. $\tau = L/R_{\text{eq}} = 2/2 = 1$ s. (The current through $L$ climbs towards $E/R_1 = 3$ A.) <strong>Answer: 1.</strong></p></sol>
+</q>
+
+<div class="emi-slip">
+<div class="emi-slip__head"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Spot the slip</div>
+<p>Same circuit, but now $R_2 = 8\ \Omega$. After a long time, the cell and $R_1$ are suddenly disconnected, leaving $L$ and $R_2$ alone together. Find the initial current through $R_2$ and the time constant of the decay. One line is wrong.</p>
+<ol>
+<li>Before: the inductor acts as a wire and shorts out $R_2$, so it carries $12/4 = 3$ A.</li>
+<li>After: the inductor’s 3 A can’t stop, and its only path is round through $R_2$.</li>
+<li>Time constant: $\tau = L/R_1 = 2/4 = 0.5$ s.</li>
+<li>Just after, the voltage across $R_2$ is $3 \times 8 = 24$ V: twice the cell’s emf!</li>
+</ol>
+<details><summary>Show the slip</summary><div><p><strong>Line 3.</strong> $R_1$ is no longer in the loop: the current now circulates through $L$ and $R_2$ only, so $\tau = L/R_2 = 2/8 = 0.25$ s. Line 4 is right, and it is the whole point of the flyback diode: an inductor can push its current through a resistance and make a voltage bigger than the supply ever was.</p></div></details>
+</div>
+
+<q type="single" answer="C" pyq="AIEEE 2010">
+<stem><p>In the circuit shown, the key K is closed at $t = 0$. The current through the battery is</p>
+<?py fig(320, 150,
+  cell(40, 120, 40, 74, 7, 24, 12, True) + var(22, 100, 'V', 'it', 'end') + switch(40, 74, 40, 30, False, 24) + var(24, 52, 'K', 'rm', 'end') +
+  wire([(40, 30), (280, 30)]) + wire([(160, 30), (160, 44)]) + inductor(160, 44, 160, 84, 2, 10) + var(146, 66, 'L', 'it', 'end') + resistor(160, 84, 160, 130, 26, 6) + var(146, 110, 'R₁', 'it', 'end') +
+  wire([(280, 30), (280, 56)]) + resistor(280, 56, 280, 130, 30, 6) + var(296, 96, 'R₂', 'it', 'start') + wire([(40, 120), (40, 130), (280, 130)]),
+  '', 'A battery V and key K feeding two parallel branches: inductor L in series with R1, and resistor R2 alone') ?></stem>
+<opt>$\dfrac{V(R_1 + R_2)}{R_1R_2}$ at $t = 0$ and $\dfrac{V}{R_2}$ at $t = \infty$</opt>
+<opt>$\dfrac{VR_1R_2}{\sqrt{R_1^2 + R_2^2}}$ at $t = 0$ and $\dfrac{V}{R_2}$ at $t = \infty$</opt>
+<opt>$\dfrac{V}{R_2}$ at $t = 0$ and $\dfrac{V(R_1 + R_2)}{R_1R_2}$ at $t = \infty$</opt>
+<opt>$\dfrac{V}{R_2}$ at $t = 0$ and $\dfrac{VR_1R_2}{\sqrt{R_1^2 + R_2^2}}$ at $t = \infty$</opt>
+<sol><p>At $t = 0$ the inductor carries no current, so the $L$–$R_1$ branch is open: only $R_2$ conducts, $I = V/R_2$. Long after, the inductor is a wire: the branches $R_1$ and $R_2$ are simply in parallel, $I = V/R_1 + V/R_2 = V(R_1 + R_2)/R_1R_2$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<h2>Energy along the way</h2>
+<p>While the current grows, the cell’s power $EI$ splits two ways: $I^2R$ heats the resistor, and $LI\,dI/dt$ goes into the inductor’s field. At the start almost everything goes into the field; at the end, almost everything into heat. Once the current is steady, the inductor holds $U = \tfrac12LI_0^2$ and takes no more.</p>
+<ul>
+<li>The rate of storing energy equals the rate of heating when $L\,dI/dt = IR$, that is when $I = I_0/2$: at $t = \tau\ln2$.</li>
+<li>The stored energy reaches half its final value when $I = I_0/\sqrt2$: at $t = \tau\ln\dfrac{\sqrt2}{\sqrt2 - 1} = \tau\ln(2 + \sqrt2) \approx 1.23\tau$.</li>
+<li>When the current dies away through a resistor, all of $\tfrac12LI_0^2$ ends up as heat in it.</li>
+</ul>
+</card>
+
+<q type="single" answer="A" pyq="JEE Main 2019">
+<stem>A $20$ H inductor is connected in series with a $10\ \Omega$ resistor and a battery, and the circuit is switched on at $t = 0$. The time at which the rate of dissipation of energy (Joule heat) in the resistance equals the rate at which magnetic energy is stored in the inductor is</stem>
+<opt>$2\ln 2$ s</opt>
+<opt>$\ln 2$ s</opt>
+<opt>$\dfrac{1}{2}\ln 2$ s</opt>
+<opt>$\dfrac{2}{\ln 2}$ s</opt>
+<sol><p>$I^2R = LI\,\dfrac{dI}{dt}$ means $IR = L\,\dfrac{dI}{dt} = E - IR$, so $I = \dfrac{E}{2R} = \tfrac12 I_0$: $1 - e^{-t/\tau} = \tfrac12$, $t = \tau\ln2$. With $\tau = 20/10 = 2$ s, $t = 2\ln2$ s. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="integer" answer="625" pyq="JEE Main 2023">
+<stem>A coil has an inductance of $2$ H and a resistance of $4\ \Omega$. A $10$ V supply is applied across it. The energy stored in the magnetic field after the current has built up to its steady value is ____ $\times 10^{-2}$ J.</stem>
+<sol><p>Steady current $I_0 = E/R = 10/4 = 2.5$ A (the coil’s own resistance limits it). $U = \tfrac12LI_0^2 = \tfrac12 \times 2 \times 6.25 = 6.25$ J $= 625 \times 10^{-2}$ J. <strong>Answer: 625.</strong></p></sol>
+</q>
+
+<q type="single" answer="B" title="Half the energy">
+<stem>In a series LR circuit switched on at $t = 0$ with time constant $\tau$, the energy stored in the inductor reaches half its final value at</stem>
+<opt>$t = \tau\ln 2$</opt>
+<opt>$t = \tau\ln(2 + \sqrt2)$</opt>
+<opt>$t = \tau/2$</opt>
+<opt>$t = \tau\ln\sqrt2$</opt>
+<hint>Energy goes as $I^2$. What fraction of $I_0$ gives half the energy?</hint>
+<sol><p>$\tfrac12LI^2 = \tfrac12\cdot\tfrac12LI_0^2$ needs $I = I_0/\sqrt2$. Then $e^{-t/\tau} = 1 - \tfrac{1}{\sqrt2} = \tfrac{\sqrt2 - 1}{\sqrt2}$, so $t = \tau\ln\dfrac{\sqrt2}{\sqrt2 - 1} = \tau\ln(2 + \sqrt2) \approx 1.23\tau$. (Option A is when the <em>current</em> reaches half.) <strong>Answer (B).</strong></p></sol>
+</q>
+
+<lab sim="emi-lr-lab" data-mode="bulbs" title="Two bulbs, one switch">
+<p>Bulb A is in series with a resistor; bulb B, identical, is in series with a coil. Predict first, then try. <strong>(1)</strong> Close the switch: A lights at once, B creeps up (the coil holds back the growth). <strong>(2)</strong> Wait, then open the switch. The coil keeps its current going, and the only path left is backwards through A. A <em>flashes</em>, carrying the coil’s current the wrong way, then both fade together. This is the classic exam question about which bulb does what, and why.</p>
+</lab>
+
+<card>
+<callout kind="recap" title="Lesson 10 in five lines">
+<ul>
+<li>Growth: $I = \frac ER(1 - e^{-t/\tau})$; decay: $I = I_0e^{-t/\tau}$; $\tau = L/R$. 63% after $\tau$, 37% left after $\tau$ in decay, done after about $5\tau$.</li>
+<li>At switch-on all of $E$ is across $L$ ($dI/dt = E/L$); with no source in the loop, $V_L = -V_R$.</li>
+<li>Rules: just after a switch, inductor currents are unchanged (an uncharged inductor is an open circuit); long after, an ideal inductor is a wire; in between, $\tau = L/R_{\text{eq}}$ seen from the inductor.</li>
+<li>Rate of storing = rate of heating at $t = \tau\ln 2$; half the final energy at $\tau\ln(2 + \sqrt2)$; final energy $\tfrac12LI_0^2$.</li>
+<li>Breaking an inductor’s current forces it through whatever path remains, often at a voltage far above the supply. Flyback diodes give it a gentle path.</li>
+</ul>
+</callout>
+</card>

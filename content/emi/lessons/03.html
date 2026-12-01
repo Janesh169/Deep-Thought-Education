@@ -1,0 +1,196 @@
+<card>
+<h2>The ring that jumps</h2>
+<p>In May 1887 Elihu Thomson, an engineer whose company would later merge with Edison’s to form General Electric, showed a meeting of electrical engineers in New York a trick that still gets gasps in physics classrooms. A long iron rod stands upright in a coil. A plain aluminium ring, not connected to anything, is dropped over the rod and rests on top of the coil. Then Thomson switched on the current.</p>
+<?py fig(380, 240,
+  '<rect class="core" x="170" y="34" width="20" height="186" rx="3"/>' + note(208, 52, 'iron rod', 'sm', 'start') +
+  coil(180, 178, 72, 46, 7, False, part='back') +
+  g(ellipse(180, 134, 34, 9, 'cu thick'), 'emi-jump', '--T:3.6s;--h:78px') +
+  coil(180, 178, 72, 46, 7, False, part='front') +
+  g(ellipse(180, 178, 62, 48, 'ln wrn', ' fill="none"'), 'emi-zap', '--T:3.6s') +
+  wire([(134, 160), (70, 160), (70, 180)]) + wire([(134, 200), (70, 200), (70, 198)]) +
+  circ(70, 189, 9) + path('M63 189 Q66.5 183 70 189 T77 189', 'ln') +
+  note(58, 222, 'mains (AC)', 'sm') + note(232, 140, 'aluminium ring,', 'sm', 'start') + note(232, 154, 'not connected', 'sm', 'start') + note(232, 168, 'to anything', 'sm', 'start'),
+  'Switch the coil on and the loose aluminium ring is flung upwards, off the coil. (Fed with AC, a real ring can be held floating in mid-air.)',
+  'An iron rod stands in a vertical coil connected to an AC supply. An aluminium ring around the rod leaps upwards each time the coil is switched on.') ?>
+<p>The ring shot up the rod and flew off the top. It is not magnetic (aluminium isn’t), and no wire touches it. And it is <em>pushed away</em>, not pulled in. Why away?</p>
+<p>The answer was written down in <strong>1834</strong> by Heinrich Lenz, a physicist in St Petersburg, and it settles the one thing Faraday’s law left open: the <strong>direction</strong> of the induced current.</p>
+</card>
+
+<card>
+<h2>Lenz’s law</h2>
+<callout kind="key" title="Lenz’s law">
+<p>The induced current flows in the direction that <strong>opposes the change</strong> in flux that produces it.</p>
+</callout>
+<p>It is the minus sign in $\varepsilon = -N\,d\Phi/dt$. A loop of wire behaves as if it likes the flux through it just the way it is. Push more flux in, and its current makes a field pointing back out. Take flux away, and its current makes a field that tries to replace what you took.</p>
+<p>Notice the words: it opposes the <strong>change</strong>, not the field. When the flux is <em>falling</em>, the induced field points the <em>same</em> way as the original one.</p>
+<p>Four questions settle any direction problem, in this order:</p>
+<ol>
+<li><strong>Which way</strong> does the flux through the loop point?</li>
+<li>Is it <strong>increasing or decreasing</strong>?</li>
+<li>So the <strong>induced field</strong> inside the loop points: <em>against</em> it if increasing, <em>along</em> it if decreasing.</li>
+<li><strong>Right-hand grip:</strong> curl your fingers the way that makes that induced field with your thumb. Your fingers give the current.</li>
+</ol>
+<?py fig(460, 190,
+  bfield(30, 20, 180, 150, 'in', 30) +
+  loop(120, 95, 52, 'cu thick') +
+  turn(120, 95, 60, 'cw', 120, 110, 'ln okk', 'ah-o') + turn(120, 95, 60, 'cw', 300, 110, 'ln okk', 'ah-o') +
+  bmark(120, 95, 'in', 9).replace('class="fx"', 'class="ln okk" style="stroke-width:2.2"') +
+  note(120, 186, 'B into the page, getting weaker') +
+  note(250, 40, '1. Flux: into the page.', 'sm', 'start') +
+  note(250, 66, '2. It is decreasing.', 'sm', 'start') +
+  note(250, 92, '3. Induced field: into the page too,', 'sm', 'start') + note(262, 106, 'to make up the loss (green ⊗).', 'sm', 'start') +
+  note(250, 132, '4. Right-hand grip: a field into', 'sm', 'start') + note(262, 146, 'the page needs a clockwise current.', 'sm', 'start'),
+  'A worked example of the four questions. The induced field (green) points the same way as the original field, because the original is fading.',
+  'A circular loop in a field into the page that is weakening. The induced current is clockwise, making a field into the page at the centre.') ?>
+<callout kind="intuition" title="Grip, then read">
+<p>Looking at a loop face-on: an <strong>anticlockwise</strong> current makes a field pointing <strong>out of the page</strong> (towards you) inside the loop; a <strong>clockwise</strong> current makes one <strong>into the page</strong>. That single fact, together with the four questions, answers every direction question in this chapter.</p>
+</callout>
+</card>
+
+<q type="single" answer="A" title="Your turn">
+<stem>A loop lies in the plane of the page in a uniform field pointing <strong>out of</strong> the page. The field is <strong>increasing</strong>. Seen from the front, the induced current is</stem>
+<opt>clockwise</opt>
+<opt>anticlockwise</opt>
+<opt>zero, because the field is uniform</opt>
+<opt>clockwise in one half of the loop and anticlockwise in the other</opt>
+<sol><p>Flux points out of the page and is increasing, so the induced field inside the loop points <em>into</em> the page, against the increase. A field into the page needs a clockwise current. (A uniform field can still change with time; that is all it takes.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<lab sim="emi-lenz-lab" title="Which way? A Lenz trainer">
+<p>A new situation each time: a field that grows or fades, a loop sliding into a field, a wire whose current changes, a loop near another loop, a magnet coming or going. Decide, press a button, then read the four steps. Aim for a streak of ten. When you can do them without the steps, you are ready for any direction question JEE can set.</p>
+</lab>
+
+<card>
+<h2>Magnets and rings: the reluctant neighbour</h2>
+<p>When a magnet moves along the axis of a ring, the ring’s current turns the ring itself into a little magnet, with an N face and an S face. Lenz’s law decides which face points at the magnet:</p>
+<ul>
+<li>Magnet <strong>approaching</strong>: the near face becomes a <strong>like</strong> pole, and the ring <strong>repels</strong> the magnet.</li>
+<li>Magnet <strong>leaving</strong>: the near face becomes an <strong>unlike</strong> pole, and the ring <strong>attracts</strong> it, trying to hold it back.</li>
+</ul>
+<p>Whichever pole it is, the ring always fights the relative motion. To read off the current, look at the ring’s face from the magnet’s side: an <strong>N</strong> face carries an <strong>anticlockwise</strong> current, an <strong>S</strong> face a <strong>clockwise</strong> one.</p>
+<?py fig(500, 170,
+  magnet(110, 84, 104, 28, True, 'S') + arr(172, 50, 206, 50, 'ln', 'ah') + var(216, 54, 'v', 'it', 'start') +
+  ellipse(272, 84, 11, 50, 'cu thick') + txt(252, 30, 'N', 'rm t-p', formula=False) +
+  note(272, 160, 'near face becomes N') +
+  circ(424, 76, 34, 'ln thin') + turn(424, 76, 36, 'acw', 30, 120, 'ln okk', 'ah-o') + turn(424, 76, 36, 'acw', 210, 120, 'ln okk', 'ah-o') +
+  txt(424, 82, 'N', 'rm t-p', formula=False) + note(424, 132, 'the ring seen from the magnet:') + note(424, 146, 'anticlockwise current'),
+  'An N pole approaching: the ring makes its near face N too and pushes back. Seen from the magnet, its current is anticlockwise.',
+  'A bar magnet with its N end moving towards a ring. The near face of the ring becomes an N pole. An inset shows the ring face-on with an anticlockwise current.') ?>
+</card>
+
+<q type="single" answer="B" title="A departing S pole">
+<stem>The <strong>S</strong> pole of a magnet faces a copper ring and moves <strong>away</strong> from it along the ring’s axis. Looking at the ring from the magnet’s side, the induced current is</stem>
+<opt>clockwise, and the ring pushes the magnet away</opt>
+<opt>anticlockwise, and the ring pulls the magnet back</opt>
+<opt>clockwise, and the ring pulls the magnet back</opt>
+<opt>anticlockwise, and the ring pushes the magnet away</opt>
+<sol><p>The magnet is leaving, so the ring tries to hold it back: it attracts. To attract an S pole, the ring’s near face must be <strong>N</strong>, and an N face, seen from outside, carries an anticlockwise current. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<card>
+<h2>Why it has to be this way</h2>
+<p>Suppose Lenz’s law were the other way round, and the induced current <em>helped</em> the change. Nudge a magnet towards a ring. The ring’s current would pull the magnet in, which would make the flux grow faster, which would make a bigger current, which would pull harder… The magnet would accelerate all by itself, and the ring would heat up, both for free. That would be a perpetual-motion machine.</p>
+<p>Nature doesn’t give anything for free, so the induced current must oppose. Push a magnet into a ring and you feel a small resistance; the work you do against it is exactly the energy that turns up as heat in the ring. <strong>Lenz’s law is the law of conservation of energy, applied to induction.</strong></p>
+</card>
+
+<q type="reveal" answer="Work done by your hand against the ring’s push, which ends up as heat in the ring." title="Follow the energy">
+<stem>A magnet is pushed at a steady speed into a closed copper ring, and the ring warms up slightly. Where does that heat come from?</stem>
+<sol><p>The induced current makes the ring repel the magnet, so to keep it moving at a steady speed you have to push a little harder than you otherwise would. That extra push, times the distance, is the work that becomes the $I^2R$ heat in the ring. Cut the ring, and there is no current, no push back, and no heat.</p></sol>
+</q>
+
+<callout kind="breather" title="Liquid nitrogen makes it fly">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Roll your shoulders back twice and take three slow breaths with the ring.</p>
+<p>A favourite version of Thomson’s demonstration: dip the aluminium ring in liquid nitrogen first. Cold metal has a much lower resistance, so the same induced emf drives a much bigger current, and the ring flies several times higher. Cut a slot in the ring, and it doesn’t move at all.</p>
+</callout>
+
+<card>
+<h2>A magnet falling through a ring</h2>
+<p>Drop a bar magnet through a horizontal copper ring. On the way in, the ring repels it; on the way out, the ring attracts it back. Both times the force from the ring is <strong>upward</strong>: Lenz’s law opposes the motion, whatever the stage.</p>
+<ul>
+<li>Above the ring and below it, the magnet falls with $a < g$.</li>
+<li>At the instant its middle passes through the ring, the flux is at its maximum and momentarily not changing: no current, no force, $a = g$ for that instant.</li>
+<li>If the ring has a cut in it, no current can flow, and the magnet falls freely all the way.</li>
+</ul>
+<p>The same idea explains Thomson’s ring. Switching the coil on makes the flux through the ring grow; the ring’s current runs <strong>opposite</strong> to the coil’s current; and opposite currents repel. Off it goes.</p>
+</card>
+
+<q type="single" answer="D" title="Through the ring">
+<stem>A bar magnet is dropped along the axis of a fixed horizontal copper ring. Ignoring air resistance, the magnet’s acceleration is</stem>
+<opt>less than $g$ above the ring and greater than $g$ below it</opt>
+<opt>greater than $g$ above the ring and less than $g$ below it</opt>
+<opt>equal to $g$ throughout, since copper is not magnetic</opt>
+<opt>less than $g$ both above and below the ring</opt>
+<sol><p>Approaching, the ring repels the magnet (an upward force); leaving, the ring attracts it back (still upward). So the acceleration is less than $g$ both above and below. Copper isn’t magnetic, but the induced current in it is. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<div class="emi-slip">
+<div class="emi-slip__head"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Spot the slip</div>
+<p>A loop sits in a field pointing <strong>into</strong> the page. The field is switched off. Which way does the induced current flow, seen from the front? One line below is wrong.</p>
+<ol>
+<li>The flux through the loop points into the page.</li>
+<li>Switching the field off makes that flux decrease to zero.</li>
+<li>Lenz’s law: the induced field opposes the original field, so it points out of the page.</li>
+<li>A field out of the page needs an anticlockwise current.</li>
+</ol>
+<details><summary>Show the slip</summary><div><p><strong>Line 3.</strong> The induced field opposes the <em>change</em>, not the field. The flux into the page is shrinking, so the loop tries to keep it: the induced field points <em>into</em> the page, and the current is <strong>clockwise</strong>. Line 4 is correct for what line 3 said, which is what makes this slip so easy to miss.</p></div></details>
+</div>
+
+<q type="single" answer="C" pyq="JEE Main 2020">
+<stem>A long solenoid of radius $R$ carries a time-dependent current $I(t) = I_0t(1 - t)$. A ring of radius $2R$ is placed coaxially near its middle. During the time interval $0 \le t \le 1$, the induced current $I_R$ and the induced emf $V_R$ in the ring change as follows:</stem>
+<opt>The direction of $I_R$ remains unchanged, and $V_R$ is maximum at $t = 0.5$</opt>
+<opt>The direction of $I_R$ remains unchanged, and $V_R$ is zero at $t = 0.25$</opt>
+<opt>At $t = 0.5$ the direction of $I_R$ reverses, and $V_R$ is zero</opt>
+<opt>At $t = 0.25$ the direction of $I_R$ reverses, and $V_R$ is maximum</opt>
+<hint>The field outside a long solenoid is (almost) zero, so the flux through the ring is just the flux inside the solenoid. What is $dI/dt$?</hint>
+<sol><p>Flux through the ring $= \mu_0 n I(t)\,\pi R^2$ (the ring is bigger than the solenoid, but outside the solenoid there is no field). So $V_R \propto dI/dt = I_0(1 - 2t)$. This is positive before $t = 0.5$, zero at $t = 0.5$ and negative after: the current grows and then shrinks, and the ring’s current reverses exactly when the solenoid’s current stops growing. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<h2>Currents that push and pull</h2>
+<p>Two everyday cases of “opposite currents repel, like currents attract” coming out of Lenz’s law:</p>
+<ul>
+<li><strong>Two coaxial loops.</strong> Switch on (or increase) the current in one: the other gets an <em>opposite</em> current and is <strong>repelled</strong>. Switch it off (or decrease it): the induced current runs the <em>same</em> way, and the loops <strong>attract</strong>.</li>
+<li><strong>A loop beside a long straight wire.</strong> If the wire’s current increases, the loop is pushed <strong>away</strong> from the wire (to a weaker field, so less flux). Pull the loop away yourself, and it is attracted <strong>back</strong>. The force from the induced current always opposes whatever is changing the flux.</li>
+</ul>
+</card>
+
+<q type="single" answer="A" title="Coil switched off">
+<stem>A light aluminium ring hangs from a thread, coaxial with a coil that has been carrying a steady current for some time. The coil’s current is suddenly switched off. The ring</stem>
+<opt>swings towards the coil</opt>
+<opt>swings away from the coil</opt>
+<opt>stays where it is, because the coil’s current is now zero</opt>
+<opt>spins about the thread</opt>
+<sol><p>The flux through the ring falls. Its induced current flows the <em>same</em> way as the coil’s current did, to keep the flux up, and parallel currents attract. The ring swings towards the coil, for the brief moment while the coil’s current is dying away. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" title="A wire and a loop">
+<stem>A rectangular loop lies on a table beside a long straight wire, in the same plane. The current in the wire is increasing. The induced current in the loop makes the loop</stem>
+<opt>move towards the wire</opt>
+<opt>move away from the wire</opt>
+<opt>stay put, because the net force on a closed loop is always zero</opt>
+<opt>rotate about the wire</opt>
+<sol><p>The flux through the loop is growing; the loop opposes the growth by moving to where the field is weaker, which is further from the wire. In detail: the loop’s side nearest the wire carries a current opposite to the wire’s (repelled strongly, being close) and its far side a parallel current (attracted, but weakly, being far), so the net force is away. A closed loop in a <em>uniform</em> field feels no net force, but the wire’s field is not uniform. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<card>
+<h2>Myth or physics?</h2>
+<div class="emi-myths">
+<details class="emi-myth"><summary>The induced current always produces a field opposite to the original field.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>It opposes the <em>change</em>. When the original flux is falling, the induced field points the same way as the original, trying to top it up.</p></div></details>
+<details class="emi-myth"><summary>A magnet dropped through a ring with a gap cut in it falls freely.</summary><div><p><span class="verdict verdict--true">Physics</span></p><p>There is still an induced emf across the gap, but no closed path, so no current, and no force.</p></div></details>
+<details class="emi-myth"><summary>If Lenz’s law ran the other way, you could build a machine that runs forever.</summary><div><p><span class="verdict verdict--true">Physics</span></p><p>An induced current that helped the change would feed itself: every nudge would grow. Lenz’s law is energy conservation wearing an electrical costume.</p></div></details>
+<details class="emi-myth"><summary>Thomson’s ring jumps because the coil magnetises the aluminium.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>Aluminium is barely magnetic at all. The ring is pushed by the force between the coil’s current and the opposite current induced in the ring.</p></div></details>
+</div>
+</card>
+
+<card>
+<callout kind="recap" title="Lesson 3 in five lines">
+<ul>
+<li><strong>Lenz’s law:</strong> the induced current opposes the <em>change</em> in flux that causes it. It is the minus sign in Faraday’s law, and it is energy conservation.</li>
+<li>Four questions: which way is the flux, is it rising or falling, so which way is the induced field (against if rising, along if falling), and right-hand grip for the current.</li>
+<li>Face-on: anticlockwise ↔ field out of the page ↔ an N face; clockwise ↔ into the page ↔ an S face.</li>
+<li>Induced forces oppose the relative motion: approaching magnets are repelled, leaving ones attracted; a falling magnet has $a < g$ above and below a ring.</li>
+<li>Switching a current on repels a neighbouring loop; switching it off attracts it.</li>
+</ul>
+</callout>
+</card>

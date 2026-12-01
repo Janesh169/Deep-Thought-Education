@@ -1,0 +1,200 @@
+<card>
+<h2>A guitar with no microphone</h2>
+<p>In the early 1930s a Los Angeles musician named George Beauchamp, who played the Hawaiian steel guitar, wanted a guitar that an amplifier could make loud. With Paul Barth he built something new: a pair of horseshoe magnets arching over the steel strings, with a coil of fine wire underneath them, wired straight to an amplifier. Their company started selling it in 1932, a round-bodied steel guitar nicknamed the “Frying Pan”.</p>
+<?py fig(470, 170,
+  line(20, 34, 450, 34, 'ln') + line(20, 24, 20, 44, 'ln thick') + line(450, 24, 450, 44, 'ln thick') +
+  note(20, 16, 'nut') + note(450, 16, 'bridge') + note(110, 26, 'steel string') +
+  path('M226 70 C214 52 214 40 222 30', 'fl') + path('M234 70 C246 52 246 40 238 30', 'fl') + path('M220 70 C196 46 204 22 218 14', 'fl') + path('M240 70 C264 46 256 22 242 14', 'fl') +
+  '<rect class="mag-n" x="214" y="70" width="32" height="78" rx="4"/>' + txt(230, 86, 'N', 'wh-t', formula=False) +
+  ''.join(line(204, y, 256, y + 3, 'cu') for y in range(98, 146, 6)) +
+  wire([(256, 120), (330, 120), (330, 150), (400, 150)]) + note(404, 154, 'to the amplifier', 'sm', 'start') +
+  note(176, 104, 'magnet', 'sm', 'end') + note(176, 130, 'coil: thousands', 'sm', 'end') + note(176, 143, 'of turns', 'sm', 'end'),
+  'A guitar pickup: a magnet under the string, wound with a coil. The string is magnetised by the magnet, so when it moves it changes the flux through the coil.',
+  'A steel string stretched over a magnetised pole piece wound with copper wire; field lines rise from the magnet through the string; leads go to an amplifier') ?>
+<p>The steel string, sitting in the magnet’s field, becomes a weak magnet itself. When it vibrates, it moves closer to the coil and further away hundreds of times a second, and the flux through the coil rises and falls with it. Almost every electric guitar since has worked this way.</p>
+<p>Here is the surprising part. What reaches the amplifier is not a copy of the string’s <em>position</em>. It is a copy of how fast the flux is <em>changing</em>. That is the law this lesson is about.</p>
+</card>
+
+<card>
+<h2>Faraday’s law</h2>
+<p>Faraday measured it, and the law fits in one line. The emf induced in a circuit equals the rate at which the flux through it changes:</p>
+$$\varepsilon = -\frac{d\Phi}{dt}, \qquad \text{and for a coil of } N \text{ turns,}\qquad \varepsilon = -N\frac{d\Phi}{dt} = -\frac{d(N\Phi)}{dt}.$$
+<ul>
+<li>It is the <strong>rate</strong> that matters. A huge flux that isn’t changing gives zero; a tiny flux that changes quickly gives a lot.</li>
+<li>A weber per second is a volt. Check: $\text{Wb/s} = \text{T m}^2/\text{s}$, and $\text{T} = \text{V s/m}^2$.</li>
+<li>Over a finite time the <strong>average</strong> emf is $\varepsilon_{\text{avg}} = -N\,\Delta\Phi/\Delta t$.</li>
+<li>The minus sign carries the <em>direction</em> of the emf, which is the subject of Lesson 3. When a question asks only for the size, use $|\varepsilon| = N\,|d\Phi/dt|$.</li>
+</ul>
+<p>With $\Phi = BA\cos\theta$, the product rule shows all three knobs at once:</p>
+$$\varepsilon = -N\left(A\cos\theta\,\frac{dB}{dt} + B\cos\theta\,\frac{dA}{dt} - BA\sin\theta\,\frac{d\theta}{dt}\right).$$
+<p>Most problems turn only one knob, and all but one term vanish.</p>
+</card>
+
+<q type="single" answer="B" title="Differentiate the flux">
+<stem>The flux linked with a coil at any instant $t$ is $\phi = 10t^2 - 50t + 250$ (in SI units). The induced emf at $t = 3$ s is</stem>
+<opt>$190\ \text{V}$</opt>
+<opt>$-10\ \text{V}$</opt>
+<opt>$10\ \text{V}$</opt>
+<opt>$-190\ \text{V}$</opt>
+<sol><p>$\varepsilon = -\dfrac{d\phi}{dt} = -(20t - 50)$. At $t = 3$ s, $\varepsilon = -(60 - 50) = -10\ \text{V}$. (190 is the flux itself at $t = 3$, which is not what the coil feels.) <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="integer" answer="12" pyq="JEE Main 2022">
+<stem>A conducting circular loop of radius $1\ \text{m}$ is placed in the $x$–$y$ plane in a magnetic field $\vec B = (3t^3\,\hat j + 3t^2\,\hat k)$ (SI units). The induced emf in the loop at $t = 2$ s is $n\pi$ volts. The value of $n$ is ____.</stem>
+<hint>The loop lies in the $x$–$y$ plane. Which component of the field actually goes <em>through</em> it?</hint>
+<sol><p>The loop’s normal is along $\hat k$, so only $B_z = 3t^2$ threads it; the $\hat j$ part lies in its plane and contributes nothing, however fast it grows. $\Phi = 3t^2 \cdot \pi(1)^2$, so $|\varepsilon| = 6\pi t = 12\pi$ V at $t = 2$ s. <strong>Answer: 12.</strong></p></sol>
+</q>
+
+<card>
+<h2>From a flux graph to an emf graph</h2>
+<p>Since $\varepsilon = -d\Phi/dt$, the emf graph is the <strong>slope</strong> of the flux graph, turned upside down. Five rules read almost any graph question:</p>
+<ol>
+<li>Where $\Phi$ is flat (however high), $\varepsilon = 0$.</li>
+<li>Where $\Phi$ is a straight line, $\varepsilon$ is constant.</li>
+<li>Steeper means bigger: double the slope, double the emf.</li>
+<li>Where $\Phi$ peaks or bottoms out, $\varepsilon$ passes through zero.</li>
+<li>Rising flux and falling flux give emfs of opposite sign.</li>
+</ol>
+</card>
+
+<lab sim="emi-slope-lab" title="Slope machine">
+<p>Drag the cyan points to shape the flux; the copper graph below is the emf. Things to try. <strong>(1)</strong> Make the flux rise steeply, then gently, to the same height. The emf is a tall, thin block, then a short, wide one. <strong>(2)</strong> Watch the <strong>net charge</strong> readout while you change the <em>shape</em> but keep the first and last points fixed. It doesn’t move. <strong>(3)</strong> Now watch the <strong>heat</strong>: it does change. You’ll see why in a moment. <strong>(4)</strong> Turn on <em>Smooth curve</em> and find where the emf crosses zero: always at a peak or a trough of the flux.</p>
+</lab>
+
+<q type="multi" answer="A,C" title="Read the graph">
+<stem><p>The flux through a coil varies as shown. Which statements are correct?</p>
+<?py fig(440, 120,
+  axes(40, 96, 380, 82, 0, 't (s)', 'Φ') +
+  poly([(40, 96), (160, 36), (280, 36), (340, 96), (400, 96)], 'ln acc') +
+  ''.join(line(40 + 60 * k, 96, 40 + 60 * k, 100, 'ln thin') + note(40 + 60 * k, 112, str(k)) for k in range(1, 7)) +
+  line(36, 36, 44, 36, 'ln thin') + note(30, 40, '4', 'sm', 'end') + note(30, 26, 'mWb', 'sm', 'end'),
+  '', 'Flux rises in a straight line from 0 to 4 mWb between t = 0 and 2 s, stays at 4 mWb until t = 4 s, falls to 0 at t = 5 s, then stays at zero') ?></stem>
+<opt>The emf is zero between $t = 2$ s and $t = 4$ s.</opt>
+<opt>The emf is largest at $t = 3$ s, where the flux is largest.</opt>
+<opt>The emf between 4 s and 5 s is twice as big as the emf between 0 and 2 s, and opposite in sign.</opt>
+<opt>The emf between 4 s and 5 s is the same size as between 0 and 2 s, because the flux changes by the same amount.</opt>
+<sol><p>(A) The flux is flat, so the emf is zero. (B) No: the size of the flux doesn’t matter, only its slope, which is zero at $t = 3$ s. (C) From 0 to 2 s the slope is $4/2 = 2$ mWb/s; from 4 to 5 s it is $-4/1 = -4$ mWb/s, twice as steep and the other way. (D) The same <em>change</em> spread over half the time gives twice the emf. <strong>Answer: A, C.</strong></p></sol>
+</q>
+
+<card>
+<h2>The charge doesn’t care how fast you go</h2>
+<p>Connect the coil to a resistance $R$ (coil included). The current is $I = \varepsilon/R$. Now add up the charge that flows:</p>
+<derive tag="Derivation" title="Charge through the circuit" predict>
+<p>$$Q = \int I\,dt = \int \frac{\varepsilon}{R}\,dt = -\frac{N}{R}\int \frac{d\Phi}{dt}\,dt = -\frac{N}{R}\int_{\Phi_1}^{\Phi_2} d\Phi = \frac{N(\Phi_1 - \Phi_2)}{R}.$$</p>
+<p>The time cancels completely: only the start and the end of the flux matter.</p>
+</derive>
+$$|Q| = \frac{N\,|\Delta\Phi|}{R}.$$
+<p>Push a magnet into a coil quickly or slowly: the same charge goes round. Fast gives a big current for a short time; slow gives a small current for a long time; the product is the same. The <strong>heat</strong> is a different story. $H = \int \varepsilon^2/R\,dt$ has the emf <em>squared</em>: do the same flux change in half the time and the emf doubles for half as long, so the heat <strong>doubles</strong>. That is why the lab’s heat readout moved when you changed the shape and the charge readout didn’t.</p>
+<callout kind="intuition" title="Why this matters in exams">
+<p>Whenever a question asks for the <strong>charge</strong> that flows, you can ignore how the change happened. Find $\Phi$ at the start, $\Phi$ at the end, and divide $N\,|\Delta\Phi|$ by $R$. And the area under an $I$–$t$ graph <em>is</em> the charge, so it gives you $\Delta\Phi = QR/N$ straight away.</p>
+</callout>
+</card>
+
+<div class="emi-slip">
+<div class="emi-slip__head"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Spot the slip</div>
+<p>A 100-turn coil of area $0.01\ \text{m}^2$ and resistance $5\ \Omega$ lies face-on to a $0.2\ \text{T}$ field. It is flipped over (turned through 180°) in $0.1$ s. How much charge flows? One line below is wrong.</p>
+<ol>
+<li>Initial flux through one turn: $\Phi_1 = BA = 0.2 \times 0.01 = 2 \times 10^{-3}$ Wb.</li>
+<li>After half a turn the coil is face-on again, so the flux changes by $\Delta\Phi = BA = 2 \times 10^{-3}$ Wb.</li>
+<li>Charge: $Q = N\Delta\Phi/R = 100 \times 2 \times 10^{-3}/5 = 0.04$ C.</li>
+<li>The time, 0.1 s, isn’t needed: the charge doesn’t depend on how fast the coil turns.</li>
+</ol>
+<details><summary>Show the slip</summary><div><p><strong>Line 2.</strong> After the flip, the field goes through the coil from the <em>other</em> side: the flux goes from $+BA$ to $-BA$, a change of $2BA$. So $Q = 100 \times 4 \times 10^{-3}/5 = 0.08$ C. Line 4 looks suspicious but is exactly right.</p></div></details>
+</div>
+
+<q type="single" answer="C" pyq="JEE Main 2019">
+<stem>A conducting circular loop made of a thin wire has area $3.5 \times 10^{-3}\ \text{m}^2$ and resistance $10\ \Omega$. It is placed perpendicular to a time-dependent magnetic field $B(t) = (0.4\ \text{T})\sin(50\pi t)$. The field is uniform in space. The net charge flowing through the loop between $t = 0$ and $t = 10$ ms is close to</stem>
+<opt>$0.21\ \text{mC}$</opt>
+<opt>$0.06\ \text{mC}$</opt>
+<opt>$0.14\ \text{mC}$</opt>
+<opt>$0.02\ \text{mC}$</opt>
+<hint>You don’t need the current at all. What is $B$ at the start and at the end?</hint>
+<sol><p>$B(0) = 0$ and $B(0.01) = 0.4\sin(0.5\pi) = 0.4$ T. So $\Delta\Phi = A\,\Delta B = 3.5\times10^{-3} \times 0.4 = 1.4 \times 10^{-3}$ Wb and $Q = \Delta\Phi/R = 1.4 \times 10^{-4}\ \text{C} = 0.14\ \text{mC}$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2017">
+<stem><p>In a coil of resistance $100\ \Omega$, a current is induced by changing the magnetic flux through it, as shown. The magnitude of the change in flux through the coil is</p>
+<?py fig(360, 150,
+  axes(50, 126, 280, 108, 0, 't (s)', 'I (A)') +
+  poly([(50, 36), (290, 126)], 'ln acc') + path('M50 36 L290 126 L50 126 Z', 'shade') +
+  line(46, 36, 54, 36, 'ln thin') + note(40, 40, '10', 'sm', 'end') + line(290, 122, 290, 130, 'ln thin') + note(290, 142, '0.5'),
+  '', 'Current falls in a straight line from 10 A at t = 0 to zero at t = 0.5 s') ?></stem>
+<opt>$225\ \text{Wb}$</opt>
+<opt>$275\ \text{Wb}$</opt>
+<opt>$200\ \text{Wb}$</opt>
+<opt>$250\ \text{Wb}$</opt>
+<sol><p>The charge is the area under the graph: $Q = \tfrac12 \times 10 \times 0.5 = 2.5$ C. Then $\Delta\Phi = QR = 2.5 \times 100 = 250$ Wb. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Why it hums">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Unclench your jaw, drop your shoulders, and breathe with the ring for a few rounds.</p>
+<p>An electric guitar played through an amplifier near a mains cable sometimes picks up a faint 50 Hz hum. The pickup coil can’t tell the difference between flux changed by a string and flux changed by the cable’s alternating field. Guitar makers fixed this in 1955 with the “humbucker”: two coils wound in opposite senses, sitting on magnets of opposite polarity. The hum reaches both coils alike, so it cancels. The string’s signal is flipped twice, once by the winding and once by the magnet, so it adds.</p>
+</callout>
+
+<card>
+<h2>When the field itself changes</h2>
+<p>If the loop stays put and only $B$ changes, $\varepsilon = NA\,dB/dt$ in size. Two shapes come up again and again:</p>
+<ul>
+<li>$B = B_0\sin\omega t$: then $\varepsilon = -NAB_0\omega\cos\omega t$. The emf is biggest when the field is passing through <strong>zero</strong> (that’s where it changes fastest) and zero when the field is at its peak.</li>
+<li>$B = B_0e^{-t/\tau}$: then $\varepsilon = (NAB_0/\tau)\,e^{-t/\tau}$, which dies away with the same time constant as the field.</li>
+</ul>
+<p>To find a current, you also need the loop’s resistance, and that often means $R = \rho\,L/a$ for the wire itself, with $L$ its total length and $a = \pi r^2$ its cross-section.</p>
+</card>
+
+<q type="single" answer="B" pyq="JEE Main 2020">
+<stem>A uniform magnetic field $B$ exists perpendicular to the plane of a square loop made of a metal wire. The wire has a diameter of $4$ mm and a total length of $30$ cm. The field changes at a steady rate $dB/dt = 0.032\ \text{T s}^{-1}$. The resistivity of the metal is $1.23 \times 10^{-8}\ \Omega$ m. The induced current in the loop is close to</stem>
+<opt>$0.34\ \text{A}$</opt>
+<opt>$0.61\ \text{A}$</opt>
+<opt>$0.53\ \text{A}$</opt>
+<opt>$0.43\ \text{A}$</opt>
+<hint>30 cm is the <em>whole</em> wire, so each side is 7.5 cm.</hint>
+<sol><p>Side $= 7.5$ cm, so $A = (0.075)^2 = 5.625 \times 10^{-3}\ \text{m}^2$ and $\varepsilon = A\,dB/dt = 1.8 \times 10^{-4}$ V.</p>
+<p>Wire: $R = \rho L/(\pi r^2) = 1.23\times10^{-8} \times 0.30/(\pi \times (2\times10^{-3})^2) = 2.94 \times 10^{-4}\ \Omega$.</p>
+<p>$I = \varepsilon/R = 1.8\times10^{-4}/2.94\times10^{-4} \approx 0.61$ A. A thick, short copper-like loop has almost no resistance, so even a tiny emf drives a sizeable current. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2016">
+<stem>A conducting metal circular-wire loop of radius $r$ is placed perpendicular to a magnetic field that varies with time as $B = B_0e^{-t/\tau}$, where $B_0$ and $\tau$ are constants, at time $t = 0$. If the resistance of the loop is $R$, the heat generated in the loop after a long time ($t \to \infty$) is</stem>
+<opt>$\dfrac{\pi^2 r^4 B_0^2}{2\tau R}$</opt>
+<opt>$\dfrac{\pi^2 r^4 B_0^2}{\tau R}$</opt>
+<opt>$\dfrac{\pi^2 r^4 B_0^2 R}{\tau}$</opt>
+<opt>$\dfrac{\pi^2 r^4 B_0^4}{R}$</opt>
+<sol><p>$\varepsilon = \pi r^2\,|dB/dt| = (\pi r^2B_0/\tau)\,e^{-t/\tau}$. Heat $= \displaystyle\int_0^\infty \frac{\varepsilon^2}{R}\,dt = \frac{\pi^2r^4B_0^2}{\tau^2R}\int_0^\infty e^{-2t/\tau}\,dt = \frac{\pi^2r^4B_0^2}{\tau^2R}\cdot\frac{\tau}{2} = \frac{\pi^2r^4B_0^2}{2\tau R}.$ <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>Hear the derivative</h2>
+<p>Back to the guitar. The flux through the pickup depends on how close the string is, so as the string vibrates the coil’s emf is $-N\,d\Phi/dt$: it follows the string’s <em>speed</em>, not its position. The lab below computes that emf sample by sample and plays it to you.</p>
+<div class="emi-nums">
+<div><b>≈ 7500</b><span>turns of hair-thin copper in a classic single-coil pickup</span></div>
+<div><b>82 Hz</b><span>the lowest note, the open low E string</span></div>
+<div><b>50–300 mV</b><span>a typical pickup’s signal, before the amplifier</span></div>
+<div><b>0 V</b><span>from a nylon string, which isn’t magnetic</span></div>
+</div>
+</card>
+
+<lab sim="emi-pickup-lab" title="A guitar pickup you can hear">
+<p>Turn the sound on (speaker button), then drag the string down and let go, or press <strong>Pluck</strong>. Things to try. <strong>(1)</strong> Narrow the <strong>pickup gap</strong>: the flux changes more for the same motion, so the emf and the sound grow. <strong>(2)</strong> Switch to the <strong>bridge pickup</strong>. Near the bridge the higher harmonics make up a bigger share of the string’s motion, and because the emf follows the <em>speed</em> (which is $\omega$ times bigger for a harmonic $\omega$ times faster), they come through strongly: a brighter, twangier sound. <strong>(3)</strong> Fit a <strong>nylon string</strong> and pluck. Silence: no magnetism, no flux change.</p>
+</lab>
+
+<q type="multi" answer="A,C,D" title="Fast or slow?">
+<stem>A magnet is pushed into a coil connected to a resistor, once slowly and once quickly, starting and finishing at the same places. Compared with the slow push, the quick push gives</stem>
+<opt>a larger peak current</opt>
+<opt>more charge through the resistor</opt>
+<opt>more heat in the resistor</opt>
+<opt>a larger peak emf</opt>
+<sol><p>The flux changes by the same amount both times, so the <strong>charge</strong> $N|\Delta\Phi|/R$ is the same (B is wrong). Doing it faster makes $d\Phi/dt$, and so the emf and the current, larger (A, D). The heat $\int\varepsilon^2/R\,dt$ grows when the same change is squeezed into less time (C). <strong>Answer: A, C, D.</strong></p></sol>
+</q>
+
+<card>
+<callout kind="recap" title="Lesson 2 in five lines">
+<ul>
+<li><strong>Faraday’s law:</strong> $\varepsilon = -N\,d\Phi/dt$. Only the rate of change matters; $1$ Wb/s $= 1$ V. Average emf $= N|\Delta\Phi|/\Delta t$.</li>
+<li>On a graph, the emf is minus the slope of $\Phi(t)$: flat flux, no emf; flux at a peak, emf crossing zero.</li>
+<li>Only the component of $\vec B$ along the loop’s normal counts.</li>
+<li><strong>Charge</strong> $|Q| = N|\Delta\Phi|/R$, whatever the speed. <strong>Heat</strong> $\int\varepsilon^2/R\,dt$ grows when the change is faster. Area under $I$–$t$ = charge.</li>
+<li>$B = B_0\sin\omega t$ gives $\varepsilon \propto \cos\omega t$: biggest where $B$ passes through zero.</li>
+</ul>
+</callout>
+</card>

@@ -1,0 +1,40 @@
+{
+  "id": "emi",
+  "title": "Electromagnetic Induction",
+  "subject": "Physics",
+  "unit": "Electromagnetism",
+  "tone": "copper",
+  "tagline": "Wave a magnet near a coil and a current appears out of nowhere. That trick lights every city, charges your phone without a plug, stops roller coasters without touching them and makes an electric guitar sing. Faraday’s law, Lenz’s law, moving rods, spinning coils, eddy currents, self and mutual inductance and LR circuits: the whole JEE Main syllabus, with labs you can push, drop, spin and hear.",
+  "sections": [
+    { "title": "The Discovery", "lessons": [1, 2] },
+    { "title": "Which Way?", "lessons": [3] },
+    { "title": "Conductors on the Move", "lessons": [4, 5, 6] },
+    { "title": "Fields That Curl", "lessons": [7] },
+    { "title": "Inductance", "lessons": [8, 9, 10] },
+    { "title": "Wrap-up", "lessons": [11] }
+  ],
+  "lessons": [
+    { "n": 1, "minutes": 30, "title": "Convert Magnetism into Electricity",
+      "summary": "In 1825 a Swiss physicist missed it by walking into the next room; in 1831 Faraday caught it. Recreate his experiments, meet magnetic flux, and find the one word this whole chapter runs on: change." },
+    { "n": 2, "minutes": 35, "title": "Faraday’s Law",
+      "summary": "ε = −N dΦ/dt in action: coils of many turns, fields that grow and shrink, flux–time graphs, the charge that flows however fast you move, and a guitar pickup you can actually hear." },
+    { "n": 3, "minutes": 30, "title": "Lenz’s Law: Nature Pushes Back",
+      "summary": "Which way does the induced current flow? Always the way that fights the change. Four questions that settle any direction problem, a ring that jumps off a coil, and why Lenz’s law is energy conservation in disguise." },
+    { "n": 4, "minutes": 35, "title": "Motional EMF",
+      "summary": "Push a rod through a magnetic field and its electrons crowd at one end: a battery with no chemicals in it. Bvl, which end is positive, bent and tilted wires, the Earth’s field, and the voltage across a flying aeroplane’s wings." },
+    { "n": 5, "minutes": 35, "title": "Rails, Brakes & Loops Crossing a Field",
+      "summary": "Put the moving rod in a circuit and the field starts to brake it. Magnetic drag, terminal velocity, where every joule goes, and the emf and current graphs of a loop sliding into and out of a field." },
+    { "n": 6, "minutes": 30, "title": "Spin It: Rods, Discs & the Generator",
+      "summary": "½Bωl² for a spinning rod, the copper-disc dynamo Faraday built in 1831, and the coil that turns inside every power station: e = NBAω sin ωt." },
+    { "n": 7, "minutes": 35, "title": "Electric Fields That Curl & Eddy Currents",
+      "summary": "A changing magnetic field makes an electric field with no charges, no start and no end. In a lump of metal it drives eddy currents: brakes that never touch, a cooktop that heats the pan but not the glass, and the galvanometer’s aluminium frame." },
+    { "n": 8, "minutes": 30, "title": "Self-Inductance: Electrical Inertia",
+      "summary": "A coil resists every change in its own current, the way mass resists every change in velocity. L for a solenoid, back emf, the energy stored in a magnetic field, and how a 1.5 V cell can give you a shock." },
+    { "n": 9, "minutes": 35, "title": "Mutual Inductance & the Transformer",
+      "summary": "Two coils that share flux can talk to each other with no wire between them. Mutual inductance, the coupling coefficient, coils in series, and the transformer, the reason power can travel hundreds of kilometres to reach your wall socket." },
+    { "n": 10, "minutes": 35, "title": "LR Circuits: Current That Takes Its Time",
+      "summary": "Close the switch and the current creeps up as 1 − e^(−t/τ); open it and the current dies away. Time constants, the first-instant and long-after rules, energy along the way, and the multi-branch circuits JEE keeps setting." },
+    { "n": 11, "minutes": 40, "title": "Wrap-up: The Induction Toolkit",
+      "summary": "The whole story on one timeline, the syllabus line by line, every formula on one page, which tool to use when, the traps examiners reuse, a graph-reading game called Scope Match, and a final round of past papers." }
+  ]
+}

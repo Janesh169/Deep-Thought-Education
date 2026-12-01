@@ -1,0 +1,187 @@
+<card>
+<h2>The man who ran into the next room</h2>
+<p>In <strong>1820</strong> a Danish professor, Hans Christian Ørsted, noticed a compass needle twitch every time he switched on a current in a nearby wire. Electricity could make magnetism. Within weeks physicists across Europe were repeating his experiment, and asking the obvious next question: <em>can magnetism make electricity?</em></p>
+<p>In <strong>1825</strong>, in Geneva, Daniel Colladon tried. He wound a coil, wired it to a galvanometer, and pushed a strong magnet into the coil. He was worried that the magnet would tug on the galvanometer’s needle directly and fool him, so he put the galvanometer in the next room. He pushed the magnet in, walked through to look… and the needle sat at zero. (He told the story himself, in his memoirs.)</p>
+<p>He was right there. The needle <em>had</em> moved, a short, sharp flick, and settled back to zero while he was still walking through the doorway.</p>
+<?py fig(520, 190,
+  coil(300, 82, 120, 40, 8, True, part='back') +
+  g(magnet(170, 82, 96, 26, True, 'S'), 'emi-drift', '--T:2.4s;--x0:-40px;--x1:84px') +
+  coil(300, 82, 120, 40, 8, True, part='front') +
+  wire([(247, 122), (247, 168), (268, 168)]) + wire([(352, 122), (352, 168), (332, 168)]) +
+  '<rect class="ln thin" x="268" y="140" width="64" height="44" rx="8"/>' +
+  gauge(300, 176, 27, 0, 'ln acc thick', 'emi-swing', '--T:2.4s;--a0:-36deg;--a1:36deg;animation-delay:-1.2s', '') +
+  note(342, 182, 'galvanometer', 'sm', 'start') + note(300, 26, 'coil') +
+  note(110, 150, 'the needle moves only') + note(110, 164, 'while the magnet moves'),
+  'Push the magnet in and the needle swings one way; pull it out and it swings the other. Whenever the magnet pauses, at either end, the needle is back at zero.',
+  'A bar magnet slides in and out of a coil. A galvanometer needle swings while the magnet moves and returns to zero whenever it stops.') ?>
+<p>Six years later, on <strong>29 August 1831</strong>, Michael Faraday wound two separate coils of wire onto opposite sides of an iron ring. One coil went to a battery through a switch, the other to a galvanometer. When he closed the switch, the needle jumped, then drifted back to zero, even though a strong current was still flowing in the first coil. When he opened the switch, it jumped the <em>other</em> way.</p>
+<p>The effect was not in the current, or in the magnet. It was in the <strong>change</strong>.</p>
+<callout kind="story" label="How this chapter runs" title="Eleven lessons, one idea">
+<p>Everything in this chapter grows out of that one word. Lessons 1–3 find the law and its direction. Lessons 4–7 move things: rods, loops, spinning coils, lumps of metal. Lessons 8–10 turn the idea back on a circuit itself. Lesson 11 pulls it all together, with a game.</p>
+<p>Look out for some new things along the way: <strong>Spot the slip</strong> (a worked solution with one mistake hidden in it), <strong>Myth or physics?</strong> cards to flip, and <strong>Try it</strong> boxes, which are experiments you can do away from the screen. Every lesson is about half an hour, with a breather in the middle.</p>
+</callout>
+</card>
+
+<card>
+<h2>Faraday’s bench</h2>
+<p>Over the autumn of 1831 Faraday tried every variation he could think of. Here is what he found, in today’s words:</p>
+<ul>
+<li>A magnet <strong>at rest</strong> near a coil, however strong, gives <strong>no current</strong>.</li>
+<li>Moving the magnet <strong>towards</strong> the coil gives a current one way; moving it <strong>away</strong> gives a current the other way.</li>
+<li>Moving it <strong>faster</strong> gives a bigger current. A coil with <strong>more turns</strong> gives a bigger current.</li>
+<li>Turning the magnet round (S end first) reverses everything.</li>
+<li>Holding the magnet still and moving the <strong>coil</strong> instead works just as well. Only the <em>relative</em> motion matters.</li>
+<li>No magnet is needed at all: a second coil whose current is <strong>switched on or off, or changed</strong>, does the same job.</li>
+</ul>
+<p>This is <strong>electromagnetic induction</strong>. The current is called an <strong>induced current</strong>, and the push that drives it an <strong>induced emf</strong>. The coil hasn’t been connected to a battery; the emf appears in the wire itself, from nowhere but the change.</p>
+</card>
+
+<lab sim="emi-faraday-lab" title="Faraday’s bench">
+<p>Things to try. <strong>(1)</strong> Drag the magnet into the coil and stop. Watch the needle flick, then settle back to zero while the flux readout stays high. <strong>(2)</strong> Pull it out: the needle goes the other way. <strong>(3)</strong> Do it faster, then raise the number of turns: both make the kick bigger. <strong>(4)</strong> Flip the magnet. <strong>(5)</strong> Switch to <strong>Faraday’s iron ring</strong> and close the switch. Coil B sees a kick only while the current in coil A is growing, and the opposite kick when you open the switch.</p>
+</lab>
+
+<q type="multi" answer="A,C,D" title="Which ones make a current?">
+<stem>A coil is connected to a galvanometer. In which of these does the galvanometer show a current?</stem>
+<opt>A magnet is held near the coil and the coil is moved away from it.</opt>
+<opt>A very strong magnet sits at rest inside the coil.</opt>
+<opt>A second coil is placed beside the first, and a switch in the second coil’s circuit is opened.</opt>
+<opt>A magnet is held still, and the coil is pulled through the space around it.</opt>
+<hint>Ask, for each one: is anything about the magnetism through the coil <em>changing</em>?</hint>
+<sol><p>(A) The coil moves away from the magnet: the magnetism through it changes, so there is a current. (B) Nothing changes, so there is no current, however strong the magnet. (C) Opening the switch makes the second coil’s current, and so its magnetism, die away: a kick. (D) Moving the coil relative to the magnet works just like moving the magnet. <strong>Answer: A, C, D.</strong></p></sol>
+</q>
+
+<card>
+<h2>Magnetic flux: how much field goes through</h2>
+<p>To turn “the magnetism through the coil” into a number, picture the field lines threading through a loop of wire. The quantity we want is the <strong>magnetic flux</strong>:</p>
+$$\Phi = \vec B\cdot\vec A = BA\cos\theta.$$
+<?py fig(470, 200,
+  flines(20, 300, [36, 76, 124, 164]) + var(300, 26, 'B', 'it t-v', 'end') +
+  ellipse(160, 100, 13, 72, 'cu', ' transform="rotate(-40 160 100)"') +
+  line(160, 100, 214, 100, 'ln thin dash') +
+  arr(160, 100, 221, 49, 'ln okk', 'ah-o') + note(229, 60, 'area vector', 'sm', 'start') +
+  path('M194 100 A34 34 0 0 0 186.0 78.1', 'ln') + var(204, 93, 'θ') +
+  var(322, 64, 'Φ = BA cos θ', 'it', 'start') +
+  note(322, 96, 'θ = 0: loop faces the field,', 'sm', 'start') + note(322, 110, 'Φ = BA, the most it can be', 'sm', 'start') +
+  note(322, 140, 'θ = 90°: loop edge-on,', 'sm', 'start') + note(322, 154, 'no lines go through, Φ = 0', 'sm', 'start'),
+  'The loop is seen from the side. Its area vector points along the normal to its plane, and θ is the angle between that normal and the field.',
+  'Horizontal field lines pass through a tilted loop seen edge-on. An arrow normal to the loop makes an angle theta with the field direction.') ?>
+<ul>
+<li>$\vec A$ is the <strong>area vector</strong>: its size is the area of the loop, and it points along the <em>normal</em> to the loop’s plane.</li>
+<li>$\theta$ is the angle between $\vec B$ and that normal. Face-on, $\theta = 0$ and $\Phi = BA$; edge-on, $\theta = 90°$ and $\Phi = 0$.</li>
+<li>The unit is the <strong>weber</strong>: $1\ \text{Wb} = 1\ \text{T m}^2$. That is why the tesla is also written Wb/m², and why $B$ is sometimes called the <strong>magnetic flux density</strong>.</li>
+<li>Flux is a <strong>scalar</strong>. It can be negative: that just means the field goes through the loop the opposite way to the normal you chose.</li>
+<li>If the field varies over the loop, add it up piece by piece: $\Phi = \int \vec B\cdot d\vec A$.</li>
+<li>A coil of $N$ identical turns links the same flux $N$ times over. $N\Phi$ is its <strong>flux linkage</strong>.</li>
+</ul>
+<callout kind="trap" title="Angle with the plane, or with the normal?">
+<p>$\theta$ in $BA\cos\theta$ is measured from the <strong>normal</strong>. When a question says “the <em>plane</em> of the loop makes an angle $\alpha$ with the field”, the normal makes $90° - \alpha$ with it, and $\Phi = BA\sin\alpha$. Read that sentence twice before you reach for cos.</p>
+</callout>
+</card>
+
+<q type="single" answer="A" title="Tilted loop">
+<stem>A flat loop of area $0.20\ \text{m}^2$ sits in a uniform field of $0.50\ \text{T}$. The <strong>plane</strong> of the loop makes an angle of $30°$ with the field. The flux through the loop is</stem>
+<opt>$0.050\ \text{Wb}$</opt>
+<opt>$0.087\ \text{Wb}$</opt>
+<opt>$0.10\ \text{Wb}$</opt>
+<opt>zero</opt>
+<hint>If the plane is at 30° to the field, what angle does the normal make with it?</hint>
+<sol><p>The normal makes $90° - 30° = 60°$ with the field, so $\Phi = BA\cos 60° = 0.50 \times 0.20 \times 0.5 = 0.050\ \text{Wb}$. (Option B is what you get by using $\cos 30°$ by mistake.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" title="What is a weber made of?">
+<stem>The dimensional formula of magnetic flux is</stem>
+<opt>$[\text{M}\,\text{T}^{-2}\,\text{A}^{-1}]$</opt>
+<opt>$[\text{M}\,\text{L}^{2}\,\text{T}^{-2}]$</opt>
+<opt>$[\text{M}\,\text{L}^{2}\,\text{T}^{-2}\,\text{A}^{-1}]$</opt>
+<opt>$[\text{M}\,\text{L}^{2}\,\text{T}^{-3}\,\text{A}^{-1}]$</opt>
+<hint>From $F = BIl$, the tesla is $\text{N}/(\text{A m})$. Multiply by an area.</hint>
+<sol><p>$B = F/(Il)$ has dimensions $[\text{M L T}^{-2}]/[\text{A L}] = [\text{M T}^{-2}\text{A}^{-1}]$ (option A is the tesla). Flux is $B$ times area: $[\text{M L}^2\text{T}^{-2}\text{A}^{-1}]$. A shortcut you’ll meet in the next lesson: flux per second is a volt, so $[\Phi] = [V][T] = [\text{M L}^2\text{T}^{-3}\text{A}^{-1}][\text{T}]$, the same thing. Option D is the volt itself. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="integer" answer="175" pyq="JEE Main 2020">
+<stem><p>A loop ABCDEFA of straight edges has six corner points $A(0, 0, 0)$, $B(5, 0, 0)$, $C(5, 5, 0)$, $D(0, 5, 0)$, $E(0, 5, 5)$ and $F(0, 0, 5)$ (in metres). The magnetic field in this region is $\vec B = (3\hat i + 4\hat k)$ T. The flux through the loop ABCDEFA, in Wb, is ____.</p>
+<?py fig(300, 210,
+  poly([(70, 160), (190, 160), (240, 120), (120, 120), (70, 160)], 'ln acc') +
+  poly([(120, 120), (120, 30), (70, 70), (70, 160)], 'ln acc') +
+  path('M70 160 L190 160 L240 120 L120 120 Z', 'shade') + path('M120 120 L120 30 L70 70 L70 160 Z', 'shade-v') +
+  note(62, 176, 'A') + note(196, 176, 'B') + note(250, 124, 'C') + note(128, 136, 'D') + note(128, 26, 'E') + note(60, 66, 'F') +
+  arr(30, 190, 290, 190, 'ln thin', 'ah') + var(286, 204, 'x') + arr(30, 190, 30, 20, 'ln thin', 'ah') + var(20, 26, 'z') + arr(30, 190, 92, 140, 'ln thin', 'ah') + var(100, 140, 'y'),
+  '', 'The six-cornered loop: a square ABCD on the floor (the xy-plane) and a square DEFA on the back wall (the yz-plane), sharing the edge DA.') ?></stem>
+<hint>Split the loop into two squares that share the edge DA (going one way in each, so it cancels). Find each square’s area vector from the order of its corners.</hint>
+<sol><p>Add the edge D→A and back A→D: the loop becomes square ABCDA plus square ADEFA. Going round ABCD in the order given is anticlockwise seen from $+z$, so its area vector is $25\hat k$. Going round DEFA, in the $yz$-plane, the corners run $(y, z) = (5, 0) \to (5, 5) \to (0, 5) \to (0, 0)$: anticlockwise seen from $+x$, so its area vector is $25\hat i$.</p>
+<p>$\Phi = \vec B\cdot\vec A = (3\hat i + 4\hat k)\cdot(25\hat i + 25\hat k) = 75 + 100 = 175\ \text{Wb}$. <strong>Answer: 175.</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Faraday’s maths">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Look up from the screen for twenty seconds and breathe with the ring.</p>
+<p>Faraday left school at thirteen to work for a bookbinder, taught himself from the books he was binding, and never learned calculus. His notebooks are full of pictures of field lines instead of equations. It took James Clerk Maxwell, thirty years later, to turn those pictures into the mathematics, and Maxwell wrote that Faraday’s way of picturing things “was also a mathematical one, though not exhibited in the conventional form of mathematical symbols”.</p>
+</callout>
+
+<card>
+<h2>Field lines never end</h2>
+<p>Field lines of a magnet, or of a current, always close on themselves: out of the N end, round, and back in at the S end. There are no magnetic “charges” for them to start or stop on. So for any <strong>closed</strong> surface, every line that goes in comes out again:</p>
+$$\oint \vec B\cdot d\vec A = 0.$$
+<p>A neat consequence: take a current loop lying in a flat plane. The lines that go up through the loop must come back down somewhere else in the same plane, outside the loop. The flux through the loop and the flux through the rest of the (infinite) plane are equal and opposite.</p>
+<?py fig(440, 216,
+  path('M10 110 L430 110', 'ln thin dash') +
+  ''.join(path('M%d 110 C%d %d %d %d %d 110 C%d %d %d %d %d 110' % (xi, xi, 110 - h, xo, 110 - h, xo, xo, 110 + h, xi, 110 + h, xi), 'fl') +
+          arr(xi, ay + 8, xi, ay, 'fl', 'ah-v') + arr(xo, 104, xo, 116, 'fl', 'ah-v')
+          for xi, xo, h, ay in ((236, 330, 92, 66), (248, 394, 122, 46), (204, 110, 92, 66), (192, 46, 122, 46))) +
+  vlines([220], 196, 22, 'fl', 'ah-v') +
+  ellipse(220, 110, 44, 10, 'cu') +
+  note(220, 14, 'up through the loop') + note(436, 210, 'back down through the plane outside', 'sm', 'end'),
+  'Seen from the side: the field of a current loop goes up through the loop and returns down through the plane outside it. Every line closes, so through the whole plane the total is zero.',
+  'Side view of a current loop in a horizontal plane. Closed field lines rise through the loop and curve round to come back down through the plane outside it.') ?>
+</card>
+
+<q type="single" answer="B" pyq="JEE Main 2020">
+<stem>Consider a circular coil of wire carrying a constant current $I$, forming a magnetic dipole. The magnetic flux through an infinite plane that contains the circular coil, excluding the area of the coil, is $\phi_i$. The magnetic flux through the area of the circular coil is $\phi_0$. Which of these is correct?</stem>
+<opt>$\phi_i = \phi_0$</opt>
+<opt>$\phi_i = -\phi_0$</opt>
+<opt>$\phi_i > \phi_0$</opt>
+<opt>$\phi_i < \phi_0$</opt>
+<sol><p>Close the infinite plane into a closed surface with a huge hemisphere far away, where the dipole field has died off. The total flux out of a closed surface is zero, so every line that goes up through the coil comes back down through the plane outside it: $\phi_i + \phi_0 = 0$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<card>
+<h2>Three knobs</h2>
+<p>$\Phi = BA\cos\theta$ has three things in it, and changing <em>any</em> of them changes the flux. Every problem in this chapter turns one of these three knobs (sometimes two at once):</p>
+<tbl><table>
+<thead><tr><th>Turn this knob</th><th>How</th><th>Where you’ll meet it</th></tr></thead>
+<tbody>
+<tr><td><strong>B</strong>, the field</td><td>move a magnet, change a current, switch something on or off</td><td>Lessons 2, 3, 7, and all of inductance (8–10)</td></tr>
+<tr><td><strong>A</strong>, the area in the field</td><td>slide a rod along rails, pull a loop into or out of a field, stretch a loop</td><td>Lessons 4 and 5</td></tr>
+<tr><td><strong>θ</strong>, the angle</td><td>spin a coil in the field: a generator</td><td>Lesson 6</td></tr>
+</tbody>
+</table></tbl>
+<p>When a problem looks unfamiliar, ask first: <em>which knob is turning?</em></p>
+</card>
+
+<q type="reveal" answer="Only (b) and (c)." title="Which knob?">
+<stem><p>A flat circular loop lies in a uniform magnetic field, with its plane perpendicular to the field. In which of these is an emf induced? <strong>(a)</strong> The loop slides sideways, staying in the uniform field. <strong>(b)</strong> The loop is squashed into an ellipse. <strong>(c)</strong> The loop is turned about one of its diameters. <strong>(d)</strong> The loop is turned about its own axis, which is along the field, like a wheel.</p></stem>
+<sol><p><strong>(a)</strong> No: $B$, $A$ and $\theta$ all stay the same, so the flux doesn’t change. <strong>(b)</strong> Yes: same perimeter, smaller area, less flux (a circle holds the most area for its length). <strong>(c)</strong> Yes: $\theta$ changes. <strong>(d)</strong> No: spinning a loop like a wheel changes none of the three knobs.</p></sol>
+</q>
+
+<card>
+<h2>Myth or physics?</h2>
+<p>Decide, then tap each card.</p>
+<div class="emi-myths">
+<details class="emi-myth"><summary>A very powerful magnet held still inside a coil will drive a steady current through it.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>Strength doesn’t matter; change does. A magnet at rest gives a large flux, but a steady one, and a steady flux induces nothing.</p></div></details>
+<details class="emi-myth"><summary>Faraday was the first person ever to see electromagnetic induction.</summary><div><p><span class="verdict verdict--half">Half true</span></p><p>Colladon had it in 1825 and missed it by walking. In Albany, New York, Joseph Henry found it independently at about the same time as Faraday, but published later. Faraday was the first to understand it and tell the world, in November 1831.</p></div></details>
+<details class="emi-myth"><summary>When a politician asked what use electricity was, Faraday replied: “One day, sir, you may tax it.”</summary><div><p><span class="verdict verdict--myth">Probably a myth</span></p><p>A great line, but there is no record of it from Faraday’s lifetime; it seems to have been attached to him long after he died. What is true: within fifty years of his ring experiment, induction was lighting city streets.</p></div></details>
+<details class="emi-myth"><summary>Moving the coil past a fixed magnet works exactly as well as moving the magnet past a fixed coil.</summary><div><p><span class="verdict verdict--true">Physics</span></p><p>Only the relative motion counts. Explaining <em>why</em> the two cases agree so perfectly is what led Einstein, in 1905, to the theory of relativity: the opening paragraph of his paper is about a magnet and a coil.</p></div></details>
+</div>
+</card>
+
+<card>
+<callout kind="recap" title="Lesson 1 in five lines">
+<ul>
+<li>A current is induced in a circuit only while the magnetic flux through it <strong>changes</strong>. A steady flux, however large, induces nothing.</li>
+<li>$\Phi = \vec B\cdot\vec A = BA\cos\theta$, with $\theta$ measured from the <strong>normal</strong> to the loop. Unit: weber, $1\ \text{Wb} = 1\ \text{T m}^2$. $N$ turns: flux linkage $N\Phi$.</li>
+<li>Flux is a scalar with a sign; for a non-uniform field, $\Phi = \int\vec B\cdot d\vec A$; for a bent loop, add the flux through each flat piece.</li>
+<li>Through any closed surface, $\oint\vec B\cdot d\vec A = 0$: field lines never end.</li>
+<li>Three knobs change the flux: $B$, $A$ and $\theta$.</li>
+</ul>
+</callout>
+</card>

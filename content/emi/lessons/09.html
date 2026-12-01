@@ -1,0 +1,216 @@
+<card>
+<h2>A card with no battery</h2>
+<callout kind="story" label="Every morning · a metro gate" title="Tap and go">
+<p>A metro smart card has no battery, yet it holds a working computer chip that answers the gate in a fraction of a second. Sealed in the plastic, running round the edge of the card, is a flat coil of fine wire, joined to the chip.</p>
+<p>The reader on the gate has a coil too, carrying an alternating current that oscillates 13.56 million times a second. Bring the card near and the reader’s changing flux threads the card’s coil, inducing an emf that powers the chip. The chip answers by switching a load on its own coil on and off, which the reader feels through the same shared flux. Two coils, no wires between them, a conversation in both directions.</p>
+</callout>
+<?py fig(440, 180,
+  '<rect class="ln" x="120" y="22" width="200" height="72" rx="10"/>' +
+  ''.join('<rect class="cu" x="%d" y="%d" width="%d" height="%d" rx="7"/>' % (128 + 5 * k, 30 + 5 * k, 184 - 10 * k, 56 - 10 * k) for k in range(3)) +
+  '<rect class="fill-a" x="206" y="50" width="28" height="16" rx="2"/>' + note(220, 16, 'card: a coil and a chip') +
+  g(''.join(path('M%d 160 C%d 120 %d 70 %d 20' % (220 + d, 220 + 0.6 * d, 220 + 1.2 * d, 220 + 1.5 * d), 'fl') for d in (-80, -40, 0, 40, 80)), 'emi-pulse', '--T:1.2s;--o0:.15;--o1:.85') +
+  ellipse(220, 160, 120, 10, 'cu thick') + note(220, 178, 'reader coil, AC at 13.56 MHz'),
+  'The reader’s changing field threads the card’s coil. The emf it induces powers the chip; no battery and no wires.',
+  'A smart card containing a flat rectangular coil and a chip, held above a reader coil whose pulsing field lines pass up through the card') ?>
+<p>The same trick charges phones and electric toothbrushes without plugs, and, scaled up enormously, carries power across a country. It is called <strong>mutual induction</strong>, and its first appearance was Faraday’s iron ring, back in Lesson 1.</p>
+</card>
+
+<card>
+<h2>Mutual inductance</h2>
+<p>Two circuits sit near each other. A current $I_1$ in circuit 1 sends some of its flux through circuit 2. The flux linkage in circuit 2 is proportional to $I_1$, and the constant is the <strong>mutual inductance</strong> $M$:</p>
+$$N_2\Phi_2 = MI_1, \qquad\text{so}\qquad \varepsilon_2 = -M\,\frac{dI_1}{dt}.$$
+<ul>
+<li>$M$ is measured in henries, like $L$. It depends on the shapes of the two coils, their numbers of turns, the distance between them, their <strong>orientation</strong>, and what is in between (an iron core raises it a lot). It doesn’t depend on the currents.</li>
+<li><strong>Reciprocity:</strong> the same $M$ works both ways. A current $I$ in coil 2 sends exactly as much flux linkage through coil 1 as $I$ in coil 1 sends through coil 2. Surprising, since the coils may look nothing alike, but always true.</li>
+<li>When computing $M$, pass the current through whichever coil has the field that is easier to work out, then find the flux through the other.</li>
+</ul>
+</card>
+
+<lab sim="emi-faraday-lab" data-mode="ring" title="Faraday’s ring, again">
+<p>This is Faraday’s 29 August 1831 experiment from Lesson 1, now with a name: coils A and B share flux through the iron ring, with mutual inductance $M$. Close the switch and watch the readouts: the emf in B is $M$ times the rate of change of A’s current. While A’s current is steady, however large, B reads zero.</p>
+</lab>
+
+<q type="single" answer="C" title="What M depends on">
+<stem>Two coils are placed close to each other. The mutual inductance of the pair of coils depends on</stem>
+<opt>the rates at which currents are changing in the two coils</opt>
+<opt>the currents in the two coils</opt>
+<opt>the relative position and orientation of the two coils</opt>
+<opt>the materials of the wires of the coils</opt>
+<sol><p>$M$ is set by geometry: the coils’ sizes and turns, how far apart they are, and how they are turned relative to each other (plus any core). Currents and their rates decide the emf, not $M$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2019">
+<stem>Two coils P and Q are separated by some distance. When a current of $3$ A flows through coil P, a magnetic flux of $10^{-3}$ Wb passes through Q. No current is passed through Q. When no current passes through P and a current of $2$ A passes through Q, the flux through P is</stem>
+<opt>$6.67\times10^{-4}\ \text{Wb}$</opt>
+<opt>$3.67\times10^{-3}\ \text{Wb}$</opt>
+<opt>$6.67\times10^{-3}\ \text{Wb}$</opt>
+<opt>$3.67\times10^{-4}\ \text{Wb}$</opt>
+<sol><p>$M = 10^{-3}/3$ H, and by reciprocity the same $M$ works the other way: flux through P $= M \times 2 = 6.67\times10^{-4}$ Wb. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>Three shapes worth knowing</h2>
+<tbl><table>
+<thead><tr><th>Arrangement</th><th>Easy field</th><th>Mutual inductance</th></tr></thead>
+<tbody>
+<tr><td>Two coaxial solenoids, length $l$, turns $N_1$ (outer) and $N_2$ (inner), inner cross-section $A$</td><td>outer: $B = \mu_0N_1I/l$, filling the inner one</td><td>$M = \dfrac{\mu_0N_1N_2A}{l}$, with $A$ the <strong>inner</strong> area</td></tr>
+<tr><td>A small loop (radius $r$, $N_2$ turns) at the centre of a big coplanar loop (radius $R$, $N_1$ turns)</td><td>big loop at its centre: $\mu_0N_1I/2R$, nearly uniform over the small loop</td><td>$M = \dfrac{\mu_0N_1N_2\pi r^2}{2R}$</td></tr>
+<tr><td>A small loop on the axis of a big one, a distance $x$ from its centre</td><td>big loop on its axis: $\dfrac{\mu_0 IR^2}{2(R^2 + x^2)^{3/2}}$</td><td>that field $\times\ \pi r^2$, per ampere</td></tr>
+</tbody>
+</table></tbl>
+</card>
+
+<q type="single" answer="B" title="Two solenoids on one pipe">
+<stem>Two coaxial solenoids are made by winding thin insulated wire over a pipe of cross-sectional area $A = 10\ \text{cm}^2$ and length $20$ cm. If one solenoid has $300$ turns and the other $400$ turns, their mutual inductance is ($\mu_0 = 4\pi\times10^{-7}$ T m A⁻¹)</stem>
+<opt>$4.8\pi\times10^{-4}\ \text{H}$</opt>
+<opt>$2.4\pi\times10^{-4}\ \text{H}$</opt>
+<opt>$2.4\pi\times10^{-5}\ \text{H}$</opt>
+<opt>$4.8\pi\times10^{-5}\ \text{H}$</opt>
+<sol><p>$M = \dfrac{\mu_0N_1N_2A}{l} = \dfrac{4\pi\times10^{-7} \times 300 \times 400 \times 10\times10^{-4}}{0.20} = 4\pi\times10^{-7} \times 600 = 2.4\pi\times10^{-4}$ H. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2017">
+<stem>A small circular loop of wire of radius $a$ is located at the centre of a much larger circular loop of radius $b$. The two loops are in the same plane. The outer loop carries an alternating current $I = I_0\cos\omega t$. The emf induced in the smaller inner loop is nearly</stem>
+<opt>$\dfrac{\pi\mu_0I_0a^2}{2b}\,\omega\cos\omega t$</opt>
+<opt>$\dfrac{\pi\mu_0I_0b^2}{a}\,\omega\cos\omega t$</opt>
+<opt>$\pi\mu_0I_0\,\dfrac{b^2}{a}\,\omega\sin\omega t$</opt>
+<opt>$\dfrac{\pi\mu_0I_0a^2}{2b}\,\omega\sin\omega t$</opt>
+<sol><p>The big loop’s field at its centre, $\mu_0I/2b$, is nearly uniform over the small loop: $\Phi = \dfrac{\mu_0I}{2b}\pi a^2$, so $M = \dfrac{\mu_0\pi a^2}{2b}$. Then $\varepsilon = -M\dfrac{dI}{dt} = \dfrac{\mu_0\pi a^2}{2b}I_0\omega\sin\omega t$. (The cos option forgets that differentiating cos gives sin.) <strong>Answer (D).</strong></p></sol>
+</q>
+
+<card>
+<h2>How well do two coils share?</h2>
+<p>Not all of coil 1’s flux reaches coil 2. The <strong>coefficient of coupling</strong> $k$ measures the fraction that does, and</p>
+$$M = k\sqrt{L_1L_2}, \qquad 0 \le k \le 1.$$
+<p>Coils wound one on top of the other on a closed iron core share almost everything: $k \approx 1$. Coils at right angles, or far apart, share almost nothing: $k \approx 0$. So $M$ can never be bigger than $\sqrt{L_1L_2}$.</p>
+<p>Two coils joined in <strong>series</strong> act as one inductance $L = L_1 + L_2 \pm 2M$: plus when their fluxes point the same way and help each other, minus when they oppose. With no coupling, inductors add in series and combine like resistors in parallel: $1/L = 1/L_1 + 1/L_2$.</p>
+</card>
+
+<q type="multi" answer="A,C" title="Two coils in series">
+<stem>Two coils of self-inductance $4$ mH and $9$ mH have a coupling coefficient $k = 0.5$. They are joined in series. Which of these are possible values of the total inductance?</stem>
+<opt>$19$ mH</opt>
+<opt>$13$ mH</opt>
+<opt>$7$ mH</opt>
+<opt>$25$ mH</opt>
+<sol><p>$M = k\sqrt{L_1L_2} = 0.5\sqrt{36} = 3$ mH. Fluxes aiding: $4 + 9 + 2(3) = 19$ mH; opposing: $4 + 9 - 6 = 7$ mH. 13 mH would need $k = 0$, and 25 mH would need $M = 6$ mH, which is bigger than $\sqrt{L_1L_2}$: impossible. <strong>Answer: A, C.</strong></p></sol>
+</q>
+
+<lab sim="emi-coupling-lab" title="A wireless charger">
+<p>Drag the phone around above the pad. Things to try. <strong>(1)</strong> Lift it: $k$, and with it $M$ and the phone’s emf, fall off fast. <strong>(2)</strong> Slide it off-centre: same story. This is why wireless chargers have a sweet spot. <strong>(3)</strong> Tilt it towards 90°: its coil turns edge-on to the pad’s flux, and $k$ falls to zero even right on top of the pad.</p>
+</lab>
+
+<callout kind="breather" title="Toothbrush physics">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Rest your eyes on something green, or on the far wall, and breathe with the ring.</p>
+<p>An electric toothbrush sits on a plastic stand with no metal contacts, because contacts would corrode in a wet bathroom. A coil in the stand and a coil sealed in the brush form a small transformer with a plastic gap in the middle of its core.</p>
+</callout>
+
+<card>
+<h2>The transformer</h2>
+<p>Push the coupling all the way to $k = 1$ by winding both coils on one closed loop of laminated iron. Now the same flux $\Phi$ passes through every turn of both coils, and an alternating voltage $V_p$ on the <strong>primary</strong> coil ($N_p$ turns) drives an alternating flux in the core:</p>
+<?py fig(440, 190,
+  path('M120 24 H320 V164 H120 Z M150 54 V134 H290 V54 Z', 'core', ' fill-rule="evenodd"') +
+  ''.join(line(108, y, 162, y + 4, 'cu') for y in range(56, 132, 9)) +
+  ''.join(line(278, y, 332, y + 4, 'cu') for y in range(70, 120, 9)) +
+  wire([(110, 60), (60, 60), (60, 82)]) + wire([(110, 128), (60, 128), (60, 106)]) + circ(60, 94, 12) + path('M51 94 Q55.5 86 60 94 T69 94', 'ln') +
+  wire([(330, 74), (390, 74), (390, 82)]) + wire([(330, 118), (390, 118), (390, 106)]) + resistor(390, 82, 390, 106, 16, 5) +
+  g(path('M135 40 L305 40 L305 148 L135 148 Z', 'fl emi-flow'), '', '') +
+  note(135, 182, 'primary, Nₚ turns') + note(305, 182, 'secondary, Nₛ turns') + note(36, 94, 'Vₚ', 'rm', 'end') + note(412, 98, 'load', 'sm', 'start') + note(220, 16, 'laminated iron core: the same flux Φ in every turn'),
+  'Both coils share one closed iron core, so each turn of either coil links the same alternating flux.',
+  'A transformer: a rectangular laminated iron core with a primary winding on the left fed by an AC source and a secondary winding on the right connected to a load') ?>
+$$V_p = N_p\frac{d\Phi}{dt}, \quad V_s = N_s\frac{d\Phi}{dt} \quad\Rightarrow\quad \frac{V_s}{V_p} = \frac{N_s}{N_p}.$$
+<p>Each turn gets the same volts, so the voltage is shared out in proportion to turns. More turns on the secondary: a <strong>step-up</strong> transformer. Fewer: <strong>step-down</strong>. An ideal transformer wastes nothing, so power in equals power out, $V_pI_p = V_sI_s$, and the currents go the <em>opposite</em> way to the voltages:</p>
+$$\frac{I_s}{I_p} = \frac{N_p}{N_s}.$$
+<p>A real one loses a little, and its <strong>efficiency</strong> is $\eta = P_{\text{out}}/P_{\text{in}} = V_sI_s/V_pI_p$, over 99% for the biggest. The losses, and their cures:</p>
+<ul>
+<li><strong>Copper loss</strong>, $I^2R$ in the windings: use thick wire, especially for the high-current coil.</li>
+<li><strong>Eddy currents</strong> in the core: laminate it (Lesson 7).</li>
+<li><strong>Hysteresis</strong>, the energy spent re-magnetising the core every cycle: use a soft iron alloy that magnetises and demagnetises easily.</li>
+<li><strong>Flux leakage</strong>, flux that misses the secondary: wind the coils on top of each other.</li>
+</ul>
+<p>And it must be <strong>AC</strong>. Steady DC makes a steady flux, which induces nothing in the secondary; worse, the primary then has no back emf, only its small resistance, so a large current flows and burns it out.</p>
+</card>
+
+<lab sim="emi-coupling-lab" data-mode="core" title="Inside a transformer">
+<p>Things to try. <strong>(1)</strong> Set $N_p = 500$ and $N_s = 100$, then swap them, and watch the secondary voltage and both currents. <strong>(2)</strong> Lower the load resistance: the secondary draws more current, and the primary current rises to match. The primary only takes what the load asks for. <strong>(3)</strong> Turn on the real losses, then switch off the laminations. <strong>(4)</strong> Feed it DC.</p>
+</lab>
+
+<div class="emi-slip">
+<div class="emi-slip__head"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Spot the slip</div>
+<p>An ideal transformer steps 230 V down to 11.5 V and lights a lamp that takes 2 A. What current does it draw from the mains? One line is wrong (and the last line catches it).</p>
+<ol>
+<li>Turns ratio: $N_p/N_s = 230/11.5 = 20$.</li>
+<li>Power delivered: $11.5 \times 2 = 23$ W.</li>
+<li>Current goes with the turns, so the primary current is $20 \times 2 = 40$ A.</li>
+<li>Check: power drawn $= 230 \times 40 = 9200$ W.</li>
+</ol>
+<details><summary>Show the slip</summary><div><p><strong>Line 3.</strong> Current goes <em>against</em> the turns ratio: $I_p = I_s \times N_s/N_p = 2/20 = 0.1$ A. Line 4 is the giveaway: an ideal transformer can’t turn 23 W out into 9200 W in. With $0.1$ A, $230 \times 0.1 = 23$ W, as it should be.</p></div></details>
+</div>
+
+<q type="single" answer="A" pyq="NEET 2014">
+<stem>A transformer of efficiency 90% works on a $200$ V, $3$ kW supply. If the current in the secondary coil is $6$ A, the voltage across the secondary and the current in the primary are, respectively,</stem>
+<opt>$450\ \text{V},\ 15\ \text{A}$</opt>
+<opt>$450\ \text{V},\ 13.5\ \text{A}$</opt>
+<opt>$600\ \text{V},\ 15\ \text{A}$</opt>
+<opt>$300\ \text{V},\ 15\ \text{A}$</opt>
+<sol><p>Primary: $I_p = 3000/200 = 15$ A. Output power $= 0.9 \times 3000 = 2700$ W, so $V_s = 2700/6 = 450$ V. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2019">
+<stem>A power transmission line feeds input power at $2300$ V to a step-down transformer whose primary has $4000$ turns. The output power is delivered at $230$ V. If the current in the primary is $5$ A and the efficiency is 90%, the output current is</stem>
+<opt>$50\ \text{A}$</opt>
+<opt>$25\ \text{A}$</opt>
+<opt>$45\ \text{A}$</opt>
+<opt>$20\ \text{A}$</opt>
+<sol><p>Input $= 2300 \times 5 = 11\,500$ W; output $= 0.9 \times 11\,500 = 10\,350$ W; $I_s = 10\,350/230 = 45$ A. (50 A is the ideal-transformer answer, and the 4000 turns are a red herring.) <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<h2>Why the wires on the pylons hum at 765 kV</h2>
+<p>A power line has resistance $R$. Sending power $P$ at voltage $V$ needs a current $I = P/V$, and the line wastes</p>
+$$P_{\text{loss}} = I^2R = \frac{P^2R}{V^2}.$$
+<p>Raise the voltage ten times and the loss falls a hundred times. That one fact decided the “war of the currents” in the 1880s and 1890s: Edison’s direct current couldn’t be stepped up, but Westinghouse and Tesla’s alternating current could, with transformers. In November 1896 AC from Niagara Falls reached the city of Buffalo, about 35 km away, and AC grids have spread over the world ever since.</p>
+<?py fig(470, 120,
+  box(4, 30, 74, 44, 'generator', 'ln', 'sm', 'shade', '≈ 21 kV') + arr(80, 52, 98, 52, 'ln thin', 'ah') +
+  box(100, 30, 74, 44, 'step up', 'ln', 'sm', 'shade-v', '→ 765 kV') + arr(176, 52, 194, 52, 'ln thin', 'ah') +
+  box(196, 30, 80, 44, 'long lines', 'ln', 'sm', 'shade', '400–765 kV') + arr(278, 52, 296, 52, 'ln thin', 'ah') +
+  box(298, 30, 74, 44, 'substations', 'ln', 'sm', 'shade-v', '132 → 11 kV') + arr(374, 52, 392, 52, 'ln thin', 'ah') +
+  box(394, 30, 72, 44, 'pole', 'ln', 'sm', 'shade-v', '→ 230 V') +
+  note(235, 102, 'high voltage means low current, so little is lost on the way'),
+  'From the power station to your socket, the voltage is stepped up for the journey and stepped down again, several times, by transformers.',
+  'A chain of five boxes: generator at about 21 kV, step-up to 765 kV, long-distance lines, substations stepping down to 11 kV, and a pole transformer giving 230 V') ?>
+<div class="emi-nums">
+<div><b>765 kV</b><span>the highest AC voltage in regular use on India’s grid</span></div>
+<div><b>99.5%</b><span>efficiency of a large power transformer</span></div>
+<div><b>100 Hz</b><span>the transformer’s hum: its core changes length twice per 50 Hz cycle</span></div>
+<div><b>1 / 100</b><span>the line loss if you raise the voltage ten times</span></div>
+</div>
+<p>That last-but-one number is the hum in this chapter’s soundscape: it is the sound of magnetostriction in a transformer core, at twice the mains frequency.</p>
+</card>
+
+<q type="integer" answer="100" title="Step it up">
+<stem>A power station sends $100$ kW to a town through a line of total resistance $0.5\ \Omega$. If it raises the transmission voltage from $1$ kV to $10$ kV, the power lost in the line becomes smaller by a factor of ____.</stem>
+<sol><p>At $1$ kV: $I = 100$ A, loss $= 100^2 \times 0.5 = 5000$ W (5% of the power). At $10$ kV: $I = 10$ A, loss $= 10^2 \times 0.5 = 50$ W. Ratio $= 5000/50 = 100$, which is $(10)^2$. <strong>Answer: 100.</strong></p></sol>
+</q>
+
+<card>
+<h2>Myth or physics?</h2>
+<div class="emi-myths">
+<details class="emi-myth"><summary>A step-up transformer gives you more power than you put in.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>It trades current for voltage. Ten times the voltage comes with one tenth of the current (a bit less, in a real one), so the power out is at most the power in.</p></div></details>
+<details class="emi-myth"><summary>Connect a transformer to a car battery and you get a higher DC voltage.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>Steady current, steady flux, no emf in the secondary, and a primary that overheats. Car ignition coils get round this by switching the current off suddenly, which is a change.</p></div></details>
+<details class="emi-myth"><summary>The mutual inductance from coil A to coil B always equals the one from B to A, even if the coils are completely different.</summary><div><p><span class="verdict verdict--true">Physics</span></p><p>A tiny loop beside a huge solenoid, or any other pair: $M_{12} = M_{21}$. It follows from the way the energy of two currents is shared, and it is often the shortcut to a hard problem.</p></div></details>
+<details class="emi-myth"><summary>A wireless charger works best when the phone is tilted to face the charger’s coil edge-on.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>Edge-on, the pad’s flux runs along the phone’s coil instead of through it: $k$ and $M$ drop to nearly zero. Lay it flat and centred.</p></div></details>
+</div>
+</card>
+
+<card>
+<callout kind="recap" title="Lesson 9 in five lines">
+<ul>
+<li>$N_2\Phi_2 = MI_1$, $\varepsilon_2 = -M\,dI_1/dt$. $M$ depends on geometry, separation, orientation and core, and $M_{12} = M_{21}$.</li>
+<li>Coaxial solenoids: $M = \mu_0N_1N_2A/l$ (inner area). Small loop at the centre of a big one: $M = \mu_0N_1N_2\pi r^2/2R$.</li>
+<li>$M = k\sqrt{L_1L_2}$, $0 \le k \le 1$. Series: $L_1 + L_2 \pm 2M$.</li>
+<li>Transformer: $V_s/V_p = N_s/N_p$, $I_s/I_p = N_p/N_s$ (ideal), $\eta = P_{\text{out}}/P_{\text{in}}$. Losses: copper, eddy (laminate), hysteresis (soft iron), leakage. AC only.</li>
+<li>Transmission loss $P^2R/V^2$: high voltage, low current, small loss.</li>
+</ul>
+</callout>
+</card>

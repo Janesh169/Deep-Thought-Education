@@ -1,0 +1,174 @@
+<card>
+<h2>Brakes that make electricity</h2>
+<callout kind="story" label="2007 · Delhi" title="A metro that sells its braking">
+<p>In 2007 the Delhi Metro became the first railway project in the world to be registered with the United Nations to earn carbon credits. The reason was its brakes. When a Delhi Metro train slows down, its electric motors are switched to run as generators: the wheels turn the motors, the motors induce currents, and those currents both <em>slow the train</em> and flow back into the overhead line for other trains to use. This is <strong>regenerative braking</strong>, and it is now standard on electric trains, metros and electric cars.</p>
+</callout>
+<p>The same thing happens, in its simplest possible form, when the moving rod of the last lesson becomes part of a circuit. A current flows, and the field pushes back on that current. This lesson follows the energy from the moment you push the rod to the moment it turns into heat.</p>
+</card>
+
+<card>
+<h2>Close the circuit</h2>
+<p>A rod of length $l$ slides along two smooth rails joined by a resistance $R$, in a uniform field $B$, at speed $v$. The rod is a source of emf $Bvl$, so a current flows round the loop:</p>
+$$I = \frac{Bvl}{R}.$$
+<?py fig(470, 200,
+  bfield(30, 14, 420, 172, 'in', 30, False) +
+  line(60, 40, 440, 40, 'ln thick') + line(60, 160, 440, 160, 'ln thick') + resistor(60, 40, 60, 160, 40, 7) + var(42, 104, 'R', 'it', 'end') +
+  flow([(300, 160), (300, 40), (60, 40), (60, 160), (300, 160)], 'ln okk emi-flow', 1.6) +
+  line(300, 28, 300, 172, 'cu thick') + plus(312, 30, '+') + plus(312, 182, '−') +
+  arr(318, 100, 360, 100, 'ln', 'ah') + var(366, 104, 'v', 'it', 'start') +
+  arr(296, 128, 252, 128, 'ln hot', 'ah-p') + note(240, 132, 'F = BIl', 'sm', 'end') +
+  iarrow(180, 40, -1, 0, 'ln okk', 'ah-o') + iarrow(180, 160, 1, 0, 'ln okk', 'ah-o') + note(180, 28, 'I', 'sm') + var(290, 84, 'l', 'it', 'end'),
+  'The rod moves right; the current (green) flows up the rod, round through R and back; the field’s force on the current in the rod points left, against the motion.',
+  'A rod slides right on two rails joined by a resistor, in a field into the page. Current flows anticlockwise round the circuit, and a force BIl on the rod points left.') ?>
+<p>Lenz’s law already tells us how the story goes on. The flux through the circuit is growing (the rod is moving away from $R$, enclosing more area), so the current must oppose that: it flows anticlockwise here. But a current in a field feels a force. The current $I$ in the rod, in field $B$, feels $F = BIl$, and it points <strong>backwards</strong>, against the motion:</p>
+$$F = BIl = \frac{B^2l^2v}{R}.$$
+<p>A <strong>magnetic drag</strong>, proportional to the speed, like a rod moving through honey. Push the rod, and the field pushes back.</p>
+</card>
+
+<card>
+<h2>Where every joule goes</h2>
+<p>To keep the rod moving at a steady $v$, you must push with a force equal to the drag. The power you put in is</p>
+$$P_{\text{in}} = Fv = \frac{B^2l^2v^2}{R},$$
+<p>and the power turned into heat in the resistor is $I^2R = \left(\frac{Bvl}{R}\right)^2R = \frac{B^2l^2v^2}{R}$. Exactly the same. Your mechanical work becomes electrical energy, which becomes heat. Nothing is lost and nothing is free, which is Lenz’s law doing its job.</p>
+<p>If the rod itself has resistance $r$, it behaves like a cell with internal resistance: $I = Bvl/(R + r)$, and the potential difference between its ends is <strong>not</strong> $Bvl$ but $Bvl - Ir$, the part left over after its own drop.</p>
+</card>
+
+<div class="emi-slip">
+<div class="emi-slip__head"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Spot the slip</div>
+<p>A rod of resistance $0.5\ \Omega$ and length $0.4$ m slides at $5\ \text{m/s}$ on rails joined by $R = 1.5\ \Omega$, in a $0.5$ T field. Find the power delivered to $R$. One line contains the mistake (and the next line inherits it).</p>
+<ol>
+<li>emf: $\varepsilon = Bvl = 0.5 \times 5 \times 0.4 = 1$ V.</li>
+<li>Current: $I = \varepsilon/(R + r) = 1/2 = 0.5$ A.</li>
+<li>The rod is the source, so the voltage across its ends is its emf, $1$ V.</li>
+<li>Power to $R$: $V^2/R = 1^2/1.5 = 0.67$ W.</li>
+</ol>
+<details><summary>Show the slip</summary><div><p><strong>Line 3.</strong> A source with internal resistance loses $Ir$ inside itself: the voltage across the rod’s ends is $1 - 0.5 \times 0.5 = 0.75$ V. Then the power to $R$ is $0.75^2/1.5 = I^2R = 0.375$ W. As a check, the total heat $I^2(R + r) = 0.5$ W equals the power you put in, $BIl \times v = 0.1 \times 5$.</p></div></details>
+</div>
+
+<q type="single" answer="B" title="Two resistors and a connector">
+<stem>A rails circuit has a resistor of $2\ \Omega$ joining the rails at <strong>each</strong> end. A connecting rod of resistance $1\ \Omega$ and length $0.5$ m slides between them at $4\ \text{m/s}$ in a field of $1$ T. The current through each end resistor is</stem>
+<opt>$1\ \text{A}$</opt>
+<opt>$0.5\ \text{A}$</opt>
+<opt>$0.67\ \text{A}$</opt>
+<opt>$0.25\ \text{A}$</opt>
+<hint>The rod is a cell of emf $Bvl$ and internal resistance $1\ \Omega$. Seen from the rod, how are the two end resistors connected?</hint>
+<sol><p>$\varepsilon = Bvl = 1 \times 4 \times 0.5 = 2$ V. From the rod’s two ends, the left resistor and the right resistor are both connected straight across, in <strong>parallel</strong>: $2\,\|\,2 = 1\ \Omega$. Total resistance $1 + 1 = 2\ \Omega$, so the rod carries $1$ A, which splits equally: $0.5$ A through each end resistor. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<card>
+<h2>Let it go</h2>
+<p>Now stop controlling the speed and let the forces decide. Newton’s second law for the rod, with drag $B^2l^2v/R$, has three versions that cover almost every exam question. Write $\tau = \dfrac{mR}{B^2l^2}$, the rod’s <strong>time constant</strong>.</p>
+<tbl><table>
+<thead><tr><th>What happens</th><th>Equation of motion</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><strong>Kicked</strong> to $v_0$, then left to coast</td><td>$m\dfrac{dv}{dt} = -\dfrac{B^2l^2v}{R}$</td><td>$v = v_0e^{-t/\tau}$; it travels $x = v_0\tau = \dfrac{mv_0R}{B^2l^2}$ in total, and all $\tfrac12mv_0^2$ becomes heat</td></tr>
+<tr><td>Pulled by a <strong>steady force</strong> $F$</td><td>$m\dfrac{dv}{dt} = F - \dfrac{B^2l^2v}{R}$</td><td>terminal speed $v_t = \dfrac{FR}{B^2l^2}$; $v = v_t(1 - e^{-t/\tau})$</td></tr>
+<tr><td><strong>Falling</strong> on vertical rails</td><td>$m\dfrac{dv}{dt} = mg - \dfrac{B^2l^2v}{R}$</td><td>terminal speed $v_t = \dfrac{mgR}{B^2l^2}$</td></tr>
+</tbody>
+</table></tbl>
+<p>On rails tilted at $\theta$ with the field <strong>perpendicular to the rails</strong>, replace $mg$ by $mg\sin\theta$. If instead the field is <strong>vertical</strong>, only $B\cos\theta$ is perpendicular to the rails’ plane, and the drag (horizontal) has only a part $\cos\theta$ along the slope: $v_t = \dfrac{mgR\sin\theta}{B^2l^2\cos^2\theta}$.</p>
+<callout kind="intuition" title="It never stops, but it doesn’t go far">
+<p>A coasting rod never quite comes to rest, because the drag fades as it slows. Yet the total distance $v_0\tau$ is finite, like a ball rolling into thicker and thicker honey. There is a neat shortcut, too: the drag’s total impulse is $\int BIl\,dt = Bl\,Q = mv_0$, so the charge that flows is $Q = mv_0/(Bl)$.</p>
+</callout>
+</card>
+
+<lab sim="emi-rails-lab" data-mode="kick" title="Kick it, pull it, drop it">
+<p>The rod now moves by itself; the graph shows its speed. Things to try. <strong>(1)</strong> <em>Kick it</em>, then double the mass: $\tau$ doubles and the rod coasts twice as far. <strong>(2)</strong> Double $B$: the time constant falls to a quarter ($B$ is squared). <strong>(3)</strong> <em>Pull steadily</em> and watch the speed level off at the dashed terminal line; raise $R$ and it levels off higher. <strong>(4)</strong> <em>Let it fall</em>, and check the power readout: once the rod reaches terminal speed, every watt of gravity’s work $mgv$ is appearing as heat.</p>
+</lab>
+
+<q type="integer" answer="5" title="How far does it coast?">
+<stem>A rod of mass $100$ g and length $0.4$ m is given a speed of $2\ \text{m/s}$ along smooth horizontal rails joined by a $1\ \Omega$ resistor, in a vertical field of $0.5$ T. How far (in metres) does it travel before it effectively stops?</stem>
+<sol><p>$B^2l^2 = 0.25 \times 0.16 = 0.04$. Total distance $x = \dfrac{mv_0R}{B^2l^2} = \dfrac{0.1 \times 2 \times 1}{0.04} = 5$ m. <strong>Answer: 5.</strong></p></sol>
+</q>
+
+<q type="numeric" answer="2.5" tol="0.01" title="Terminal speed">
+<stem>A horizontal rod of mass $20$ g and length $20$ cm slides without friction down a pair of vertical rails joined at the top by a $0.5\ \Omega$ resistor. A horizontal field of $1$ T is perpendicular to the plane of the rails. Taking $g = 10\ \text{m/s}^2$, the rod’s terminal speed is ____ m/s.</stem>
+<sol><p>At terminal speed the drag balances the weight: $\dfrac{B^2l^2v_t}{R} = mg$, so $v_t = \dfrac{mgR}{B^2l^2} = \dfrac{0.02 \times 10 \times 0.5}{1 \times 0.04} = 2.5\ \text{m/s}$. <strong>Answer: 2.5.</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2018">
+<stem>A copper rod of mass $m$ slides under gravity on two smooth parallel rails, with separation $l$, set at an angle $\theta$ to the horizontal. At the bottom, the rails are joined by a resistance $R$. There is a uniform magnetic field $B$ normal to the plane of the rails. The terminal velocity of the rod is</stem>
+<opt>$\dfrac{mgR\sin\theta}{B^2l^2}$</opt>
+<opt>$\dfrac{mgR\cot\theta}{B^2l^2}$</opt>
+<opt>$\dfrac{mgR\tan\theta}{B^2l^2}$</opt>
+<opt>$\dfrac{mgR\cos\theta}{B^2l^2}$</opt>
+<sol><p>The field is normal to the rails, so the whole of $B$ counts: $\varepsilon = Bvl$, $I = Bvl/R$, and the drag $B^2l^2v/R$ acts along the slope. Gravity’s pull along the slope is $mg\sin\theta$. Balance: $v_t = \dfrac{mgR\sin\theta}{B^2l^2}$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2019">
+<stem>A thin strip $10$ cm long lies across a U-shaped wire of negligible resistance and is attached to a spring of spring constant $0.5\ \text{N m}^{-1}$. The assembly is in a uniform magnetic field of $0.1$ T, perpendicular to its plane. The strip is pulled from its equilibrium position and released. Its mass is $50$ g and its resistance $10\ \Omega$; air drag is negligible. The number of oscillations it performs before its amplitude decreases by a factor of $e$ is close to</stem>
+<opt>$5000$</opt>
+<opt>$50\,000$</opt>
+<opt>$1000$</opt>
+<opt>$10\,000$</opt>
+<hint>The magnetic drag $B^2l^2v/R$ is a damping force $bv$. For damped SHM the amplitude falls as $e^{-bt/2m}$.</hint>
+<sol><p>Damping constant $b = B^2l^2/R = 0.01 \times 0.01/10 = 10^{-5}\ \text{kg/s}$. The amplitude falls by $e$ in a time $2m/b = 0.1/10^{-5} = 10^4$ s. The period is $2\pi\sqrt{m/k} = 2\pi\sqrt{0.1} \approx 1.99$ s. Number of oscillations $\approx 10^4/1.99 \approx 5000$. A lovely bridge back to damped oscillations. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Rides that stop themselves">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Look out of a window, or at the far wall, and let your eyes relax for a few breaths.</p>
+<p>Many drop towers and roller coasters stop with rows of strong permanent magnets: copper or aluminium fins on the car slide between them, and eddy currents in the fins brake the car. No pads to wear, no power needed, and it works even in a power cut. Because the drag is proportional to speed, it is fierce at first and gentle at the end.</p>
+</callout>
+
+<card>
+<h2>A loop crossing a field</h2>
+<p>Now a closed loop slides at steady speed through a strip of field. Only the edge (or edges) cutting through the boundary of the field matter. For a square loop of side $a$ crossing a strip wider than itself:</p>
+<ol>
+<li><strong>Entering:</strong> one edge is inside, cutting the field. $\varepsilon = Bav$, $I = Bav/R$, drag $B^2a^2v/R$.</li>
+<li><strong>Completely inside:</strong> both edges cut the field and their emfs cancel round the loop. The flux is steady: no current, no drag.</li>
+<li><strong>Leaving:</strong> one edge is still cutting, the flux is falling, the current runs the other way, and the drag is <em>still</em> backwards.</li>
+</ol>
+<p>So the flux graph is a trapezium, the emf graph two flat blocks of opposite sign, and the force graph two flat blocks of the same sign. For a loop that isn’t a square, the emf at each moment is $Bv$ times the length of loop crossing the field’s edge: a triangle going in point-first gives an emf that grows steadily; a circle gives a curved hump.</p>
+</card>
+
+<lab sim="emi-loop-lab" title="Through the strip">
+<p>The graphs fill in as the loop moves, so you can predict each one before it appears. Things to try. <strong>(1)</strong> With the square, pause just as the loop is fully inside: the emf is zero although the flux is at its largest. <strong>(2)</strong> Make the strip <strong>narrower</strong> than the loop. Now there is a stretch where the loop’s leading edge has left while its trailing edge hasn’t entered: the flux is steady again (the strip is fully inside the loop). <strong>(3)</strong> Try the triangle and the circle, and compare their emf shapes with their heights at the field’s edge.</p>
+</lab>
+
+<q type="single" answer="D" title="At ten seconds">
+<stem>A square loop of side $15$ cm moves to the right at a steady $2$ cm/s. Its front edge enters a $50$ cm wide region of uniform field at $t = 0$. The emf induced in the loop at $t = 10$ s is</stem>
+<opt>$B \times 0.15 \times 0.02$, with the current anticlockwise</opt>
+<opt>$B \times 0.15 \times 0.02$, with the current clockwise</opt>
+<opt>$2 \times B \times 0.15 \times 0.02$</opt>
+<opt>zero</opt>
+<sol><p>At $t = 10$ s the front edge has gone $20$ cm into the field, so the back edge is $5$ cm in: the whole loop is inside (and the front edge won’t reach the far side until $t = 25$ s). The flux is steady, so the emf is zero. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2023">
+<stem>A square loop of area $25\ \text{cm}^2$ has a resistance of $10\ \Omega$. It is placed in a uniform magnetic field of $40.0$ T, with its plane perpendicular to the field. The work done in pulling the loop out of the field slowly and uniformly in $1.0$ s is</stem>
+<opt>$2.5 \times 10^{-3}\ \text{J}$</opt>
+<opt>$1.0 \times 10^{-3}\ \text{J}$</opt>
+<opt>$1.0 \times 10^{-4}\ \text{J}$</opt>
+<opt>$5.0 \times 10^{-3}\ \text{J}$</opt>
+<sol><p>Side $a = 5$ cm, pulled out (a distance $a$) in $1.0$ s, so $v = 0.05\ \text{m/s}$. $\varepsilon = Bav = 40 \times 0.05 \times 0.05 = 0.1$ V; heat $= \dfrac{\varepsilon^2}{R}\,t = \dfrac{0.01}{10} \times 1.0 = 1.0 \times 10^{-3}$ J. At a steady speed, all the work done becomes heat. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="integer" answer="216" pyq="JEE Main 2024">
+<stem>A rectangular loop of sides $12$ cm and $5$ cm, with its sides parallel to the $x$ axis and $y$ axis respectively, moves with a velocity of $5\ \text{cm/s}$ in the positive $x$ direction, in a space containing a variable magnetic field in the positive $z$ direction. The field has a gradient of $10^{-3}\ \text{T/cm}$ along the negative $x$ direction, and it is decreasing with time at the rate of $10^{-3}\ \text{T/s}$. If the resistance of the loop is $6\ \text{m}\Omega$, the power dissipated by the loop as heat is ____ $\times 10^{-9}$ W.</stem>
+<hint>Two things make the flux fall: the loop moves towards weaker field, and the field everywhere is weakening. Add the two rates.</hint>
+<sol><p>The field falls by $10^{-3}$ T for every cm in $+x$, i.e. $0.1$ T/m. Moving at $0.05$ m/s, the loop sees the field falling by $0.1 \times 0.05 = 5\times10^{-3}$ T/s because of its motion, plus $10^{-3}$ T/s because the field itself is weakening: $6\times10^{-3}$ T/s in all. (The field varies linearly across the loop, so the flux is the area times the field at its centre.)</p>
+<p>$\varepsilon = A\,dB/dt = (0.12 \times 0.05) \times 6\times10^{-3} = 3.6\times10^{-5}$ V. $P = \varepsilon^2/R = (3.6\times10^{-5})^2/(6\times10^{-3}) = 2.16 \times 10^{-7}\ \text{W} = 216 \times 10^{-9}$ W. <strong>Answer: 216.</strong></p></sol>
+</q>
+
+<card>
+<h2>Myth or physics?</h2>
+<div class="emi-myths">
+<details class="emi-myth"><summary>Magnetic brakes alone can bring a train to a complete stop.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>The braking force is proportional to speed, so it fades away as the train slows. Trains and rides with eddy-current or regenerative brakes still need friction brakes (or a final push) for the last few metres.</p></div></details>
+<details class="emi-myth"><summary>A rod kicked along smooth rails with a resistor never stops moving, but only travels a finite distance.</summary><div><p><span class="verdict verdict--true">Physics</span></p><p>$v = v_0e^{-t/\tau}$ is never exactly zero, but the distance $\int v\,dt = v_0\tau$ is finite.</p></div></details>
+<details class="emi-myth"><summary>Pushing a rod along rails at a steady speed takes no force, since it isn’t accelerating.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>With the circuit closed, there is a magnetic drag $B^2l^2v/R$, and you have to supply it, watt for watt, as heat in the resistor. Open the circuit, and the drag disappears.</p></div></details>
+<details class="emi-myth"><summary>A loop moving through a uniform field always has an induced current.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>Only while its flux changes: going in or coming out. Fully inside a uniform field, the emfs in its leading and trailing edges cancel.</p></div></details>
+</div>
+</card>
+
+<card>
+<callout kind="recap" title="Lesson 5 in five lines">
+<ul>
+<li>Rod on rails: $I = Bvl/R$; the field pushes back on the rod with $F = B^2l^2v/R$, against the motion. With rod resistance $r$: $I = Bvl/(R+r)$ and the rod’s terminal voltage is $Bvl - Ir$.</li>
+<li>Power in $= Fv = I^2R$: all your work becomes heat. That is Lenz’s law as bookkeeping.</li>
+<li>$\tau = mR/B^2l^2$. Coasting: $v = v_0e^{-t/\tau}$, distance $mv_0R/B^2l^2$, charge $mv_0/Bl$. Terminal speeds: $FR/B^2l^2$, $mgR/B^2l^2$, $mgR\sin\theta/B^2l^2$.</li>
+<li>A loop crossing a field: emf only while an edge cuts the boundary; zero when it is fully inside a uniform field; the drag always opposes the motion.</li>
+<li>Emf of a moving loop $= Bv \times$ (its length across the field’s edge); with a field gradient, add the motion and time-change rates.</li>
+</ul>
+</callout>
+</card>

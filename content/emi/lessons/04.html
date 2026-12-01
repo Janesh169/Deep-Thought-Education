@@ -1,0 +1,213 @@
+<card>
+<h2>A voltmeter in the Thames</h2>
+<callout kind="story" label="January 1832 · Waterloo Bridge" title="Faraday goes fishing">
+<p>A few months after his ring experiment, Faraday had a bold thought. River water conducts electricity. The Thames flows east through London, and the Earth’s magnetic field passes down through it. So the river itself should be a conductor moving through a magnetic field, and there should be a voltage between its two banks.</p>
+<p>He ran a long copper wire along Waterloo Bridge, with platinum plates on its ends dipped into the water, and watched a galvanometer. The needle never gave him a result he could trust, and he gave up. He was right about the physics, though: the effect was real, just far too small for his instruments to pick out.</p>
+</callout>
+<?py fig(470, 196,
+  path('M10 40 L460 40 L460 150 L10 150 Z', 'shade-v') + path('M10 40 L460 40', 'ln') + path('M10 150 L460 150', 'ln') +
+  ''.join(bmark(x, y, 'in', 4) for x in list(range(40, 260, 52)) + list(range(352, 460, 52)) for y in (64, 126)) +
+  g(''.join(arr(x, 95, x + 34, 95, 'ln vio', 'ah-v') for x in (40, 150, 360)), 'emi-glide', '--T:2.6s;--x0:-20px;--x1:40px') +
+  '<rect class="core" x="282" y="8" width="36" height="174" rx="3"/>' +
+  '<rect class="dot-a" x="293" y="44" width="14" height="7"/><rect class="dot-a" x="293" y="139" width="14" height="7"/>' +
+  wire([(300, 51), (300, 82)]) + wire([(300, 108), (300, 139)]) + meter(300, 95, 13, 'G') +
+  plus(330, 52, '+') + plus(330, 146, '−') +
+  note(300, 194, 'Waterloo Bridge: the wire runs along it') + note(420, 30, 'north bank', 'sm') + note(420, 168, 'south bank', 'sm') +
+  note(120, 112, 'water flowing east', 'sm') + note(14, 28, 'Earth’s field: downward (⊗)', 'sm', 'start'),
+  'Seen from above: river water flowing east through the downward part of the Earth’s field. Each bit of water is a conductor moving through a field, so the north bank should sit at a slightly higher potential.',
+  'Top view of a river flowing east between two banks, in a field pointing into the page. A bridge crosses it; plates hanging at each end of the bridge are joined through a galvanometer, and the north side is marked plus.') ?>
+<p>He was right. Today, oceanographers measure ocean currents by the voltage they induce in undersea telephone cables (the Florida Current has been watched this way since 1982), and physiologists measure blood flow with an <strong>electromagnetic flowmeter</strong>, a cuff that fits round an artery: Faraday’s river in a tube. The idea is called <strong>motional emf</strong>: a conductor moving through a magnetic field becomes a source of emf. No change in the field is needed, just motion.</p>
+</card>
+
+<card>
+<h2>A battery with no chemicals</h2>
+<p>Take a metal rod of length $l$ and move it at speed $v$ through a uniform field $B$, with the rod, its velocity and the field all at right angles to each other.</p>
+<?py fig(460, 200,
+  bfield(20, 14, 260, 172, 'in', 28) +
+  line(150, 34, 150, 166, 'cu thick') + arr(162, 100, 206, 100, 'ln', 'ah') + var(212, 104, 'v', 'it', 'start') +
+  plus(164, 44, '+') + plus(164, 166, '−') +
+  dot(141, 150, 3.4, 'dot-a') + dot(141, 160, 3.4, 'dot-a') + dot(141, 140, 3.4, 'dot-a') +
+  arr(128, 70, 128, 96, 'ln okk', 'ah-o') + note(122, 86, 'E', 'sm', 'end') +
+  note(300, 40, 'Each electron feels −ev × B: down.', 'sm', 'start') +
+  note(300, 62, 'Electrons pile up at the bottom;', 'sm', 'start') + note(300, 76, 'the top is left positive.', 'sm', 'start') +
+  note(300, 98, 'They stop piling up when the', 'sm', 'start') + note(300, 112, 'electric force eE balances evB:', 'sm', 'start') + note(300, 126, 'E = vB inside the rod.', 'sm', 'start') +
+  note(300, 150, 'Potential difference across', 'sm', 'start') + note(300, 164, 'the rod: El = Bvl.', 'sm', 'start'),
+  'A rod moving to the right through a field into the page. The magnetic force sorts the charges, top positive and bottom negative, until an electric field inside the rod holds the rest in balance.',
+  'A vertical rod moves right through a field into the page. Electrons collect at its bottom end, the top is positive, and an electric field inside the rod points down.') ?>
+<p>Every free electron in the rod is carried along at $v$, so it feels a magnetic force $-e\,\vec v\times\vec B$ along the rod. Electrons drift to one end and leave the other end positive. The separated charges set up an electric field inside the rod, and the drift stops when the electric force balances the magnetic one: $eE = evB$, so $E = vB$. The potential difference between the ends is $El$:</p>
+$$\varepsilon = Bvl.$$
+<p>This rod is now a source of emf, like a battery whose “chemistry” is the magnetic force. Connect its ends with a wire that is <em>not</em> moving, and a current flows (Lesson 5). Left open, it just sits there with $Bvl$ volts across it.</p>
+<callout kind="key" title="The rules of motional emf">
+<ul>
+<li>$\varepsilon = Bvl$ when $\vec B$, $\vec v$ and the rod are mutually perpendicular. In general, $\varepsilon = (\vec v\times\vec B)\cdot\vec l$: only the perpendicular parts count. If any two of the three are parallel, $\varepsilon = 0$.</li>
+<li><strong>Which end is positive:</strong> the end that $\vec v\times\vec B$ points to. (That is the way the magnetic force pushes a <em>positive</em> charge.)</li>
+<li>Inside the rod, the emf drives current from − to +, just like inside a cell.</li>
+</ul>
+</callout>
+<derive tag="Same answer, other view" title="Cutting flux">
+<p>Faraday thought of it as the rod “cutting” field lines. In a time $dt$ the rod sweeps out an area $l\,v\,dt$, and so cuts through a flux $d\Phi = B\,l\,v\,dt$. The rate is $d\Phi/dt = Bvl$, the same as from the magnetic force. If the rod is part of a circuit, this is exactly the rate at which the flux through the circuit changes, so Faraday’s law and the force on the electrons are two descriptions of one thing.</p>
+</derive>
+</card>
+
+<lab sim="emi-rails-lab" title="Drag a rod through a field">
+<p>Drag the rod along the rails and watch the emf readout follow your speed, not your position. Things to try. <strong>(1)</strong> Stop: the emf is zero, wherever the rod is. <strong>(2)</strong> Drag it the other way: the + and − swap ends. <strong>(3)</strong> Flip the field out of the page: they swap again. <strong>(4)</strong> Double the field: double the emf at the same speed. (The resistor lets a current flow; that, and the force you may feel the rod push back with, is next lesson’s story.)</p>
+</lab>
+
+<q type="single" answer="C" title="Which end?">
+<stem>A horizontal metal rod lies along the east–west line and is moved <strong>north</strong>, in a place where the magnetic field points <strong>vertically downward</strong>. (The Earth’s field has a downward part like this everywhere in the northern hemisphere.) Which end of the rod is at the higher potential?</stem>
+<opt>the east end</opt>
+<opt>both ends equally; the top surface is positive instead</opt>
+<opt>the west end</opt>
+<opt>neither: the emf is zero</opt>
+<hint>Take east $= \hat x$, north $= \hat y$, up $= \hat z$. Work out the direction of $\vec v\times\vec B$.</hint>
+<sol><p>$\vec v\times\vec B \propto \hat y\times(-\hat z) = -\hat x$, which points west. The magnetic force pushes positive charge to the <strong>west</strong> end, so that end is at the higher potential. (If the field pointed up, as it does in the southern hemisphere, the east end would be positive.) <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2019">
+<stem>A solid metal cube of edge length $2$ cm moves in the positive $y$ direction at a constant speed of $6\ \text{m/s}$. There is a uniform magnetic field of $0.1$ T in the positive $z$ direction. The potential difference between the two faces of the cube perpendicular to the $x$ axis is</stem>
+<opt>$12\ \text{mV}$</opt>
+<opt>$6\ \text{mV}$</opt>
+<opt>$1\ \text{mV}$</opt>
+<opt>$2\ \text{mV}$</opt>
+<sol><p>$\vec v\times\vec B \propto \hat y\times\hat z = \hat x$: the charges are pushed along $x$, so the faces perpendicular to $x$ get the potential difference. Treat the cube as a rod of length $l = 2$ cm along $x$: $\varepsilon = Bvl = 0.1 \times 6 \times 0.02 = 0.012\ \text{V} = 12$ mV. A solid block works just like a rod. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>Bent wires: join the ends</h2>
+<p>A wire of any shape, moving with one velocity through a uniform field, has the same emf as a <strong>straight</strong> wire joining its two ends. Every little piece contributes $(\vec v\times\vec B)\cdot d\vec l$, and since $\vec v\times\vec B$ is the same everywhere, the pieces add up to $(\vec v\times\vec B)\cdot\vec L$, where $\vec L$ is the straight line from one end to the other.</p>
+<?py fig(460, 176,
+  bfield(16, 10, 428, 150, 'in', 30, False) +
+  path('M90 40 A50 50 0 0 1 90 140', 'cu thick') + line(90, 40, 90, 140, 'ln acc dash') + arr(150, 90, 188, 90, 'ln', 'ah') + var(194, 94, 'v', 'it', 'start') +
+  note(90, 168, 'moving ⊥ to its diameter: ε = B v (2R)') +
+  path('M300 120 A50 50 0 0 1 400 120', 'cu thick') + line(300, 120, 400, 120, 'ln acc dash') + arr(350, 140, 388, 140, 'ln', 'ah') + var(394, 144, 'v', 'it', 'start') +
+  note(350, 168, 'moving along its diameter: ε = 0'),
+  'A semicircular wire behaves like the dashed diameter joining its ends. Moving across the diameter, the effective length is 2R; moving along it, the effective length across the motion is zero.',
+  'Two semicircular wires in a field into the page. One moves perpendicular to its diameter, with emf B v 2R; the other moves along its diameter, with zero emf.') ?>
+<p>So for a bent wire, find the <strong>effective length</strong>: the straight line joining the ends, and then only its part perpendicular to $\vec v$ (and to $\vec B$).</p>
+</card>
+
+<q type="single" answer="B" title="An L-shaped wire">
+<stem>An L-shaped wire has two straight arms, $3$ cm and $4$ cm long, at right angles. It lies in the plane of the page and moves at $5\ \text{m/s}$ in a direction perpendicular to the line joining its two free ends, through a field of $0.2$ T pointing into the page. The emf between the free ends is</stem>
+<opt>$70\ \text{mV}$</opt>
+<opt>$50\ \text{mV}$</opt>
+<opt>$40\ \text{mV}$</opt>
+<opt>$30\ \text{mV}$</opt>
+<sol><p>The straight line joining the free ends is the hypotenuse, $\sqrt{3^2 + 4^2} = 5$ cm, and the velocity is perpendicular to it. So $\varepsilon = Bvl_{\text{eff}} = 0.2 \times 5 \times 0.05 = 0.05$ V $= 50$ mV. (70 mV comes from adding the two arms, which ignores the directions.) <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="AIEEE 2005">
+<stem><p>One conducting U-tube can slide inside another, as shown, keeping electrical contact. A magnetic field $B$ acts perpendicular to the plane of the figure. If each tube moves towards the other at a constant speed $v$, the emf induced in the circuit, in terms of $B$, $l$ and $v$ (where $l$ is the width of each tube), is</p>
+<?py fig(360, 120,
+  bfield(10, 8, 340, 104, 'in', 26, False) +
+  poly([(250, 28), (110, 28), (110, 92), (250, 92)], 'cu thick') + poly([(90, 36), (280, 36), (280, 84), (90, 84)], 'ln thick') +
+  arr(60, 60, 92, 60, 'ln', 'ah') + var(56, 64, 'v', 'it', 'end') + arr(320, 60, 288, 60, 'ln', 'ah') + var(326, 64, 'v', 'it', 'start') +
+  dim(296, 36, 296, 84, '', 8) + var(312, 112, 'l', 'it'),
+  '', 'Two U-shaped tubes, one sliding inside the other, move towards each other with speed v in a field perpendicular to the page') ?></stem>
+<opt>zero</opt>
+<opt>$Blv$</opt>
+<opt>$2Blv$</opt>
+<opt>$-Blv$</opt>
+<hint>Look at the rate at which the enclosed area shrinks.</hint>
+<sol><p>The closed loop is the rectangle between the two cross-pieces. Each end moves inwards at $v$, so the length of the rectangle shrinks at $2v$ and its area at $2vl$. $|\varepsilon| = B\,dA/dt = 2Blv$. Equivalently, each moving end is a rod with emf $Blv$, and the two emfs act the same way round the loop. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Your own magnetic field">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Stand up if you can, stretch your arms out wide, and breathe with the ring.</p>
+<p>Your arms are now about 1.6 m of salty, conducting water, standing in the Earth’s magnetic field. Walk briskly forward like that and there is a motional emf of about a tenth of a millivolt from one hand to the other. You will not feel it.</p>
+</callout>
+
+<card>
+<h2>The Earth’s field: which part counts?</h2>
+<p>The Earth’s field at a place has a <strong>horizontal component</strong> $B_H$, pointing roughly north, and a <strong>vertical component</strong> $B_V$, pointing down in the northern hemisphere. They are linked by the angle of dip $\delta$: $B_V = B_H\tan\delta$ and $B = \sqrt{B_H^2 + B_V^2}$. For any motion, keep only the part of the field perpendicular to both the rod and its velocity:</p>
+<tbl><table>
+<thead><tr><th>Situation</th><th>Rod</th><th>Moves</th><th>Field that counts</th></tr></thead>
+<tbody>
+<tr><td>Aeroplane in level flight</td><td>wings, horizontal</td><td>horizontally</td><td>$B_V$ (any heading)</td></tr>
+<tr><td>Train axle</td><td>horizontal, across the track</td><td>horizontally</td><td>$B_V$</td></tr>
+<tr><td>Car or boat aerial</td><td>vertical</td><td>east or west</td><td>$B_H$</td></tr>
+<tr><td>Wire lying east–west, falling</td><td>horizontal, E–W</td><td>down</td><td>$B_H$</td></tr>
+<tr><td>Wire lying north–south, falling</td><td>horizontal, N–S</td><td>down</td><td>none: $\vec v\times\vec B_H$ is east–west, across the rod, not along it</td></tr>
+</tbody>
+</table></tbl>
+<div class="emi-nums">
+<div><b>0.56 V</b><span>between the wingtips of a jumbo jet over Delhi (64 m span, 250 m/s, and a vertical field of 35 µT there)</span></div>
+<div><b>1.7 mV</b><span>across the 1.676 m axle of a broad-gauge train at 108 km/h near Delhi</span></div>
+<div><b>≈ 20 mV</b><span>across the Thames at full tide (250 m wide, 2 m/s, a vertical field of 45 µT): what Faraday was hunting for</span></div>
+<div><b>3500 V</b><span>along a 20 km tether trailed from the Space Shuttle in 1996, before it snapped</span></div>
+</div>
+</card>
+
+<q type="single" answer="D" pyq="AIEEE 2011">
+<stem>A boat moves due east in a region where the Earth’s magnetic field is $5.0 \times 10^{-5}\ \text{N A}^{-1}\text{m}^{-1}$, due north and horizontal. The boat carries a vertical aerial $2$ m long. If the boat’s speed is $1.50\ \text{m s}^{-1}$, the magnitude of the emf induced in the aerial is</stem>
+<opt>$1\ \text{mV}$</opt>
+<opt>$0.75\ \text{mV}$</opt>
+<opt>$0.50\ \text{mV}$</opt>
+<opt>$0.15\ \text{mV}$</opt>
+<sol><p>Aerial (vertical), velocity (east) and field (north) are mutually perpendicular. $\varepsilon = Bvl = 5.0\times10^{-5} \times 1.50 \times 2 = 1.5 \times 10^{-4}\ \text{V} = 0.15$ mV. (The odd unit N A⁻¹ m⁻¹ is just the tesla.) <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2019">
+<stem>A $10$ m long horizontal wire extends from north-east to south-west. It is falling with a speed of $5.0\ \text{m s}^{-1}$, at right angles to the horizontal component of the Earth’s magnetic field, of $0.3 \times 10^{-4}\ \text{Wb/m}^2$. The induced emf in the wire is</stem>
+<opt>$1.5 \times 10^{-3}\ \text{V}$</opt>
+<opt>$1.1 \times 10^{-3}\ \text{V}$</opt>
+<opt>$0.3 \times 10^{-3}\ \text{V}$</opt>
+<opt>$2.5 \times 10^{-3}\ \text{V}$</opt>
+<hint>The wire runs at 45° to north. Only its east–west part has $\vec v\times\vec B_H$ along it.</hint>
+<sol><p>Falling ($\vec v$ down) through $B_H$ (north): $\vec v\times\vec B_H$ points east–west. Only the wire’s east–west length counts: $10\cos45° = 7.07$ m. $\varepsilon = B_Hvl_{\text{eff}} = 0.3\times10^{-4} \times 5.0 \times 7.07 = 1.06 \times 10^{-3}$ V. (Option A uses the whole 10 m.) <strong>Answer (B).</strong></p></sol>
+</q>
+
+<div class="emi-slip">
+<div class="emi-slip__head"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Spot the slip</div>
+<p>A car with a $1.5$ m steel axle drives north at $20\ \text{m/s}$. The Earth’s field there is $50\ \mu$T with an angle of dip of $60°$. Find the emf across the axle. One line is wrong.</p>
+<ol>
+<li>The axle is horizontal and moves horizontally, so only the vertical component of the field cuts it.</li>
+<li>$B_V = B\cos 60° = 50 \times 0.5 = 25\ \mu$T.</li>
+<li>$\varepsilon = B_Vvl = 25\times10^{-6} \times 20 \times 1.5$.</li>
+<li>$\varepsilon = 7.5\times10^{-4}\ \text{V} = 0.75$ mV.</li>
+</ol>
+<details><summary>Show the slip</summary><div><p><strong>Line 2.</strong> The angle of dip is measured down from the <em>horizontal</em>, so $B_V = B\sin\delta = 50 \times 0.866 = 43.3\ \mu$T and $B_H = B\cos\delta$. Then $\varepsilon = 43.3\times10^{-6} \times 20 \times 1.5 = 1.3$ mV. Line 1 is right, and so is the heading: driving north, east or anywhere, a horizontal axle always cuts $B_V$.</p></div></details>
+</div>
+
+<q type="numeric" answer="108.25" tol="0.5" pyq="JEE Main 2021">
+<stem>An aeroplane, with its wings spread $10$ m, is flying at $180\ \text{km/h}$ in a horizontal direction. The total intensity of the Earth’s field there is $2.5 \times 10^{-4}\ \text{Wb/m}^2$ and the angle of dip is $60°$. The emf induced between the tips of the wings is ____ mV.</stem>
+<hint>Convert the speed to m/s. Which component of the field is perpendicular to both the wings and the velocity?</hint>
+<sol><p>$v = 180/3.6 = 50\ \text{m/s}$. Horizontal wings moving horizontally cut only $B_V = B\sin 60° = 2.5\times10^{-4} \times 0.866 = 2.165\times10^{-4}$ T. $\varepsilon = B_Vvl = 2.165\times10^{-4} \times 50 \times 10 = 0.108$ V $= 108.25$ mV. <strong>Answer: 108.25.</strong></p></sol>
+</q>
+
+<card>
+<h2>When the field isn’t uniform</h2>
+<p>If $B$ changes along the rod, add up the emf piece by piece: $\varepsilon = \int B\,v\,dl$. The classic case is a rod moving parallel to a long straight wire carrying current $I$, with the rod pointing away from the wire, from distance $a$ to distance $a + l$. The wire’s field at distance $r$ is $\mu_0I/2\pi r$, so</p>
+$$\varepsilon = \int_a^{a+l} \frac{\mu_0 I}{2\pi r}\,v\,dr = \frac{\mu_0 I v}{2\pi}\ln\frac{a + l}{a}.$$
+</card>
+
+<q type="single" answer="C" title="Beside a long wire">
+<stem>A long straight wire carries a steady current $I$. A rod of length $l$ is held perpendicular to the wire, in the same plane, with its near end at distance $l$ from the wire, and moved parallel to the wire at speed $v$. The emf between its ends is</stem>
+<opt>$\dfrac{\mu_0 I v}{2\pi}$</opt>
+<opt>$\dfrac{\mu_0 I v}{4\pi}$</opt>
+<opt>$\dfrac{\mu_0 I v}{2\pi}\ln 2$</opt>
+<opt>$\dfrac{\mu_0 I v l}{2\pi}$</opt>
+<sol><p>The rod runs from $r = l$ to $r = 2l$, so $\varepsilon = \dfrac{\mu_0 I v}{2\pi}\ln\dfrac{2l}{l} = \dfrac{\mu_0 I v}{2\pi}\ln 2$. Notice the answer doesn’t depend on $l$ itself: double the rod and its distance, and the weaker field exactly makes up for the longer rod. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<h2>Myth or physics?</h2>
+<div class="emi-myths">
+<details class="emi-myth"><summary>An airliner could light its cabin with the half volt between its wingtips.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>To get a current you need a circuit, and any wire you run back from one wingtip to the other is moving through the same field and has the same emf in it. The two cancel round the loop. A circuit that moves as a whole through a uniform field has no change of flux, so no current.</p></div></details>
+<details class="emi-myth"><summary>A rod moving <em>along</em> its own length through a field has no emf.</summary><div><p><span class="verdict verdict--true">Physics</span></p><p>$\vec v\times\vec B$ is then perpendicular to the rod, so the charges are pushed sideways across its thickness, not along it.</p></div></details>
+<details class="emi-myth"><summary>Motional emf needs the magnetic field to change.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>The field can be perfectly steady. The emf comes from the magnetic force on the charges carried along by the moving conductor.</p></div></details>
+<details class="emi-myth"><summary>Blood flow can be measured with Faraday’s failed river experiment.</summary><div><p><span class="verdict verdict--true">Physics</span></p><p>An electromagnetic flowmeter puts a magnetic field across a blood vessel and measures the tiny voltage across it: $\varepsilon = Bvd$, with $d$ the vessel’s width. Blood conducts, just like river water.</p></div></details>
+</div>
+</card>
+
+<card>
+<callout kind="recap" title="Lesson 4 in five lines">
+<ul>
+<li>A conductor moving through a field has an emf $\varepsilon = Bvl$ (all three perpendicular); in general $(\vec v\times\vec B)\cdot\vec l$. Any two parallel: zero.</li>
+<li>The end that $\vec v\times\vec B$ points to is positive. Inside the rod, current flows from − to +.</li>
+<li>A bent wire acts like the straight line joining its ends; use only the part perpendicular to $\vec v$ and $\vec B$.</li>
+<li>Earth’s field: horizontal rods moving horizontally cut $B_V = B\sin\delta$; vertical rods, or E–W rods falling, cut $B_H = B\cos\delta$.</li>
+<li>Non-uniform field: $\varepsilon = \int Bv\,dl$; beside a long wire, $\frac{\mu_0Iv}{2\pi}\ln\frac{a+l}{a}$.</li>
+</ul>
+</callout>
+</card>

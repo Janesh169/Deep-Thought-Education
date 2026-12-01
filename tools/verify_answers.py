@@ -8,7 +8,8 @@ as source folders, and compare them with the answer keys stored in the lessons.
 Every number below is computed from scratch (no copying from the solutions). For a numeric or integer question the
 computed value must fall inside the question's own tolerance; for a single-correct question the keyed option must
 contain the computed value (as text); for questions whose answer is a fact or a shape, there is a short note instead.
-Vector Algebra is checked more strictly, by tools/verify_vectors.py: every option of a single-correct question is
+Electromagnetic Induction is checked by tools/verify_emi.py, which simulates rods, falling magnets and LR circuits and reads
+the numbers (with units) out of every option so that only the keyed one may match. Vector Algebra is checked more strictly, by tools/verify_vectors.py: every option of a single-correct question is
 read from its LaTeX and only the keyed one may equal the computed value, and multi-correct keys are worked out too.
 Exit code 1 on any mismatch, or if a question has no check at all.
 """
@@ -19,6 +20,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import verify_vectors as vv  # noqa: E402
+import verify_emi as ve  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pi, sqrt, log10, sin, cos, asin, exp = math.pi, math.sqrt, math.log10, math.sin, math.cos, math.asin, math.exp
@@ -253,7 +255,8 @@ def questions(cid):
 
 def main():
     bad, n = [], 0
-    chapters = (('simple-harmonic-motion', S), ('waves-and-sound', W), ('chemical-thermodynamics', T), ('vector-algebra', vv.table()))
+    chapters = (('simple-harmonic-motion', S), ('waves-and-sound', W), ('chemical-thermodynamics', T), ('vector-algebra', vv.table()),
+                ('emi', ve.table()))
     for cid, table in chapters:
         qs = questions(cid)
         for qid, (a, opts) in qs.items():
@@ -284,6 +287,10 @@ def main():
             elif kind == 'multi':
                 if set(a.get('answer', '').split(',')) != set(val):
                     bad.append('%s: key %s, worked out %s' % (where, a.get('answer'), ','.join(sorted(val))))
+            elif kind in ('unum', 'sym', 'dims'):                     # Electromagnetic Induction: see tools/verify_emi.py
+                err = ve.check(kind, val, a, opts)
+                if err:
+                    bad.append(where + ': ' + err)
             elif kind == 'opt':
                 keyed = opts[ord(a['answer']) - 65] if a.get('type') == 'single' else ''
                 plain = re.sub(r'\\[a-z]+\{|[{}$\\]|\\,', '', keyed).replace('\\ ', ' ')

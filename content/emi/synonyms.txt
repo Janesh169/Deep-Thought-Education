@@ -1,0 +1,21 @@
+# search synonyms for this chapter: one group per line
+emi | electromagnetic induction | induction
+emf | electromotive force | induced emf | induced voltage
+flux | magnetic flux | phi | weber | wb
+flux linkage | n phi | linkage
+faraday | faradays law | faraday law
+lenz | lenzs law | lenz law | opposes the change
+motional emf | bvl | moving rod | rod on rails
+eddy | eddy current | eddy currents | foucault current
+induced electric field | curly field | non conservative field | nonconservative
+self inductance | inductance | back emf | l di dt | henry
+mutual inductance | mutual induction | coupling
+coupling coefficient | coefficient of coupling | k sqrt l1 l2
+transformer | step up | step down | turns ratio
+generator | dynamo | ac generator | alternator
+lr circuit | rl circuit | time constant | l/r | tau
+magnetic energy | energy stored in inductor | half l i squared | energy density
+terminal velocity | magnetic braking | magnetic drag
+faraday disc | homopolar | rotating disc
+rotating rod | half b omega l squared
+induced charge | delta phi by r | charge flown

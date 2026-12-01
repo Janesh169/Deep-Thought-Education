@@ -1,0 +1,177 @@
+<card>
+<h2>A spark from a small battery</h2>
+<callout kind="story" label="1832 · Albany, New York" title="Joseph Henry’s long wire">
+<p>Joseph Henry, a schoolteacher in Albany, was experimenting with very long coils of wire connected to a small battery. Every time he broke the circuit, he saw a bright spark jump at the break, much brighter than the battery could make on its own; with a long enough coil, holding the two ends, he felt a shock. A short straight wire on the same battery gave almost nothing. The coil was inducing an emf <em>in itself</em>, at the moment its own current stopped.</p>
+</callout>
+<?py fig(440, 170,
+  cell(60, 140, 60, 40, 7, 24, 12, False) + var(36, 94, '1.5 V', 'rm', 'end') +
+  wire([(60, 40), (170, 40)]) + wire([(220, 40), (330, 40), (330, 56)]) +
+  line(170, 40, 196, 28, 'ln') + dot(170, 40, 2.6) + dot(220, 40, 2.6) +
+  g(circ(208, 36, 12, 'bulb-glow') + path('M200 28 L206 36 L202 38 L212 48', 'ln wrn'), 'emi-pulse', '--T:1.4s;--o0:.3;--o1:1') +
+  coil(330, 98, 84, 26, 7, False) + wire([(330, 140), (330, 150), (60, 150), (60, 140)]) +
+  note(208, 14, 'spark as the switch opens') + note(370, 98, 'a long coil', 'sm', 'start') + note(370, 112, 'of wire', 'sm', 'start'),
+  'Break the circuit of a long coil and a spark jumps the gap, far bigger than the 1.5 V cell could manage by itself.',
+  'A cell, a switch and a long coil in series. A spark flickers at the switch contacts as they open.') ?>
+<p>Your car does exactly this, a few thousand times a minute. Its battery is only 12 V, but a spark plug needs over 20 000 V to jump its gap. The ignition system builds up a current in a coil, then cuts it off suddenly; the coil’s self-induced emf, stepped up further by a second coil of many turns, fires the plug. The heavy “choke” in an old tube light does the same job: when the starter switch opens, the choke’s sudden high-voltage kick is what strikes the tube.</p>
+</card>
+
+<card>
+<h2>Self-inductance</h2>
+<p>Any current makes a magnetic field, and that field threads back through the circuit that made it. For a coil of $N$ turns carrying current $I$, the flux linkage $N\Phi$ is proportional to $I$, and the constant is the <strong>self-inductance</strong> $L$:</p>
+$$N\Phi = LI, \qquad\text{so}\qquad \varepsilon = -\frac{d(N\Phi)}{dt} = -L\,\frac{dI}{dt}.$$
+<ul>
+<li>$L$ depends only on the coil’s shape, size, number of turns and what it is wound on, <strong>not</strong> on the current. (Iron cores are the exception when driven very hard, but not in JEE.)</li>
+<li>Unit: the <strong>henry</strong>, $1\ \text{H} = 1\ \text{Wb/A} = 1\ \text{V s/A}$. A coil has $1$ H if a current changing at $1$ A/s induces $1$ V in it. Dimensions: $[\text{M L}^2\text{T}^{-2}\text{A}^{-2}]$.</li>
+<li>The self-induced emf is called the <strong>back emf</strong>. By Lenz’s law it opposes the <em>change</em> in current: when the current rises it pushes against the battery; when the current falls it pushes the same way, trying to keep it going.</li>
+</ul>
+<callout kind="intuition" title="Electrical inertia">
+<p>Mass resists changes in velocity. Inductance resists changes in current. The parallel is so exact that you can translate every result:</p>
+<tbl><table>
+<thead><tr><th>Mechanics</th><th>Circuit with an inductor</th></tr></thead>
+<tbody>
+<tr><td>mass $m$</td><td>inductance $L$</td></tr>
+<tr><td>velocity $v$</td><td>current $I$</td></tr>
+<tr><td>force $F = m\,dv/dt$</td><td>emf $\varepsilon = L\,dI/dt$</td></tr>
+<tr><td>kinetic energy $\tfrac12mv^2$</td><td>magnetic energy $\tfrac12LI^2$</td></tr>
+<tr><td>velocity can’t jump in an instant</td><td>current through an inductor can’t jump in an instant</td></tr>
+</tbody>
+</table></tbl>
+<p>A steady current through an ideal inductor is like a body coasting at steady velocity: nothing is needed to keep it going. An inductor only resists <em>changes</em>.</p>
+</callout>
+</card>
+
+<q type="single" answer="A" pyq="AIEEE 2003">
+<stem>When the current changes from $+2$ A to $-2$ A in $0.05$ s, an emf of $8$ V is induced in a coil. The coefficient of self-induction of the coil is</stem>
+<opt>$0.1\ \text{H}$</opt>
+<opt>$0.2\ \text{H}$</opt>
+<opt>$0.4\ \text{H}$</opt>
+<opt>$0.8\ \text{H}$</opt>
+<sol><p>The change is $-2 - 2 = -4$ A, not $0$ and not $2$. $|dI/dt| = 4/0.05 = 80$ A/s, so $L = \varepsilon/|dI/dt| = 8/80 = 0.1$ H. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>The inductance of a solenoid</h2>
+<p>A long solenoid of length $l$, cross-section $A$ and $N$ turns ($n = N/l$ per metre) has a field $B = \mu_0 nI$ inside. Each turn links $\Phi = \mu_0 nIA$, and there are $N = nl$ turns:</p>
+$$N\Phi = \mu_0 n^2 A l\,I \quad\Rightarrow\quad L = \mu_0 n^2 A l = \frac{\mu_0 N^2 A}{l}.$$
+<ul>
+<li>$L \propto N^2$: double the turns on the same former and the inductance goes up <strong>four</strong> times (twice the field, through twice as many turns).</li>
+<li>Wound on a core of relative permeability $\mu_r$, multiply by $\mu_r$; an iron core can raise $L$ a thousandfold.</li>
+<li>Stretch the same coil to a greater length and $L$ falls as $1/l$. A toroid of mean radius $r$ is a solenoid bent round on itself: $L = \mu_0 N^2A/(2\pi r)$.</li>
+</ul>
+</card>
+
+<q type="numeric" answer="0.25" tol="0.01" title="Wind your own">
+<stem>A solenoid $50$ cm long has $500$ turns wound on a former of cross-section $4\ \text{cm}^2$, with air inside. Its self-inductance is ____ mH. (Use $\mu_0 = 4\pi\times10^{-7}$ SI units.)</stem>
+<sol><p>$L = \dfrac{\mu_0N^2A}{l} = \dfrac{4\pi\times10^{-7} \times 250\,000 \times 4\times10^{-4}}{0.5} = 2.5\times10^{-4}\ \text{H} = 0.25$ mH. <strong>Answer: 0.25.</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2019">
+<stem>A copper wire is wound on a wooden frame shaped like an equilateral triangle. If each side of the frame is made 3 times longer, keeping the number of turns of the coil <strong>per unit length</strong> of the frame the same, the self-inductance of the coil</stem>
+<opt>decreases by a factor of $9\sqrt3$</opt>
+<opt>increases by a factor of 3</opt>
+<opt>decreases by a factor of 9</opt>
+<opt>increases by a factor of 27</opt>
+<sol><p>$L = \mu_0 n^2 A l$, with $n$ unchanged. The cross-section (a triangle) scales as the square of its side, so $A \to 9A$, and the length of the frame $l \to 3l$. $L \to 27L$. (Some printed answer keys give “increases by a factor of 3”, which would follow if the total length of wire were fixed; but the question fixes the turns per unit length, and then it is 27.) <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2019">
+<stem>The total number of turns and the cross-sectional area of a solenoid are fixed. Its length $L$ is varied by changing the spacing between the windings. The inductance of the solenoid is proportional to</stem>
+<opt>$L$</opt>
+<opt>$L^2$</opt>
+<opt>$1/L$</opt>
+<opt>$1/L^2$</opt>
+<sol><p>With $N$ and $A$ fixed, $L_{\text{self}} = \mu_0N^2A/L \propto 1/L$. (Careful: here the question uses $L$ for the length, not the inductance.) Spreading the same turns over a longer length weakens the field inside, and so the flux. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Electrical inertia, for real">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Stretch your fingers wide, then let them relax, and breathe slowly with the ring.</p>
+<p>Under the road at many traffic lights is a loop of wire cut into the tarmac: an inductor. When a car stops on it, eddy currents in the car’s metal push back on the loop’s field and lower its inductance a little, and a detector notices the change and tells the lights a car is waiting. Next time a light seems to know you are there, it does.</p>
+</callout>
+
+<card>
+<h2>Energy stored in an inductor</h2>
+<p>To build up a current in an inductor, the source has to push against the back emf. At current $I$ the power it delivers to the inductor is $\varepsilon I = LI\,dI/dt$. Adding that up as the current rises from $0$ to $I$:</p>
+$$U = \int_0^I LI\,dI = \tfrac12 LI^2.$$
+<p>Like the kinetic energy of a moving body, this energy is given back when the current falls. That is the energy behind Henry’s spark and your car’s spark plug.</p>
+<p><strong>Where is it stored?</strong> In the magnetic field. For a solenoid, put $I = B/\mu_0n$ into $\tfrac12LI^2$: $U = \dfrac{B^2}{2\mu_0}\,(Al)$, and $Al$ is the volume the field fills. So every cubic metre of magnetic field holds an energy</p>
+$$u_B = \frac{B^2}{2\mu_0},$$
+<p>the magnetic twin of the electric field’s $\tfrac12\varepsilon_0E^2$. This holds for any field, not just a solenoid’s.</p>
+</card>
+
+<lab sim="emi-neon-lab" title="A shock from a 1.5 V cell">
+<p>A neon lamp needs about 80 V to light. Things to try. <strong>(1)</strong> Close the switch and wait while the current creeps up (the coil resists the change). <strong>(2)</strong> Open the switch quickly: the coil drives its current on through the lamp with whatever voltage it takes, and the lamp flashes. <strong>(3)</strong> Set the contacts to part slowly (100 ms or more): $dI/dt$ is small, the voltage stays low, and the lamp doesn’t light. <strong>(4)</strong> Remove the lamp: the stored energy now has nowhere to go but across the switch, as a spark. <strong>(5)</strong> Open the switch before the current has built up: little current, little stored energy, little kick.</p>
+</lab>
+
+<q type="single" answer="B" pyq="JEE Main 2019">
+<stem>The self-induced emf of a coil is $25$ V. When the current in it is changed at a uniform rate from $10$ A to $25$ A in $1$ s, the change in the energy of the inductance is</stem>
+<opt>$740\ \text{J}$</opt>
+<opt>$437.5\ \text{J}$</opt>
+<opt>$540\ \text{J}$</opt>
+<opt>$637.5\ \text{J}$</opt>
+<sol><p>$L = \varepsilon/(dI/dt) = 25/15 = \tfrac53$ H. $\Delta U = \tfrac12L\left(I_2^2 - I_1^2\right) = \tfrac12 \times \tfrac53 \times (625 - 100) = 437.5$ J. (Not $\tfrac12L(\Delta I)^2$: energy goes with the square of the current, so you must square each current first.) <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="integer" answer="144" pyq="JEE Main 2021">
+<stem>A coil of inductance $2$ H and negligible resistance is connected to a source whose voltage is $V = 3t$ volts ($t$ in seconds), switched on at $t = 0$. The energy stored in the coil after $4$ s is ____ J.</stem>
+<hint>With no resistance, the applied voltage just balances the back emf: $L\,dI/dt = 3t$.</hint>
+<sol><p>$2\,\dfrac{dI}{dt} = 3t \Rightarrow I = \dfrac{3t^2}{4}$, so $I = 12$ A at $t = 4$ s. $U = \tfrac12LI^2 = \tfrac12 \times 2 \times 144 = 144$ J. <strong>Answer: 144.</strong></p></sol>
+</q>
+
+<q type="single" answer="C" title="A cubic metre of field">
+<stem>The energy stored in each cubic metre of a region where the magnetic field is $1$ T is about</stem>
+<opt>$0.5\ \text{J}$</opt>
+<opt>$4\times10^{-7}\ \text{J}$</opt>
+<opt>$4\times10^{5}\ \text{J}$</opt>
+<opt>$8\times10^{5}\ \text{J}$</opt>
+<sol><p>$u = \dfrac{B^2}{2\mu_0} = \dfrac{1}{2 \times 4\pi\times10^{-7}} = 3.98\times10^5\ \text{J/m}^3 \approx 4\times10^5$ J. A one-cubic-metre MRI scanner bore at 1.5 T stores close to a megajoule. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<h2>An inductor in a circuit</h2>
+<p>For Kirchhoff’s loop rule, treat an inductor like this. Walking through it <strong>in the direction of the current</strong>, the potential <strong>drops</strong> by $L\,dI/dt$, just as it drops by $IR$ across a resistor. If the current is decreasing, $dI/dt$ is negative and the “drop” is really a rise: the inductor is now acting as a source, pushing the current on.</p>
+<?py fig(420, 90,
+  dot(30, 45, 3) + note(30, 30, 'A') + resistor(30, 45, 190, 45, 40, 7) + inductor(190, 45, 390, 45, 5, 9) + dot(390, 45, 3) + note(390, 30, 'B') +
+  var(110, 76, 'R') + var(290, 76, 'L') + iarrow(150, 45, 1, 0, 'ln okk', 'ah-o') + note(150, 30, 'I', 'sm'),
+  '', 'A resistor R and an inductor L in series between points A and B, with current I flowing from A to B') ?>
+$$V_A - V_B = IR + L\,\frac{dI}{dt}.$$
+</card>
+
+<div class="emi-slip">
+<div class="emi-slip__head"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Spot the slip</div>
+<p>In the circuit piece above, $R = 2\ \Omega$, $L = 10$ mH, and a current of $2$ A flows from A to B, <strong>decreasing</strong> at $300$ A/s. Find $V_A - V_B$. One line is wrong (and the next inherits it).</p>
+<ol>
+<li>Across $R$, the potential drops by $IR = 4$ V in the direction of the current.</li>
+<li>Across $L$, the potential drops by $L\,dI/dt$ in the direction of the current.</li>
+<li>The current is changing at $300$ A/s, so the drop across $L$ is $0.01 \times 300 = 3$ V.</li>
+<li>$V_A - V_B = 4 + 3 = 7$ V.</li>
+</ol>
+<details><summary>Show the slip</summary><div><p><strong>Line 3.</strong> The current is <em>decreasing</em>: $dI/dt = -300$ A/s, so the “drop” across $L$ is $-3$ V, a rise. The inductor is trying to keep the current going, acting like a 3 V cell pointing from A to B. $V_A - V_B = 4 - 3 = 1$ V.</p></div></details>
+</div>
+
+<q type="numeric" answer="5" tol="0.01" title="Now it’s growing">
+<stem>In the same piece of circuit ($R = 2\ \Omega$, $L = 10$ mH, current $2$ A from A to B), the current is now <strong>increasing</strong> at $100$ A/s. Then $V_A - V_B =$ ____ V.</stem>
+<sol><p>$V_A - V_B = IR + L\,dI/dt = 2 \times 2 + 0.01 \times 100 = 4 + 1 = 5$ V. <strong>Answer: 5.</strong></p></sol>
+</q>
+
+<card>
+<h2>Myth or physics?</h2>
+<div class="emi-myths">
+<details class="emi-myth"><summary>An inductor resists current, like a resistor.</summary><div><p><span class="verdict verdict--half">Half true</span></p><p>It resists <em>changes</em> in current. A steady direct current passes through an ideal inductor with no voltage across it at all. (With alternating current, which is always changing, an inductor does hold it back. That’s the next chapter.)</p></div></details>
+<details class="emi-myth"><summary>A single 1.5 V cell can give you a real electric shock.</summary><div><p><span class="verdict verdict--true">Physics</span></p><p>Through a big coil, yes: build up the current, break the circuit while holding both ends, and $L\,dI/dt$ can reach a hundred volts or more for an instant. Henry felt it in 1832. (Don’t try it with mains.)</p></div></details>
+<details class="emi-myth"><summary>The energy of an inductor is stored in its copper wire.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>It is stored in the magnetic field, $B^2/2\mu_0$ per cubic metre, mostly inside the coil, where the field is strong.</p></div></details>
+<details class="emi-myth"><summary>Doubling the number of turns on the same former doubles the inductance.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>It quadruples it. Twice the turns make twice the field, and that field links twice as many turns: $L \propto N^2$.</p></div></details>
+</div>
+</card>
+
+<card>
+<callout kind="recap" title="Lesson 8 in five lines">
+<ul>
+<li>$N\Phi = LI$ and $\varepsilon = -L\,dI/dt$: the back emf opposes changes in the circuit’s own current. $1\ \text{H} = 1\ \text{V s/A}$.</li>
+<li>Inductance is electrical inertia: $L \leftrightarrow m$, $I \leftrightarrow v$, $\tfrac12LI^2 \leftrightarrow \tfrac12mv^2$. Current through an inductor can’t jump.</li>
+<li>Solenoid: $L = \mu_0n^2Al = \mu_0N^2A/l$, times $\mu_r$ with a core. $L \propto N^2$, $\propto A$, $\propto 1/l$ for fixed $N$.</li>
+<li>Energy $U = \tfrac12LI^2$, stored in the field with density $u_B = B^2/2\mu_0$.</li>
+<li>Kirchhoff: in the direction of current, the potential drops by $L\,dI/dt$ across an inductor (a rise if the current is falling).</li>
+</ul>
+</callout>
+</card>

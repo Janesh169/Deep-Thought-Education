@@ -1,0 +1,185 @@
+<card>
+<h2>The disc that got hot</h2>
+<callout kind="story" label="1855 · Paris" title="Foucault’s stubborn disc">
+<p>Léon Foucault, famous for the pendulum that shows the Earth turning, spun a copper disc with a hand crank between the poles of an electromagnet. With the magnet off, the disc turned freely. With it on, turning the crank became hard work, as if the disc were stirring treacle, and the copper grew warm. Nothing was rubbing. The disc wasn’t part of any circuit. Currents were swirling round <em>inside</em> the solid copper itself.</p>
+</callout>
+<p>Those swirling currents are called <strong>eddy currents</strong> (or Foucault currents), and they are behind magnetic brakes, induction cooktops, metal detectors and the reason transformer cores are made of thin sheets. But to understand them we first need to settle a puzzle that has been hiding since Lesson 2.</p>
+</card>
+
+<card>
+<h2>A puzzle: what pushes the charges?</h2>
+<p>In a moving rod, the magnetic force $q\vec v\times\vec B$ pushes the charges along. Now take a loop of wire that is <strong>not moving</strong>, in a field that is growing. Current flows (Faraday’s law says so, and experiment agrees). But the charges in the wire are at rest, so the magnetic force on them is zero. What pushes them?</p>
+<p>The answer, worked out by James Clerk Maxwell in 1861, is one of the deepest ideas in physics: <strong>a changing magnetic field creates an electric field</strong>, even in empty space, with or without a wire there to feel it. Faraday’s law is really a statement about that field:</p>
+$$\oint \vec E\cdot d\vec l = -\frac{d\Phi_B}{dt}.$$
+<?py fig(470, 230,
+  circ(150, 115, 52, 'shade-v') + circ(150, 115, 52, 'ln vio') +
+  ''.join(bmark(150 + dx, 115 + dy, 'in', 4) for dx in (-28, 0, 28) for dy in (-28, 0, 28) if dx * dx + dy * dy < 1700) +
+  eloops(150, 115, [30, 74, 100], 'acw') +
+  note(150, 226, 'B into the page, increasing') +
+  note(290, 46, 'Induced electric field lines', 'sm', 'start') + note(290, 60, 'are closed circles: no start,', 'sm', 'start') + note(290, 74, 'no end, no charges needed.', 'sm', 'start') +
+  note(290, 106, 'They are there outside the', 'sm', 'start') + note(290, 120, 'field region too.', 'sm', 'start') +
+  note(290, 152, 'A charge carried once round', 'sm', 'start') + note(290, 166, 'a circle gains energy qε:', 'sm', 'start') + note(290, 180, 'there is no potential.', 'sm', 'start'),
+  'A long solenoid seen end-on, with its field into the page and growing. The induced electric field circles round it, inside and outside, in the sense an induced current would flow.',
+  'A circular region of field into the page, increasing. Concentric circles of induced electric field, with arrows anticlockwise, surround it inside and outside.') ?>
+<p>This <strong>induced electric field</strong> is a different animal from the electrostatic field of Electrostatics:</p>
+<tbl><table>
+<thead><tr><th></th><th>Electrostatic field</th><th>Induced electric field</th></tr></thead>
+<tbody>
+<tr><td>Made by</td><td>charges</td><td>a changing magnetic field</td></tr>
+<tr><td>Field lines</td><td>start on + and end on −</td><td><strong>closed loops</strong></td></tr>
+<tr><td>$\oint\vec E\cdot d\vec l$ round a closed path</td><td>always zero</td><td>$-d\Phi_B/dt$, not zero</td></tr>
+<tr><td>Conservative? Has a potential?</td><td>yes, $V$ is defined</td><td><strong>no</strong>: “potential” means nothing here</td></tr>
+</tbody>
+</table></tbl>
+<p>The emf round a loop is the work done per unit charge by this field, once round. A wire just gives the charges a path to follow.</p>
+</card>
+
+<card>
+<h2>Inside and outside a solenoid</h2>
+<p>For a long solenoid of radius $R$ whose field changes at a rate $dB/dt$, symmetry makes the induced field circle round the axis with the same size all along any circle of radius $r$. Then $\oint\vec E\cdot d\vec l = E\cdot 2\pi r$, and the flux inside that circle is easy:</p>
+$$r < R:\quad E \cdot 2\pi r = \pi r^2\,\frac{dB}{dt} \;\Rightarrow\; E = \frac{r}{2}\,\frac{dB}{dt}, \qquad\qquad r > R:\quad E \cdot 2\pi r = \pi R^2\,\frac{dB}{dt} \;\Rightarrow\; E = \frac{R^2}{2r}\,\frac{dB}{dt}.$$
+<?py fig(400, 160,
+  axes(40, 130, 340, 112, 0, 'r', 'E') +
+  poly([(40, 130), (150, 40)] + [(40 + 110 * u, 130 - 90 / u) for u in (1.08, 1.2, 1.35, 1.5, 1.75, 2.0, 2.3, 2.65, 3.0)], 'ln acc') +
+  line(150, 40, 150, 130, 'ln thin dash') + var(150, 146, 'R') +
+  note(95, 70, '∝ r', 'sm') + note(300, 70, '∝ 1/r', 'sm'),
+  'The induced field grows linearly out to the edge of the solenoid, then falls off as 1/r. It is not zero outside, even though B is.',
+  'Graph of induced electric field against distance from the axis: a straight line rising to a peak at r = R, then a curve falling as one over r') ?>
+<p>Notice what happens outside: the <em>magnetic</em> field there is zero, yet the <em>electric</em> field is not. A wire loop round the outside of a solenoid feels an emf $\pi R^2\,dB/dt$ however big the loop is, and the force on its electrons comes from this field.</p>
+</card>
+
+<q type="numeric" answer="0.5" tol="0.01" title="Outside the solenoid">
+<stem>A long solenoid of radius $10$ cm has a field inside it that grows at $0.02\ \text{T/s}$. The size of the induced electric field at a distance of $20$ cm from its axis is ____ mV/m.</stem>
+<sol><p>Outside, $E = \dfrac{R^2}{2r}\dfrac{dB}{dt} = \dfrac{0.01}{2 \times 0.2} \times 0.02 = 5\times10^{-4}\ \text{V/m} = 0.5$ mV/m. (At $r = 5$ cm, inside, $E = \tfrac r2\tfrac{dB}{dt}$ is also $0.5$ mV/m: the peak at $r = R$ is $1$ mV/m.) <strong>Answer: 0.5.</strong></p></sol>
+</q>
+
+<div class="emi-slip">
+<div class="emi-slip__head"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Spot the slip</div>
+<p>A long solenoid of radius $5$ cm has its field rising at $0.1$ T/s. A wire ring of radius $10$ cm is placed round it, coaxially. Is there a current in the ring? One line is wrong (and the next inherits it).</p>
+<ol>
+<li>The only flux through the ring is inside the solenoid: $\Phi = \pi R^2B$.</li>
+<li>So the emf round the ring is $\pi R^2\,dB/dt = \pi \times 0.0025 \times 0.1 = 7.9 \times 10^{-4}$ V.</li>
+<li>But the ring is outside the solenoid, where $B = 0$, so the electric field at the wire is zero.</li>
+<li>With no field to push them, the electrons don’t move: no current.</li>
+</ol>
+<details><summary>Show the slip</summary><div><p><strong>Line 3.</strong> Zero <em>magnetic</em> field doesn’t mean zero <em>electric</em> field. The induced field at the ring is $E = \varepsilon/2\pi r = 7.9\times10^{-4}/(2\pi \times 0.1) = 1.25$ mV/m, circling round, and it drives a current. Lines 1 and 2 are right.</p></div></details>
+</div>
+
+<q type="multi" answer="A,B,D" title="The curly field">
+<stem>Which statements about the electric field induced by a changing magnetic field are correct?</stem>
+<opt>Its field lines form closed loops.</opt>
+<opt>The work it does on a charge taken once round a closed path is not, in general, zero.</opt>
+<opt>It exists only inside a conductor.</opt>
+<opt>It cannot be described by an electric potential.</opt>
+<sol><p>(A) True: it has no charges to start or end on. (B) True: the work per unit charge round the loop is the emf, $-d\Phi/dt$. (C) False: it exists in empty space too; a conductor just lets charges follow it. (D) True: a field whose loop integral isn’t zero can’t be the gradient of a potential. <strong>Answer: A, B, D.</strong></p></sol>
+</q>
+
+<q type="reveal" answer="It starts to rotate, in the same sense as the solenoid’s current was flowing." title="A charged ring that turns by itself">
+<stem>A light insulating ring carrying a fixed positive charge $q$ spread round it is free to turn on frictionless bearings, coaxial with a long solenoid that passes through it. The solenoid’s current is switched off. What does the ring do?</stem>
+<sol><p>As the solenoid’s field dies, the induced electric field circles round the axis, in the sense that tries to keep the flux up: the same sense as the solenoid’s current. It pushes the ring’s charges round that circle, so the ring starts to spin, although nothing touched it. (Where its angular momentum comes from is a beautiful puzzle: it was stored in the electromagnetic field all along.)</p></sol>
+</q>
+
+<callout kind="breather" title="Seeing flashes">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Close your eyes for a few breaths and let them rest.</p>
+<p>People who move their heads quickly inside very strong MRI magnets sometimes see faint flickers of light, called magnetophosphenes. They are thought to be caused by induction: moving through the strong field changes the flux through the eye, and the induced electric field nudges the nerve cells of the retina. Doctors use the same idea on purpose: a fast-changing field from a coil held against the scalp can gently switch brain cells on.</p>
+</callout>
+
+<card>
+<h2>Eddy currents</h2>
+<p>Now Foucault’s disc makes sense. Inside a solid piece of metal there are no wires to channel the current, but the induced electric field is everywhere, so currents flow in closed swirls throughout the metal, like eddies in a stream. By Lenz’s law they always oppose the change that drives them:</p>
+<ul>
+<li>A metal plate <strong>moving</strong> through a field feels a <strong>drag</strong>, just like the rod on rails, and so does a magnet moving past a metal plate.</li>
+<li>Metal in a <strong>changing</strong> field gets <strong>hot</strong>: the eddy currents dissipate energy as $I^2R$.</li>
+</ul>
+<p>The lower the metal’s resistance, the bigger the eddy currents. And if the metal is cut into thin strips, or has slots in it, the swirls can’t form large loops, and the eddy currents shrink dramatically.</p>
+</card>
+
+<lab sim="emi-eddy-lab" title="Three tubes, three plates">
+<p>Things to try. <strong>(1)</strong> Drop all three magnets. The one in the copper tube creeps down at a steady terminal speed: the eddy currents’ drag grows with speed until it balances the weight. <strong>(2)</strong> Look at the glowing rings: just below the magnet the current runs one way (flux growing), just above it the other way (flux shrinking). <strong>(3)</strong> Chill the copper. Its resistance falls about eight times, the eddy currents grow, and the magnet falls even more slowly. <strong>(4)</strong> Switch to <strong>swinging plates</strong>: the solid aluminium plate stops dead in the magnet; the slotted one swings on for a long time; the plastic one doesn’t notice.</p>
+</lab>
+
+<card>
+<div class="emi-try">
+<b><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg>Try it</b>
+<p>You need one strong magnet (a small neodymium one, from an old hard disk or a fridge-door gadget) and a thick piece of aluminium or copper: a baking tray, a heavy saucepan, or a length of copper plumbing pipe. Tilt the tray and let the magnet slide down it: it slides slowly, as if through syrup. Drop it down the pipe: it takes seconds to come out. Neither metal is magnetic; you are watching eddy currents brake it. (Keep strong magnets away from phones, cards and small children.)</p>
+</div>
+</card>
+
+<q type="single" answer="C" title="Down the tubes">
+<stem>Identical magnets are dropped down three identical tubes, one of plastic, one of copper, and one of copper with a long slit cut down its side. In order from the <strong>first</strong> to reach the bottom to the <strong>last</strong>:</stem>
+<opt>copper, slit copper, plastic</opt>
+<opt>plastic, copper, slit copper</opt>
+<opt>plastic, slit copper, copper</opt>
+<opt>all three arrive together, since copper is not magnetic</opt>
+<sol><p>The plastic tube carries no eddy currents: free fall, first. The slit cuts every ring of current round the tube, leaving only small, weak eddies: some drag, second. The solid copper tube carries strong rings of current right round it: the most drag, last. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<h2>Eddy currents at work</h2>
+<p>Most of the time, eddy currents are useful:</p>
+<ul>
+<li><strong>Magnetic braking</strong> in trains, drop towers and roller coasters: smooth, with nothing to wear out.</li>
+<li><strong>Electromagnetic damping.</strong> The coil of a moving-coil galvanometer is wound on an aluminium frame; when the coil swings, eddy currents in the frame brake it, so the needle settles at once instead of wobbling (a “dead-beat” meter).</li>
+<li><strong>Induction cooktops and furnaces.</strong> A coil under the glass carries alternating current at about 20–50 kHz. Eddy currents in the base of a steel pan heat it directly; the glass, an insulator, carries none and is warmed only by the pan. Factories melt metal in induction furnaces the same way.</li>
+<li><strong>Metal detectors</strong> at airports send pulses of changing field through the person walking through; any metal carries eddy currents whose own fading field is picked up by the detector.</li>
+<li><strong>Speedometers and old electricity meters</strong>: a spinning magnet drags an aluminium cup or disc round by eddy currents.</li>
+</ul>
+<p>Sometimes they are a nuisance. In the iron core of a transformer or a motor, eddy currents waste energy and heat the core. The cure is to build the core from thin sheets of iron, insulated from each other, called <strong>laminations</strong>, arranged so that the sheets lie <em>along</em> the field and cut across the paths the eddies would take.</p>
+<?py fig(440, 150,
+  '<rect class="core" x="30" y="30" width="150" height="90" rx="4"/>' + turn(105, 75, 30, 'acw', 30, 300, 'ln wrn', 'ah-w') + note(105, 142, 'solid core: one big eddy') +
+  ''.join('<rect class="core" x="%d" y="30" width="13" height="90" rx="2"/>' % (250 + 15 * k) for k in range(10)) +
+  ''.join(path('M%d 52 L%d 98' % (254 + 15 * k, 254 + 15 * k), 'ln wrn thin') + arr(259 + 15 * k, 98, 259 + 15 * k, 52, 'ln wrn thin', 'ah-w') for k in (1, 4, 7)) +
+  note(325, 142, 'laminated: thin sheets, tiny eddies'),
+  'The same core seen end-on, with the changing field passing into the page. A solid core lets eddy currents swirl through the whole cross-section; insulated laminations confine them to thin, high-resistance strips.',
+  'A solid block with one large eddy current loop, beside a stack of thin insulated sheets where each sheet carries only a thin, weak loop') ?>
+</card>
+
+<q type="single" answer="B" pyq="AIEEE 2003">
+<stem>The core of any transformer is laminated so as to</stem>
+<opt>reduce the energy loss due to hysteresis</opt>
+<opt>reduce the energy loss due to eddy currents</opt>
+<opt>make it lighter</opt>
+<opt>make it robust and strong</opt>
+<sol><p>Thin, insulated sheets break up the large loops eddy currents would otherwise flow in, cutting the $I^2R$ loss in the core. (Hysteresis loss is reduced by choosing a soft magnetic material, not by laminating.) <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="multi" answer="A,B,D" title="Where are the eddies?">
+<stem>Which of these rely on eddy currents?</stem>
+<opt>An induction cooktop heating a steel pan</opt>
+<opt>The aluminium frame that makes a galvanometer “dead-beat”</opt>
+<opt>A step-down transformer changing 230 V to 12 V</opt>
+<opt>The magnetic brakes on a drop-tower ride</opt>
+<sol><p>(A), (B) and (D) all use eddy currents: heating, damping and braking. (C) works by mutual induction between two coils (Lesson 9); there, eddy currents are the enemy, kept small by laminating the core. <strong>Answer: A, B, D.</strong></p></sol>
+</q>
+
+<q type="single" answer="D" title="Plates that swing">
+<stem>Three identical-looking plates swing as pendulums through the gap between the poles of a strong magnet: a solid aluminium plate, an aluminium plate with deep slots cut in it, and a plastic plate. Which statement is correct?</stem>
+<opt>The plastic plate stops first, because it is the lightest.</opt>
+<opt>All three swing alike, since none of them is magnetic.</opt>
+<opt>The slotted plate stops first, because the slots let more field through.</opt>
+<opt>The solid aluminium plate stops first; the slotted plate swings much longer.</opt>
+<sol><p>The solid plate has room for large eddy currents, and their drag stops it within a swing or two. The slots break the large loops into small ones with high resistance, so the slotted plate is braked far less. The plastic plate has no free electrons and is barely damped at all. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<card>
+<h2>Myth or physics?</h2>
+<div class="emi-myths">
+<details class="emi-myth"><summary>An induction cooktop heats the glass, and the glass heats the pan.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>The other way round. The glass is an insulator and carries no eddy currents; the pan’s base heats itself, and the glass gets warm only from touching the hot pan. Put your hand on an empty, switched-on hob and nothing happens.</p></div></details>
+<details class="emi-myth"><summary>Copper isn’t magnetic, so a magnet moving near it feels nothing.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>Copper is a superb conductor, which is exactly why a moving magnet drags so strongly on it. The force comes from the induced currents, not from copper being magnetic.</p></div></details>
+<details class="emi-myth"><summary>A changing magnetic field makes an electric field even in a perfect vacuum.</summary><div><p><span class="verdict verdict--true">Physics</span></p><p>And a changing electric field makes a magnetic field. Maxwell saw that the two could keep making each other, travelling through empty space as a wave. Its speed came out as the speed of light: light is that wave.</p></div></details>
+<details class="emi-myth"><summary>An aluminium pan works just as well as a steel one on a basic induction cooktop.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>Aluminium’s resistance is so low that it barely heats, and it isn’t magnetic, so it doesn’t concentrate the field. That’s why induction pans have steel bases: test yours with a fridge magnet.</p></div></details>
+</div>
+</card>
+
+<card>
+<callout kind="recap" title="Lesson 7 in five lines">
+<ul>
+<li>A changing magnetic field creates an <strong>induced electric field</strong>: $\oint\vec E\cdot d\vec l = -d\Phi_B/dt$. Its lines are closed loops; it is non-conservative and has no potential; it exists even in empty space.</li>
+<li>Long solenoid: $E = \tfrac r2\,\tfrac{dB}{dt}$ inside, $E = \tfrac{R^2}{2r}\,\tfrac{dB}{dt}$ outside, where $B = 0$ but $E$ is not.</li>
+<li><strong>Eddy currents</strong> swirl inside bulk metal in a changing flux. By Lenz’s law they brake motion and they heat the metal. Better conductors, bigger eddies.</li>
+<li>Useful: magnetic brakes, dead-beat galvanometers, induction cooktops and furnaces, metal detectors, speedometers.</li>
+<li>Wasteful in transformer and motor cores: cut down by <strong>laminating</strong> (thin insulated sheets) or slotting.</li>
+</ul>
+</callout>
+</card>

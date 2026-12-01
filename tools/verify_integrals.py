@@ -691,3 +691,58 @@ TABLE.update({
     '8.11': val(_al4),
     '8.12': key('A', '3^1010 I(π/3) = I(π/6)'),
 })
+
+
+# ── Lesson 9: Partial Fractions ──
+_f1a = lambda x: (16 * x + 24) / (x * x + 2 * x - 15)
+_v7 = 14 * ln(3) + simpson(_f1a, 4, 7)                                   # f(7), on the same interval x > 3 as f(4)
+_ab1 = [(a, b) for a in range(0, 80) for b in range(0, 80) if abs(a * ln(2) + b * ln(3) - _v7) < 1e-7]
+ok(len(_ab1) == 1, '9.2 unique (α, β): %s' % _ab1)
+_raw16 = lambda x: 0.0 if abs(x - pi / 2) < 1e-12 else (csc(x) + sin(x)) / (csc(x) * sec(x) + tan(x) * sin(x) ** 2)
+_x60 = lambda t: (2 * t + 4) / (1 - t)                                   # inverse of t = (x − 4)/(x + 2)
+ok(all(abs((_x60(t) - 4) / (_x60(t) + 2) - t) < 1e-12 for t in (-0.5, 0.3)), '9.8 inverse')
+_x61 = lambda t: 4 * (1 + t) / (3 * (1 - t))                             # inverse of t = (3x − 4)/(3x + 4)
+ok(all(abs((3 * _x61(t) - 4) / (3 * _x61(t) + 4) - t) < 1e-12 for t in (-0.5, 0.3)), '9.9 inverse')
+ok(is_anti(lambda t: -8 / 3 * ln(abs(1 - t)) + 2 / 3 * t, lambda t: _x61(t) + 2, (-0.5, 0.2, 0.6, 2.0)), '9.9 (A, B)')
+TABLE.update({
+    '9.1': anti(lambda x: 1 / (x * x - 3 * x + 2), (0.3, 0.6, 2.5, 3.5)),
+    '9.2': val(sum(_ab1[0])),
+    '9.3': anti(lambda x: (5 * x + 1) / ((x - 1) ** 2 * (x + 2)), (1.5, 2.0, 3.0, 4.0)),
+    '9.4': anti(lambda x: (2 * x ** 3 - 1) / (x ** 4 + x)),
+    '9.5': anti(lambda x: x * x / ((x * x + 1) * (x * x + 4))),
+    '9.6': val(-simpson(_raw16, pi / 4, pi / 2)),                         # y(π/2⁻) = 0
+    '9.7': val(-simpson(lambda x: (x + 1) / (x * (1 + x * exp(x)) ** 2), 1, 40, 8000)),   # I(∞) = 0
+    '9.8': anti(lambda t: 2 * _x60(t) + 1, (-0.5, 0.0, 0.4, 0.8)),
+    '9.9': val((-8 / 3, 2 / 3)),
+    '9.10': anti(lambda x: (x ** 8 - x * x) / ((x ** 12 + 3 * x ** 6 + 1) * atan(x ** 3 + x ** -3)), (0.4, 0.8, 1.3, 2.0)),
+})
+
+
+# ── Lesson 10: Trigonometric Integrals ──
+ok(is_anti(lambda x: atan(3 * tan(x)) / 12, lambda x: 1 / (36 * sin(x) ** 2 + 4 * cos(x) ** 2), (0.2, 0.7, 1.2)), '10.5 a = 6, b = 2')
+ok(is_anti(lambda x: 0.5 * (x + ln(abs(sin(x) + 3 * cos(x)))), lambda x: (2 - tan(x)) / (3 + tan(x)), (0.2, 0.7, 1.2)), '10.6 α = β = 1, γ = 3')
+_al = 0.7
+ok(is_anti(lambda x: x * cos(_al) + sin(_al) * ln(sin(x - _al)), lambda x: sin(x) / sin(x - _al), (0.9, 1.3, 1.9)), '10.7')
+ok(is_anti(lambda x: sqrt(tan(x)) + tan(x) ** 2.5 / 5, lambda x: 1 / (cos(x) ** 3 * sqrt(2 * sin(2 * x))), (0.2, 0.6, 1.0)), '10.10')
+_A2, _B2 = (lambda d: ((2 * -7 - 4 * 3) / d, (4 * 3 - 2 * 7) / d))(4 * -7 - 4 * 7)   # 4A + 4B = 2, 7A − 7B = 3 (Cramer)
+ok(is_anti(lambda x: _A2 * x + _B2 * ln(4 * exp(x) + 7 * exp(-x)), lambda x: (2 * exp(x) + 3 * exp(-x)) / (4 * exp(x) + 7 * exp(-x)), (0.1, 0.8, 1.5)), '10.11')
+_a12 = 0.5
+_f12 = lambda x: (tan(x) + tan(_a12)) / (tan(x) - tan(_a12))
+_o12 = [(lambda x: x - _a12, lambda x: ln(abs(cos(x - _a12)))), (lambda x: x + _a12, lambda x: ln(abs(sin(x - _a12)))),
+        (lambda x: x + _a12, lambda x: ln(abs(sin(x + _a12)))), (lambda x: x - _a12, lambda x: ln(abs(sin(x - _a12))))]
+_h12 = [chr(65 + i) for i, (A, B) in enumerate(_o12) if is_anti(lambda x, A=A, B=B: A(x) * cos(2 * _a12) + B(x) * sin(2 * _a12), _f12, (0.8, 1.0, 1.3))]
+ok(_h12 == ['B', 'D'], '10.12 (%s)' % _h12)
+TABLE.update({
+    '10.1': anti(lambda x: sin(x) ** 3 * cos(x) ** 2),
+    '10.2': anti(lambda x: sec(x) ** (2 / 3) * csc(x) ** (4 / 3), (0.3, 0.6, 0.9, 1.2)),
+    '10.3': anti(lambda x: 1 / (2 + cos(x)), (-1.0, 0.0, 1.0, 2.0)),
+    '10.4': anti(lambda x: 1 / (cos(x) + sqrt(3) * sin(x)), (0.2, 0.5, 0.8, 1.1)),
+    '10.5': val(sqrt(6 ** 2 + 2 ** 2)),
+    '10.6': val(1 + 3 / 1),
+    '10.7': key('B', '(A, B) = (cos α, sin α)'),
+    '10.8': anti(lambda x: sin(x) ** 2 * cos(x) ** 2 / (sin(x) ** 5 + cos(x) ** 3 * sin(x) ** 2 + sin(x) ** 3 * cos(x) ** 2 + cos(x) ** 5) ** 2, (0.2, 0.5, 0.9, 1.2)),
+    '10.9': anti_form(lambda t: 1 / (cos(t) ** 2 * (tan(2 * t) + sec(2 * t))), lambda o, t: o(t)[0] * tan(t) + 2 * ln(abs(o(t)[1])), (0.1, 0.25, 0.4, 0.6), var='\\theta'),
+    '10.10': val(0.5 + 2.5 + 0.2),
+    '10.11': num(14 * (_A2 + _B2)),
+    '10.12': multi('B,D', 'A(x) = x + any constant, B(x) = ln|sin(x − α)|'),
+})

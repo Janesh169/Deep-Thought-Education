@@ -1,4 +1,180 @@
 <card>
-<h2>In preparation</h2>
-<p>This lesson is being written.</p>
+<h2>The world’s sneakiest substitution</h2>
+<p>In his celebrated calculus textbook, Michael Spivak introduces $t = \tan\frac x2$ as “the world’s sneakiest substitution”. It is usually named after Karl Weierstrass, though Euler was already using it in the 1760s. What makes it sneaky is that it turns <em>any</em> fraction built from $\sin x$ and $\cos x$ into an ordinary rational function of $t$, which partial fractions can always finish. It is the method of last resort that never fails.</p>
+<p>Where do its formulas come from? Draw a line from the point $(-1, 0)$ of the unit circle to the point at angle $x$. That line makes an angle $\frac x2$ with the horizontal (an angle at the circumference is half the angle at the centre), so it crosses the $y$-axis at height $t = \tan\frac x2$. Every point on the circle corresponds to one value of $t$:</p>
+$$\sin x = \frac{2t}{1 + t^2}, \qquad \cos x = \frac{1 - t^2}{1 + t^2}, \qquad dx = \frac{2\,dt}{1 + t^2}$$
 </card>
+
+<lab sim="ii-circle-lab" title="The sneakiest substitution, drawn">
+<p><strong>Drag the gold point</strong> around the circle. The turquoise line from $(-1, 0)$ through it meets the $y$-axis at height $t = \tan\frac x2$. The readouts compare $\sin x$ and $\cos x$ with their formulas in $t$: they agree at every point.</p>
+<p><strong>Try:</strong> (1) Check that the angle at $(-1, 0)$ is always half the angle at the centre. (2) Move the point towards $(-1, 0)$ itself. What happens to $t$, and why does the substitution need $-\pi < x < \pi$?</p>
+</lab>
+
+<card>
+<h2>Powers of sine and cosine</h2>
+<p>For $\int\sin^m x\cos^n x\,dx$, the exponents tell you what to do:</p>
+<ul>
+<li><strong>One of them odd:</strong> peel off one factor of the odd one, turn the rest into the other function with $\sin^2 + \cos^2 = 1$, and substitute. $\int\sin^3 x\cos^2 x\,dx = \int(1 - \cos^2 x)\cos^2 x\,\sin x\,dx$, and $u = \cos x$ finishes it.</li>
+<li><strong>Both even (and positive):</strong> half-angle formulas, as in Lesson 2. $\sin^2 x\cos^2 x = \frac14\sin^2 2x = \frac18(1 - \cos 4x)$.</li>
+<li><strong>$m + n$ a negative even integer</strong> (for example $\sin^{-1/2}x\cos^{-7/2}x$): divide everything into powers of $\tan x$ and $\sec^2 x$, then put $t = \tan x$. Fractional powers are fine here, which is exactly why JEE likes it.</li>
+</ul>
+<p>Powers of $\tan$ and $\sec$ work the same way: if the power of $\sec x$ is even, save a $\sec^2 x$ and put $u = \tan x$; if the power of $\tan x$ is odd, save $\sec x\tan x$ and put $u = \sec x$.</p>
+</card>
+
+<q type="single" answer="A" title="Peel one off">
+<stem>$\displaystyle\int\sin^3 x\cos^2 x\,dx$ is equal to</stem>
+<opt>$-\frac{\cos^3 x}{3} + \frac{\cos^5 x}{5} + C$</opt>
+<opt>$\frac{\cos^3 x}{3} - \frac{\cos^5 x}{5} + C$</opt>
+<opt>$\frac{\sin^4 x}{4}\cdot\frac{\cos^3 x}{3} + C$</opt>
+<opt>$-\frac{\cos^3 x}{3} + \frac{\sin^5 x}{5} + C$</opt>
+<sol><p>$\int(1 - \cos^2 x)\cos^2 x\sin x\,dx$ with $u = \cos x$, $du = -\sin x\,dx$: $-\int(u^2 - u^4)\,du = -\frac{u^3}{3} + \frac{u^5}{5} + C$. <strong>Answer (A).</strong> (C) “integrates each factor separately”, which Lesson 1 warned against.</p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2019 (9 Apr, morning)">
+<stem>The integral $\displaystyle\int\sec^{2/3}x\operatorname{cosec}^{4/3}x\,dx$ is equal to (here $C$ is a constant of integration)</stem>
+<opt>$-\frac{3}{4}\tan^{-4/3}x + C$</opt>
+<opt>$3\tan^{-1/3}x + C$</opt>
+<opt>$-3\cot^{-1/3}x + C$</opt>
+<opt>$-3\tan^{-1/3}x + C$</opt>
+<hint>As powers of $\sin$ and $\cos$: $\sin^{-4/3}x\cos^{-2/3}x$. The exponents add to $-2$.</hint>
+<sol><p>$\sin^{-4/3}x\cos^{-2/3}x = \dfrac{1}{\sin^{4/3}x\cos^{2/3}x} = \dfrac{1}{\tan^{4/3}x\cos^2 x} = \tan^{-4/3}x\sec^2 x$. With $t = \tan x$: $\int t^{-4/3}\,dt = -3t^{-1/3} + C = -3\tan^{-1/3}x + C$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<card>
+<h2>sin x and cos x in the denominator</h2>
+<p><strong>Linear in $\sin$ and $\cos$:</strong> $\int\frac{dx}{a + b\cos x}$, $\int\frac{dx}{a + b\sin x}$ and $\int\frac{dx}{a\sin x + b\cos x + c}$ all fall to $t = \tan\frac x2$. For example</p>
+$$\int\frac{dx}{2 + \cos x} = \int\frac{\frac{2\,dt}{1 + t^2}}{2 + \frac{1 - t^2}{1 + t^2}} = \int\frac{2\,dt}{t^2 + 3} = \frac{2}{\sqrt3}\tan^{-1}\left(\frac{\tan(x/2)}{\sqrt3}\right) + C$$
+<p>When there is no constant term, $\int\frac{dx}{a\sin x + b\cos x}$, it is quicker to combine the two into one sine: $a\sin x + b\cos x = R\sin(x + \alpha)$ with $R = \sqrt{a^2 + b^2}$. Then the integral is $\frac1R\int\operatorname{cosec}(x + \alpha)\,dx = \frac1R\ln\left|\tan\frac{x + \alpha}{2}\right| + C$.</p>
+<p><strong>Squares in the denominator:</strong> for $\int\frac{dx}{a\sin^2 x + b\cos^2 x}$, $\int\frac{dx}{a + b\sin^2 x}$ and their relatives, divide top and bottom by $\cos^2 x$. The top becomes $\sec^2 x\,dx = d(\tan x)$ and the bottom a quadratic in $\tan x$:</p>
+$$\int\frac{dx}{a^2\sin^2 x + b^2\cos^2 x} = \int\frac{\sec^2 x\,dx}{a^2\tan^2 x + b^2} = \frac{1}{ab}\tan^{-1}\left(\frac{a\tan x}{b}\right) + C$$
+<callout kind="intuition" label="Memory hook" title="Linear powers: tan of the half angle. Squares: tan of the angle.">
+<p>If $\sin x$ and $\cos x$ appear to the first power, use $t = \tan\frac x2$. If they appear only squared (or as $\sin x\cos x$, which is “degree two”), divide by $\cos^2 x$ and use $t = \tan x$. The second is always much shorter, so check for it first.</p>
+</callout>
+</card>
+
+<q type="single" answer="A" title="The sneaky one at work">
+<stem>$\displaystyle\int\frac{dx}{2 + \cos x}$, for $-\pi < x < \pi$, is equal to</stem>
+<opt>$\frac{2}{\sqrt3}\tan^{-1}\left(\frac{1}{\sqrt3}\tan\frac{x}{2}\right) + C$</opt>
+<opt>$\frac{1}{\sqrt3}\tan^{-1}\left(\frac{1}{\sqrt3}\tan\frac{x}{2}\right) + C$</opt>
+<opt>$\frac{2}{\sqrt3}\tan^{-1}\left(\sqrt3\tan\frac{x}{2}\right) + C$</opt>
+<opt>$\frac{2}{\sqrt3}\tan^{-1}\left(\frac{1}{\sqrt3}\tan x\right) + C$</opt>
+<sol><p>That is the computation in the card: $\int\frac{2\,dt}{t^2 + 3} = \frac{2}{\sqrt3}\tan^{-1}\frac{t}{\sqrt3}$ with $t = \tan\frac x2$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="AIEEE 2007">
+<stem>$\displaystyle\int\frac{dx}{\cos x + \sqrt3\sin x}$ equals</stem>
+<opt>$\log\tan\left(\frac{x}{2} + \frac{\pi}{12}\right) + C$</opt>
+<opt>$\log\tan\left(\frac{x}{2} - \frac{\pi}{12}\right) + C$</opt>
+<opt>$\frac{1}{2}\log\tan\left(\frac{x}{2} + \frac{\pi}{12}\right) + C$</opt>
+<opt>$\frac{1}{2}\log\tan\left(\frac{x}{2} - \frac{\pi}{12}\right) + C$</opt>
+<sol><p>$\cos x + \sqrt3\sin x = 2\sin\left(x + \frac\pi6\right)$ ($R = 2$). So the integral is $\frac12\int\operatorname{cosec}\left(x + \frac\pi6\right)dx = \frac12\log\tan\left(\frac x2 + \frac\pi{12}\right) + C$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2024 (6 Apr, evening)">
+<stem>If $\displaystyle\int\frac{1}{a^2\sin^2 x + b^2\cos^2 x}\,dx = \frac{1}{12}\tan^{-1}(3\tan x) + \text{constant}$, then the maximum value of $a\sin x + b\cos x$ is</stem>
+<opt>$\sqrt{41}$</opt>
+<opt>$\sqrt{39}$</opt>
+<opt>$\sqrt{40}$</opt>
+<opt>$\sqrt{42}$</opt>
+<sol><p>From the formula, $\frac{1}{ab}\tan^{-1}\left(\frac{a}{b}\tan x\right)$, so $ab = 12$ and $\frac ab = 3$: $a^2 = 36$, $b^2 = 4$. The maximum of $a\sin x + b\cos x$ is $\sqrt{a^2 + b^2} = \sqrt{40}$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Stand up for a moment">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Stand, reach up as high as you can, and let your arms drop. Three slow breaths with the ring.</p>
+<p>One more technique and the chapter’s toolkit is complete: when the top and the bottom are made of the same pieces, you can write the top <em>in terms of</em> the bottom.</p>
+</callout>
+
+<card>
+<h2>Numerator = A · (denominator) + B · (its derivative)</h2>
+<p>For $\displaystyle\int\frac{a\sin x + b\cos x}{c\sin x + d\cos x}\,dx$, write the numerator as a combination of the denominator and the denominator’s derivative:</p>
+$$a\sin x + b\cos x = A\,(c\sin x + d\cos x) + B\,(c\cos x - d\sin x)$$
+<p>Compare the coefficients of $\sin x$ and $\cos x$ to find $A$ and $B$. Then the integral is simply</p>
+$$Ax + B\ln|c\sin x + d\cos x| + C$$
+<p>The same idea works for $\frac{pe^x + qe^{-x}}{re^x + se^{-x}}$, and for $\tan x$ forms (multiply top and bottom by $\cos x$ first). With a constant in the denominator, add a third term: numerator $= A(\text{den}) + B(\text{den})' + C$, and the leftover $C\int\frac{dx}{\text{den}}$ is a $t = \tan\frac x2$ integral.</p>
+<p>A related trick handles $\int\frac{\sin x}{\sin(x - \alpha)}\,dx$: write $x = (x - \alpha) + \alpha$ and expand, so the top becomes $\sin(x - \alpha)\cos\alpha + \cos(x - \alpha)\sin\alpha$. The integral is then $x\cos\alpha + \sin\alpha\ln|\sin(x - \alpha)| + C$.</p>
+</card>
+
+<q type="single" answer="D" pyq="JEE Main 2024 (9 Apr, morning)">
+<stem>Let $\displaystyle\int\frac{2 - \tan x}{3 + \tan x}\,dx = \frac{1}{2}\left(\alpha x + \log_e|\beta\sin x + \gamma\cos x|\right) + C$, where $C$ is the constant of integration. Then $\alpha + \dfrac{\gamma}{\beta}$ is equal to</stem>
+<opt>$3$</opt>
+<opt>$7$</opt>
+<opt>$1$</opt>
+<opt>$4$</opt>
+<sol><p>Multiply by $\cos x$: $\dfrac{2\cos x - \sin x}{3\cos x + \sin x}$. Write $2\cos x - \sin x = A(3\cos x + \sin x) + B(\cos x - 3\sin x)$. From $\cos$: $3A + B = 2$; from $\sin$: $A - 3B = -1$. So $A = B = \frac12$.</p>
+<p>The integral is $\frac12x + \frac12\ln|\sin x + 3\cos x| + C$: $\alpha = 1$, $\beta = 1$, $\gamma = 3$, and $\alpha + \frac\gamma\beta = 4$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="AIEEE 2004">
+<stem>If $\displaystyle\int\frac{\sin x}{\sin(x - \alpha)}\,dx = Ax + B\log\sin(x - \alpha) + C$, then the value of $(A, B)$ is</stem>
+<opt>$(-\cos\alpha, \sin\alpha)$</opt>
+<opt>$(\cos\alpha, \sin\alpha)$</opt>
+<opt>$(-\sin\alpha, \cos\alpha)$</opt>
+<opt>$(\sin\alpha, \cos\alpha)$</opt>
+<sol><p>$\dfrac{\sin x}{\sin(x - \alpha)} = \dfrac{\sin(x - \alpha)\cos\alpha + \cos(x - \alpha)\sin\alpha}{\sin(x - \alpha)} = \cos\alpha + \sin\alpha\cot(x - \alpha)$, which integrates to $x\cos\alpha + \sin\alpha\log\sin(x - \alpha)$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<card>
+<callout kind="recap">
+<ul>
+<li>$t = \tan\frac x2$: $\sin x = \frac{2t}{1+t^2}$, $\cos x = \frac{1-t^2}{1+t^2}$, $dx = \frac{2\,dt}{1+t^2}$. Always works; use it for $\sin$, $\cos$ to the first power.</li>
+<li>$\sin^m\cos^n$: an odd power, peel one off; both even, half-angles; $m + n$ negative even, $t = \tan x$.</li>
+<li>Only squares ($\sin^2$, $\cos^2$, $\sin\cos$) downstairs: divide by $\cos^2 x$, $t = \tan x$. $\int\frac{dx}{a^2\sin^2 + b^2\cos^2} = \frac1{ab}\tan^{-1}\frac{a\tan x}{b}$.</li>
+<li>$a\sin x + b\cos x = R\sin(x + \alpha)$, $R = \sqrt{a^2 + b^2}$.</li>
+<li>$\frac{\text{combination of }\sin, \cos}{\text{another}}$: numerator $= A\cdot\text{den} + B\cdot\text{den}'$, giving $Ax + B\ln|\text{den}|$. Works for $e^{\pm x}$ too.</li>
+<li>$\frac{\sin x}{\sin(x - \alpha)}$: write $x = (x - \alpha) + \alpha$.</li>
+</ul>
+</callout>
+</card>
+
+<card>
+<h2 class="ii-corner">Exam corner <small>past papers</small></h2>
+<p>Five more, from 2016 to 2021, including a numerical one and a “more than one correct” one.</p>
+</card>
+
+<q type="single" answer="C" pyq="JEE Main 2018 (offline)">
+<stem>The integral $\displaystyle\int\frac{\sin^2 x\cos^2 x}{\left(\sin^5 x + \cos^3 x\sin^2 x + \sin^3 x\cos^2 x + \cos^5 x\right)^2}\,dx$ is equal to</stem>
+<opt>$\dfrac{-1}{1 + \cot^3 x} + C$</opt>
+<opt>$\dfrac{1}{3(1 + \tan^3 x)} + C$</opt>
+<opt>$\dfrac{-1}{3(1 + \tan^3 x)} + C$</opt>
+<opt>$\dfrac{1}{1 + \cot^3 x} + C$</opt>
+<hint>Group the denominator: $\sin^3 x(\sin^2 x + \cos^2 x) + \cos^3 x(\sin^2 x + \cos^2 x)$.</hint>
+<sol><p>The bracket is $\sin^3 x + \cos^3 x$, so the integrand is $\dfrac{\sin^2 x\cos^2 x}{(\sin^3 x + \cos^3 x)^2}$. Divide top and bottom by $\cos^6 x$: $\dfrac{\tan^2 x\sec^2 x}{(1 + \tan^3 x)^2}$. With $t = \tan^3 x$, $dt = 3\tan^2 x\sec^2 x\,dx$: $\frac13\int\frac{dt}{(1 + t)^2} = -\dfrac{1}{3(1 + \tan^3 x)} + C$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2020 (9 Jan, evening)">
+<stem>If $\displaystyle\int\frac{d\theta}{\cos^2\theta\,(\tan 2\theta + \sec 2\theta)} = \lambda\tan\theta + 2\log_e|f(\theta)| + C$, where $C$ is a constant of integration, then the ordered pair $(\lambda, f(\theta))$ is equal to</stem>
+<opt>$(-1,\ 1 - \tan\theta)$</opt>
+<opt>$(1,\ 1 + \tan\theta)$</opt>
+<opt>$(-1,\ 1 + \tan\theta)$</opt>
+<opt>$(1,\ 1 - \tan\theta)$</opt>
+<hint>$\tan 2\theta + \sec 2\theta = \dfrac{1 + \sin 2\theta}{\cos 2\theta}$. Write everything in $t = \tan\theta$.</hint>
+<sol><p>$\dfrac{1 + \sin 2\theta}{\cos 2\theta} = \dfrac{(\cos\theta + \sin\theta)^2}{(\cos\theta - \sin\theta)(\cos\theta + \sin\theta)} = \dfrac{1 + t}{1 - t}$ with $t = \tan\theta$. So the integral is $\displaystyle\int\frac{1 - t}{1 + t}\,dt$ (the $\frac{d\theta}{\cos^2\theta}$ is $dt$) $= \int\left(-1 + \frac{2}{1 + t}\right)dt = -t + 2\ln|1 + t| + C$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2016 (9 Apr, morning)">
+<stem>If $\displaystyle\int\frac{dx}{\cos^3 x\sqrt{2\sin 2x}} = (\tan x)^A + C(\tan x)^B + k$, where $k$ is a constant of integration, then $A + B + C$ equals</stem>
+<opt>$\frac{21}{5}$</opt>
+<opt>$\frac{16}{5}$</opt>
+<opt>$\frac{7}{10}$</opt>
+<opt>$\frac{27}{10}$</opt>
+<hint>$\sqrt{2\sin 2x} = 2\sqrt{\sin x\cos x}$. Then the powers of $\sin$ and $\cos$ add to $-4$: $t = \tan x$.</hint>
+<sol><p>The integrand is $\frac12\sin^{-1/2}x\cos^{-7/2}x = \frac12\tan^{-1/2}x\sec^4 x$. With $t = \tan x$ and $\sec^2 x = 1 + t^2$: $\frac12\int t^{-1/2}(1 + t^2)\,dt = t^{1/2} + \frac15t^{5/2} + k$. So $A = \frac12$, $B = \frac52$, $C = \frac15$, and $A + B + C = \frac{16}{5}$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="integer" answer="7" pyq="JEE Main 2021 (27 Aug, evening)">
+<stem>If $\displaystyle\int\frac{2e^x + 3e^{-x}}{4e^x + 7e^{-x}}\,dx = \frac{1}{14}\left(ux + v\log_e\left(4e^x + 7e^{-x}\right)\right) + C$, where $C$ is a constant of integration, then $u + v$ is equal to ______.</stem>
+<sol><p>Write $2e^x + 3e^{-x} = A(4e^x + 7e^{-x}) + B(4e^x - 7e^{-x})$. From $e^x$: $4A + 4B = 2$; from $e^{-x}$: $7A - 7B = 3$. So $A = \frac{13}{28}$ and $B = \frac{1}{28}$.</p>
+<p>The integral is $\frac{13}{28}x + \frac{1}{28}\ln(4e^x + 7e^{-x}) = \frac{1}{14}\left(\frac{13}{2}x + \frac12\ln(\ldots)\right)$, so $u + v = \frac{13}{2} + \frac12 = 7$.</p></sol>
+</q>
+
+<q type="multi" answer="B,D" pyq="JEE Main 2019 (12 Apr, evening)">
+<stem>Let $\alpha \in \left(0, \frac{\pi}{2}\right)$ be fixed. If the integral $\displaystyle\int\frac{\tan x + \tan\alpha}{\tan x - \tan\alpha}\,dx = A(x)\cos 2\alpha + B(x)\sin 2\alpha + C$, where $C$ is a constant of integration, then the functions $A(x)$ and $B(x)$ are respectively</stem>
+<opt>$x - \alpha$ and $\log_e|\cos(x - \alpha)|$</opt>
+<opt>$x + \alpha$ and $\log_e|\sin(x - \alpha)|$</opt>
+<opt>$x + \alpha$ and $\log_e|\sin(x + \alpha)|$</opt>
+<opt>$x - \alpha$ and $\log_e|\sin(x - \alpha)|$</opt>
+<hint>Multiply top and bottom by $\cos x\cos\alpha$: the integrand becomes $\frac{\sin(x + \alpha)}{\sin(x - \alpha)}$. Then write $x + \alpha = (x - \alpha) + 2\alpha$.</hint>
+<sol><p>$\dfrac{\sin(x + \alpha)}{\sin(x - \alpha)} = \dfrac{\sin(x - \alpha)\cos 2\alpha + \cos(x - \alpha)\sin 2\alpha}{\sin(x - \alpha)} = \cos 2\alpha + \sin 2\alpha\cot(x - \alpha)$.</p>
+<p>So the integral is $x\cos 2\alpha + \sin 2\alpha\log_e|\sin(x - \alpha)| + C$. Then $A(x)$ can be $x$ plus <em>any</em> constant, such as $x + \alpha$ or $x - \alpha$, because the difference is absorbed into $C$. And $B(x) = \log_e|\sin(x - \alpha)|$. <strong>Answer: B, D.</strong></p></sol>
+</q>

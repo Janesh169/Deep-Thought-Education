@@ -493,3 +493,106 @@ Sim.register('ii-di-lab', function (stage) {
   });
   build();
 }, { unitsWide: 10, aspect: 0.5, minHeight: 320, maxHeight: 380, hint: 'Press Next row' });
+
+/* ═══════════════════════ Lesson 9: tune the partial fractions until the curves agree ═══════════════════════ */
+Sim.register('ii-pf-lab', function (stage) {
+  'use strict';
+  var P = [
+    { label: '(x + 5) / ((x − 1)(x + 2))  =  A/(x − 1) + B/(x + 2)', poles: [1, -2], names: ['A', 'B'], exact: [2, -1],
+      f: function (x) { return (x + 5) / ((x - 1) * (x + 2)); },
+      parts: [function (x, c) { return c[0] / (x - 1); }, function (x, c) { return c[1] / (x + 2); }] },
+    { label: '(5x + 1) / ((x − 1)²(x + 2))  =  A/(x − 1) + B/(x − 1)² + C/(x + 2)', poles: [1, -2], names: ['A', 'B', 'C'], exact: [1, 2, -1],
+      f: function (x) { return (5 * x + 1) / ((x - 1) * (x - 1) * (x + 2)); },
+      parts: [function (x, c) { return c[0] / (x - 1); }, function (x, c) { return c[1] / ((x - 1) * (x - 1)); }, function (x, c) { return c[2] / (x + 2); }] },
+    { label: '(3x² − x + 2) / ((x² + 1)(x − 1))  =  (Ax + B)/(x² + 1) + C/(x − 1)', poles: [1], names: ['A', 'B', 'C'], exact: [1, 0, 2],
+      f: function (x) { return (3 * x * x - x + 2) / ((x * x + 1) * (x - 1)); },
+      parts: [function (x, c) { return (c[0] * x + c[1]) / (x * x + 1); }, function (x, c) { return c[2] / (x - 1); }] },
+  ];
+  var k = 0, c = [0, 0, 0], won = false;
+  var outG = stage.readout('Largest gap'), outV = stage.readout('Your constants');
+  II.radio(stage, [[0, 'Two linear factors'], [1, 'A repeated factor'], [2, 'A quadratic factor']], 0, function (v) { k = v; reset(); });
+  var sl = [0, 1, 2].map(function (i) {
+    var api = stage.slider({ label: 'ABC'[i], min: -4, max: 4, step: 0.25, value: 0, format: function (v) { return II.num(v, 2); }, onInput: function (v) { c[i] = v; } });
+    api.row = stage.controls.lastChild; return api;
+  });
+  stage.button({ label: 'Cover up (show the answer)', onClick: function () { P[k].exact.forEach(function (v, i) { c[i] = v; sl[i].set(v); }); } });
+  stage.button({ label: 'Reset', onClick: function () { reset(); } });
+  function reset() { c = [0, 0, 0]; won = false; sl.forEach(function (s, i) { s.set(0); s.row.hidden = i >= P[k].names.length; }); stage.invalidate(); }
+  stage.draw(function (ctx, s) {
+    var t = s.theme, p = P[k], sx = s.w / 10, sy = s.h / 12;
+    var X = function (x) { return s.w / 2 + x * sx; }, Y = function (y) { return s.h / 2 - y * sy; };
+    s.grid(1);
+    II.line(ctx, 0, Y(0), s.w, Y(0), t.ink3, 1.2, null, 0.8); II.line(ctx, X(0), 0, X(0), s.h, t.ink3, 1.2, null, 0.8);
+    p.poles.forEach(function (q) { II.line(ctx, X(q), 0, X(q), s.h, t.ink3, 1, [4, 5], 0.7); });
+    function curve(fn, col, lw, alpha, dash) {
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.globalAlpha = alpha; if (dash) ctx.setLineDash(dash); ctx.lineJoin = 'round'; ctx.beginPath();
+      var on = false, prev = null;
+      for (var i = 0; i <= 600; i++) {
+        var x = -5 + 10 * i / 600, y = fn(x), near = p.poles.some(function (q) { return Math.abs(x - q) < 0.02; });
+        if (!isFinite(y) || near || Math.abs(y) > 40 || (prev !== null && Math.abs(y - prev) > 20)) { on = false; prev = null; continue; }
+        if (on) ctx.lineTo(X(x), Y(y)); else { ctx.moveTo(X(x), Y(y)); on = true; }
+        prev = y;
+      }
+      ctx.stroke(); ctx.restore();
+    }
+    p.parts.forEach(function (fn) { curve(function (x) { return fn(x, c); }, t.violet, 1.5, 0.75, [5, 5]); });
+    curve(p.f, t.ink, 4.5, 0.85);
+    var sum = function (x) { return p.parts.reduce(function (a, fn) { return a + fn(x, c); }, 0); };
+    curve(sum, t.accent, 2.2, 1);
+    // how far apart are they, away from the poles?
+    var gap = 0;
+    for (var i = 0; i <= 200; i++) { var x = -4.5 + 9 * i / 200; if (p.poles.some(function (q) { return Math.abs(x - q) < 0.35; })) continue; gap = Math.max(gap, Math.abs(sum(x) - p.f(x))); }
+    var exact = p.exact.every(function (v, i) { return Math.abs(v - c[i]) < 1e-9; });
+    if (exact && !won) { won = true; II.fx('correct'); } if (!exact) won = false;
+    II.text(ctx, p.label, 12, 18, { align: 'left', size: s.w < 520 ? 10.5 : 13, color: t.ink, weight: 650, plate: t.plate });
+    II.text(ctx, exact ? 'They agree everywhere: these are the partial fractions' : '', s.w / 2, s.h - 18, { size: 13, color: t.ok, weight: 700, plate: exact ? t.plate : null });
+    outG(exact ? '0 ✓' : II.num(gap, 2), exact ? 'the curves are identical' : 'between white and gold, away from the asymptotes');
+    outV(p.names.map(function (n, i) { return n + ' = ' + II.num(c[i], 2); }).join(',  '), exact ? 'match' : 'keep tuning');
+  });
+  reset();
+}, { unitsWide: 10, aspect: 0.58, minHeight: 320, hint: 'Use the sliders below' });
+
+/* ═══════════════════════ Lesson 10: t = tan(x/2) on the unit circle ═══════════════════════ */
+Sim.register('ii-circle-lab', function (stage) {
+  'use strict';
+  var R = 2.1, cx = -1.2, cy = 0, P = stage.handle({ x: cx + R * Math.cos(1), y: cy + R * Math.sin(1), radius: 12 });
+  P.onDrag = function () { var a = Math.atan2(P.y - cy, P.x - cx); a = II.clamp(a, -2.95, 2.95); P.x = cx + R * Math.cos(a); P.y = cy + R * Math.sin(a); };
+  var outX = stage.readout('Angle x'), outT = stage.readout('t = tan(x/2)'), outS = stage.readout('sin x  vs  2t/(1 + t²)'), outC = stage.readout('cos x  vs  (1 − t²)/(1 + t²)');
+  stage.draw(function (ctx, s) {
+    var t = s.theme, x = Math.atan2(P.y - cy, P.x - cx), tt = Math.tan(x / 2), O = s.toScreen(cx, cy), sc = s.scale, i;
+    var W = function (u, v) { return s.toScreen(cx + R * u, cy + R * v); };   // unit-circle coordinates → screen
+    s.grid(R / 2);
+    II.line(ctx, W(-1.35, 0)[0], O[1], W(1.35, 0)[0], O[1], t.ink3, 1.2, null, 0.8);
+    II.line(ctx, O[0], W(0, -1.45)[1], O[0], W(0, 1.45)[1], t.ink3, 1.2, null, 0.8);
+    ctx.save(); ctx.strokeStyle = t.ink2; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(O[0], O[1], R * sc, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    var S = W(-1, 0), Pp = s.toScreen(P.x, P.y), T = W(0, tt);
+    // radius and the angle x at the centre
+    II.line(ctx, O[0], O[1], Pp[0], Pp[1], t.accent, 2.4);
+    ctx.save(); ctx.strokeStyle = t.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(O[0], O[1], 26, Math.min(0, -x), Math.max(0, -x)); ctx.stroke(); ctx.restore();
+    II.text(ctx, 'x', O[0] + 38 * Math.cos(-x / 2), O[1] + 38 * Math.sin(-x / 2), { math: true, italic: true, size: 15, color: t.accent });
+    // the line from (−1, 0) through P, extended to the y-axis, and the half angle at (−1, 0)
+    var far = s.toScreen(cx + (P.x - cx + R) * 1.25 - R, cy + (P.y - cy) * 1.25);
+    if (Math.abs(tt) < 1.45) II.line(ctx, S[0], S[1], T[0], T[1], t.violet, 2.4); else II.line(ctx, S[0], S[1], far[0], far[1], t.violet, 2.4);
+    II.line(ctx, S[0], S[1], Pp[0], Pp[1], t.violet, 2.4);
+    ctx.save(); ctx.strokeStyle = t.violet; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(S[0], S[1], 34, Math.min(0, -x / 2), Math.max(0, -x / 2)); ctx.stroke(); ctx.restore();
+    II.text(ctx, 'x/2', S[0] + 54 * Math.cos(-x / 4), S[1] + 54 * Math.sin(-x / 4), { math: true, italic: true, size: 14, color: t.violet });
+    if (Math.abs(tt) < 1.45) { II.disc(ctx, T[0], T[1], 5, t.violet); II.text(ctx, 't = ' + II.num(tt, 2), T[0] + 10, T[1] - 12, { align: 'left', size: 13, color: t.violet, weight: 700, plate: t.plate }); }
+    // the coordinates of P: (cos x, sin x)
+    var foot = W(Math.cos(x), 0);
+    II.line(ctx, Pp[0], Pp[1], foot[0], foot[1], t.ink3, 1, [4, 4], 0.9);
+    II.text(ctx, '(cos x, sin x)', Pp[0] + (Math.cos(x) > -0.2 ? 14 : -14), Pp[1] - 14, { align: Math.cos(x) > -0.2 ? 'left' : 'right', size: 12.5, color: t.ink2, plate: t.plate });
+    II.disc(ctx, S[0], S[1], 4, t.ink2);
+    II.knob(ctx, s, P, t.accent);
+    // the formulas, checked
+    var sx = 2 * tt / (1 + tt * tt), cxv = (1 - tt * tt) / (1 + tt * tt);
+    var panelX = W(1.25, 0)[0] + 18;
+    if (panelX < s.w - 170) {
+      var lines = ['sin x = 2t/(1 + t²)', 'cos x = (1 − t²)/(1 + t²)', 'dx = 2 dt/(1 + t²)'];
+      for (i = 0; i < 3; i++) II.text(ctx, lines[i], panelX, s.h / 2 - 30 + 26 * i, { align: 'left', size: 14, math: true, color: i === 2 ? t.accent : t.ink });
+    }
+    outX(II.num(x * 180 / Math.PI, 1) + '°', '−180° < x < 180°');
+    outT(II.num(tt, 3), Math.abs(tt) > 20 ? 'heading off to infinity' : 'where the turquoise line meets the y-axis');
+    outS(II.num(Math.sin(x), 3) + '  =  ' + II.num(sx, 3), 'always equal');
+    outC(II.num(Math.cos(x), 3) + '  =  ' + II.num(cxv, 3), 'always equal');
+  });
+}, { unitsWide: 9, aspect: 0.56, minHeight: 320, hint: 'Drag the gold point around the circle' });

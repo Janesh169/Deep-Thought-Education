@@ -746,3 +746,60 @@ TABLE.update({
     '10.11': num(14 * (_A2 + _B2)),
     '10.12': multi('B,D', 'A(x) = x + any constant, B(x) = ln|sin(x − α)|'),
 })
+
+
+# ── Lesson 11: Wrap-up ──
+from fractions import Fraction as _Fr
+ok(is_anti(lambda x: x - 2 / sqrt(3) * atan((2 * tan(x) + 1) / sqrt(3)), lambda x: tan(x) / (1 + tan(x) + tan(x) ** 2), (0.2, 0.7, 1.2)), '11.8 (K, A) = (2, 3)')
+ok(is_anti(lambda x: (exp(x) + 1) * exp(exp(x) + exp(-x)), lambda x: (exp(2 * x) + 2 * exp(x) - exp(-x) - 1) * exp(exp(x) + exp(-x)), (0.1, 0.4, 0.8)), '11.9 g = eˣ + 1')
+_c90 = (_Fr(2, 9), _Fr(6, 5), _Fr(6, 1), _Fr(2, 3))                    # p_i/q_i in lowest terms
+ok(is_anti(lambda x: -float(_c90[0]) * cot(x) ** 4.5 - float(_c90[1]) * cot(x) ** 2.5 - float(_c90[2]) * cot(x) ** 0.5 + float(_c90[3]) * cot(x) ** -1.5,
+           lambda x: sin(x) ** -5.5 * cos(x) ** -2.5, (0.5, 0.8, 1.1)), '11.12')
+_s92 = lambda x: sqrt(1 + x * x)
+ok(is_anti(lambda x: (_s92(x) + x) ** 19 * (19 * _s92(x) - x) / 360, lambda x: (_s92(x) + x) ** 10 / (_s92(x) - x) ** 9, (0.1, 0.3, 0.5)), '11.13 m = 360, n = 19')
+ok(is_anti(lambda x: 1.25 * ((x - 1) / (x + 3)) ** 0.2, lambda x: 1 / ((x - 1) ** 4 * (x + 3) ** 6) ** 0.2, (1.5, 2.5, 4.0)), '11.14')
+_I1 = 12 + 7 * ln(7) - simpson(lambda x: sqrt((x + 7) / x), 1, 9)        # I(1) = I(9) − ∫₁⁹
+_a97 = _I1 - 7 * ln(1 + 2 * sqrt(2))
+_abg99 = (-1 / 3, 1 / 6, 1 / sqrt(3))
+ok(is_anti(lambda x: _abg99[0] * ln(abs(1 + tan(x))) + _abg99[1] * ln(abs(1 - tan(x) + tan(x) ** 2)) + _abg99[2] * atan((2 * tan(x) - 1) / sqrt(3)),
+           lambda x: sin(x) / (sin(x) ** 3 + cos(x) ** 3), (0.2, 0.7, 1.2)), '11.16')
+_u105 = lambda x: x * x - 1
+
+
+def _pairs():
+    """Antiderivative Pairs (lesson 11): every card pair must match, and no integral may match another pair's answer."""
+    src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'content', 'indefinite-integration', 'lessons', '11.html'), encoding='utf-8').read()
+    fs = dict(re.findall(r'data-k="pa(\d+)\.f">\$\\displaystyle\\int\s*(.*?)\\,dx\$', src))
+    Fs = dict(re.findall(r'data-k="pa(\d+)\.F">\$(.*?)\$</span>', src))
+    ok(fs and set(fs) == set(Fs), 'pairs: every integral has an answer')
+    sets = ((0.2, 0.4, 0.6, 0.8), (1.2, 1.5, 1.8, 2.1))
+    f = {k: parse(v) for k, v in fs.items()}
+    F = {k: parse(v) for k, v in Fs.items()}
+    for k in f:
+        ok(any(is_anti(F[k], f[k], p) for p in sets), 'pair %s: %s is not an antiderivative of %s' % (k, Fs[k], fs[k]))
+        for j in F:
+            ok(j == k or not any(is_anti(F[j], f[k], p) for p in sets), 'pairs %s and %s are ambiguous' % (k, j))
+    return len(f)
+
+
+import os  # noqa: E402
+_npairs = _pairs()
+TABLE.update({
+    '11.1': key('B', 'polynomial × exponential: DI table'),
+    '11.2': key('D', 'eˣ(f + f′) with f = 1/(x + 3)'),
+    '11.3': key('C', 'linear numerator over an irreducible quadratic'),
+    '11.4': key('A', 'squares only: divide by cos⁴x, t = tan²x'),
+    '11.5': anti(lambda x: 1 / (cos(x) - sin(x)), (-1.0, -0.5, 0.0, 0.5)),
+    '11.6': anti(lambda x: x / (2 - x * x + sqrt(2 - x * x)), (0.2, 0.5, 0.8, 1.1)),
+    '11.7': anti(lambda x: 1 / ((x + 1) ** 0.75 * (x - 2) ** 1.25), (2.5, 3.0, 4.0, 6.0)),
+    '11.8': val((2, 3)),
+    '11.9': val(exp(0) + 1),
+    '11.10': anti(lambda x: (1 - 1 / sqrt(3)) * (cos(x) - sin(x)) / (1 + 2 / sqrt(3) * sin(2 * x)), (0.1, 0.4, 0.7, 1.0)),
+    '11.11': val(-simpson(lambda x: (1 - 5 * cos(x) ** 2) / (sin(x) ** 5 * cos(x) ** 2), pi / 6, pi / 4)),
+    '11.12': num(float(15 * _c90[0] * _c90[1] * _c90[2] * _c90[3])),
+    '11.13': num(360 + 19),
+    '11.14': num(1 + 1 + 20 * 1.25 * 0.2),
+    '11.15': num(_a97 ** 4),
+    '11.16': num(18 * (_abg99[0] + _abg99[1] + _abg99[2] ** 2)),
+    '11.17': anti_multi(lambda x: x * sqrt((2 * sin(_u105(x)) - sin(2 * _u105(x))) / (2 * sin(_u105(x)) + sin(2 * _u105(x)))), (1.2, 1.5, 1.8)),
+})

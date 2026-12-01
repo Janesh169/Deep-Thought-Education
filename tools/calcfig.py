@@ -330,6 +330,19 @@ def rtri(x, y, w, h, base='', height='', hyp='', theta='θ', where='left', cls='
     return s
 
 
+def node(x, y, w, h, title, sub='', cls='ln', fill='', tcls='', r=10):
+    """A rounded box for flowcharts: a title line and an optional small second line, centred (plain text)."""
+    s = ''
+    if fill:
+        s += '<rect class="%s" x="%s" y="%s" width="%s" height="%s" rx="%d"/>' % (fill, _f(x), _f(y), _f(w), _f(h), r)
+    s += '<rect class="%s" x="%s" y="%s" width="%s" height="%s" rx="%d" fill="none"/>' % (cls, _f(x), _f(y), _f(w), _f(h), r)
+    ty = y + h / 2 + (-3 if sub else 5)
+    s += '<text class="%s" x="%s" y="%s" text-anchor="middle" font-weight="650" font-size="13">%s</text>' % (tcls, _f(x + w / 2), _f(ty), esc(title))
+    if sub:
+        s += '<text class="sm" x="%s" y="%s" text-anchor="middle">%s</text>' % (_f(x + w / 2), _f(ty + 16), esc(sub))
+    return s
+
+
 def hourglass(cx, cy, w=70, h=120, top=0.55, bottom=0.35, grains=True, cls='ln'):
     """An hourglass centred on (cx, cy): `top` and `bottom` are the fractions of each bulb filled with sand.
     The falling grains carry the class ii-fall (animated in the chapter's theme.css)."""
@@ -363,6 +376,6 @@ def hourglass(cx, cy, w=70, h=120, top=0.55, bottom=0.35, grains=True, cls='ln')
 
 
 NAMES = dict(graph=graph, fn=fn, family=family, field=field, area=area, tangent=tangent, dotp=dotp, hole=hole, vline=vline,
-             hline=hline, cseg=seg, polyd=polyd, sectord=sectord, carrow=arrow, lab=lab, anim=anim, rtri=rtri, hourglass=hourglass, fmtn=fmtn,
+             hline=hline, cseg=seg, polyd=polyd, sectord=sectord, carrow=arrow, lab=lab, anim=anim, rtri=rtri, node=node, hourglass=hourglass, fmtn=fmtn,
              exp=math.exp, log=math.log, sqrt=math.sqrt, sin=math.sin, cos=math.cos, tan=math.tan, atan=math.atan,
              asin=math.asin, pi=math.pi, e=math.e)

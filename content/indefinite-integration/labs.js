@@ -596,3 +596,63 @@ Sim.register('ii-circle-lab', function (stage) {
     outC(II.num(Math.cos(x), 3) + '  =  ' + II.num(cxv, 3), 'always equal');
   });
 }, { unitsWide: 9, aspect: 0.56, minHeight: 320, hint: 'Drag the gold point around the circle' });
+
+/* ═══════════════════════ Lesson 11: Antiderivative Pairs ═══════════════════════
+   Six integrals and their six antiderivatives, shuffled into a grid of typeset cards laid over the canvas. Tap an
+   integral, then its answer: a right pair fades and is linked on the canvas behind; a wrong pair shakes. The best
+   time is kept in localStorage (memory only if that is blocked). */
+Sim.register('ii-pairs-lab', function (stage) {
+  'use strict';
+  var T = II.tex(stage), KEY = 'jee-prep:ii-pairs-best', ROUND = 6, pool = [], n;
+  for (n = 0; T['pa' + n + '.f'] != null; n++) pool.push(n);
+  var board = II.el('div', 'ii-pairs'); stage.frame.append(board);
+  var outP = stage.readout('Pairs'), outT = stage.readout('Time'), outB = stage.readout('Best time');
+  var cards = [], sel = null, found = [], misses = 0, t0 = 0, tEnd = 0, timer = 0, best = 0;
+  try { best = +(localStorage.getItem(KEY) || 0) || 0; } catch (e) { best = 0; }
+  stage.button({ label: 'New round', onClick: function () { deal(); } });
+  function secs() { return ((tEnd || performance.now()) - t0) / 1000; }
+  function deal() {
+    var pick = II.shuffle(pool.slice()).slice(0, ROUND), deck = [];
+    pick.forEach(function (p) { deck.push({ p: p, side: 'f' }, { p: p, side: 'F' }); });
+    II.shuffle(deck); board.innerHTML = ''; cards = []; sel = null; found = []; misses = 0; t0 = performance.now(); tEnd = 0;
+    deck.forEach(function (c) {
+      var b = II.el('button', 'ii-card is-' + c.side, T['pa' + c.p + '.' + c.side]); b.type = 'button';
+      b.setAttribute('data-side', c.side === 'f' ? 'integral' : 'answer');
+      b.addEventListener('click', function () { tap(c); });
+      c.el = b; cards.push(c); board.append(b);
+    });
+    clearInterval(timer); timer = setInterval(function () { if (!tEnd) stage.invalidate(); }, 500);
+    stage.tip.classList.add('is-gone'); stage.invalidate();
+  }
+  function tap(c) {
+    if (tEnd || c.done) return;
+    if (!sel) { sel = c; c.el.classList.add('is-sel'); II.fx('tick'); return; }
+    if (sel === c) { c.el.classList.remove('is-sel'); sel = null; return; }
+    if (sel.side === c.side) { sel.el.classList.remove('is-sel'); sel = c; c.el.classList.add('is-sel'); II.fx('tick'); return; }
+    var a = sel; sel = null; a.el.classList.remove('is-sel');
+    if (a.p === c.p) {
+      a.done = c.done = true; a.el.classList.add('is-done'); c.el.classList.add('is-done'); found.push([a, c]);
+      if (found.length === ROUND) {
+        tEnd = performance.now(); clearInterval(timer); var s = secs();
+        if (!best || s < best) { best = s; try { localStorage.setItem(KEY, String(Math.round(s * 10) / 10)); } catch (e) { /* memory only */ } }
+        II.fx('complete');
+      } else II.fx('correct', found.length);
+    } else {
+      misses++; II.fx('wrong');
+      [a, c].forEach(function (x) { x.el.classList.remove('is-bad'); void x.el.offsetWidth; x.el.classList.add('is-bad'); });
+    }
+    stage.invalidate();
+  }
+  stage.draw(function (ctx, s) {
+    var t = s.theme, fr = s.frame.getBoundingClientRect();
+    II.rrect(ctx, 6, 6, s.w - 12, s.h - 12, 16); ctx.save(); ctx.fillStyle = t.violet; ctx.globalAlpha = 0.05; ctx.fill(); ctx.restore();
+    found.forEach(function (pr) {   // link each matched pair on the canvas behind the cards
+      var r1 = pr[0].el.getBoundingClientRect(), r2 = pr[1].el.getBoundingClientRect();
+      II.line(ctx, (r1.left + r1.right) / 2 - fr.left, (r1.top + r1.bottom) / 2 - fr.top, (r2.left + r2.right) / 2 - fr.left, (r2.top + r2.bottom) / 2 - fr.top, t.violet, 3, null, 0.55);
+    });
+    outP(found.length + ' of ' + ROUND, misses ? misses + ' wrong ' + (misses === 1 ? 'try' : 'tries') : 'no mistakes yet');
+    outT(II.num(secs(), 1) + ' s', tEnd ? (found.length === ROUND ? 'done — press New round for more' : '') : 'running');
+    outB(best ? II.num(best, 1) + ' s' : '—', 'kept on this device');
+  });
+  deal();
+}, { unitsWide: 10, aspect: 0.62, minHeight: 380, maxHeight: 560, hint: 'Tap an integral, then its answer' });

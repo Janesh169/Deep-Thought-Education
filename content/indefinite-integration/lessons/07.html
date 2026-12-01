@@ -102,7 +102,7 @@ $$\int x^3e^{2x}\,dx = \frac{x^3e^{2x}}{2} - \frac{3x^2e^{2x}}{4} + \frac{6xe^{2
 <opt>$62$</opt>
 <opt>$48$</opt>
 <hint>The DI table gives $g$. And $g'$ needs no work at all: it is the integrand.</hint>
-<sol><p>From the table, $g(x) = -x^3\cos x + 3x^2\sin x + 6x\cos x - 6\sin x$ (any constant cancels in the combination asked? No: but the constant is absorbed in $C$, so take $g$ without one). At $\frac\pi2$: $\cos = 0$, $\sin = 1$, so $g\left(\frac\pi2\right) = \frac{3\pi^2}{4} - 6$. And $g'\left(\frac\pi2\right) = \left(\frac\pi2\right)^3\sin\frac\pi2 = \frac{\pi^3}{8}$.</p>
+<sol><p>From the table, $g(x) = -x^3\cos x + 3x^2\sin x + 6x\cos x - 6\sin x$ (with no constant: that belongs to the $C$). At $\frac\pi2$: $\cos = 0$, $\sin = 1$, so $g\left(\frac\pi2\right) = \frac{3\pi^2}{4} - 6$. And $g'\left(\frac\pi2\right) = \left(\frac\pi2\right)^3\sin\frac\pi2 = \frac{\pi^3}{8}$.</p>
 <p>$8\left(\frac{\pi^3}{8} + \frac{3\pi^2}{4} - 6\right) = \pi^3 + 6\pi^2 - 48$, so $\alpha = 1$, $\beta = 6$, $\gamma = -48$ and $\alpha + \beta - \gamma = 55$. <strong>Answer (B).</strong></p></sol>
 </q>
 
@@ -201,7 +201,7 @@ $$I = x\sqrt{x^2 + a^2} - \int\frac{x^2}{\sqrt{x^2 + a^2}}\,dx = x\sqrt{x^2 + a^
 <opt>$x - (1 + x^2)\cot^{-1}x + c$</opt>
 <opt>$-x + (1 + x^2)\cot^{-1}x + c$</opt>
 <opt>$x - (1 + x^2)\tan^{-1}x + c$</opt>
-<hint>Simplify the inverse function first (Lesson 2): for $x &gt; 0$, $\cos^{-1}\frac{1 - x^2}{1 + x^2} = 2\tan^{-1}x$.</hint>
+<hint>Simplify the inverse function first (Lesson 2): for $x > 0$, $\cos^{-1}\frac{1 - x^2}{1 + x^2} = 2\tan^{-1}x$.</hint>
 <sol><p>The integral is $\int 2x\tan^{-1}x\,dx$, which you met above: $2\left(\frac{x^2 + 1}{2}\tan^{-1}x - \frac x2\right) = (1 + x^2)\tan^{-1}x - x + c$. <strong>Answer (A).</strong></p></sol>
 </q>
 

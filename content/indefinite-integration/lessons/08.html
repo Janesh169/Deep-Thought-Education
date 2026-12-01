@@ -1,4 +1,207 @@
 <card>
-<h2>In preparation</h2>
-<p>This lesson is being written.</p>
+<h2>How an exam integral is born</h2>
+<p>A setter writing a JEE paper can’t ask an integral that has no answer, and they can’t ask one that is straight off the table. The safe way to make a good question is to work <strong>backwards</strong>: start with a neat function, differentiate it, tidy up the result until its origin is well hidden, and print that.</p>
+<p>So every exam integral was once a derivative. If you can recognise the fingerprints that differentiation leaves behind (the product rule, the quotient rule, an $e^x$ that survived the process), you can walk the setter’s steps in reverse. Watch one being made:</p>
+<div class="ii-steps" data-title="The setter’s workbench">
+<p>Start from a neat function and turn it into a question.</p>
+<ol>
+<li>Pick something simple: $F(x) = \dfrac{e^x}{x}$.</li>
+<li>Differentiate with the quotient rule: $F'(x) = \dfrac{xe^x - e^x}{x^2}$.</li>
+<li>Tidy it up so the origin is hidden: $F'(x) = \dfrac{e^x(x - 1)}{x^2}$.</li>
+<li>Print the question: “Evaluate $\displaystyle\int\frac{e^x(x - 1)}{x^2}\,dx$.” The answer, of course, is $\dfrac{e^x}{x} + C$.</li>
+<li>Now read it as the student: the integrand is $e^x\left(\dfrac{1}{x} - \dfrac{1}{x^2}\right)$, a function <em>plus its own derivative</em>, multiplied by $e^x$. That shape is the fingerprint.</li>
+</ol>
+</div>
 </card>
+
+<card>
+<h2>The eˣ(f + f′) pattern</h2>
+<p>The product rule says $\frac{d}{dx}\big(e^xf(x)\big) = e^xf(x) + e^xf'(x)$. So:</p>
+<callout kind="key" title="A function plus its derivative, times eˣ">
+$$\int e^x\big[f(x) + f'(x)\big]\,dx = e^xf(x) + C$$
+</callout>
+<p>The skill is in the splitting. When an integrand is $e^x$ times something, try to write that something as $f + f'$:</p>
+<ul>
+<li>$e^x(\tan x + \sec^2 x)$: $f = \tan x$, so the integral is $e^x\tan x + C$.</li>
+<li>$e^x(\sin x + \cos x)$: $f = \sin x$, giving $e^x\sin x + C$.</li>
+<li>$e^x\dfrac{1 + x\ln x}{x} = e^x\left(\ln x + \dfrac1x\right)$: $f = \ln x$, giving $e^x\ln x + C$.</li>
+<li>$e^x\dfrac{x}{(x + 1)^2} = e^x\left(\dfrac{1}{x + 1} - \dfrac{1}{(x + 1)^2}\right)$: $f = \dfrac{1}{x + 1}$, giving $\dfrac{e^x}{x + 1} + C$.</li>
+</ul>
+<callout kind="intuition" title="How to split a fraction into f + f′">
+<p>If the denominator is a square, $(x + a)^2$, the answer is almost always $e^x\cdot\frac{\text{something}}{x + a}$, because differentiating $\frac{1}{x + a}$ is what makes the square. Write the numerator in powers of $(x + a)$ and split. For trigonometric integrands, half-angle formulas usually do the splitting.</p>
+</callout>
+</card>
+
+<q type="single" answer="B" pyq="JEE Main 2022 (27 Jun, morning)">
+<stem>If $\displaystyle\int\frac{(x^2 + 1)e^x}{(x + 1)^2}\,dx = f(x)e^x + C$, where $C$ is a constant, then $\dfrac{d^3f}{dx^3}$ at $x = 1$ is equal to</stem>
+<opt>$-\frac{3}{4}$</opt>
+<opt>$\frac{3}{4}$</opt>
+<opt>$-\frac{3}{2}$</opt>
+<opt>$\frac{3}{2}$</opt>
+<hint>Write $x^2 + 1 = (x + 1)^2 - 2(x + 1) + 2$ and divide by $(x + 1)^2$.</hint>
+<sol><p>$\dfrac{x^2 + 1}{(x + 1)^2} = 1 - \dfrac{2}{x + 1} + \dfrac{2}{(x + 1)^2}$. With $f = 1 - \dfrac{2}{x + 1} = \dfrac{x - 1}{x + 1}$, $f' = \dfrac{2}{(x + 1)^2}$: exactly $f + f'$. So $f(x) = 1 - 2(x + 1)^{-1}$.</p>
+<p>Differentiating three times: $f' = 2(x + 1)^{-2}$, $f'' = -4(x + 1)^{-3}$, $f''' = 12(x + 1)^{-4}$. At $x = 1$: $\frac{12}{16} = \frac34$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" title="A half-angle split">
+<stem>$\displaystyle\int e^x\,\frac{1 + \sin x}{1 + \cos x}\,dx$ is equal to</stem>
+<opt>$e^x\tan\frac{x}{2} + C$</opt>
+<opt>$e^x\sec\frac{x}{2} + C$</opt>
+<opt>$e^x\cot\frac{x}{2} + C$</opt>
+<opt>$-e^x\cot\frac{x}{2} + C$</opt>
+<hint>$1 + \cos x = 2\cos^2\frac x2$ and $\sin x = 2\sin\frac x2\cos\frac x2$.</hint>
+<sol><p>$\dfrac{1 + \sin x}{1 + \cos x} = \dfrac{1}{2\cos^2\frac x2} + \dfrac{2\sin\frac x2\cos\frac x2}{2\cos^2\frac x2} = \frac12\sec^2\frac x2 + \tan\frac x2$. That is $f' + f$ with $f = \tan\frac x2$. So the integral is $e^x\tan\frac x2 + C$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>The general fingerprint: e<sup>g(x)</sup></h2>
+<p>Nothing was special about $e^x$, except that it is its own derivative. For any exponent $g(x)$, $\frac{d}{dx}\big(e^{g(x)}f(x)\big) = e^{g(x)}\big[g'(x)f(x) + f'(x)\big]$. So</p>
+$$\int e^{g(x)}\big[g'(x)f(x) + f'(x)\big]\,dx = e^{g(x)}f(x) + C$$
+<p>Whenever you see $e^{\text{(anything)}}$ multiplying a messy bracket, differentiate the exponent first. Then look for $g'\cdot f$ inside the bracket and check that what is left over is $f'$.</p>
+<div class="ii-steps" data-title="Worked example">
+<p>Find $\displaystyle\int e^{\tan^{-1}x}\,\frac{1 + x + x^2}{1 + x^2}\,dx$.</p>
+<ol>
+<li>The exponent is $g = \tan^{-1}x$, so $g' = \dfrac{1}{1 + x^2}$. That suggests splitting the bracket over $1 + x^2$.</li>
+<li>$\dfrac{1 + x + x^2}{1 + x^2} = 1 + \dfrac{x}{1 + x^2} = 1 + g'\cdot x$.</li>
+<li>So with $f = x$ we have $f' = 1$, and the bracket is exactly $g'f + f'$.</li>
+<li>The integral is $x\,e^{\tan^{-1}x} + C$. Check: $\frac{d}{dx}\left(xe^{\tan^{-1}x}\right) = e^{\tan^{-1}x} + \frac{x}{1 + x^2}e^{\tan^{-1}x}$ ✓.</li>
+</ol>
+</div>
+</card>
+
+<q type="single" answer="D" pyq="JEE Main 2014 (offline)">
+<stem>The integral $\displaystyle\int\left(1 + x - \frac{1}{x}\right)e^{x + \frac{1}{x}}\,dx$ is equal to</stem>
+<opt>$(x + 1)e^{x + \frac{1}{x}} + c$</opt>
+<opt>$-xe^{x + \frac{1}{x}} + c$</opt>
+<opt>$(x - 1)e^{x + \frac{1}{x}} + c$</opt>
+<opt>$xe^{x + \frac{1}{x}} + c$</opt>
+<sol><p>$g = x + \frac1x$, $g' = 1 - \frac1{x^2}$. Try $f = x$: $g'f + f' = x - \frac1x + 1$. That is the bracket. So the integral is $xe^{x + \frac1x} + c$. <strong>Answer (D).</strong> (Or: differentiate the four options; only (D) gives the integrand.)</p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2023 (10 Apr, morning)">
+<stem>If $I(x) = \displaystyle\int e^{\sin^2 x}\left(\cos x\sin 2x - \sin x\right)dx$ and $I(0) = 1$, then $I\left(\frac{\pi}{3}\right)$ is equal to</stem>
+<opt>$-e^{\frac{3}{4}}$</opt>
+<opt>$-\frac{1}{2}e^{\frac{3}{4}}$</opt>
+<opt>$e^{\frac{3}{4}}$</opt>
+<opt>$\frac{1}{2}e^{\frac{3}{4}}$</opt>
+<sol><p>$g = \sin^2 x$, $g' = \sin 2x$. Try $f = \cos x$: $g'f + f' = \sin 2x\cos x - \sin x$ ✓. So $I = e^{\sin^2 x}\cos x + C$, and $I(0) = 1 + C = 1$ gives $C = 0$. Then $I\left(\frac\pi3\right) = e^{3/4}\cdot\frac12$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Rest the eyes">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Cup your palms over your closed eyes for three slow breaths. Feel the warmth; let the eyes rest in the dark.</p>
+<p>The setter’s secret is out now. Once you know that every printed integral was a derivative first, a “too neat” integrand stops being scary and becomes a clue.</p>
+</callout>
+
+<card>
+<h2>The product and quotient rules, unhidden</h2>
+<p>The same thinking works without any exponential. Two more fingerprints:</p>
+<ul>
+<li><strong>Product with $x$:</strong> $\dfrac{d}{dx}\big(xf(x)\big) = f(x) + xf'(x)$, so $\displaystyle\int\big(f(x) + xf'(x)\big)dx = xf(x) + C$. For example $\int(\tan^{-1}x + \frac{x}{1 + x^2})\,dx = x\tan^{-1}x + C$.</li>
+<li><strong>Quotient rule:</strong> $\displaystyle\int\frac{f'(x)g(x) - f(x)g'(x)}{[g(x)]^2}\,dx = \frac{f(x)}{g(x)} + C$. A <strong>squared denominator</strong> with a numerator that looks like a cross-difference is the tell. For example, $\int\frac{x\cos x - \sin x}{x^2}\,dx = \frac{\sin x}{x} + C$.</li>
+</ul>
+<p>A quotient fingerprint can also be hidden as a difference of two simple terms. $\frac{1}{\ln x} - \frac{1}{(\ln x)^2} = \frac{\ln x - 1}{(\ln x)^2}$, which is the quotient rule applied to $\frac{x}{\ln x}$.</p>
+<callout kind="trap" title="Don’t integrate a fingerprint the long way">
+<p>All of these can also be done by parts, but in an exam that is the slow road. If the integrand has an $e^{\ldots}$ with a fussy bracket, or a squared denominator, spend ten seconds looking for $f$ before reaching for any technique. In multiple choice, differentiating the options is often faster still.</p>
+</callout>
+</card>
+
+<q type="single" answer="D" pyq="AIEEE 2005">
+<stem>$\displaystyle\int\left\{\frac{\log x - 1}{1 + (\log x)^2}\right\}^2dx$ is equal to</stem>
+<opt>$\dfrac{\log x}{(\log x)^2 + 1} + C$</opt>
+<opt>$\dfrac{x}{x^2 + 1} + C$</opt>
+<opt>$\dfrac{xe^x}{1 + x^2} + C$</opt>
+<opt>$\dfrac{x}{(\log x)^2 + 1} + C$</opt>
+<hint>A squared denominator: try the quotient rule on $\frac{x}{1 + (\log x)^2}$.</hint>
+<sol><p>$\dfrac{d}{dx}\dfrac{x}{1 + (\log x)^2} = \dfrac{1 + (\log x)^2 - x\cdot\frac{2\log x}{x}}{\left(1 + (\log x)^2\right)^2} = \dfrac{(\log x - 1)^2}{\left(1 + (\log x)^2\right)^2}$, which is the integrand. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" title="Two terms, one quotient">
+<stem>$\displaystyle\int\left(\frac{1}{\ln x} - \frac{1}{(\ln x)^2}\right)dx$, $x > 1$, is equal to</stem>
+<opt>$\dfrac{x}{\ln x} + C$</opt>
+<opt>$\dfrac{\ln x}{x} + C$</opt>
+<opt>$x\ln x + C$</opt>
+<opt>$\dfrac{1}{\ln x} + C$</opt>
+<sol><p>$\frac{1}{\ln x} - \frac{1}{(\ln x)^2} = \frac{\ln x - 1}{(\ln x)^2} = \frac{1\cdot\ln x - x\cdot\frac1x}{(\ln x)^2}$: the quotient rule for $\frac{x}{\ln x}$. <strong>Answer (A).</strong> Notice that $\int\frac{dx}{\ln x}$ on its own has no elementary answer (it is one of Liouville’s impossible integrals). The pair is integrable only together.</p></sol>
+</q>
+
+<card>
+<callout kind="recap">
+<ul>
+<li>Every exam integral was born as a derivative. Look for the fingerprints before choosing a technique.</li>
+<li>$\int e^x(f + f')\,dx = e^xf$; more generally $\int e^{g}(g'f + f')\,dx = e^{g}f$. Differentiate the exponent first, then split the bracket.</li>
+<li>Squared denominator $(x + a)^2$ with $e^x$: the answer is $e^x\cdot\frac{\ldots}{x + a}$.</li>
+<li>$\int(f + xf') = xf$; $\int\frac{f'g - fg'}{g^2} = \frac fg$. A squared denominator is the quotient-rule tell.</li>
+<li>In MCQs, differentiate the options.</li>
+</ul>
+</callout>
+</card>
+
+<card>
+<h2 class="ii-corner">Exam corner <small>past papers</small></h2>
+<p>JEE has asked this pattern almost every year. Six of them, from 2013 to 2026. For each one, find the setter’s $f$.</p>
+</card>
+
+<q type="single" answer="D" pyq="JEE Main 2019 (9 Apr, evening)">
+<stem>$\displaystyle\int e^{\sec x}\left(\sec x\tan x\,f(x) + \left(\sec x\tan x + \sec^2 x\right)\right)dx = e^{\sec x}f(x) + C$. Then a possible choice of $f(x)$ is</stem>
+<opt>$x\sec x + \tan x + \frac{1}{2}$</opt>
+<opt>$\sec x + x\tan x - \frac{1}{2}$</opt>
+<opt>$\sec x - \tan x - \frac{1}{2}$</opt>
+<opt>$\sec x + \tan x + \frac{1}{2}$</opt>
+<sol><p>$g = \sec x$, $g' = \sec x\tan x$, so the bracket must be $g'f + f'$: we need $f'(x) = \sec x\tan x + \sec^2 x$, i.e. $f = \sec x + \tan x + c$. Of the options, $\sec x + \tan x + \frac12$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2013 (22 Apr, morning)">
+<stem>If $\displaystyle\int\frac{x^2 - x + 1}{x^2 + 1}e^{\cot^{-1}x}\,dx = A(x)e^{\cot^{-1}x} + C$, then $A(x)$ is equal to</stem>
+<opt>$-x$</opt>
+<opt>$x$</opt>
+<opt>$\sqrt{1 - x}$</opt>
+<opt>$\sqrt{1 + x}$</opt>
+<sol><p>$g = \cot^{-1}x$, $g' = -\frac{1}{1 + x^2}$. And $\frac{x^2 - x + 1}{x^2 + 1} = 1 - \frac{x}{x^2 + 1} = f' + g'f$ with $f = x$. So $A(x) = x$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2020 (4 Sep, morning)">
+<stem>The integral $\displaystyle\int\left(\frac{x}{x\sin x + \cos x}\right)^2dx$ is equal to (where $C$ is a constant of integration)</stem>
+<opt>$\sec x - \dfrac{x\tan x}{x\sin x + \cos x} + C$</opt>
+<opt>$\sec x + \dfrac{x\tan x}{x\sin x + \cos x} + C$</opt>
+<opt>$\tan x - \dfrac{x\sec x}{x\sin x + \cos x} + C$</opt>
+<opt>$\tan x + \dfrac{x\sec x}{x\sin x + \cos x} + C$</opt>
+<hint>$\frac{d}{dx}(x\sin x + \cos x) = x\cos x$. Split the integrand as $\frac{x}{\cos x}\cdot\frac{x\cos x}{(x\sin x + \cos x)^2}$ and use parts.</hint>
+<sol><p>Parts with $u = x\sec x$ and $dv = \frac{x\cos x}{(x\sin x + \cos x)^2}dx$, so $v = -\frac{1}{x\sin x + \cos x}$:</p>
+$$\int = -\frac{x\sec x}{x\sin x + \cos x} + \int\frac{\sec x + x\sec x\tan x}{x\sin x + \cos x}\,dx$$
+<p>and $\sec x + x\sec x\tan x = \sec^2 x(\cos x + x\sin x)$, so the last integral is just $\int\sec^2 x\,dx = \tan x$. <strong>Answer (C).</strong> (Equivalently, the answer is $\frac{\sin x - x\cos x}{x\sin x + \cos x}$: a quotient whose derivative is the integrand.)</p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2025 (22 Jan, evening)">
+<stem>If $\displaystyle\int e^x\left(\frac{x\sin^{-1}x}{\sqrt{1 - x^2}} + \frac{\sin^{-1}x}{(1 - x^2)^{3/2}} + \frac{x}{1 - x^2}\right)dx = g(x) + C$, where $C$ is the constant of integration, then $g\left(\frac{1}{2}\right)$ equals</stem>
+<opt>$\frac{\pi}{6}\sqrt{\frac{e}{3}}$</opt>
+<opt>$\frac{\pi}{6}\sqrt{\frac{e}{2}}$</opt>
+<opt>$\frac{\pi}{4}\sqrt{\frac{e}{3}}$</opt>
+<opt>$\frac{\pi}{4}\sqrt{\frac{e}{2}}$</opt>
+<hint>Guess $f = \dfrac{x\sin^{-1}x}{\sqrt{1 - x^2}}$ (the first term) and differentiate it.</hint>
+<sol><p>With $f = x\sin^{-1}x\,(1 - x^2)^{-1/2}$:</p>
+$$f' = \frac{\sin^{-1}x}{\sqrt{1 - x^2}} + \frac{x}{1 - x^2} + \frac{x^2\sin^{-1}x}{(1 - x^2)^{3/2}} = \frac{\sin^{-1}x}{(1 - x^2)^{3/2}} + \frac{x}{1 - x^2}$$
+<p>which is the rest of the bracket. So $g(x) = e^x\dfrac{x\sin^{-1}x}{\sqrt{1 - x^2}}$, and $g\left(\frac12\right) = \sqrt e\cdot\dfrac{\frac12\cdot\frac\pi6}{\frac{\sqrt3}{2}} = \dfrac\pi6\sqrt{\dfrac e3}$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2026 (24 Jan, morning)">
+<stem>Let $f(t) = \displaystyle\int\left(\frac{1 - \sin(\log_e t)}{1 - \cos(\log_e t)}\right)dt$, $t > 1$. If $f\left(e^{\pi/2}\right) = -e^{\pi/2}$ and $f\left(e^{\pi/4}\right) = \alpha e^{\pi/4}$, then $\alpha$ equals</stem>
+<opt>$1 + \sqrt2$</opt>
+<opt>$-1 - 2\sqrt2$</opt>
+<opt>$-1 - \sqrt2$</opt>
+<opt>$-1 + \sqrt2$</opt>
+<hint>Put $t = e^u$. Then use half-angles on $\frac{1 - \sin u}{1 - \cos u}$.</hint>
+<sol><p>With $t = e^u$: $f = \displaystyle\int e^u\,\frac{1 - \sin u}{1 - \cos u}\,du$, and $\dfrac{1 - \sin u}{1 - \cos u} = \frac12\operatorname{cosec}^2\frac u2 - \cot\frac u2$. That is $f_1 + f_1'$ with $f_1 = -\cot\frac u2$. So $f = -e^u\cot\frac u2 + C$.</p>
+<p>At $u = \frac\pi2$: $-e^{\pi/2}\cdot 1 + C = -e^{\pi/2}$, so $C = 0$. At $u = \frac\pi4$: $f = -e^{\pi/4}\cot\frac\pi8 = -(1 + \sqrt2)e^{\pi/4}$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2022 (29 Jul, evening)">
+<stem>For $I(x) = \displaystyle\int\frac{\sec^2 x - 2022}{\sin^{2022}x}\,dx$, if $I\left(\frac{\pi}{4}\right) = 2^{1011}$, then</stem>
+<opt>$3^{1010}I\left(\frac{\pi}{3}\right) - I\left(\frac{\pi}{6}\right) = 0$</opt>
+<opt>$3^{1010}I\left(\frac{\pi}{6}\right) - I\left(\frac{\pi}{3}\right) = 0$</opt>
+<opt>$3^{1011}I\left(\frac{\pi}{3}\right) - I\left(\frac{\pi}{6}\right) = 0$</opt>
+<opt>$3^{1011}I\left(\frac{\pi}{6}\right) - I\left(\frac{\pi}{3}\right) = 0$</opt>
+<hint>Split into $\frac{\sec^2 x}{\sin^{2022}x}$ and $-\frac{2022}{\sin^{2022}x}$. Which product, differentiated, gives both pieces at once?</hint>
+<sol><p>Try $F = \tan x\cdot\sin^{-2022}x$: $F' = \sec^2 x\sin^{-2022}x + \tan x\cdot(-2022)\sin^{-2023}x\cos x = \dfrac{\sec^2 x - 2022}{\sin^{2022}x}$ ✓. So $I = \dfrac{\tan x}{\sin^{2022}x} + C$, and $I\left(\frac\pi4\right) = 1\cdot(\sqrt2)^{2022} + C = 2^{1011}$ gives $C = 0$.</p>
+<p>$I\left(\frac\pi3\right) = \sqrt3\left(\frac{2}{\sqrt3}\right)^{2022} = \frac{\sqrt3\cdot 2^{2022}}{3^{1011}}$ and $I\left(\frac\pi6\right) = \frac{1}{\sqrt3}\cdot 2^{2022}$. So $3^{1010}I\left(\frac\pi3\right) = \frac{2^{2022}\sqrt3}{3} = \frac{2^{2022}}{\sqrt3} = I\left(\frac\pi6\right)$. <strong>Answer (A).</strong></p></sol>
+</q>

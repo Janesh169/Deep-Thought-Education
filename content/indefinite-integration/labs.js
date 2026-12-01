@@ -429,3 +429,67 @@ Sim.register('ii-quad-lab', function (stage) {
     if (panel.innerHTML !== html) panel.innerHTML = html;
   });
 }, { unitsWide: 10, aspect: 0.5, minHeight: 280, hint: 'Use the sliders below' });
+
+/* ═══════════════════════ Lesson 7: the DI table for repeated integration by parts ═══════════════════════
+   The table itself is HTML laid over the canvas (so its cells can hold typeset maths); the canvas draws the
+   diagonal arrows between the cells, coloured by their sign, and the closing arrow when a table stops early. */
+Sim.register('ii-di-lab', function (stage) {
+  'use strict';
+  var Q = [{ rows: 5, end: 'zero', name: 'x³e²ˣ' }, { rows: 5, end: 'zero', name: 'x³ sin x' }, { rows: 3, end: 'cycle', name: 'eˣ cos x' }, { rows: 2, end: 'stop', name: 'x² ln x' }];
+  var T = II.tex(stage), k = 0, shown = 0;
+  var top = II.el('div', 'ii-panel'), integ = II.el('div', 'ii-integrand'); top.append(integ); stage.host.insertBefore(top, stage.frame);
+  var grid = II.el('div', 'ii-di'); stage.frame.append(grid);
+  var res = II.el('div', 'ii-panel'); stage.host.append(res);
+  var outR = stage.readout('Rows'), outN = stage.readout('How it ends');
+  II.radio(stage, Q.map(function (q, i) { return [i, '∫ ' + q.name + ' dx']; }), 0, function (v) { k = v; build(); });
+  stage.button({ label: 'Next row', onClick: function () { step(1); } });
+  stage.button({ label: 'Show all', onClick: function () { step(99); } });
+  stage.button({ label: 'Start again', onClick: function () { shown = 0; paint(); } });
+  var cells = [];
+  function build() {
+    var q = Q[k]; shown = 0; integ.innerHTML = T['q' + k] || ''; grid.innerHTML = ''; cells = [];
+    ['', 'D', 'I'].forEach(function (h) { grid.append(II.el('div', 'ii-di__h', h)); });
+    for (var r = 0; r < q.rows; r++) {
+      var sg = II.el('div', 'ii-di__s ' + (r % 2 ? 'm' : 'p'), r % 2 ? '−' : '+'), d = II.el('div', 'ii-di__d', T['q' + k + '.d' + r] || ''), i = II.el('div', 'ii-di__i', T['q' + k + '.i' + r] || '');
+      grid.append(sg, d, i); cells.push([sg, d, i]);
+    }
+    paint();
+  }
+  function step(n) { shown = Math.min(Q[k].rows, shown + n); stage.tip.classList.add('is-gone'); II.fx('tick'); paint(); }
+  function paint() {
+    var q = Q[k];
+    cells.forEach(function (c, r) { c.forEach(function (e) { e.classList.toggle('is-on', r < shown); }); });
+    var done = shown >= q.rows;
+    var how = { zero: 'the D column reached 0', cycle: 'the original integral came back', stop: 'the last row is easy to integrate directly' }[q.end];
+    res.innerHTML = done ? '<span class="ii-ok">Done:</span> ' + how + '.<br>' + (T['q' + k + '.ans'] || '')
+      : shown ? 'Each diagonal arrow adds a term: <b>(sign) × (D entry) × (the I entry one row below)</b>. Predict the next row before you reveal it.'
+        : 'Press <b>Next row</b>. Row 1 is the first function (to differentiate) and the second function (to integrate).';
+    stage.invalidate();
+  }
+  stage.draw(function (ctx, s) {
+    var t = s.theme, q = Q[k], fr = s.frame.getBoundingClientRect();
+    // the column rules and header line, so the table reads as a table even before any row is shown
+    if (cells.length) {
+      var h0 = grid.children[1].getBoundingClientRect(), x1 = cells[0][1].getBoundingClientRect().left - fr.left - 6, x2 = cells[0][2].getBoundingClientRect().left - fr.left - 6;
+      II.line(ctx, 12, h0.bottom - fr.top + 3, s.w - 12, h0.bottom - fr.top + 3, t.ink3, 1.2, null, 0.7);
+      II.line(ctx, x1, h0.top - fr.top, x1, s.h - 12, t.ink3, 1, [3, 5], 0.5);
+      II.line(ctx, x2, h0.top - fr.top, x2, s.h - 12, t.ink3, 1, [3, 5], 0.5);
+    }
+    var R = function (e) { var b = e.getBoundingClientRect(); return { l: b.left - fr.left, r: b.right - fr.left, t: b.top - fr.top, b: b.bottom - fr.top, cy: (b.top + b.bottom) / 2 - fr.top }; };
+    var last = q.end === 'zero' ? q.rows - 1 : q.rows;
+    for (var r = 0; r + 1 < shown && r + 1 < last + (q.end === 'zero' ? 1 : 0) && r + 1 < q.rows; r++) {
+      var d = cells[r][1].firstElementChild || cells[r][1], i = cells[r + 1][2].firstElementChild || cells[r + 1][2];
+      var a = R(d), b = R(i), col = r % 2 ? t.pos : t.ok;
+      Sim.arrow(ctx, a.r + 6, a.cy, b.l - 6, b.cy, { color: col, width: 2, head: 8 });
+      II.text(ctx, r % 2 ? '−' : '+', (a.r + b.l) / 2, (a.cy + b.cy) / 2 - 10, { size: 15, weight: 800, color: col });
+    }
+    if (shown >= q.rows && q.end !== 'zero') {        // the last row: integrate its product directly (or recognise I)
+      var lr = q.rows - 1, dd = R(cells[lr][1].firstElementChild || cells[lr][1]), ii = R(cells[lr][2].firstElementChild || cells[lr][2]), c2 = lr % 2 ? t.pos : t.ok;
+      Sim.arrow(ctx, dd.r + 6, dd.cy, ii.l - 6, ii.cy, { color: c2, width: 2.4, head: 8 });
+      II.text(ctx, (lr % 2 ? '−' : '+') + ' ∫', (dd.r + ii.l) / 2, dd.cy - 12, { size: 14, weight: 800, color: c2 });
+    }
+    outR(shown + ' of ' + q.rows, shown >= q.rows ? 'complete' : 'press Next row');
+    outN(q.end === 'zero' ? 'D reaches 0' : q.end === 'cycle' ? 'the integral repeats' : 'stop early', q.end === 'zero' ? 'polynomial × eˣ or sin/cos' : q.end === 'cycle' ? 'eˣ with sin or cos' : 'a log turns into 1/x');
+  });
+  build();
+}, { unitsWide: 10, aspect: 0.5, minHeight: 320, maxHeight: 380, hint: 'Press Next row' });

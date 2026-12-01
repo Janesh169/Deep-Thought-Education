@@ -624,3 +624,70 @@ TABLE.update({
     '6.7': val(0.5 * (ln(5) - ln(6)) + simpson(lambda x: 2 * x / ((x * x + 1) * (x * x + 3)), 3, 4)),
     '6.8': num(_al + 2 * _be),
 })
+
+
+# ── Lesson 7: Integration by Parts ──
+_g9 = lambda x: -x ** 3 * cos(x) + 3 * x * x * sin(x) + 6 * x * cos(x) - 6 * sin(x)
+ok(is_anti(_g9, lambda x: x ** 3 * sin(x), (0.3, 1.1, 2.0)), '7.3 g by the DI table')
+_v9 = 8 * (_g9(pi / 2) + (pi / 2) ** 3)                                  # = απ³ + βπ² + γ
+_abg = [(a, b, round(_v9 - a * pi ** 3 - b * pi ** 2)) for a in range(-3, 4) for b in range(-10, 11)
+        if abs(_v9 - a * pi ** 3 - b * pi ** 2 - round(_v9 - a * pi ** 3 - b * pi ** 2)) < 1e-9 and abs(round(_v9 - a * pi ** 3 - b * pi ** 2)) < 100]
+ok(len(_abg) == 1, '7.3 unique integers α, β, γ: %s' % _abg)
+_f38 = lambda x: asin(sqrt(x / (1 + x)))
+_f22 = lambda x: x * x * (x * sec(x) ** 2 + tan(x)) / (x * tan(x) + 1) ** 2
+_ab95 = (-0.25, 0.375)
+ok(is_anti(lambda x: _ab95[0] * cot(x) * csc(x) * (csc(x) ** 2 + 1.5) + _ab95[1] * ln(abs(tan(x / 2))), lambda x: csc(x) ** 5, (0.4, 1.0, 1.9)), '7.11 α, β')
+ok(is_anti(lambda x: tan(x) ** 5 / 5, lambda x: tan(x) ** 4 + tan(x) ** 6, (0.2, 0.7, 1.2)), '7.6 I₄ + I₆')
+TABLE.update({
+    '7.1': anti(lambda x: x * cos(x)),
+    '7.2': anti(lambda x: x * atan(x)),
+    '7.3': val(sum(_abg[0][:2]) - _abg[0][2]),
+    '7.4': anti(lambda x: cos(ln(x)), (0.5, 1.2, 2.0, 3.0)),
+    '7.5': val((0.2, 0)),
+    '7.6': key('C', 'with t = x³: ⅓[x³ψ(x³) − ∫3x²ψ(x³)dx]'),
+    '7.7': anti_form(lambda x: x ** 5 * exp(-4 * x ** 3), lambda o, x: exp(-4 * x ** 3) / 48 * o(x)),
+    '7.8': anti(lambda x: x * math.acos((1 - x * x) / (1 + x * x))),
+    '7.9': anti_form(_f38, lambda o, x: o(x)[0] * atan(sqrt(x)) + o(x)[1]),
+    '7.10': val(simpson(_f22, 0, pi / 4)),
+    '7.11': num(8 * sum(_ab95)),
+})
+
+
+# ── Lesson 8: Think Like the Setter ──
+def acot(x):
+    return pi / 2 - atan(x)
+
+
+_f26 = lambda x: (x * x + 1) * exp(x) / (x + 1) ** 2
+ok(is_anti(lambda x: exp(x) * (x - 1) / (x + 1), _f26, (0.3, 1.0, 2.0)), '8.1 f = (x − 1)/(x + 1)')
+_h = 0.02
+_f3 = lambda x: (x - 1) / (x + 1)
+_d3 = (_f3(1 + 2 * _h) - 2 * _f3(1 + _h) + 2 * _f3(1 - _h) - _f3(1 - 2 * _h)) / (2 * _h ** 3)   # numerical f‴(1)
+ok(abs(_d3 - 0.75) < 2e-3, '8.1 f‴(1) ≈ 3/4 (%.5f)' % _d3)
+_opt46 = [lambda x: x * sec(x) + tan(x) + 0.5, lambda x: sec(x) + x * tan(x) - 0.5, lambda x: sec(x) - tan(x) - 0.5, lambda x: sec(x) + tan(x) + 0.5]
+_h46 = [chr(65 + i) for i, o in enumerate(_opt46)
+        if is_anti(lambda x, o=o: exp(sec(x)) * o(x), lambda x, o=o: exp(sec(x)) * (sec(x) * tan(x) * o(x) + sec(x) * tan(x) + sec(x) ** 2), (0.2, 0.6, 1.0))]
+ok(_h46 == ['D'], '8.7 only D works (%s)' % _h46)
+_g11 = lambda x: exp(x) * x * asin(x) / sqrt(1 - x * x)
+ok(is_anti(_g11, lambda x: exp(x) * (x * asin(x) / sqrt(1 - x * x) + asin(x) / (1 - x * x) ** 1.5 + x / (1 - x * x)), (0.2, 0.5, 0.8)), '8.10')
+_f4 = lambda t: (1 - sin(ln(t))) / (1 - cos(ln(t)))
+_al4 = (-exp(pi / 2) - simpson(_f4, exp(pi / 4), exp(pi / 2))) / exp(pi / 4)     # f(e^{π/4}) = f(e^{π/2}) − ∫
+_n = 2022
+ok(is_anti(lambda x: tan(x) / sin(x) ** _n, lambda x: (sec(x) ** 2 - _n) / sin(x) ** _n, (1.45, 1.5, 1.53)), '8.12 I = tan x / sin²⁰²²x')
+_lI = lambda x: ln(tan(x)) - _n * ln(sin(x))                                 # log of I(x), with C = 0 from I(π/4)
+ok(abs(_lI(pi / 4) - 1011 * ln(2)) < 1e-9 and abs(1010 * ln(3) + _lI(pi / 3) - _lI(pi / 6)) < 1e-9
+   and abs(1011 * ln(3) + _lI(pi / 3) - _lI(pi / 6)) > 0.5, '8.12: 3^1010 I(π/3) = I(π/6)')
+TABLE.update({
+    '8.1': val(round(_d3, 2)),
+    '8.2': anti(lambda x: exp(x) * (1 + sin(x)) / (1 + cos(x)), (-1.0, 0.0, 1.0, 2.0)),
+    '8.3': anti(lambda x: (1 + x - 1 / x) * exp(x + 1 / x), (0.5, 1.0, 1.5, 2.0)),
+    '8.4': val(1 + simpson(lambda x: exp(sin(x) ** 2) * (cos(x) * sin(2 * x) - sin(x)), 0, pi / 3)),
+    '8.5': anti(lambda x: ((ln(x) - 1) / (1 + ln(x) ** 2)) ** 2, (0.5, 1.5, 2.5, 4.0)),
+    '8.6': anti(lambda x: 1 / ln(x) - 1 / ln(x) ** 2, (1.5, 2.0, 3.0, 5.0)),
+    '8.7': key('D', 'f′ must be sec x tan x + sec²x'),
+    '8.8': anti_form(lambda x: (x * x - x + 1) / (x * x + 1) * exp(acot(x)), lambda o, x: o(x) * exp(acot(x)), (0.2, 0.5, 0.8)),
+    '8.9': anti(lambda x: (x / (x * sin(x) + cos(x))) ** 2),
+    '8.10': val(_g11(0.5)),
+    '8.11': val(_al4),
+    '8.12': key('A', '3^1010 I(π/3) = I(π/6)'),
+})

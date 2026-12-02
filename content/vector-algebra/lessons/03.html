@@ -1,118 +1,123 @@
-<q type="single" answer="B" title="Flashback · Lesson 2">
-<stem>Points $A$ and $B$ have position vectors $\vec a$ and $\vec b$. The vector $\vec{AB}$ is</stem>
-<opt>$\vec a - \vec b$</opt>
-<opt>$\vec b - \vec a$</opt>
-<opt>$\vec a + \vec b$</opt>
-<opt>$\tfrac12(\vec a + \vec b)$</opt>
-<sol><p>Head minus tail: where you’re going ($B$) minus where you started ($A$). <strong>Answer (B).</strong></p></sol>
-</q>
-
 <card>
-<h2>Arrows become numbers</h2>
-<p>Vayu’s flight computer can’t draw arrows. It stores every position as three numbers measured from the boathouse: how far <strong>east</strong> ($x$), how far <strong>north</strong> ($y$) and how high <strong>up</strong> ($z$). The village on the hill is $(2, 3, 2)$ km. A wind of 5 m/s from the south-west is two numbers, $(3.5, 3.5)$, near enough.</p>
-<p>That single idea, describing a vector by its <strong>components</strong> along fixed axes, turns all of vector algebra into ordinary arithmetic. It is how computers, physicists and JEE papers handle vectors almost all the time.</p>
+<h2>Carved into a bridge</h2>
+<p>On 16 October 1843, the Irish mathematician <strong>William Rowan Hamilton</strong> was walking with his wife along the Royal Canal in Dublin, on his way to a meeting of the Royal Irish Academy. For years he had been trying to invent a way to multiply arrows in space the way complex numbers multiply arrows in a plane. As they reached Brougham Bridge, the answer came to him all at once, and he cut it into the stone with a pocket knife:</p>
+$$i^2 = j^2 = k^2 = ijk = -1$$
+<p>The carving wore away long ago, and a plaque marks the spot today. Hamilton’s system — he called its members <em>quaternions</em> — is not quite the algebra of this chapter, but a great deal of our language descends from it. Hamilton gave us the words <strong>scalar</strong> and <strong>vector</strong>, and his three letters $i$, $j$, $k$ survive as the three unit vectors $\hat i$, $\hat j$, $\hat k$ that point along the axes. With them, every arrow in space becomes three ordinary numbers, and drawing gives way to arithmetic.</p>
 </card>
 
 <card>
 <h2>In the plane: $\hat i$ and $\hat j$</h2>
-<p>Let $\hat i$ and $\hat j$ be unit vectors along the $x$- and $y$-axes. To reach $P(x, y)$ from the origin, go $x$ units along $\hat i$, then $y$ units along $\hat j$:</p>
-$$\vec r = \vec{OP} = x\hat i + y\hat j, \qquad |\vec r| = \sqrt{x^2 + y^2}$$
+<p>Let $\hat i$ and $\hat j$ be unit vectors along the positive $x$- and $y$-axes. To reach the point $P(x, y)$ from the origin, walk $x$ units along $\hat i$ and then $y$ units along $\hat j$. By the triangle law, the position vector of $P$ is the sum of those two walks:</p>
+$$\vec r = \overrightarrow{OP} = x\hat i + y\hat j, \qquad |\vec r| = \sqrt{x^2 + y^2}$$
 <?py fig(380, 215,
   axes2(60, 185, 20, 300, 15, 180) + pt(60, 185, 'O', '', -12, 14) +
   vec(60, 185, 260, 185, '4^i', 'p', 0.5, -16) + vec(260, 185, 260, 35, '3^j', 'o', 0.5, -18) +
   vec(60, 185, 260, 35, '~r', 'a', 0.5, 16) + arc(60, 185, 42, 0, 36.87, 'θ', 'w') + rtm(260, 185, 180, 90, 10) +
   pt(260, 35, 'P(4, 3)', '', 8, -2, anchor='start') + note(140, 80, '|r| = 5', 'sm', 'middle'),
-  'A vector in the plane is its two components, placed head to tail: r = 4i + 3j. Its length is √(4² + 3²) = 5, and if it makes angle θ with the x-axis, its components are |r| cos θ and |r| sin θ.',
+  'A vector in the plane is its two components placed head to tail: r = 4î + 3ĵ, of length √(4² + 3²) = 5. If it makes the angle θ with the x-axis, its components are |r| cos θ and |r| sin θ.',
   'Axes with an arrow r from O to P(4, 3), split into 4i along the x-axis and 3j parallel to the y-axis') ?>
-<p>If $\vec r$ makes an angle $\theta$ with the $x$-axis, its components are $|\vec r|\cos\theta$ and $|\vec r|\sin\theta$:</p>
+<p>The numbers $x$ and $y$ are the <strong>components</strong> of $\vec r$. If $\vec r$ makes the angle $\theta$ with the positive $x$-axis, its components are $|\vec r|\cos\theta$ and $|\vec r|\sin\theta$, so</p>
 $$\vec r = |\vec r|\,(\cos\theta\,\hat i + \sin\theta\,\hat j)$$
+<p>That is the same statement as $\vec r = |\vec r|\,\hat r$ from Lesson 2: the unit vector at angle $\theta$ to the $x$-axis is $\cos\theta\,\hat i + \sin\theta\,\hat j$.</p>
 </card>
 
 <card>
 <h2>In space: $\hat i$, $\hat j$, $\hat k$</h2>
-<p>Add a third axis. The three axes are always arranged as a <strong>right-handed system</strong>: curl the fingers of your right hand from the $x$-axis towards the $y$-axis, and your thumb points along the $z$-axis.</p>
+<p>Add a third axis at right angles to the first two. The axes are always arranged as a <strong>right-handed system</strong>: curl the fingers of your right hand from the $x$-axis towards the $y$-axis, and your thumb points along the $z$-axis. (Swap any two axes and you get the mirror-image, left-handed system. Some computer-graphics software uses that one, but mathematics, physics and JEE always use the right-handed system, and Lesson 9 shows why the choice matters.)</p>
 <?py fig(440, 250,
   (V := Ob(140, 175, 44)).axes((3.2, 3.6, 3.0)) + V.box(2, 3, 2.2) +
-  V.vec((0, 0, 0), (2, 0, 0), '2^i', 'p', 0.5, 14) + V.vec((2, 0, 0), (2, 3, 0), '3^j', 'o', 0.5, 14) + V.vec((2, 3, 0), (2, 3, 2.2), '2^k', 'w', 0.5, -18) +
+  V.vec((0, 0, 0), (2, 0, 0), '2^i', 'p', 0.5, 14) + V.vec((2, 0, 0), (2, 3, 0), '3^j', 'o', 0.62, -16) + V.vec((2, 3, 0), (2, 3, 2.2), '2^k', 'w', 0.5, -18) +
   V.seg((0, 0, 0), (2, 3, 0), 'v', True, False) + V.vec((0, 0, 0), (2, 3, 2.2), '~r', 'a', 0.6, 14) +
   V.pt((2, 3, 2.2), 'P(2, 3, 2)', '', 10, -6, 'start') + V.lab((2, 3, 0), 'Q', '', 12, 10) +
   note(340, 200, '|OQ|² = 2² + 3²', 'sm') + note(340, 218, '|OP|² = |OQ|² + 2² = 17', 'sm'),
-  'To reach P(2, 3, 2), go 2 along i, 3 along j and 2 along k. Pythagoras twice, first across the floor (OQ) and then up (QP), gives |OP| = √(2² + 3² + 2²).',
+  'To reach P(2, 3, 2), go 2 along î, 3 along ĵ and 2 along k̂. Pythagoras twice — first across the floor to Q, then up to P — gives |OP| = √(2² + 3² + 2²).',
   'Three-dimensional axes with a dashed box from the origin to P, the path 2i then 3j then 2k, and the arrow r from O to P') ?>
-<p>Every point $P(x, y, z)$ has position vector</p>
+<p>Every point $P(x, y, z)$ has the position vector</p>
 $$\vec r = x\hat i + y\hat j + z\hat k, \qquad |\vec r| = \sqrt{x^2 + y^2 + z^2}$$
-<p>The numbers $x, y, z$ are the <strong>components</strong> of $\vec r$ (strictly, $x\hat i$, $y\hat j$, $z\hat k$ are the component <em>vectors</em> and $x, y, z$ the scalar components; most books use “components” for both).</p>
-<callout kind="intuition" label="Memory hook" title="Pythagoras, twice">
-<p>The length of a 3D vector is Pythagoras across the floor, then Pythagoras up the wall. That is all $\sqrt{x^2 + y^2 + z^2}$ means.</p>
-</callout>
+<p>The length formula is Pythagoras used twice. Across the floor, from $O$ to the point $Q(x, y, 0)$ directly below $P$, the distance is $\sqrt{x^2 + y^2}$. Then $QP$ rises straight up, at right angles to the floor, so $OP^2 = OQ^2 + z^2 = x^2 + y^2 + z^2$.</p>
+<p>Strictly, $x\hat i$, $y\hat j$ and $z\hat k$ are the component <em>vectors</em> and $x$, $y$, $z$ the scalar components; most books, and JEE, call both of them components. You will also see a vector written as a plain triple, $(x, y, z)$.</p>
 </card>
 
 <lab sim="va-3d-lab" title="A point in space">
-<p>Set $x$, $y$, $z$ with the sliders and turn the view (drag the empty space with a mouse, or use the slider). <strong>Try:</strong> (1) Follow the coloured path $x\hat i \to y\hat j \to z\hat k$: it always ends exactly at $P$. (2) Turn on <em>α, β, γ</em> and push $x$ up: $\alpha$, the angle with the $x$-axis, shrinks. (3) Whatever you do, the last readout stays at exactly 1. The rest of this lesson explains why.</p>
+<p>Set $x$, $y$ and $z$ with the sliders, and turn the view by dragging the empty space with a mouse (or with the slider).</p>
+<p><strong>Try these, in order:</strong></p>
+<ol>
+<li>Follow the coloured path $x\hat i \to y\hat j \to z\hat k$. Whatever numbers you choose, it ends exactly at $P$.</li>
+<li>Turn on <em>Show α, β, γ</em> and push $x$ up. The angle $\alpha$ between $\vec r$ and the $x$-axis shrinks as the vector leans towards that axis.</li>
+<li>Watch the last readout as you change everything else. It never moves from 1. The second half of this lesson explains why.</li>
+</ol>
 </lab>
 
 <q type="integer" answer="7" title="A length to know by heart">
 <stem>Find $|2\hat i - 3\hat j + 6\hat k|$.</stem>
-<sol><p>$\sqrt{4 + 9 + 36} = \sqrt{49} = 7$. Triples like $(2, 3, 6) \to 7$, $(1, 2, 2) \to 3$ and $(1, 4, 8) \to 9$ turn up again and again; it pays to recognise them. <strong>Answer: 7.</strong></p></sol>
+<sol><p>$\sqrt{4 + 9 + 36} = \sqrt{49} = 7$. Examiners like whole-number lengths, and a few triples turn up again and again: $(1, 2, 2) \to 3$, $(2, 3, 6) \to 7$, $(1, 4, 8) \to 9$, $(4, 4, 7) \to 9$, $(2, 6, 9) \to 11$, $(3, 4, 12) \to 13$. Recognising one saves a square root under time pressure. <strong>Answer: 7.</strong></p></sol>
 </q>
 
 <card>
 <h2>Algebra in components</h2>
-<p>With $\vec a = a_1\hat i + a_2\hat j + a_3\hat k$ and $\vec b = b_1\hat i + b_2\hat j + b_3\hat k$, everything happens one component at a time:</p>
+<p>Write $\vec a = a_1\hat i + a_2\hat j + a_3\hat k$ and $\vec b = b_1\hat i + b_2\hat j + b_3\hat k$. Because addition and scaling obey the usual laws, everything happens one component at a time:</p>
 <tbl><table>
 <thead><tr><th>Operation</th><th>In components</th></tr></thead>
 <tbody>
 <tr><td>Sum and difference</td><td>$\vec a \pm \vec b = (a_1 \pm b_1)\hat i + (a_2 \pm b_2)\hat j + (a_3 \pm b_3)\hat k$</td></tr>
-<tr><td>Multiple</td><td>$\lambda\vec a = \lambda a_1\hat i + \lambda a_2\hat j + \lambda a_3\hat k$</td></tr>
+<tr><td>A multiple</td><td>$\lambda\vec a = \lambda a_1\hat i + \lambda a_2\hat j + \lambda a_3\hat k$</td></tr>
 <tr><td>Equality</td><td>$\vec a = \vec b \iff a_1 = b_1,\ a_2 = b_2,\ a_3 = b_3$</td></tr>
-<tr><td>Joining two points</td><td>$\vec{AB} = (x_2 - x_1)\hat i + (y_2 - y_1)\hat j + (z_2 - z_1)\hat k$</td></tr>
-<tr><td>Distance</td><td>$AB = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}$</td></tr>
+<tr><td>Joining two points</td><td>$\overrightarrow{AB} = (x_2 - x_1)\hat i + (y_2 - y_1)\hat j + (z_2 - z_1)\hat k$</td></tr>
+<tr><td>Distance between them</td><td>$AB = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}$</td></tr>
 <tr><td>Parallel (collinear)</td><td>$\vec b = \lambda\vec a \iff \dfrac{b_1}{a_1} = \dfrac{b_2}{a_2} = \dfrac{b_3}{a_3}$</td></tr>
 </tbody>
 </table></tbl>
+<p>The fourth row is head minus tail, done coordinate by coordinate, and the fifth is just the length of that arrow.</p>
+<p><strong>Example.</strong> For $A(1, 2, -1)$ and $B(3, -1, 5)$: $\overrightarrow{AB} = 2\hat i - 3\hat j + 6\hat k$, and $AB = 7$ — the triple from the question above. The unit vector pointing from $A$ towards $B$ is $\tfrac17(2\hat i - 3\hat j + 6\hat k)$.</p>
 <callout kind="trap" title="Zeros in the parallel test">
-<p>The ratio test breaks down when a component is zero: you can’t divide by it. Read $\vec b = \lambda\vec a$ component by component instead: wherever $\vec a$ has a zero, $\vec b$ must have a zero too. $2\hat i + 4\hat k$ is parallel to $\hat i + 2\hat k$, but not to $\hat i + \hat j + 2\hat k$.</p>
+<p>The ratio test breaks down when a component is zero, because you cannot divide by it. Read $\vec b = \lambda\vec a$ one component at a time instead: wherever $\vec a$ has a zero, $\vec b$ must have a zero too. So $2\hat i + 4\hat k$ is parallel to $\hat i + 2\hat k$, but not to $\hat i + \hat j + 2\hat k$.</p>
 </callout>
 </card>
 
-<q type="integer" answer="7" title="Distance between two points">
-<stem>$A = (1, 2, -1)$ and $B = (3, -1, 5)$. Find the distance $AB$.</stem>
-<sol><p>$\vec{AB} = 2\hat i - 3\hat j + 6\hat k$ (head minus tail), so $AB = \sqrt{4 + 9 + 36} = 7$. <strong>Answer: 7.</strong></p></sol>
-</q>
-
 <q type="integer" answer="-6" title="Make them parallel">
 <stem>For what value of $\lambda$ is $2\hat i + \lambda\hat j + 6\hat k$ parallel to $\hat i - 3\hat j + 3\hat k$?</stem>
-<sol><p>Parallel means $2\hat i + \lambda\hat j + 6\hat k = t(\hat i - 3\hat j + 3\hat k)$. The $\hat i$ components give $t = 2$, and the $\hat k$ components agree ($6 = 2 \times 3$). Then $\lambda = 2 \times (-3) = -6$. <strong>Answer: −6.</strong></p></sol>
+<sol><p>Parallel means $2\hat i + \lambda\hat j + 6\hat k = t(\hat i - 3\hat j + 3\hat k)$ for some $t$. The $\hat i$ components give $t = 2$, and the $\hat k$ components agree ($6 = 2 \times 3$), so the vectors can be parallel. Then $\lambda = 2 \times (-3) = -6$. <strong>Answer: −6.</strong></p></sol>
+</q>
+
+<q type="single" answer="B" title="Equal vectors, four unknowns">
+<stem>If $(x + y)\hat i + (x - y)\hat j + 2z\hat k = 4\hat i + 2\hat j - 6\hat k$, then $x + y + z$ equals</stem>
+<opt>$7$</opt>
+<opt>$1$</opt>
+<opt>$-1$</opt>
+<opt>$4$</opt>
+<sol><p>Equal vectors have equal components: $x + y = 4$, $x - y = 2$ and $2z = -6$. So $x = 3$, $y = 1$, $z = -3$, and $x + y + z = 1$. <strong>Answer (B).</strong></p></sol>
 </q>
 
 <callout kind="breather" title="Stretch">
 <div class="breathe" aria-hidden="true"><i></i></div>
-<p>Interlace your fingers, push your palms towards the ceiling and hold for one slow breath with the ring. Next: the three angles every vector makes with the axes.</p>
+<p>Interlace your fingers, push your palms towards the ceiling, and hold it for one slow breath with the ring.</p>
+<p>Then: the three angles that every direction makes with the axes.</p>
 </callout>
 
 <card>
 <h2>Direction cosines</h2>
-<p>A non-zero vector $\vec r = x\hat i + y\hat j + z\hat k$ makes angles $\alpha$, $\beta$, $\gamma$ with the positive $x$-, $y$- and $z$-axes (each between $0$ and $\pi$). Their cosines are its <strong>direction cosines</strong>:</p>
+<p>A non-zero vector $\vec r = x\hat i + y\hat j + z\hat k$ makes angles $\alpha$, $\beta$ and $\gamma$ with the positive $x$-, $y$- and $z$-axes, each between $0$ and $\pi$. Their cosines are its <strong>direction cosines</strong>, usually written $l$, $m$, $n$:</p>
 $$l = \cos\alpha = \frac{x}{|\vec r|}, \qquad m = \cos\beta = \frac{y}{|\vec r|}, \qquad n = \cos\gamma = \frac{z}{|\vec r|}$$
 <?py fig(420, 240,
   (V := Ob(150, 180, 44, 0.75, 195)).axes((2.6, 3.4, 3.4)) + V.box(1, 1.8, 2.6) +
   V.vec((0, 0, 0), (1, 1.8, 2.6), '~r', 'a', 0.72, 12) +
   V.arc((0, 0, 0), (1, 0, 0), (1, 1.8, 2.6), 1.1, 'α', 'p', 1.35) + V.arc((0, 0, 0), (0, 1, 0), (1, 1.8, 2.6), 1.0, 'β', 'o', 1.35) + V.arc((0, 0, 0), (0, 0, 1), (1, 1.8, 2.6), 0.95, 'γ', 'w', 1.45) +
   note(340, 205, 'l = cos α,  m = cos β,  n = cos γ', 'sm'),
-  'The three direction angles of r, one to each axis. Their cosines are the components of the unit vector along r.',
-  'A vector r in 3D with the angles alpha, beta and gamma to the x-, y- and z-axes marked') ?>
-<p>Dividing $\vec r$ by its length gives the unit vector, and its components are exactly $l, m, n$:</p>
+  'The three direction angles of r, one to each axis. Their cosines are exactly the components of the unit vector along r.',
+  'A vector r in three dimensions with the angles alpha, beta and gamma to the x-, y- and z-axes marked') ?>
+<p>Where do the formulas come from? In the right-angled triangle formed by $O$, the tip of $\vec r$ and the foot of the perpendicular from that tip to the $x$-axis, the side along the axis is $x$ and the hypotenuse is $|\vec r|$, so $\cos\alpha = x/|\vec r|$. The same argument works for each axis.</p>
+<p>Now look at what the three numbers are. Dividing $\vec r$ by its length gives the unit vector $\hat r$, and its components are exactly $l$, $m$ and $n$:</p>
 $$\hat r = l\,\hat i + m\,\hat j + n\,\hat k$$
-<p>A unit vector has length 1, so</p>
+<p>A unit vector has length 1, which proves the most important identity in this lesson:</p>
 $$l^2 + m^2 + n^2 = 1 \qquad\text{that is,}\qquad \cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1$$
-<callout kind="intuition" label="Memory hook" title="l, m, n are just the unit vector">
-<p>Direction cosines are not a new idea: they are the three components of $\hat r$. Their squares add to 1 because $\hat r$ has length 1. That is the whole story.</p>
+<callout kind="intuition" title="l, m, n are just the unit vector">
+<p>Direction cosines are not a new idea. They are the three components of $\hat r$, and their squares add up to 1 because $\hat r$ has length 1. Whenever a question gives you $l$, $m$, $n$, you have been given a unit vector in disguise.</p>
 </callout>
-<p>Any three numbers proportional to $l, m, n$ are called <strong>direction ratios</strong>. The components $x, y, z$ themselves are direction ratios of $\vec r$; to get the cosines from ratios $a, b, c$, divide by $\sqrt{a^2 + b^2 + c^2}$. (A <em>line</em>, unlike a vector, has no arrow on it, so its direction cosines are only fixed up to sign: $\pm(l, m, n)$.)</p>
-<p>Two consequences that turn up in papers, from $\sin^2 = 1 - \cos^2$ and $\cos 2\theta = 2\cos^2\theta - 1$:</p>
+<p>Any three numbers <em>proportional</em> to $l$, $m$, $n$ are called <strong>direction ratios</strong>. The components $x$, $y$, $z$ themselves are direction ratios of $\vec r$; so are $2x$, $2y$, $2z$. To turn direction ratios $a$, $b$, $c$ into direction cosines, divide by $\sqrt{a^2 + b^2 + c^2}$. (A <em>line</em>, unlike a vector, has no arrow on it, so its direction cosines are only fixed up to sign: $\pm(l, m, n)$.)</p>
+<p>Two consequences that turn up in papers follow from $\sin^2 = 1 - \cos^2$ and $\cos 2\theta = 2\cos^2\theta - 1$:</p>
 $$\sin^2\alpha + \sin^2\beta + \sin^2\gamma = 2, \qquad \cos 2\alpha + \cos 2\beta + \cos 2\gamma = -1$$
 <callout kind="trap" title="Not every three angles will do">
-<p>No vector makes $45°$ with all three axes: $\cos^2 45° \times 3 = \tfrac32 \ne 1$. A vector equally inclined to all three axes has $l = m = n = \pm\tfrac{1}{\sqrt3}$, so the angle is $\cos^{-1}\tfrac{1}{\sqrt3} \approx 54.7°$.</p>
+<p>No vector makes $45^\circ$ with all three axes, because $3\cos^2 45^\circ = \tfrac32 \ne 1$. A vector equally inclined to all three axes has $l = m = n = \pm\tfrac{1}{\sqrt3}$, so the angle it makes with each axis is $\cos^{-1}\tfrac{1}{\sqrt3} \approx 54.7^\circ$ (or its supplement). It points along a diagonal of a cube.</p>
 </callout>
 </card>
 
@@ -122,7 +127,7 @@ $$\sin^2\alpha + \sin^2\beta + \sin^2\gamma = 2, \qquad \cos 2\alpha + \cos 2\be
 <opt>$\tfrac19(2\hat i - \hat j + 2\hat k)$</opt>
 <opt>$\tfrac15(2\hat i - \hat j + 2\hat k)$</opt>
 <opt>$2\hat i - \hat j + 2\hat k$</opt>
-<sol><p>The length is $\sqrt{4 + 1 + 4} = 3$, so divide by 3. (Dividing by 9 is the classic slip: that is the length <em>squared</em>.) <strong>Answer (A).</strong></p></sol>
+<sol><p>The length is $\sqrt{4 + 1 + 4} = 3$, so divide by 3. Dividing by 9 is the classic slip — that is the length <em>squared</em>. <strong>Answer (A).</strong></p></sol>
 </q>
 
 <q type="single" answer="C" title="A given length, a given direction">
@@ -131,7 +136,16 @@ $$\sin^2\alpha + \sin^2\beta + \sin^2\gamma = 2, \qquad \cos 2\alpha + \cos 2\be
 <opt>$2\hat i - \hat j + 2\hat k$</opt>
 <opt>$6\hat i - 3\hat j + 6\hat k$</opt>
 <opt>$3\hat i - \tfrac32\hat j + 3\hat k$</opt>
-<sol><p>$9 \times \hat a = 9 \times \tfrac13(2\hat i - \hat j + 2\hat k) = 6\hat i - 3\hat j + 6\hat k$. Check: $\sqrt{36 + 9 + 36} = 9$. <strong>Answer (C).</strong></p></sol>
+<sol><p>Length times direction: $9\hat a = 9 \times \tfrac13(2\hat i - \hat j + 2\hat k) = 6\hat i - 3\hat j + 6\hat k$. Check: $\sqrt{36 + 9 + 36} = 9$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" title="Equally inclined">
+<stem>A vector of magnitude 6 makes equal acute angles with the three coordinate axes. The vector is</stem>
+<opt>$2\sqrt3\,(\hat i + \hat j + \hat k)$</opt>
+<opt>$6(\hat i + \hat j + \hat k)$</opt>
+<opt>$2(\hat i + \hat j + \hat k)$</opt>
+<opt>$\sqrt6\,(\hat i + \hat j + \hat k)$</opt>
+<sol><p>Equal angles mean $l = m = n$, and $3l^2 = 1$ with the angles acute gives $l = m = n = \tfrac{1}{\sqrt3}$. So the vector is $6 \cdot \tfrac{1}{\sqrt3}(\hat i + \hat j + \hat k) = 2\sqrt3\,(\hat i + \hat j + \hat k)$. Option (B) forgets to use a unit vector: its length is $6\sqrt3$. <strong>Answer (A).</strong></p></sol>
 </q>
 
 <q type="single" answer="B" title="The missing angle">
@@ -140,24 +154,32 @@ $$\sin^2\alpha + \sin^2\beta + \sin^2\gamma = 2, \qquad \cos 2\alpha + \cos 2\be
 <opt>$\dfrac{\pi}{3}$</opt>
 <opt>$\dfrac{\pi}{4}$</opt>
 <opt>$\dfrac{\pi}{2}$</opt>
-<sol><p>$\cos^2\gamma = 1 - \cos^2\tfrac{\pi}{4} - \cos^2\tfrac{\pi}{3} = 1 - \tfrac12 - \tfrac14 = \tfrac14$, so $\cos\gamma = \tfrac12$ (acute), and $\gamma = \tfrac{\pi}{3}$. <strong>Answer (B).</strong></p></sol>
+<sol><p>$\cos^2\gamma = 1 - \cos^2\tfrac{\pi}{4} - \cos^2\tfrac{\pi}{3} = 1 - \tfrac12 - \tfrac14 = \tfrac14$, so $\cos\gamma = \tfrac12$ (the angle is acute) and $\gamma = \tfrac{\pi}{3}$. <strong>Answer (B).</strong></p></sol>
 </q>
 
 <q type="single" answer="C" title="Which set is possible?">
 <stem>Which of these could be the three direction angles $(\alpha, \beta, \gamma)$ of a vector?</stem>
-<opt>$(45°, 45°, 45°)$</opt>
-<opt>$(30°, 45°, 60°)$</opt>
-<opt>$(45°, 60°, 120°)$</opt>
-<opt>$(90°, 90°, 45°)$</opt>
+<opt>$(45^\circ, 45^\circ, 45^\circ)$</opt>
+<opt>$(30^\circ, 45^\circ, 60^\circ)$</opt>
+<opt>$(45^\circ, 60^\circ, 120^\circ)$</opt>
+<opt>$(90^\circ, 90^\circ, 45^\circ)$</opt>
 <hint>Test $\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1$ for each.</hint>
-<sol><p>(A) $\tfrac12 \times 3 = \tfrac32$. (B) $\tfrac34 + \tfrac12 + \tfrac14 = \tfrac32$. (C) $\tfrac12 + \tfrac14 + \tfrac14 = 1$ ✓. (D) $0 + 0 + \tfrac12$. Only (C) works; it is the direction of $\sqrt2\,\hat i + \hat j - \hat k$, for example. <strong>Answer (C).</strong></p></sol>
+<sol><p>(A) $\tfrac12 \times 3 = \tfrac32$. (B) $\tfrac34 + \tfrac12 + \tfrac14 = \tfrac32$. (C) $\tfrac12 + \tfrac14 + \tfrac14 = 1$ ✓. (D) $0 + 0 + \tfrac12 = \tfrac12$. Only (C) works; it is the direction of $\sqrt2\,\hat i + \hat j - \hat k$, for example. <strong>Answer (C).</strong></p></sol>
 </q>
 
 <q type="reveal" answer="2" title="Think, then reveal">
 <stem>A vector makes angles $\alpha$, $\beta$, $\gamma$ with the three axes. What is $\sin^2\alpha + \sin^2\beta + \sin^2\gamma$? Work it out before you reveal.</stem>
-<sol><p>$\sin^2\alpha + \sin^2\beta + \sin^2\gamma = 3 - (\cos^2\alpha + \cos^2\beta + \cos^2\gamma) = 3 - 1 = 2$.</p></sol>
+<sol><p>$\sin^2\alpha + \sin^2\beta + \sin^2\gamma = 3 - (\cos^2\alpha + \cos^2\beta + \cos^2\gamma) = 3 - 1 = 2$, whatever the vector.</p></sol>
 </q>
 
-<callout kind="recap" label="Mission log" title="Lesson 3 in five lines">
-<p>Vayu stores the hill village as $(2, 3, 2)$: $\vec r = 2\hat i + 3\hat j + 2\hat k$. In components, vectors add, subtract and scale one component at a time; $\vec{AB}$ = (coordinates of $B$) − (coordinates of $A$). $|\vec r| = \sqrt{x^2 + y^2 + z^2}$, Pythagoras twice. Parallel means proportional components (watch the zeros). Direction cosines $l, m, n = x/r,\ y/r,\ z/r$ are the components of $\hat r$, so $l^2 + m^2 + n^2 = 1$ and $\sin^2\alpha + \sin^2\beta + \sin^2\gamma = 2$.</p>
+<card>
+<callout kind="recap">
+<ul>
+<li>$\vec r = x\hat i + y\hat j + z\hat k$ for the point $(x, y, z)$, with right-handed axes; $|\vec r| = \sqrt{x^2 + y^2 + z^2}$ is Pythagoras twice.</li>
+<li>In components, vectors add, subtract and scale one component at a time; equal vectors have equal components; $\overrightarrow{AB}$ is (coordinates of $B$) − (coordinates of $A$).</li>
+<li>Parallel means proportional components — and a zero in one vector forces a zero in the other.</li>
+<li>Direction cosines $l, m, n = \dfrac{x}{r}, \dfrac{y}{r}, \dfrac{z}{r}$ are the components of $\hat r$, so $l^2 + m^2 + n^2 = 1$, $\sum\sin^2 = 2$ and $\sum\cos 2\alpha = -1$. Direction ratios are any multiple of them.</li>
+<li>Equally inclined to the axes: $l = m = n = \pm\tfrac{1}{\sqrt3}$. No vector makes $45^\circ$ with all three.</li>
+</ul>
 </callout>
+</card>

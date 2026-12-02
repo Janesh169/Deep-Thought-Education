@@ -1,257 +1,187 @@
-<q type="single" answer="C" title="Flashback · Lesson 7">
-<stem>The projection of $\vec b$ on $\vec a$ (a number) is</stem>
-<opt>$\dfrac{\vec a\cdot\vec b}{|\vec b|}$</opt>
-<opt>$\dfrac{\vec a\cdot\vec b}{|\vec a|^2}$</opt>
-<opt>$\dfrac{\vec a\cdot\vec b}{|\vec a|}$</opt>
-<opt>$\vec a\cdot\vec b$</opt>
-<sol><p>Divide by the length of the vector you project <em>on</em>: $\vec b\cdot\hat a = \dfrac{\vec a\cdot\vec b}{|\vec a|}$. (B) is the coefficient in the vector projection. <strong>Answer (C).</strong></p></sol>
-</q>
-
 <card>
-<h2>Straight out of the hillside</h2>
-<p>A village has built a solar farm on a slope above the lake, and Vayu has to photograph it for an inspection. The camera must look <strong>straight down at the slope</strong>, perpendicular to it, or the panels come out squashed. Vayu knows two directions that lie <em>in</em> the slope: $\vec u$ along the rows of panels, and $\vec v$ straight up the hill. It needs a third direction perpendicular to both.</p>
-<?py fig(460, 240,
-  poly2([(30, 215), (330, 65), (330, 240), (30, 240)], 'hill') + seg(30, 215, 330, 65) +
-  ''.join(line(30 + 300 * t0 - 0.447 * 6, 215 - 150 * t0 - 0.894 * 6, 30 + 300 * t1 - 0.447 * 6, 215 - 150 * t1 - 0.894 * 6, 'ln acc', ' style="stroke-width:5"') for t0, t1 in ((0.06, 0.2), (0.25, 0.39), (0.62, 0.76), (0.81, 0.95))) +
-  vec(195, 132.5, 275.5, 92.3, '~v', 'v', 0.6, -14) + vec(195, 132.5, 152.5, 47.6, '~n', 'w', 0.55, -14) + rtm(195, 132.5, 26.57, 116.57, 11) +
-  '<circle class="ln" cx="195" cy="132.5" r="7"/>' + pt(195, 132.5, '', '', r=2.2) + vt(214, 156, '~u', 'a') +
-  drone(140, 30, 0.6, 'va-hover', '--T:2.6s;--d:-3px') + seg(140, 36, 170, 128, '', True, True) + seg(140, 36, 222, 118, '', True, True) +
-  note(395, 120, 'side view of the slope', 'sm') + note(395, 138, 'u runs along the rows,', 'sm') + note(395, 154, 'straight out of the page', 'sm') + note(395, 180, 'n is perpendicular to', 'sm') + note(395, 196, 'both u and v', 'sm'),
-  'The hillside seen from the side. v runs up the slope, u runs along the rows of panels (out of the page), and the camera direction n is perpendicular to both. The cross product builds n from u and v.',
-  'A side view of a slope with solar panels; an arrow v up the slope, a dot-in-circle marking u out of the page, and an arrow n perpendicular to the slope towards a hovering drone') ?>
-<p>The dot product can <em>test</em> whether two vectors are perpendicular, but it doesn’t hand you one. For that we need a second way to multiply vectors, one whose answer is itself a vector.</p>
+<h2>Three centres on one line</h2>
+<p>Every triangle has several “centres”. You met two in Lesson 4: the <strong>centroid</strong> $G$, where the medians meet, and the <strong>incentre</strong>. Two more are found with right angles. The <strong>circumcentre</strong> $O$ is the centre of the circle through all three corners, where the perpendicular bisectors of the sides meet. The <strong>orthocentre</strong> $H$ is where the three altitudes — the perpendiculars from each corner to the opposite side — meet.</p>
+<p>In 1765 Leonhard Euler proved something remarkable about three of them. However you draw the triangle — tall, flat, lopsided — the centroid, the circumcentre and the orthocentre always lie on one straight line, now called the <strong>Euler line</strong>, and the centroid always sits a third of the way from $O$ to $H$.</p>
+<?py fig(440, 235,
+  poly2([(50, 200), (380, 200), (130, 40)], 'shade') + path('M50 200 L380 200 L130 40 Z', 'ln') +
+  seg(130, 40, 130, 200, 'v', True) + rtm(130, 200, 0, 90, 8, 'v') + seg(50, 200, 145.9, 50.2, 'v', True) +
+  seg(215, 200, 215, 150, 'o', True) + rtm(215, 200, 0, 90, 7, 'o') +
+  seg(100.3, 37.4, 249, 225.5, 'w') +
+  pt(130, 75, 'H', 'a', -14, 2) + pt(186.7, 146.7, 'G', 'a', -14, 8) + pt(215, 182.5, 'O', 'a', 14, 4) +
+  pt(50, 200, 'A', '', -10, 10) + pt(380, 200, 'B', '', 12, 10) + pt(130, 40, 'C', '', 0, -6) +
+  note(330, 40, 'H, G and O always lie', 'sm') + note(330, 56, 'on one line, with', 'sm') + note(330, 72, 'HG = 2 GO', 'sm'),
+  'Two altitudes (dashed) meet at the orthocentre H; the perpendicular bisector of AB passes through the circumcentre O; G is the centroid. All three lie on the Euler line, with G two-thirds of the way from H to O.',
+  'A triangle with two of its altitudes drawn dashed meeting at H, the perpendicular bisector of the base through O, the centroid G, and the straight line through H, G and O') ?>
+<p>Euler needed pages of coordinate geometry. With the dot product it takes a few lines, because the dot product turns the two ideas that define these centres — <em>perpendicular</em> and <em>equally far</em> — into equations. This lesson collects those proofs, the standard identities they produce, and then a different use of the same tool: finding the largest or smallest value of an expression.</p>
 </card>
 
 <card>
-<h2>The cross product</h2>
-<p>For vectors $\vec a$ and $\vec b$ with angle $\theta$ between them, the <strong>cross product</strong> or <strong>vector product</strong> is the vector</p>
-$$\vec a\times\vec b = |\vec a|\,|\vec b|\sin\theta\;\hat n$$
-<p>where $\hat n$ is the unit vector perpendicular to both $\vec a$ and $\vec b$, on the side given by the <strong>right-hand rule</strong>: curl the fingers of your right hand from $\vec a$ towards $\vec b$ (through the angle $\theta$), and your thumb points along $\hat n$.</p>
-<?py fig(420, 220,
-  (V := Ob(170, 140, 50, 0.8, 215)).face([(0, 0, 0), (2.2, 0.4, 0), (2.0, 3.0, 0), (-0.2, 2.6, 0)], 'shade') +
-  V.vec((0, 0, 0), (2.2, 0.4, 0), '~a', 'a', 0.75, 14) + V.vec((0, 0, 0), (-0.2, 2.6, 0), '~b', 'v', 0.75, 14) +
-  V.vec((0, 0, 0), (0, 0, 2.1), '~a × ~b', 'w', 0.9, -30) + V.arc((0, 0, 0), (2.2, 0.4, 0), (-0.2, 2.6, 0), 0.9, '', 'w') +
-  V.vec((0, 0, 0), (0, 0, -1.4), '~b × ~a', 'p', 0.95, 30, dash=True) + V.pt((0, 0, 0)) +
-  note(330, 60, 'curl your fingers from a to b:', 'sm') + note(330, 76, 'the thumb gives a × b', 'sm'),
-  'The right-hand rule. a × b stands perpendicular to the plane of a and b; reversing the order, b × a, points the opposite way.',
-  'Vectors a and b in a shaded plane, a curved arrow from a to b, a × b pointing up out of the plane and b × a pointing down') ?>
-<p>Two things make it different from everything so far: the answer is a <strong>vector</strong>, and <strong>order matters</strong>. Curl from $\vec b$ to $\vec a$ instead and your thumb flips: $\vec b\times\vec a = -\,\vec a\times\vec b$.</p>
-</card>
-
-<card>
-<h2>Its length is an area</h2>
-<p>$|\vec a\times\vec b| = |\vec a|\,|\vec b|\sin\theta$ is base times height for the parallelogram on $\vec a$ and $\vec b$:</p>
-<?py fig(400, 180,
-  poly2([(60, 140), (260, 140), (340, 40), (140, 40)], 'shade') + vec(60, 140, 260, 140, '~a', 'a', 0.8, 14) + vec(60, 140, 140, 40, '~b', 'v', 0.5, 14) +
-  seg(260, 140, 340, 40, '', True, True) + seg(140, 40, 340, 40, '', True, True) + seg(140, 40, 140, 140, 'w', True) + rtm(140, 140, 0, 90, 9) +
-  arc(60, 140, 30, 0, 51.3, 'θ', 'w') + note(175, 95, 'height = |b| sin θ', 'sm', 'start') + note(160, 166, 'base = |a|', 'sm'),
-  'The parallelogram on a and b has base |a| and height |b| sin θ, so its area is |a × b|. The triangle on the same two vectors is half of it.',
-  'A parallelogram on vectors a and b, with its height marked as b sin theta') ?>
-<callout kind="intuition" label="Memory hook" title="Dot is a shadow, cross is an area">
-<p>$\vec a\cdot\vec b$ uses $\cos\theta$ and measures how much two vectors <em>agree</em>, a shadow. $|\vec a\times\vec b|$ uses $\sin\theta$ and measures how much they <em>spread apart</em>, an area. Parallel vectors cast the longest shadow and enclose no area; perpendicular ones cast no shadow and enclose the most.</p>
-</callout>
-<callout kind="intuition" label="Listen" title="The wind harp">
-<p>If the ambient sound is on, the soft chord you hear is an Aeolian harp, a set of strings that the wind makes hum. Wind blowing straight <em>along</em> a string does nothing to it; only the part blowing <em>across</em> it, of size $|\vec w|\sin\theta = |\hat s\times\vec w|$ for a string along $\hat s$, sets it singing. A cross product you can hear.</p>
-</callout>
-</card>
-
-<card>
-<h2>The rules</h2>
+<h2>Two translations</h2>
+<p>Almost every geometric statement about lengths and right angles becomes algebra through one of two translations:</p>
 <tbl><table>
-<thead><tr><th>Property</th><th>In symbols</th></tr></thead>
+<thead><tr><th>Geometry</th><th>Algebra</th></tr></thead>
 <tbody>
-<tr><td>Anti-commutative</td><td>$\vec b\times\vec a = -\,\vec a\times\vec b$</td></tr>
-<tr><td>A vector with itself</td><td>$\vec a\times\vec a = \vec 0$</td></tr>
-<tr><td>Parallel test</td><td>$\vec a\times\vec b = \vec 0 \iff \vec a \parallel \vec b$ (or one of them is $\vec 0$)</td></tr>
-<tr><td>Distributive</td><td>$\vec a\times(\vec b + \vec c) = \vec a\times\vec b + \vec a\times\vec c$</td></tr>
-<tr><td>Numbers come out</td><td>$(\lambda\vec a)\times\vec b = \lambda(\vec a\times\vec b) = \vec a\times(\lambda\vec b)$</td></tr>
-<tr><td>Perpendicular to both</td><td>$\vec a\cdot(\vec a\times\vec b) = 0 = \vec b\cdot(\vec a\times\vec b)$</td></tr>
+<tr><td>$PQ$ is perpendicular to $RS$</td><td>$(\vec q - \vec p)\cdot(\vec s - \vec r) = 0$</td></tr>
+<tr><td>$P$ is as far from $A$ as from $B$</td><td>$|\vec p - \vec a|^2 = |\vec p - \vec b|^2$</td></tr>
 </tbody>
 </table></tbl>
-<callout kind="trap" title="Brackets matter">
-<p>The cross product is <strong>not associative</strong>. $(\hat i\times\hat i)\times\hat j = \vec 0\times\hat j = \vec 0$, but $\hat i\times(\hat i\times\hat j) = \hat i\times\hat k = -\hat j$. Never drop the brackets in a product of three vectors.</p>
+<p><strong>The angle in a semicircle is a right angle.</strong> Put the centre at the origin, the ends of a diameter at $\vec a$ and $-\vec a$, and any point of the circle at $\vec p$, so that $|\vec p| = |\vec a|$. Then</p>
+$$(\vec p - \vec a)\cdot(\vec p + \vec a) = |\vec p|^2 - |\vec a|^2 = 0,$$
+<p>so the two chords from $P$ to the ends of the diameter are perpendicular. The whole proof is one use of $(\vec x - \vec y)\cdot(\vec x + \vec y) = |\vec x|^2 - |\vec y|^2$.</p>
+</card>
+
+<card>
+<h2>Why the altitudes meet</h2>
+<p>Let the altitudes from $A$ and from $B$ meet at $H$. Being on those altitudes says</p>
+$$(\vec h - \vec a)\cdot(\vec b - \vec c) = 0, \qquad (\vec h - \vec b)\cdot(\vec c - \vec a) = 0.$$
+<p>Now look at the three expressions $(\vec h - \vec a)\cdot(\vec b - \vec c)$, $(\vec h - \vec b)\cdot(\vec c - \vec a)$ and $(\vec h - \vec c)\cdot(\vec a - \vec b)$ and add them. The $\vec h$ terms give $\vec h\cdot(\vec b - \vec c + \vec c - \vec a + \vec a - \vec b) = 0$, and the rest is $-(\vec a\cdot\vec b - \vec a\cdot\vec c + \vec b\cdot\vec c - \vec b\cdot\vec a + \vec c\cdot\vec a - \vec c\cdot\vec b) = 0$. The three always add up to zero, for <em>any</em> point $H$.</p>
+<p>So if the first two vanish, the third does too: $(\vec h - \vec c)\cdot(\vec a - \vec b) = 0$, which says $CH$ is perpendicular to $AB$. The altitude from $C$ passes through $H$ as well. All three meet.</p>
+<callout kind="intuition" title="The shape of the argument">
+<p>Write two conditions as dot products, find an identity that ties them to the third, and the third follows for free. You will see exactly this move in a JEE Advanced question a few cards from now.</p>
 </callout>
 </card>
 
 <card>
-<h2>The $\hat i\,\hat j\,\hat k$ wheel</h2>
-<p>For the axes, $\theta = 90°$ and the right-hand rule gives:</p>
-$$\hat i\times\hat j = \hat k, \qquad \hat j\times\hat k = \hat i, \qquad \hat k\times\hat i = \hat j, \qquad \hat i\times\hat i = \hat j\times\hat j = \hat k\times\hat k = \vec 0$$
-<?py fig(380, 170,
-  '<circle class="ln thin" cx="110" cy="85" r="56"/>' +
-  path('M 133 34 A 56 56 0 0 1 166 90', 'ln acc', ' marker-end="url(#ah-a)"') + path('M 148 127 A 56 56 0 0 1 86 136', 'ln acc', ' marker-end="url(#ah-a)"') + path('M 58 108 A 56 56 0 0 1 82 37', 'ln acc', ' marker-end="url(#ah-a)"') +
-  vt(110, 34, '^i') + vt(162, 122, '^j') + vt(58, 122, '^k') +
-  note(275, 62, 'with the arrows: +', 'sm') + note(275, 80, 'i × j = k,  j × k = i,  k × i = j', 'sm') + note(275, 112, 'against the arrows: −', 'sm') + note(275, 130, 'j × i = −k,  k × j = −i,  i × k = −j', 'sm'),
-  'Write i, j, k round a circle. Crossing two of them in the direction of the arrows gives the third; against the arrows gives minus the third.',
-  'A circle with i, j and k placed around it and arrows going from i to j to k') ?>
-<callout kind="intuition" label="Memory hook" title="Round the wheel">
-<p>i → j → k → i. With the arrows, the answer is $+$ the one you didn’t use; against them, $-$. The same cyclic order shows up again in triple products.</p>
-</callout>
+<h2>The Euler line in three lines</h2>
+<p>Put the origin at the circumcentre $O$. Then $A$, $B$, $C$ are all at the same distance $R$ from it: $|\vec a| = |\vec b| = |\vec c| = R$. Try the point $\vec h = \vec a + \vec b + \vec c$:</p>
+$$(\vec h - \vec a)\cdot(\vec b - \vec c) = (\vec b + \vec c)\cdot(\vec b - \vec c) = |\vec b|^2 - |\vec c|^2 = 0.$$
+<p>So $AH \perp BC$, and in the same way $BH \perp CA$: this point lies on two altitudes, so it is the orthocentre. But the centroid is $\vec g = \tfrac13(\vec a + \vec b + \vec c)$, so</p>
+$$\vec h = 3\vec g \qquad\text{(with the origin at the circumcentre).}$$
+<p>$O$, $G$ and $H$ lie on one line, and $OH = 3\,OG$, so $HG : GO = 2 : 1$. With an origin anywhere else, the same fact reads $\vec h = \vec a + \vec b + \vec c - 2\vec o$, which is what you use when a question gives you $\vec o$.</p>
 </card>
 
-<card>
-<h2>The cross product in components</h2>
-<p>Expand $(a_1\hat i + a_2\hat j + a_3\hat k)\times(b_1\hat i + b_2\hat j + b_3\hat k)$ with the wheel; the nine terms collapse into a determinant:</p>
-$$\vec a\times\vec b = \begin{vmatrix} \hat i & \hat j & \hat k \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \end{vmatrix} = (a_2b_3 - a_3b_2)\,\hat i - (a_1b_3 - a_3b_1)\,\hat j + (a_1b_2 - a_2b_1)\,\hat k$$
-<p><strong>A worked example.</strong> $(2\hat i - \hat j + \hat k)\times(\hat i + 3\hat j - 2\hat k)$:</p>
-<ul>
-<li>$\hat i$: cover the $\hat i$ column and cross-multiply what’s left: $(-1)(-2) - (1)(3) = -1$.</li>
-<li>$\hat j$: cover the $\hat j$ column: $(2)(-2) - (1)(1) = -5$, then <strong>change the sign</strong>: $+5$.</li>
-<li>$\hat k$: cover the $\hat k$ column: $(2)(3) - (-1)(1) = 7$.</li>
-</ul>
-<p>So the answer is $-\hat i + 5\hat j + 7\hat k$. Check it: dot it with $2\hat i - \hat j + \hat k$ and you get $-2 - 5 + 7 = 0$ ✓.</p>
-<callout kind="intuition" label="Memory hook" title="Minus in the middle, then check">
-<p>The only sign to remember is the minus in front of $\hat j$. And there is a free check: the answer must have dot product zero with <em>both</em> vectors. Ten seconds, and it catches nearly every slip.</p>
-</callout>
-</card>
-
-<lab sim="va-cross-lab" title="The cross product in 3D">
-<p>$\vec a$ and $\vec b$ lie in the shaded parallelogram; the orange arrow is their cross product. <strong>Try:</strong> (1) Slide $\theta$ from $0°$ to $180°$: the orange arrow grows, peaks at $90°$ and shrinks to nothing. Its length always equals the area. (2) Press <em>Swap the order</em>: same length, opposite direction. (3) Tilt the plane: the cross product tilts with it, always perpendicular; the readout confirms $\vec a\cdot(\vec a\times\vec b) = 0$. (4) Turn the view by dragging the empty space.</p>
+<lab sim="va-centres-lab" title="Centres of a triangle">
+<p>Drag the three corners. The lab draws the altitudes, the perpendicular bisectors and the medians, and marks $H$, $O$ and $G$.</p>
+<p><strong>Try these, in order:</strong></p>
+<ol>
+<li>Drag a corner anywhere you like. $H$, $G$ and $O$ stay on one line, and the readout keeps $HG : GO$ at $2 : 1$.</li>
+<li>Make the triangle obtuse. The orthocentre and the circumcentre move outside it — but still on the line.</li>
+<li>Make the triangle right-angled. $H$ lands on the corner with the right angle, and $O$ on the midpoint of the hypotenuse (the semicircle card, again).</li>
+<li>Make it equilateral. All three centres merge into one point, and the Euler line disappears.</li>
+</ol>
 </lab>
 
-<q type="single" answer="A" title="Your turn">
-<stem>$(\hat i + 2\hat j - \hat k)\times(3\hat i - \hat j + 2\hat k)$ equals</stem>
-<opt>$3\hat i - 5\hat j - 7\hat k$</opt>
-<opt>$3\hat i + 5\hat j - 7\hat k$</opt>
-<opt>$-3\hat i + 5\hat j + 7\hat k$</opt>
-<opt>$5\hat i - 3\hat j - 7\hat k$</opt>
-<hint>Cover each column in turn, and don’t forget the minus in front of $\hat j$. Then check your answer against both vectors.</hint>
-<sol><p>$\hat i$: $(2)(2) - (-1)(-1) = 3$. $\hat j$: $(1)(2) - (-1)(3) = 5$, so $-5$. $\hat k$: $(1)(-1) - (2)(3) = -7$. Answer: $3\hat i - 5\hat j - 7\hat k$. Check: $(1, 2, -1)\cdot(3, -5, -7) = 3 - 10 + 7 = 0$ ✓ and $(3, -1, 2)\cdot(3, -5, -7) = 9 + 5 - 14 = 0$ ✓. (B) forgets the middle minus; (C) is $\vec b\times\vec a$. <strong>Answer (A).</strong></p></sol>
+<q type="single" answer="D" pyq="JEE Advanced 2017">
+<stem>Let $O$ be the origin and let $PQR$ be an arbitrary triangle. The point $S$ is such that
+$$\overrightarrow{OP}\cdot\overrightarrow{OQ} + \overrightarrow{OR}\cdot\overrightarrow{OS} = \overrightarrow{OR}\cdot\overrightarrow{OP} + \overrightarrow{OQ}\cdot\overrightarrow{OS} = \overrightarrow{OQ}\cdot\overrightarrow{OR} + \overrightarrow{OP}\cdot\overrightarrow{OS}.$$
+Then the triangle $PQR$ has $S$ as its</stem>
+<opt>centroid</opt>
+<opt>circumcentre</opt>
+<opt>incentre</opt>
+<opt>orthocentre</opt>
+<hint>Take the first equality, move everything to one side and factorise it as a single dot product.</hint>
+<sol><p>The first equality is $\vec p\cdot\vec q + \vec r\cdot\vec s = \vec r\cdot\vec p + \vec q\cdot\vec s$. Rearranged: $\vec p\cdot\vec q - \vec r\cdot\vec p - \vec q\cdot\vec s + \vec r\cdot\vec s = 0$, which factorises as $(\vec p - \vec s)\cdot(\vec q - \vec r) = 0$. So $SP \perp RQ$.</p>
+<p>The second equality gives $(\vec r - \vec s)\cdot(\vec p - \vec q) = 0$ in the same way, so $SR \perp QP$. The point $S$ lies on two altitudes: it is the orthocentre. <strong>Answer (D).</strong></p></sol>
 </q>
 
-<card>
-<h2>Back to the hillside</h2>
-<p>A unit vector perpendicular to both $\vec a$ and $\vec b$ is</p>
-$$\pm\frac{\vec a\times\vec b}{|\vec a\times\vec b|}$$
-<p>(two answers, one on each side). Vayu’s camera direction is $\hat n = \dfrac{\vec u\times\vec v}{|\vec u\times\vec v|}$. In the same way, a normal to the plane through three points $A, B, C$ is $\vec{AB}\times\vec{AC}$.</p>
-</card>
+<q type="single" answer="C" title="From the circumcentre to the orthocentre">
+<stem>The vertices $A$, $B$, $C$ of a triangle have position vectors $\vec a$, $\vec b$, $\vec c$, and its circumcentre is at $\dfrac{\vec a + \vec b + \vec c}{4}$. The position vector of its orthocentre is</stem>
+<opt>$\vec a + \vec b + \vec c$</opt>
+<opt>$-\dfrac{\vec a + \vec b + \vec c}{2}$</opt>
+<opt>$\dfrac{\vec a + \vec b + \vec c}{2}$</opt>
+<opt>$\vec 0$</opt>
+<sol><p>For any origin, $\vec h = \vec a + \vec b + \vec c - 2\vec o = (\vec a + \vec b + \vec c) - \dfrac{\vec a + \vec b + \vec c}{2} = \dfrac{\vec a + \vec b + \vec c}{2}$. Check with the Euler line: $\vec g = \tfrac13(\vec a + \vec b + \vec c)$ should sit a third of the way from $O$ to $H$, and indeed $\tfrac14 + \tfrac13\left(\tfrac12 - \tfrac14\right) = \tfrac13$. Option (A) is what you get if you forget that the origin is not at the circumcentre. <strong>Answer (C).</strong></p></sol>
+</q>
 
 <callout kind="breather" title="Look out of a window">
 <div class="breathe" aria-hidden="true"><i></i></div>
-<p>Find the farthest thing you can see and rest your eyes on it for a few breaths. Next: areas, an identity that links dot and cross, and a pair of twin questions nine years apart.</p>
+<p>Find the farthest thing you can see and rest your eyes on it for a few breaths with the ring.</p>
+<p>While you do: Euler spent his last years almost completely blind, and his output barely slowed. He worked the calculations in his head and dictated them to assistants.</p>
 </callout>
 
 <card>
-<h2>Areas</h2>
+<h2>Identities that come from squaring</h2>
+<p>Squaring a sum, from Lesson 6, gives a handful of length identities that examiners reuse constantly.</p>
+<p><strong>The median length (Apollonius).</strong> If $D$ is the midpoint of $BC$, put the origin at $D$, so $\vec c = -\vec b$. Then $AB^2 + AC^2 = |\vec a - \vec b|^2 + |\vec a + \vec b|^2 = 2|\vec a|^2 + 2|\vec b|^2$, that is,</p>
+$$AB^2 + AC^2 = 2AD^2 + 2BD^2.$$
+<p><strong>The centroid identity.</strong> Put the origin at the centroid, so $\vec a + \vec b + \vec c = \vec 0$. Expanding $|\vec a - \vec b|^2 + |\vec b - \vec c|^2 + |\vec c - \vec a|^2 = 2(a^2 + b^2 + c^2) - 2(\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a)$ and using $0 = |\vec a + \vec b + \vec c|^2$ to replace the dot products,</p>
+$$GA^2 + GB^2 + GC^2 = \tfrac13\left(AB^2 + BC^2 + CA^2\right).$$
+<p><strong>The closest point to three points.</strong> For any point $P$, with the origin still at $G$, $PA^2 + PB^2 + PC^2 = \sum|\vec p - \vec a|^2 = 3|\vec p|^2 - 2\vec p\cdot(\vec a + \vec b + \vec c) + \sum|\vec a|^2$, and the middle term is zero. So</p>
+$$PA^2 + PB^2 + PC^2 = 3PG^2 + GA^2 + GB^2 + GC^2,$$
+<p>which is smallest when $P = G$. The centroid is the point that minimises the sum of the squared distances to the corners — another reason it is the balance point.</p>
+</card>
+
+<q type="integer" answer="7" title="A median from three sides">
+<stem>A triangle has sides $AB = 7$, $AC = 9$ and $BC = 8$. Find the length of the median from $A$.</stem>
+<sol><p>The median from $A$ goes to the midpoint $D$ of $BC$, so $BD = 4$. Apollonius gives $AB^2 + AC^2 = 2AD^2 + 2BD^2$: $49 + 81 = 2AD^2 + 32$, so $AD^2 = 49$ and $AD = 7$. <strong>Answer: 7.</strong></p></sol>
+</q>
+
+<card>
+<h2>Loci: describing a whole set of points</h2>
+<p>An equation in the unknown position vector $\vec r$ describes the set of all points that satisfy it. The common ones are worth recognising on sight, because a question will often hide a sphere or a plane inside a vector equation.</p>
 <tbl><table>
-<thead><tr><th>Shape</th><th>Area</th></tr></thead>
+<thead><tr><th>Equation in $\vec r$</th><th>The set of points</th></tr></thead>
 <tbody>
-<tr><td>Parallelogram with adjacent sides $\vec a$, $\vec b$</td><td>$|\vec a\times\vec b|$</td></tr>
-<tr><td>Parallelogram with diagonals $\vec d_1$, $\vec d_2$</td><td>$\tfrac12|\vec d_1\times\vec d_2|$</td></tr>
-<tr><td>Triangle $ABC$</td><td>$\tfrac12|\vec{AB}\times\vec{AC}|$</td></tr>
-<tr><td>Triangle with vertices at $\vec a, \vec b, \vec c$</td><td>$\tfrac12|\vec a\times\vec b + \vec b\times\vec c + \vec c\times\vec a|$</td></tr>
+<tr><td style="white-space:nowrap">$|\vec r - \vec c| = R$</td><td>a sphere (a circle, in a plane) with centre $C$ and radius $R$</td></tr>
+<tr><td style="white-space:nowrap">$(\vec r - \vec a)\cdot(\vec r - \vec b) = 0$</td><td>the sphere on $AB$ as diameter — every point that sees $AB$ at a right angle</td></tr>
+<tr><td style="white-space:nowrap">$|\vec r - \vec a| = |\vec r - \vec b|$</td><td>the plane that bisects $AB$ at right angles</td></tr>
+<tr><td style="white-space:nowrap">$\vec r\cdot\hat n = d$</td><td>a plane perpendicular to $\hat n$, at distance $|d|$ from the origin</td></tr>
+<tr><td style="white-space:nowrap">$\vec r = \vec a + t\vec u$, $t$ real</td><td>the line through $A$ in the direction $\vec u$ (Lesson 5)</td></tr>
 </tbody>
 </table></tbl>
-<p>The last line comes from $\vec{AB}\times\vec{AC} = (\vec b - \vec a)\times(\vec c - \vec a)$ expanded. It also gives a test: $A, B, C$ are collinear exactly when $\vec a\times\vec b + \vec b\times\vec c + \vec c\times\vec a = \vec 0$.</p>
+<p>The second row is the semicircle card again, run backwards. The third comes from expanding: $|\vec r|^2 - 2\vec r\cdot\vec a + |\vec a|^2 = |\vec r|^2 - 2\vec r\cdot\vec b + |\vec b|^2$ simplifies to $\vec r\cdot(\vec b - \vec a) = \tfrac12(|\vec b|^2 - |\vec a|^2)$ — a plane perpendicular to $AB$. Planes and lines get a chapter of their own in 3D geometry; here they appear because vector equations produce them.</p>
 </card>
 
-<q type="single" answer="C" title="A triangle in space">
-<stem>The area of the triangle with vertices $A(1, 1, 1)$, $B(1, 2, 3)$ and $C(2, 3, 1)$ is</stem>
-<opt>$\sqrt{21}$</opt>
-<opt>$\tfrac{21}{2}$</opt>
-<opt>$\tfrac{\sqrt{21}}{2}$</opt>
-<opt>$\tfrac{\sqrt{17}}{2}$</opt>
-<sol><p>$\vec{AB} = \hat j + 2\hat k$ and $\vec{AC} = \hat i + 2\hat j$. $\vec{AB}\times\vec{AC} = (0 - 4)\hat i - (0 - 2)\hat j + (0 - 1)\hat k = -4\hat i + 2\hat j - \hat k$, of length $\sqrt{21}$. The triangle is half: $\tfrac{\sqrt{21}}{2}$. <strong>Answer (C).</strong></p></sol>
-</q>
-
-<q type="integer" answer="2" pyq="JEE Main 2021">
-<stem>Let $\vec a = \hat i + \alpha\hat j + 3\hat k$ and $\vec b = 3\hat i - \alpha\hat j + \hat k$. If the area of the parallelogram whose adjacent sides are represented by the vectors $\vec a$ and $\vec b$ is $8\sqrt3$ square units, then $\vec a\cdot\vec b$ is equal to ______.</stem>
-<sol><p>$\vec a\times\vec b = (\alpha + 3\alpha)\hat i - (1 - 9)\hat j + (-\alpha - 3\alpha)\hat k = 4\alpha\hat i + 8\hat j - 4\alpha\hat k$.</p>
-<p>$|\vec a\times\vec b|^2 = 32\alpha^2 + 64 = (8\sqrt3)^2 = 192$, so $\alpha^2 = 4$. Then $\vec a\cdot\vec b = 3 - \alpha^2 + 3 = 2$. <strong>Answer: 2.</strong></p></sol>
-</q>
-
-<q type="single" answer="A" pyq="JEE Main 2025">
-<stem>Let $ABCD$ be a tetrahedron such that the edges $AB$, $AC$ and $AD$ are mutually perpendicular. Let the areas of the triangles $ABC$, $ACD$ and $ADB$ be 5, 6 and 7 square units respectively. Then the area (in square units) of $\triangle BCD$ is equal to</stem>
-<opt>$\sqrt{110}$</opt>
-<opt>$\sqrt{340}$</opt>
-<opt>$12$</opt>
-<opt>$7\sqrt3$</opt>
-<hint>Put $A$ at the origin, with $B$, $C$, $D$ on the three axes. Write the area of $BCD$ as half a cross product and expand.</hint>
-<sol><p>With $A$ at the origin, $\vec b$, $\vec c$, $\vec d$ are mutually perpendicular. The area of $BCD$ is $\tfrac12|\vec b\times\vec c + \vec c\times\vec d + \vec d\times\vec b|$.</p>
-<p>Those three cross products point along the three different axes (each is perpendicular to two of the edges), so they are mutually perpendicular and Pythagoras applies:</p>
-<p>$[\text{area } BCD]^2 = \left(\tfrac12|\vec b\times\vec c|\right)^2 + \left(\tfrac12|\vec c\times\vec d|\right)^2 + \left(\tfrac12|\vec d\times\vec b|\right)^2 = 5^2 + 6^2 + 7^2 = 110$. (This is de Gua’s theorem, Pythagoras for a corner of a box.) <strong>Answer (A).</strong></p></sol>
+<q type="single" answer="B" title="What shape is it?">
+<stem>The set of points $P$ with position vector $\vec r$ satisfying $|\vec r|^2 = \vec r\cdot(2\hat i - 4\hat j + 4\hat k)$ is</stem>
+<opt>a plane through the origin</opt>
+<opt>a sphere of radius 3 through the origin</opt>
+<opt>a sphere of radius 6 centred at the origin</opt>
+<opt>a line through the origin</opt>
+<sol><p>Write $\vec u = 2\hat i - 4\hat j + 4\hat k$. Then $|\vec r|^2 - \vec r\cdot\vec u = 0$ is $(\vec r - \vec 0)\cdot(\vec r - \vec u) = 0$: the sphere with the segment from the origin to $\vec u$ as a diameter. Its centre is $\tfrac12\vec u = (1, -2, 2)$ and its radius $\tfrac12|\vec u| = 3$, and it passes through the origin. <strong>Answer (B).</strong></p></sol>
 </q>
 
 <card>
-<h2>Lagrange’s identity</h2>
-<p>Square both products and add: $|\vec a|^2|\vec b|^2\sin^2\theta + |\vec a|^2|\vec b|^2\cos^2\theta = |\vec a|^2|\vec b|^2$. So</p>
-$$|\vec a\times\vec b|^2 + (\vec a\cdot\vec b)^2 = |\vec a|^2\,|\vec b|^2$$
-<p>Know any two of $|\vec a|$, $|\vec b|$, $\vec a\cdot\vec b$, $|\vec a\times\vec b|$ and you get the rest without ever finding the vectors.</p>
-</card>
-
-<q type="single" answer="C" pyq="JEE Main 2024">
-<stem>Let $\vec a = \hat i + \alpha\hat j + \beta\hat k$, $\alpha, \beta \in \mathbb R$. Let a vector $\vec b$ be such that the angle between $\vec a$ and $\vec b$ is $\dfrac{\pi}{4}$ and $|\vec b|^2 = 6$. If $\vec a\cdot\vec b = 3\sqrt2$, then the value of $(\alpha^2 + \beta^2)\,|\vec a\times\vec b|^2$ is equal to</stem>
-<opt>95</opt>
-<opt>85</opt>
-<opt>90</opt>
-<opt>75</opt>
-<sol><p>$\vec a\cdot\vec b = |\vec a|\sqrt6\cos\tfrac{\pi}{4} = |\vec a|\sqrt3 = 3\sqrt2$, so $|\vec a| = \sqrt6$ and $1 + \alpha^2 + \beta^2 = 6$: $\alpha^2 + \beta^2 = 5$.</p>
-<p>Lagrange: $|\vec a\times\vec b|^2 = |\vec a|^2|\vec b|^2 - (\vec a\cdot\vec b)^2 = 36 - 18 = 18$. The product is $5 \times 18 = 90$. <strong>Answer (C).</strong></p></sol>
-</q>
-
-<q type="single" answer="D" pyq="JEE Main 2019">
-<stem>Let $\vec a = 3\hat i + 2\hat j + x\hat k$ and $\vec b = \hat i - \hat j + \hat k$, for some real $x$. Then $|\vec a\times\vec b| = r$ is possible if</stem>
-<opt>$0 < r \le \sqrt{\tfrac32}$</opt>
-<opt>$\sqrt{\tfrac32} < r \le 3\sqrt{\tfrac32}$</opt>
-<opt>$3\sqrt{\tfrac32} < r < 5\sqrt{\tfrac32}$</opt>
-<opt>$r \ge 5\sqrt{\tfrac32}$</opt>
-<sol><p>$\vec a\times\vec b = (2 + x)\hat i - (3 - x)\hat j - 5\hat k$, so $|\vec a\times\vec b|^2 = (x + 2)^2 + (x - 3)^2 + 25 = 2x^2 - 2x + 38 = 2\left(x - \tfrac12\right)^2 + \tfrac{75}{2}$.</p>
-<p>The smallest value is $\tfrac{75}{2}$, at $x = \tfrac12$, and it grows without bound. So $r \ge \sqrt{\tfrac{75}{2}} = 5\sqrt{\tfrac32}$. <strong>Answer (D).</strong></p></sol>
-</q>
-
-<q type="single" answer="D" pyq="JEE Main 2019">
-<stem>The magnitude of the projection of the vector $2\hat i + 3\hat j + \hat k$ on the vector perpendicular to the plane containing the vectors $\hat i + \hat j + \hat k$ and $\hat i + 2\hat j + 3\hat k$ is</stem>
-<opt>$3\sqrt6$</opt>
-<opt>$\sqrt6$</opt>
-<opt>$\dfrac{1}{\sqrt6}$</opt>
-<opt>$\sqrt{\dfrac32}$</opt>
-<sol><p>A normal to the plane: $(\hat i + \hat j + \hat k)\times(\hat i + 2\hat j + 3\hat k) = (3 - 2)\hat i - (3 - 1)\hat j + (2 - 1)\hat k = \hat i - 2\hat j + \hat k$, of length $\sqrt6$.</p>
-<p>Projection: $\dfrac{|2 - 6 + 1|}{\sqrt6} = \dfrac{3}{\sqrt6} = \sqrt{\dfrac32}$. <strong>Answer (D).</strong></p></sol>
-</q>
-
-<card>
-<h2>Twins, nine years apart</h2>
-<p>JEE recycles good ideas. Here is a question from 2017, and its almost exact twin from 2026. Solve the first; the second will feel familiar. Spotting a pattern you’ve met before is what makes the exam hall feel calm.</p>
-</card>
-
-<q type="single" answer="B" pyq="JEE Main 2017">
-<stem>Let $\vec a = 2\hat i + \hat j - 2\hat k$ and $\vec b = \hat i + \hat j$. Let $\vec c$ be a vector such that $|\vec c - \vec a| = 3$, $|(\vec a\times\vec b)\times\vec c| = 3$ and the angle between $\vec c$ and $\vec a\times\vec b$ is $30°$. Then $\vec a\cdot\vec c$ is equal to</stem>
-<opt>$\tfrac{25}{8}$</opt>
-<opt>$2$</opt>
-<opt>$5$</opt>
-<opt>$\tfrac18$</opt>
-<hint>Find $|\vec a\times\vec b|$ first. The second condition then gives $|\vec c|$, and squaring the first gives $\vec a\cdot\vec c$.</hint>
-<sol><p>$\vec a\times\vec b = 2\hat i - 2\hat j + \hat k$, of length 3. Then $|(\vec a\times\vec b)\times\vec c| = 3|\vec c|\sin 30° = 3$, so $|\vec c| = 2$.</p>
-<p>$|\vec c - \vec a|^2 = |\vec c|^2 + |\vec a|^2 - 2\,\vec a\cdot\vec c$: $9 = 4 + 9 - 2\,\vec a\cdot\vec c$, so $\vec a\cdot\vec c = 2$. <strong>Answer (B).</strong></p></sol>
-</q>
-
-<q type="single" answer="C" pyq="JEE Main 2026">
-<stem>Let $\vec a = 2\hat i + \hat j - 2\hat k$, $\vec b = \hat i + \hat j$ and $\vec c = \vec a\times\vec b$. Let $\vec d$ be a vector such that $|\vec d - \vec a| = \sqrt{11}$, $|\vec c\times\vec d| = 3$ and the angle between $\vec c$ and $\vec d$ is $\dfrac{\pi}{4}$. Then $\vec a\cdot\vec d$ is equal to</stem>
-<opt>11</opt>
-<opt>3</opt>
-<opt>0</opt>
-<opt>1</opt>
-<sol><p>The same $\vec a$, $\vec b$ as in 2017, so $|\vec c| = 3$. Then $3|\vec d|\sin\tfrac{\pi}{4} = 3$ gives $|\vec d| = \sqrt2$.</p>
-<p>$|\vec d - \vec a|^2 = 2 + 9 - 2\,\vec a\cdot\vec d = 11$, so $\vec a\cdot\vec d = 0$. <strong>Answer (C).</strong></p></sol>
-</q>
-
-<q type="single" answer="A" pyq="JEE Main 2022">
-<stem>Let $\vec a = \alpha\hat i + 3\hat j - \hat k$, $\ \vec b = 3\hat i - \beta\hat j + 4\hat k$ and $\vec c = \hat i + 2\hat j - 2\hat k$, where $\alpha, \beta \in \mathbb R$, be three vectors. If the projection of $\vec a$ on $\vec c$ is $\dfrac{10}{3}$ and $\vec b\times\vec c = -6\hat i + 10\hat j + 7\hat k$, then the value of $\alpha + \beta$ is equal to</stem>
-<opt>3</opt>
-<opt>4</opt>
-<opt>5</opt>
-<opt>6</opt>
-<sol><p>Projection: $\dfrac{\vec a\cdot\vec c}{|\vec c|} = \dfrac{\alpha + 6 + 2}{3} = \dfrac{10}{3}$, so $\alpha = 2$.</p>
-<p>$\vec b\times\vec c = (2\beta - 8)\hat i - (-6 - 4)\hat j + (6 + \beta)\hat k = (2\beta - 8)\hat i + 10\hat j + (6 + \beta)\hat k$. Matching with $-6\hat i + 10\hat j + 7\hat k$: $\beta = 1$ (both the $\hat i$ and $\hat k$ parts agree). So $\alpha + \beta = 3$. <strong>Answer (A).</strong></p></sol>
-</q>
-
-<card>
-<h2>Turning effect: the moment of a force</h2>
-<p>Push on a door handle and the door turns about its hinges. The turning effect of a force $\vec F$ applied at a point with position vector $\vec r$ (measured from the pivot) is the <strong>moment</strong> or torque</p>
-$$\vec\tau = \vec r\times\vec F$$
-<p>Its size, $|\vec r||\vec F|\sin\theta$, is largest when you push at right angles to the door and zero when you push straight towards the hinges. Its direction is the axis the push tries to turn things about, by the right-hand rule. Vayu’s rotors rely on exactly this.</p>
-</card>
-
-<callout kind="recap" label="Mission log" title="Lesson 8 in five lines">
-<p>Vayu’s camera looks along $\vec u\times\vec v$, perpendicular to the slope. $\vec a\times\vec b = |\vec a||\vec b|\sin\theta\,\hat n$, right-hand rule; $\vec b\times\vec a = -\vec a\times\vec b$; parallel ⇔ $\vec a\times\vec b = \vec 0$; not associative. $\hat i\times\hat j = \hat k$ round the wheel; components by the determinant, minus in the middle, then check with two dot products. $|\vec a\times\vec b|$ = parallelogram area; triangle = half. Lagrange: $|\vec a\times\vec b|^2 + (\vec a\cdot\vec b)^2 = |\vec a|^2|\vec b|^2$. Torque $\vec r\times\vec F$.</p>
+<h2>Largest and smallest values</h2>
+<p>Since $|\cos\theta| \le 1$, the dot product is bounded by the lengths:</p>
+$$|\vec a\cdot\vec b| \le |\vec a|\,|\vec b|,$$
+<p>with equality only when the vectors are parallel. This is the <strong>Cauchy–Schwarz inequality</strong>, and it turns some hard-looking maximum problems into one line.</p>
+<p><strong>Example.</strong> Real numbers $x, y, z$ satisfy $x^2 + y^2 + z^2 = 4$. The largest value of $2x - 3y + 6z$ is found by reading it as a dot product: $2x - 3y + 6z = (2, -3, 6)\cdot(x, y, z) \le |(2, -3, 6)|\,|(x, y, z)| = 7 \times 2 = 14$. It is reached when $(x, y, z)$ points along $(2, -3, 6)$, at $(x, y, z) = \tfrac27(2, -3, 6)$.</p>
+<p>The same bound proves the triangle inequality of Lesson 2 in one line: $|\vec a + \vec b|^2 = a^2 + b^2 + 2\,\vec a\cdot\vec b \le a^2 + b^2 + 2ab = (a + b)^2$.</p>
+<callout kind="key" title="Two ways to find an extreme value">
+<p><strong>1. Cauchy–Schwarz</strong>, $|\vec u\cdot\vec v| \le |\vec u||\vec v|$, when the expression is a dot product of something fixed with something of fixed length. <strong>2. A square is never negative</strong>: $|\vec a + \vec b + \vec c|^2 \ge 0$, with equality only when the vectors add to $\vec 0$. For unit vectors it gives $\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a \ge -\tfrac32$.</p>
 </callout>
+</card>
+
+<q type="integer" answer="14" title="The biggest it can be">
+<stem>Real numbers $x, y, z$ satisfy $x^2 + y^2 + z^2 = 4$. Find the greatest value of $2x - 3y + 6z$.</stem>
+<sol><p>As in the example: $(2, -3, 6)\cdot(x, y, z) \le 7 \times 2 = 14$, with equality at $(x, y, z) = \tfrac27(2, -3, 6)$. <strong>Answer: 14.</strong></p></sol>
+</q>
+
+<q type="integer" answer="4" title="The smallest it can be">
+<stem>Real numbers $x, y, z$ satisfy $x + 2y + 2z = 6$. Find the least value of $x^2 + y^2 + z^2$.</stem>
+<hint>$x + 2y + 2z = (1, 2, 2)\cdot(x, y, z)$. Cauchy–Schwarz bounds it by $3\sqrt{x^2 + y^2 + z^2}$.</hint>
+<sol><p>$6 = (1, 2, 2)\cdot(x, y, z) \le 3\sqrt{x^2 + y^2 + z^2}$, so $x^2 + y^2 + z^2 \ge 4$, with equality when $(x, y, z)$ is parallel to $(1, 2, 2)$: at $(x, y, z) = \tfrac23(1, 2, 2)$. Geometrically, the plane $x + 2y + 2z = 6$ is at distance 2 from the origin. <strong>Answer: 4.</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="IIT-JEE 2001">
+<stem>If $\vec a$, $\vec b$ and $\vec c$ are unit vectors, then $|\vec a - \vec b|^2 + |\vec b - \vec c|^2 + |\vec c - \vec a|^2$ does not exceed</stem>
+<opt>4</opt>
+<opt>9</opt>
+<opt>8</opt>
+<opt>6</opt>
+<sol><p>Expanding, the sum is $6 - 2(\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a)$. And $0 \le |\vec a + \vec b + \vec c|^2 = 3 + 2(\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a)$ says the bracket is at least $-\tfrac32$. So the sum is at most $6 + 3 = 9$, reached when $\vec a + \vec b + \vec c = \vec 0$ — three unit vectors at $120^\circ$ to each other. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2026">
+<stem>Let $\vec a = 2\hat i - \hat j + \hat k$ and $\vec b = \lambda\hat j + 2\hat k$, $\lambda \in \mathbb Z$. Let $\vec c = \vec a\times\vec b$ and $\vec d$ be a vector of magnitude 2 in the $yz$-plane. If $|\vec c| = \sqrt{53}$, then the maximum possible value of $(\vec c\cdot\vec d)^2$ is</stem>
+<opt>104</opt>
+<opt>26</opt>
+<opt>52</opt>
+<opt>208</opt>
+<hint>You will meet the cross product properly in Lesson 9; for now, $\vec c = (-2 - \lambda)\hat i - 4\hat j + 2\lambda\hat k$. Only the $y$- and $z$-components of $\vec c$ meet $\vec d$.</hint>
+<sol><p>$|\vec c|^2 = (\lambda + 2)^2 + 16 + 4\lambda^2 = 5\lambda^2 + 4\lambda + 20 = 53$, so $5\lambda^2 + 4\lambda - 33 = 0$, giving $\lambda = -3$ (the other root, $\tfrac{11}{5}$, is not an integer). So $\vec c = \hat i - 4\hat j - 6\hat k$.</p>
+<p>With $\vec d = (0, d_2, d_3)$, $\vec c\cdot\vec d = -4d_2 - 6d_3 = (-4, -6)\cdot(d_2, d_3)$. By Cauchy–Schwarz its size is at most $\sqrt{52} \times 2$, and that is reached when $(d_2, d_3)$ is parallel to $(-4, -6)$. So the maximum of $(\vec c\cdot\vec d)^2$ is $4 \times 52 = 208$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<card>
+<callout kind="recap">
+<ul>
+<li>Translate geometry into dot products: perpendicular ⇔ the dot product is zero; equally far ⇔ equal squared lengths.</li>
+<li>The altitudes meet because $\sum(\vec h - \vec a)\cdot(\vec b - \vec c) = 0$ identically. With the origin at the circumcentre, $\vec h = \vec a + \vec b + \vec c = 3\vec g$; in general $\vec h = \vec a + \vec b + \vec c - 2\vec o$. Euler line: $HG : GO = 2 : 1$.</li>
+<li>Apollonius: $AB^2 + AC^2 = 2AD^2 + 2BD^2$. Centroid: $GA^2 + GB^2 + GC^2 = \tfrac13(AB^2 + BC^2 + CA^2)$, and $G$ minimises $PA^2 + PB^2 + PC^2$.</li>
+<li>Loci: $|\vec r - \vec c| = R$ sphere; $(\vec r - \vec a)\cdot(\vec r - \vec b) = 0$ sphere on diameter $AB$; $|\vec r - \vec a| = |\vec r - \vec b|$ bisecting plane; $\vec r\cdot\hat n = d$ plane.</li>
+<li>Extremes: $|\vec a\cdot\vec b| \le |\vec a||\vec b|$ (equality iff parallel), and $|\vec a + \vec b + \vec c|^2 \ge 0$.</li>
+</ul>
+</callout>
+</card>

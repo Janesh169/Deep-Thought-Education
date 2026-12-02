@@ -1,37 +1,39 @@
-<q type="single" answer="B" title="Flashback · Lesson 1">
-<stem>Two vectors have the same magnitude and lie on the same line, but point in opposite senses. They are</stem>
-<opt>equal vectors</opt>
-<opt>negatives of each other</opt>
-<opt>co-initial vectors</opt>
-<opt>unit vectors</opt>
-<sol><p>Same length, opposite direction: $\vec b = -\vec a$. They are also collinear (unlike), but they are certainly not equal: equal vectors need the same direction too. <strong>Answer (B).</strong></p></sol>
-</q>
-
 <card>
-<h2>Two legs, one trip</h2>
-<p>Today Vayu delivers a parcel in two legs: <strong>3 km east</strong> along the shore, then <strong>4 km north</strong> up a side valley. Base wants to know where the parcel ended up, measured from the boathouse.</p>
-<?py fig(440, 225,
-  path('M0 225 L0 150 Q60 120 150 140 Q250 170 300 205 L310 225 Z', 'water') +
-  vec(90, 200, 225, 200, '', 'a') + note(157, 218, '3 km east') + vec(225, 200, 225, 20, '', 'v') + note(236, 112, '4 km north', 'sm', 'start') +
-  path('M90 200 L225 200 L225 20', 'ln thin va-flow', ' style="--T:2.4s"') +
-  vec(90, 200, 225, 20, '', 'w') + note(128, 104, '5 km', 'sm', 'middle') + rtm(225, 200, 180, 90, 11) +
-  pt(90, 200, '', '') + note(90, 218, 'boathouse') + drone(225, 20, 0.55, 'va-hover', '--T:2.4s') +
-  note(345, 60, 'Distance flown: 3 + 4 = 7 km') + note(345, 78, 'Distance from base: only 5 km'),
-  'Two displacements, head to tail. The trip as a whole is the single arrow from the first tail to the last head: 5 km, about 37° east of north.',
-  'A right triangle: 3 km east, then 4 km north, and a diagonal arrow of 5 km from the start to the end') ?>
-<p>Vayu has flown 7 km, but it is only <strong>5 km</strong> from home: $\sqrt{3^2 + 4^2} = 5$. The two legs combine into one displacement, the arrow from where the trip began to where it ended. That is vector addition, and the rule behind it is the oldest one in the chapter.</p>
+<h2>Rowing across a river</h2>
+<p>A boat sets out to cross a river. The rower points the bow straight at the far bank and pulls at a steady 4 km/h through the water. But the water itself is moving: the current carries everything downstream at 3 km/h. The boat never lands opposite its starting point. It travels along a slanting line and reaches the far bank some way downstream.</p>
+<?py fig(460, 230,
+  '<rect class="water" x="0" y="31" width="460" height="159"/>' + line(0, 31, 460, 31, 'ln') + line(0, 190, 460, 190, 'ln') +
+  path('M10 90 H170', 'ln thin va-flow', ' style="--T:2.2s"') + path('M260 150 H450', 'ln thin va-flow', ' style="--T:2.6s"') + path('M290 72 H450', 'ln thin va-flow', ' style="--T:2.4s"') +
+  vec(120, 190, 120, 40, '', 'a') + note(112, 116, 'rowing', 'sm', 'end') + note(112, 132, '4 km/h', 'sm', 'end') +
+  vec(120, 40, 232, 40, '', 'v') + note(176, 56, 'current 3 km/h') +
+  vec(120, 190, 232, 40, '', 'w') + note(205, 128, '5 km/h', 'sm', 'start') + rtm(120, 40, 0, -90, 10) +
+  pt(120, 190, 'start', '', 0, 22) + pt(232, 40, '', 'a') + note(244, 58, 'lands here', 'sm', 'start') +
+  note(380, 214, 'the current flows this way →', 'sm'),
+  'The boat’s two motions — rowing across and drifting downstream — combine into one velocity: the arrow from the start of the first to the end of the second, 5 km/h along a slant.',
+  'A river with the boat starting on the near bank; an arrow straight across for rowing, an arrow downstream for the current, and a slanted arrow from the start to the landing point') ?>
+<p>How fast is the boat really moving, and in which direction? Put the two velocities head to tail — first the rowing, then the drift — and the boat’s true velocity is the single arrow from the start of the first to the end of the second. Here the two arrows are at right angles, so its length is $\sqrt{4^2 + 3^2} = 5$ km/h.</p>
+<p>Isaac Newton set this rule down in 1687, as the very first corollary to his laws of motion in the <em>Principia</em>: a body acted on by two forces at once moves along the diagonal of the parallelogram whose sides those forces would produce separately. It is the rule that makes a quantity a vector, and this lesson is about it.</p>
 </card>
 
 <card>
 <h2>The triangle law</h2>
-<p>To add $\vec b$ to $\vec a$, slide $\vec b$ (without turning it) until its tail sits on the head of $\vec a$. Then $\vec a + \vec b$ is the arrow from the tail of $\vec a$ to the head of $\vec b$.</p>
-$$\vec{AB} + \vec{BC} = \vec{AC}$$
+<p>To add $\vec b$ to $\vec a$, slide $\vec b$ — without turning it — until its tail sits on the head of $\vec a$. Then $\vec a + \vec b$ is the arrow from the tail of $\vec a$ to the head of $\vec b$. In terms of points:</p>
+$$\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$$
 <callout kind="intuition" label="Memory hook" title="The inner letters cancel">
-<p>Read the letters: $\vec{A\mathbf{B}} + \vec{\mathbf{B}C} = \vec{AC}$. When the end of one arrow is the start of the next, the shared letter drops out. It works for any chain: $\vec{PQ} + \vec{QR} + \vec{RS} = \vec{PS}$.</p>
+<p>Read the letters: $\overrightarrow{A\mathbf{B}} + \overrightarrow{\mathbf{B}C} = \overrightarrow{AC}$. When one arrow ends where the next begins, the shared letter drops out. It works for chains of any length: $\overrightarrow{PQ} + \overrightarrow{QR} + \overrightarrow{RS} = \overrightarrow{PS}$.</p>
 </callout>
-<p>Go round a closed triangle and you come back to where you started, so the sum is the zero vector:</p>
-$$\vec{AB} + \vec{BC} + \vec{CA} = \vec 0$$
+<p>If the chain closes — round a triangle and back to where you began — there is no displacement at all, so the sum is the zero vector:</p>
+$$\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CA} = \vec 0$$
 </card>
+
+<q type="single" answer="A" title="Chase the letters">
+<stem>For any four points $A, B, C, D$, the sum $\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CD}$ equals</stem>
+<opt>$\overrightarrow{AD}$</opt>
+<opt>$\overrightarrow{DA}$</opt>
+<opt>$\overrightarrow{AC}$</opt>
+<opt>$\vec 0$</opt>
+<sol><p>The inner letters cancel: $\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$, and then $\overrightarrow{AC} + \overrightarrow{CD} = \overrightarrow{AD}$. The sum would be $\vec 0$ only if a fourth arrow, $\overrightarrow{DA}$, closed the loop. <strong>Answer (A).</strong></p></sol>
+</q>
 
 <card>
 <h2>The parallelogram law</h2>
@@ -41,101 +43,126 @@ $$\vec{AB} + \vec{BC} + \vec{CA} = \vec 0$$
   vec(60, 172, 260, 142, '~a', 'a', 0.5, -14) + vec(60, 172, 130, 62, '~b', 'v', 0.5, 14) +
   vec(260, 142, 330, 32, '~b', 'v', 0.5, -14, dash=True) + vec(130, 62, 330, 32, '~a', 'a', 0.5, 14, dash=True) +
   vec(60, 172, 330, 32, '~a + ~b', 'w', 0.62, -18) + pt(60, 172, 'O', '', -10, 16),
-  'Going along a then b, or along b then a, ends at the same corner. The diagonal from O is a + b, and the picture proves a + b = b + a.',
-  'A parallelogram on vectors a and b from O, with both routes to the far corner and the diagonal a + b') ?>
-<p>This is the triangle law in disguise: the side opposite $\vec b$ is an equal copy of $\vec b$, so $O \to$ corner is “$\vec a$ then $\vec b$”. Taking the other route round the parallelogram gives “$\vec b$ then $\vec a$”, which proves addition doesn’t care about order.</p>
-<p>The length of the diagonal comes from the cosine rule. If the angle between $\vec a$ and $\vec b$ (tails together) is $\theta$:</p>
-$$|\vec a + \vec b| = \sqrt{|\vec a|^2 + |\vec b|^2 + 2|\vec a||\vec b|\cos\theta}$$
-<p>Check: at $\theta = 90°$ this is Pythagoras, as for Vayu’s trip. In Lesson 6 this formula drops out of the dot product in one line.</p>
+  'Going along a and then b, or along b and then a, ends at the same corner. The diagonal from O is a + b — and the picture proves that a + b = b + a.',
+  'A parallelogram on vectors a and b drawn from O, with both routes to the far corner and the diagonal a + b') ?>
+<p>This is the triangle law in disguise: the side opposite $\vec b$ is an equal copy of $\vec b$, so going from $O$ to the far corner is “$\vec a$, then $\vec b$”. The other way round the parallelogram is “$\vec b$, then $\vec a$”, and it ends at the same corner — which proves that the order of addition doesn’t matter.</p>
+<p>The length of the diagonal comes from the cosine rule. If the angle between $\vec a$ and $\vec b$ (tails together) is $\theta$, then</p>
+$$|\vec a + \vec b|^2 = |\vec a|^2 + |\vec b|^2 + 2|\vec a||\vec b|\cos\theta$$
+<p>At $\theta = 90^\circ$ this is Pythagoras, as for the boat. It is largest, $|\vec a| + |\vec b|$, when the vectors point the same way ($\theta = 0$), and smallest, $\big||\vec a| - |\vec b|\big|$, when they point opposite ways. The angle $\alpha$ that $\vec a + \vec b$ makes with $\vec a$ satisfies</p>
+$$\tan\alpha = \frac{|\vec b|\sin\theta}{|\vec a| + |\vec b|\cos\theta}$$
+<p>When the two vectors have the same length $a$, the parallelogram is a rhombus and its diagonal bisects the angle, so the formula collapses into something much nicer: $|\vec a + \vec b| = 2a\cos\dfrac{\theta}{2}$.</p>
+<derive tag="Why" title="Where the cosine rule comes in">
+<p>In the triangle formed by $\vec a$, the copy of $\vec b$ and the diagonal, the angle at the corner where they meet head to tail is $\pi - \theta$ (Lesson 1’s trap). The cosine rule gives $|\vec a + \vec b|^2 = a^2 + b^2 - 2ab\cos(\pi - \theta) = a^2 + b^2 + 2ab\cos\theta$.</p>
+<p>For the direction, drop a perpendicular from the far corner onto the line of $\vec a$. Along $\vec a$ the diagonal reaches $a + b\cos\theta$; across it, $b\sin\theta$. Their ratio is $\tan\alpha$. In Lesson 6 the first formula drops out of the dot product in one line.</p>
+</derive>
 </card>
 
-<q type="integer" answer="5" title="Three legs">
-<stem>Vayu flies 6 km east, then 3 km north, then 2 km west. How far (in km) is it from the boathouse now?</stem>
-<hint>Add the east–west parts and the north–south parts separately first.</hint>
-<sol><p>East–west: $6 - 2 = 4$ km east. North: 3 km. Distance $= \sqrt{4^2 + 3^2} = 5$ km. Notice what you just did: you added the vectors by adding their parts. That idea becomes the whole of Lesson 3. <strong>Answer: 5.</strong></p></sol>
+<q type="integer" answer="7" title="The cosine rule in action">
+<stem>$|\vec a| = 3$, $|\vec b| = 5$ and the angle between $\vec a$ and $\vec b$ is $60^\circ$. Find $|\vec a + \vec b|$.</stem>
+<sol><p>$|\vec a + \vec b|^2 = 9 + 25 + 2(3)(5)\cos 60^\circ = 34 + 15 = 49$, so $|\vec a + \vec b| = 7$. <strong>Answer: 7.</strong></p></sol>
 </q>
 
-<q type="integer" answer="7" title="The cosine rule in action">
-<stem>$|\vec a| = 3$, $|\vec b| = 5$ and the angle between $\vec a$ and $\vec b$ is $60°$. Find $|\vec a + \vec b|$.</stem>
-<sol><p>$|\vec a + \vec b|^2 = 9 + 25 + 2(3)(5)\cos 60° = 34 + 15 = 49$, so $|\vec a + \vec b| = 7$. <strong>Answer: 7.</strong></p></sol>
+<q type="single" answer="C" title="Equal forces, equal resultant">
+<stem>Two forces of the same magnitude $F$ act at a point, and their resultant also has magnitude $F$. The angle between the two forces is</stem>
+<opt>$60^\circ$</opt>
+<opt>$90^\circ$</opt>
+<opt>$120^\circ$</opt>
+<opt>$150^\circ$</opt>
+<hint>For two vectors of the same length, $|\vec a + \vec b| = 2a\cos\dfrac{\theta}{2}$.</hint>
+<sol><p>$2F\cos\dfrac{\theta}{2} = F$ gives $\cos\dfrac{\theta}{2} = \dfrac12$, so $\dfrac{\theta}{2} = 60^\circ$ and $\theta = 120^\circ$. Picture it: two sides of an equilateral triangle drawn from one corner, and the resultant is the third side’s copy across the rhombus. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" title="At right angles to the smaller one">
+<stem>Two vectors of magnitudes $P$ and $2P$ have a resultant that is perpendicular to the smaller vector. The angle between the two vectors is</stem>
+<opt>$60^\circ$</opt>
+<opt>$90^\circ$</opt>
+<opt>$135^\circ$</opt>
+<opt>$120^\circ$</opt>
+<hint>The resultant is perpendicular to $\vec a$ exactly when $\tan\alpha$ is infinite, i.e. when the denominator $|\vec a| + |\vec b|\cos\theta$ is zero.</hint>
+<sol><p>Take $|\vec a| = P$ (the smaller) and $|\vec b| = 2P$. The resultant makes a right angle with $\vec a$ when its component along $\vec a$ vanishes: $P + 2P\cos\theta = 0$, so $\cos\theta = -\tfrac12$ and $\theta = 120^\circ$. <strong>Answer (D).</strong></p></sol>
 </q>
 
 <card>
 <h2>The rules of addition</h2>
 <p>Vector addition behaves like the addition you already know, and every rule has a picture behind it.</p>
 <tbl><table>
-<thead><tr><th>Rule</th><th>In symbols</th></tr></thead>
+<thead><tr><th>Rule</th><th>In symbols</th><th>The picture</th></tr></thead>
 <tbody>
-<tr><td>Commutative</td><td>$\vec a + \vec b = \vec b + \vec a$ (the two routes round a parallelogram)</td></tr>
-<tr><td>Associative</td><td>$(\vec a + \vec b) + \vec c = \vec a + (\vec b + \vec c)$ (either way, it’s one path)</td></tr>
-<tr><td>Zero vector</td><td>$\vec a + \vec 0 = \vec a$</td></tr>
-<tr><td>Negatives</td><td>$\vec a + (-\vec a) = \vec 0$</td></tr>
+<tr><td>Commutative</td><td>$\vec a + \vec b = \vec b + \vec a$</td><td>the two routes round a parallelogram</td></tr>
+<tr><td>Associative</td><td>$(\vec a + \vec b) + \vec c = \vec a + (\vec b + \vec c)$</td><td>either way it is one path</td></tr>
+<tr><td>Zero vector</td><td>$\vec a + \vec 0 = \vec a$</td><td>a step of length zero</td></tr>
+<tr><td>Negatives</td><td>$\vec a + (-\vec a) = \vec 0$</td><td>there and back again</td></tr>
 </tbody>
 </table></tbl>
-<p>Associativity means you can add any number of vectors by chaining them head to tail: the <strong>polygon law</strong>. The sum is the arrow from the first tail to the last head, and if the chain closes into a polygon, the sum is $\vec 0$.</p>
+<p>Because the brackets don’t matter, any number of vectors can be added by chaining them head to tail. This is the <strong>polygon law</strong>: the sum is the arrow from the first tail to the last head, and if the chain closes into a polygon, the sum is $\vec 0$.</p>
 <?py fig(420, 170,
   vec(40, 140, 130, 90, '~a', 'a', 0.5, 13) + vec(130, 90, 230, 110, '~b', 'v', 0.5, 13) + vec(230, 110, 290, 40, '~c', 'a', 0.5, 13) + vec(290, 40, 380, 70, '~d', 'v', 0.5, 13) +
   vec(40, 140, 380, 70, '', 'w') + vt(300, 112, '~a + ~b + ~c + ~d', 'w') + pt(40, 140),
-  'Four displacements, head to tail; the sum runs from the first tail to the last head. Had the last head landed back on the first tail, the sum would be the zero vector.',
-  'Four arrows chained head to tail and one arrow from the start to the end') ?>
+  'Four displacements chained head to tail. Their sum runs from the first tail to the last head; had the last head landed back on the first tail, the sum would be the zero vector.',
+  'Four arrows chained head to tail, and one arrow from the start of the first to the end of the last') ?>
 </card>
 
-<q type="single" answer="A" title="Chase the letters">
-<stem>For any four points $A, B, C, D$, the sum $\vec{AB} + \vec{BC} + \vec{CD}$ equals</stem>
-<opt>$\vec{AD}$</opt>
-<opt>$\vec{DA}$</opt>
-<opt>$\vec{AC}$</opt>
-<opt>$\vec 0$</opt>
-<sol><p>The inner letters cancel: $\vec{AB} + \vec{BC} = \vec{AC}$, then $\vec{AC} + \vec{CD} = \vec{AD}$. It would be $\vec 0$ only with a fourth arrow $\vec{DA}$ closing the loop. <strong>Answer (A).</strong></p></sol>
+<q type="integer" answer="5" title="Three legs">
+<stem>A delivery drone flies 6 km east, then 3 km north, then 2 km west. How far, in km, is it from where it started?</stem>
+<hint>Add up the east–west parts and the north–south parts separately.</hint>
+<sol><p>East–west: $6 - 2 = 4$ km east. North: 3 km. The distance is $\sqrt{4^2 + 3^2} = 5$ km. Notice what you just did: you added the three vectors by adding their parts, one direction at a time. That idea is the whole of Lesson 3. <strong>Answer: 5.</strong></p></sol>
 </q>
 
 <callout kind="breather" title="Shoulders down">
 <div class="breathe" aria-hidden="true"><i></i></div>
-<p>Drop your shoulders, unclench your jaw and take three slow breaths with the ring. Next: subtraction, and the single most useful line in this chapter.</p>
+<p>Let your shoulders drop, unclench your jaw, and take three slow breaths with the ring.</p>
+<p>Then: subtraction, and the single most useful line in the chapter.</p>
 </callout>
 
 <card>
 <h2>Subtraction, and “head minus tail”</h2>
-<p>Subtracting is adding the negative: $\vec a - \vec b = \vec a + (-\vec b)$. In the parallelogram on $\vec a$ and $\vec b$, the second diagonal, from the head of $\vec b$ to the head of $\vec a$, is $\vec a - \vec b$.</p>
-<p>Now take the origin $O$ and two points $A$, $B$ with position vectors $\vec a$ and $\vec b$. Going from $A$ to $B$ is the same as going back from $A$ to $O$ and then out to $B$:</p>
-$$\vec{AB} = \vec{AO} + \vec{OB} = -\vec a + \vec b = \vec b - \vec a$$
+<p>Subtracting a vector means adding its negative: $\vec a - \vec b = \vec a + (-\vec b)$. In the parallelogram on $\vec a$ and $\vec b$, the <em>other</em> diagonal — from the head of $\vec b$ to the head of $\vec a$ — is $\vec a - \vec b$.</p>
+<p>Now take the origin $O$ and two points $A$ and $B$ with position vectors $\vec a$ and $\vec b$. Going from $A$ to $B$ is the same as going back from $A$ to $O$ and then out from $O$ to $B$:</p>
+$$\overrightarrow{AB} = \overrightarrow{AO} + \overrightarrow{OB} = -\vec a + \vec b = \vec b - \vec a$$
 <?py fig(380, 200,
   pt(60, 175, 'O', '', -12, 14) + vec(60, 175, 250, 150, '~a', 'a', 0.5, -14) + vec(60, 175, 160, 40, '~b', 'v', 0.5, 14) +
   vec(250, 150, 160, 40, '~b − ~a', 'w', 0.5, -26) + pt(250, 150, 'A', '', 12, 10) + pt(160, 40, 'B', '', -14, -4),
   'The arrow from A to B is the position vector of B minus the position vector of A: where you are going, minus where you started.',
-  'Position vectors a and b from O to points A and B, and the arrow from A to B labelled b minus a') ?>
+  'Position vectors a and b from O to the points A and B, and the arrow from A to B labelled b minus a') ?>
 <callout kind="key" title="Head minus tail">
-<p>$\vec{AB} = (\text{position vector of } B) - (\text{position vector of } A)$. Where you’re going, minus where you started. You will use this in almost every question from here to the end of the chapter.</p>
+<p>$\overrightarrow{AB} = (\text{position vector of } B) - (\text{position vector of } A)$ — where you are going, minus where you started. You will use this line in almost every question from here to the end of the chapter. Notice that it doesn’t depend on where $O$ is: move the origin and $\vec a$ and $\vec b$ both change, but their difference doesn’t.</p>
 </callout>
 </card>
 
 <lab sim="va-add-lab" title="Adding arrows">
-<p><strong>Try:</strong> (1) In <em>Head to tail</em>, line $\vec a$ and $\vec b$ up in the same direction. The readout shows $|\vec a + \vec b| = |\vec a| + |\vec b|$ only then. (2) In <em>Parallelogram</em>, watch both diagonals: $\vec a + \vec b$ and $\vec a - \vec b$. (3) In <em>Subtract</em>, see that $\vec a - \vec b$ runs from the head of $\vec b$ to the head of $\vec a$. (4) In <em>Scale</em>, push $\lambda$ below zero and watch $\lambda\vec a$ flip round.</p>
+<p>Drag the heads of $\vec a$ and $\vec b$; the buttons switch between four views.</p>
+<p><strong>Try these, in order:</strong></p>
+<ol>
+<li>In <em>Head to tail</em>, line $\vec a$ and $\vec b$ up in the same direction. The last readout shows $|\vec a + \vec b| = |\vec a| + |\vec b|$ — and only then.</li>
+<li>In <em>Parallelogram</em>, watch both diagonals as you move the arrows: one is $\vec a + \vec b$, the other $\vec a - \vec b$.</li>
+<li>In <em>Subtract</em>, check that $\vec a - \vec b$ runs from the head of $\vec b$ to the head of $\vec a$.</li>
+<li>In <em>Scale</em>, push $\lambda$ below zero and watch $\lambda\vec a$ turn round.</li>
+</ol>
 </lab>
 
 <card>
 <h2>Multiplying by a number</h2>
-<p>For a real number $\lambda$ (a <em>scalar</em>), $\lambda\vec a$ is a vector along the same line as $\vec a$ with</p>
+<p>For a real number $\lambda$ (a scalar), $\lambda\vec a$ is a vector along the same line as $\vec a$ with</p>
 <ul>
-<li>length $|\lambda\vec a| = |\lambda|\,|\vec a|$;</li>
-<li>the same direction as $\vec a$ if $\lambda > 0$, the opposite direction if $\lambda < 0$, and $\lambda\vec a = \vec 0$ if $\lambda = 0$.</li>
+<li>length $|\lambda\vec a| = |\lambda|\,|\vec a|$, and</li>
+<li>the same direction as $\vec a$ if $\lambda > 0$, the opposite direction if $\lambda < 0$; and $\lambda\vec a = \vec 0$ if $\lambda = 0$.</li>
 </ul>
 <?py fig(420, 150,
   vec(40, 30, 150, 30, '~a', 'a', 0.5, 12) + vec(40, 68, 260, 68, '2~a', 'a', 0.5, 12) + vec(40, 106, 95, 106, '½~a', 'a', 0.5, 12) + vec(150, 140, 40, 140, '−~a', 'p', 0.5, 12) +
-  note(330, 34, 'twice as long') + note(330, 72, 'same direction') + note(330, 110, 'half as long') + note(330, 144, 'reversed'),
+  note(330, 34, 'twice as long') + note(330, 72, 'same direction') + note(330, 110, 'half as long') + note(330, 144, 'turned round'),
   'Multiplying by a number stretches, shrinks or reverses a vector, but always keeps it on the same line.',
   'Arrows a, 2a, half a, and minus a drawn one above another') ?>
-<p>The familiar laws hold: $\lambda(\vec a + \vec b) = \lambda\vec a + \lambda\vec b$, $\;(\lambda + \mu)\vec a = \lambda\vec a + \mu\vec a$, $\;\lambda(\mu\vec a) = (\lambda\mu)\vec a$.</p>
-<p>The most useful multiple of all: divide a non-zero vector by its own length and you get the <strong>unit vector</strong> in its direction.</p>
+<p>The familiar laws hold — $\lambda(\vec a + \vec b) = \lambda\vec a + \lambda\vec b$, $(\lambda + \mu)\vec a = \lambda\vec a + \mu\vec a$ and $\lambda(\mu\vec a) = (\lambda\mu)\vec a$ — so you can expand brackets and collect terms exactly as in ordinary algebra.</p>
+<p>The most useful multiple of all comes from dividing a non-zero vector by its own length. The result has length 1 and points the same way: it is the <strong>unit vector</strong> along $\vec a$.</p>
 $$\hat a = \frac{\vec a}{|\vec a|}, \qquad \vec a = |\vec a|\,\hat a$$
-<p>So “a vector of length 10 in the direction of $\vec a$” is simply $10\hat a$.</p>
+<p>So “a vector of length 10 in the direction of $\vec a$” is simply $10\hat a$, and “a vector of length 10 opposite to $\vec a$” is $-10\hat a$. Every non-zero vector is its length times its direction.</p>
 </card>
 
 <card>
 <h2>The triangle inequality</h2>
-<p>A detour is never shorter than the direct route. In vector language:</p>
+<p>A detour is never shorter than the direct road. Two sides of a triangle together are at least as long as the third, and that, in vector language, is</p>
 $$\big|\,|\vec a| - |\vec b|\,\big| \;\le\; |\vec a \pm \vec b| \;\le\; |\vec a| + |\vec b|$$
-<p>Equality on the right holds only when $\vec a$ and $\vec b$ point the same way (for $+$); on the left, only when they point opposite ways. You saw this in the lab.</p>
+<p>Equality on the right needs $\vec a$ and $\vec b$ pointing the same way (for $+$) — the triangle has collapsed into a straight line. Equality on the left needs them pointing opposite ways. You saw both cases in the lab.</p>
 </card>
 
 <q type="single" answer="D" title="Which is impossible?">
@@ -144,41 +171,67 @@ $$\big|\,|\vec a| - |\vec b|\,\big| \;\le\; |\vec a \pm \vec b| \;\le\; |\vec a|
 <opt>4</opt>
 <opt>7</opt>
 <opt>8</opt>
-<sol><p>$|4 - 3| \le |\vec a + \vec b| \le 4 + 3$, so the sum’s length lies between 1 (opposite directions) and 7 (same direction). It can never be 8. <strong>Answer (D).</strong></p></sol>
+<sol><p>$|4 - 3| \le |\vec a + \vec b| \le 4 + 3$, so the length of the sum lies between 1 (the vectors pointing opposite ways) and 7 (the same way). Every value in between occurs for some angle, but 8 never does. <strong>Answer (D).</strong></p></sol>
 </q>
 
+<card>
+<h2>Geometry with arrows</h2>
+<p>With head minus tail and the triangle law you can already prove things about shapes without measuring a single angle. The method is always the same: name two or three arrows, write every other arrow in terms of them, and simplify.</p>
+<p><strong>Example.</strong> In a regular hexagon $ABCDEF$, call $\overrightarrow{AB} = \vec u$ and $\overrightarrow{BC} = \vec v$. Opposite sides are parallel and equal, and a regular hexagon is three rhombi round its centre, so going round the six sides gives</p>
+$$\overrightarrow{AB} = \vec u,\quad \overrightarrow{BC} = \vec v,\quad \overrightarrow{CD} = \vec v - \vec u,\quad \overrightarrow{DE} = -\vec u,\quad \overrightarrow{EF} = -\vec v,\quad \overrightarrow{FA} = \vec u - \vec v.$$
+<p>(They add to $\vec 0$, as a closed loop must.) Now every diagonal is a chain of sides: the long diagonal $\overrightarrow{AD} = \vec u + \vec v + (\vec v - \vec u) = 2\vec v$, for instance, which says it is twice as long as the side $BC$ and parallel to it.</p>
+</card>
+
 <q type="single" answer="B" title="Midpoint magic">
-<stem>$C$ is the midpoint of $AB$, and $P$ is any point not on the line $AB$. Then $\vec{PA} + \vec{PB}$ equals</stem>
-<opt>$\vec{PC}$</opt>
-<opt>$2\vec{PC}$</opt>
+<stem>$C$ is the midpoint of $AB$, and $P$ is any point not on the line $AB$. Then $\overrightarrow{PA} + \overrightarrow{PB}$ equals</stem>
+<opt>$\overrightarrow{PC}$</opt>
+<opt>$2\overrightarrow{PC}$</opt>
 <opt>$\vec 0$</opt>
-<opt>$-2\vec{PC}$</opt>
-<hint>Write $\vec{PA} = \vec{PC} + \vec{CA}$ and $\vec{PB} = \vec{PC} + \vec{CB}$.</hint>
-<sol><p>$\vec{PA} + \vec{PB} = 2\vec{PC} + (\vec{CA} + \vec{CB})$. Since $C$ is the midpoint, $\vec{CA}$ and $\vec{CB}$ are equal in length and opposite in direction, so they cancel. <strong>Answer (B).</strong></p></sol>
+<opt>$-2\overrightarrow{PC}$</opt>
+<hint>Write $\overrightarrow{PA} = \overrightarrow{PC} + \overrightarrow{CA}$ and $\overrightarrow{PB} = \overrightarrow{PC} + \overrightarrow{CB}$.</hint>
+<sol><p>$\overrightarrow{PA} + \overrightarrow{PB} = 2\overrightarrow{PC} + (\overrightarrow{CA} + \overrightarrow{CB})$. Because $C$ is the midpoint, $\overrightarrow{CA}$ and $\overrightarrow{CB}$ have equal lengths and opposite directions, so they cancel. <strong>Answer (B).</strong></p></sol>
 </q>
 
 <q type="single" answer="C" title="From the diagonals back to the sides">
-<stem>In a parallelogram $ABCD$, the diagonals are $\vec{AC} = \vec p$ and $\vec{BD} = \vec q$. Then $\vec{AB}$ equals</stem>
+<stem>In a parallelogram $ABCD$, the diagonals are $\overrightarrow{AC} = \vec p$ and $\overrightarrow{BD} = \vec q$. Then $\overrightarrow{AB}$ equals</stem>
 <opt>$\tfrac12(\vec p + \vec q)$</opt>
 <opt>$\vec p - \vec q$</opt>
 <opt>$\tfrac12(\vec p - \vec q)$</opt>
 <opt>$\tfrac12(\vec q - \vec p)$</opt>
-<hint>Let $\vec{AB} = \vec x$ and $\vec{AD} = \vec y$. Write both diagonals in terms of $\vec x$ and $\vec y$, then solve.</hint>
-<sol><p>$\vec{AC} = \vec x + \vec y = \vec p$ and $\vec{BD} = \vec{AD} - \vec{AB} = \vec y - \vec x = \vec q$ (head minus tail, with $A$ as the origin). Subtracting: $2\vec x = \vec p - \vec q$. <strong>Answer (C).</strong></p></sol>
+<hint>Let $\overrightarrow{AB} = \vec x$ and $\overrightarrow{AD} = \vec y$. Write both diagonals in terms of $\vec x$ and $\vec y$, then solve.</hint>
+<sol><p>$\overrightarrow{AC} = \vec x + \vec y = \vec p$, and $\overrightarrow{BD} = \overrightarrow{AD} - \overrightarrow{AB} = \vec y - \vec x = \vec q$ (head minus tail, with $A$ as the origin). Subtracting the second from the first: $2\vec x = \vec p - \vec q$. <strong>Answer (C).</strong></p></sol>
 </q>
 
 <q type="single" answer="C" title="An old favourite">
-<stem>$ABCDEF$ is a regular hexagon. Then $\vec{AD} + \vec{EB} + \vec{FC}$ equals</stem>
-<opt>$2\vec{AB}$</opt>
-<opt>$3\vec{AB}$</opt>
-<opt>$4\vec{AB}$</opt>
+<stem>$ABCDEF$ is a regular hexagon. Then $\overrightarrow{AD} + \overrightarrow{EB} + \overrightarrow{FC}$ equals</stem>
+<opt>$2\overrightarrow{AB}$</opt>
+<opt>$3\overrightarrow{AB}$</opt>
+<opt>$4\overrightarrow{AB}$</opt>
 <opt>$\vec 0$</opt>
-<hint>Call $\vec{AB} = \vec u$ and $\vec{BC} = \vec v$. Every side is $\pm\vec u$, $\pm\vec v$ or $\pm(\vec v - \vec u)$: in a regular hexagon, $\vec{CD} = \vec v - \vec u$.</hint>
-<sol><p>Going round: $\vec{AB} = \vec u$, $\vec{BC} = \vec v$, $\vec{CD} = \vec v - \vec u$, $\vec{DE} = -\vec u$, $\vec{EF} = -\vec v$, $\vec{FA} = \vec u - \vec v$ (opposite sides are negatives). Then</p>
-<p>$\vec{AD} = \vec u + \vec v + (\vec v - \vec u) = 2\vec v$; $\;\vec{EB} = \vec{EF} + \vec{FA} + \vec{AB} = 2\vec u - 2\vec v$; $\;\vec{FC} = \vec{FA} + \vec{AB} + \vec{BC} = 2\vec u$.</p>
-<p>Sum $= 2\vec v + 2\vec u - 2\vec v + 2\vec u = 4\vec u = 4\vec{AB}$. <strong>Answer (C).</strong></p></sol>
+<hint>Use the six sides from the example: every diagonal is a chain of them.</hint>
+<sol><p>From the example, $\overrightarrow{AD} = 2\vec v$. Next, $\overrightarrow{EB} = \overrightarrow{EF} + \overrightarrow{FA} + \overrightarrow{AB} = -\vec v + (\vec u - \vec v) + \vec u = 2\vec u - 2\vec v$, and $\overrightarrow{FC} = \overrightarrow{FA} + \overrightarrow{AB} + \overrightarrow{BC} = (\vec u - \vec v) + \vec u + \vec v = 2\vec u$.</p>
+<p>The sum is $2\vec v + 2\vec u - 2\vec v + 2\vec u = 4\vec u = 4\overrightarrow{AB}$. <strong>Answer (C).</strong></p></sol>
 </q>
 
-<callout kind="recap" label="Mission log" title="Lesson 2 in five lines">
-<p>Vayu’s two legs, 3 km and 4 km, make one 5 km displacement. Triangle law: $\vec{AB} + \vec{BC} = \vec{AC}$ (inner letters cancel); a closed loop sums to $\vec 0$. Parallelogram law: the diagonal from the common tail is $\vec a + \vec b$, and $|\vec a + \vec b|^2 = a^2 + b^2 + 2ab\cos\theta$. Head minus tail: $\vec{AB} = \vec b - \vec a$. $\lambda\vec a$ stretches, shrinks or flips along the same line; $\hat a = \vec a/|\vec a|$. Triangle inequality: $\big||\vec a| - |\vec b|\big| \le |\vec a \pm \vec b| \le |\vec a| + |\vec b|$.</p>
+<q type="single" answer="A" title="Five arrows from one corner">
+<stem>$ABCDEF$ is a regular hexagon. Then $\overrightarrow{AB} + \overrightarrow{AC} + \overrightarrow{AD} + \overrightarrow{AE} + \overrightarrow{AF}$ equals</stem>
+<opt>$3\overrightarrow{AD}$</opt>
+<opt>$2\overrightarrow{AD}$</opt>
+<opt>$4\overrightarrow{AD}$</opt>
+<opt>$\vec 0$</opt>
+<hint>Pair the arrows symmetrically: $\overrightarrow{AB}$ with $\overrightarrow{AF}$, and $\overrightarrow{AC}$ with $\overrightarrow{AE}$. What is each pair, by the parallelogram law?</hint>
+<sol><p>Pair them up. In terms of the example’s sides, $\overrightarrow{AB} = \vec u$ and $\overrightarrow{AF} = -\overrightarrow{FA} = \vec v - \vec u$, so $\overrightarrow{AB} + \overrightarrow{AF} = \vec v = \tfrac12\overrightarrow{AD}$. Next, $\overrightarrow{AC} = \vec u + \vec v$ and $\overrightarrow{AE} = \overrightarrow{AD} + \overrightarrow{DE} = 2\vec v - \vec u$, so $\overrightarrow{AC} + \overrightarrow{AE} = 3\vec v = \tfrac32\overrightarrow{AD}$.</p>
+<p>Adding $\overrightarrow{AD}$ itself: $\tfrac12 + \tfrac32 + 1 = 3$ copies of $\overrightarrow{AD}$. (The symmetry of the hexagon about the line $AD$ told you in advance that the answer had to point along $\overrightarrow{AD}$.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<callout kind="recap">
+<ul>
+<li><strong>Triangle law</strong>: $\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$ — the inner letters cancel. A closed loop adds up to $\vec 0$; a longer chain is the <strong>polygon law</strong>.</li>
+<li><strong>Parallelogram law</strong>: from a common tail, the diagonal is $\vec a + \vec b$, with $|\vec a + \vec b|^2 = a^2 + b^2 + 2ab\cos\theta$ and $\tan\alpha = \dfrac{b\sin\theta}{a + b\cos\theta}$. Equal lengths: $|\vec a + \vec b| = 2a\cos\tfrac{\theta}{2}$.</li>
+<li><strong>Head minus tail</strong>: $\overrightarrow{AB} = \vec b - \vec a$, whatever the origin.</li>
+<li>$\lambda\vec a$ stretches, shrinks or reverses $\vec a$ along its own line; $\hat a = \vec a/|\vec a|$ and $\vec a = |\vec a|\,\hat a$.</li>
+<li><strong>Triangle inequality</strong>: $\big||\vec a| - |\vec b|\big| \le |\vec a \pm \vec b| \le |\vec a| + |\vec b|$, with equality only for parallel vectors.</li>
+</ul>
 </callout>
+</card>

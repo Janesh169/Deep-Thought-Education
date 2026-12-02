@@ -315,7 +315,7 @@ def lattice(ox, oy, a, b, box, n=12, ca='a', cb='v'):
 
 
 def drone(x, y, s=1.0, cls='', style=''):
-    """Vayu, the chapter's little survey drone, centred at (x, y); s scales it (1 → about 44 units wide)."""
+    """A small quadcopter drone, centred at (x, y); s scales it (1 → about 44 units wide)."""
     k = s
     arms = path('M%s %sL%s %sM%s %sL%s %s' % (_f(x - 16 * k), _f(y - 7 * k), _f(x + 16 * k), _f(y + 7 * k), _f(x - 16 * k), _f(y + 7 * k), _f(x + 16 * k), _f(y - 7 * k)), 'ln')
     rot = ''.join('<ellipse class="ln acc thin" cx="%s" cy="%s" rx="%s" ry="%s"/>' % (_f(x + dx * k), _f(y + dy * k - 3 * k), _f(9 * k), _f(2.6 * k))

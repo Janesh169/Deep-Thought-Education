@@ -2121,7 +2121,7 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
       },
       route: function (r) {
         var art = r.n ? $('.lesson[data-chapter="' + r.ch.id + '"][data-lesson="' + r.n + '"]') : null;
-        if (art) enter(r.ch.id + '/' + r.n, art); else leave();
+        if (art) enter(r.ch.id + (r.ch.rev > 1 ? '.v' + r.ch.rev : '') + '/' + r.n, art); else leave();
       },
     };
   })();

@@ -20,8 +20,8 @@
 .fig .water { fill: var(--accent); fill-opacity: .12; stroke: none; }
 .fig .hill { fill: var(--violet); fill-opacity: .16; stroke: none; }
 
-/* Animated lesson figures, all slow: the drone hovers, its rotors blur, a dashed route flows the way it is
-   travelled, an arrow sweeps through a range of angles, a highlight breathes. They stop with the Motion switch and
+/* Animated lesson figures, all slow: something hovers, a dashed line flows the way it is travelled (the river
+   current in Lesson 2), an arrow sweeps through a range of angles, a highlight breathes. They stop with the Motion switch and
    with the system's reduced-motion setting. */
 .fig .va-hover { animation: va-hover var(--T, 3.2s) ease-in-out infinite alternate; }
 @keyframes va-hover { from { transform: translateY(0); } to { transform: translateY(var(--d, -5px)); } }
@@ -36,7 +36,7 @@
 .motion-off .fig [class*="va-"] { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .fig [class*="va-"] { animation: none; } }
 
-/* A worked "Mission" opener reads a little like a flight log: a thin rule down its left edge. */
+/* The chapter-plan callout of Lesson 1 and the past-paper advice of Lesson 15: a thin rule down the left edge. */
 [data-tone="fjord"] .callout--story { border-left-width: 4px; }
 
 /* Compact vector arrows (tools/add_chapter.py: compact_vec, switched on by "compactVec" in chapter.json). Each \vec is a

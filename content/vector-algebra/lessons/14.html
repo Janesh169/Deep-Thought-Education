@@ -1,0 +1,161 @@
+<q type="reveal" answer="a·b = a₁b₁ + a₂b₂ + a₃b₃; a × b = the determinant with rows (i, j, k), a, b; [a b c] = the determinant with rows a, b, c; a × (b × c) = (a·c)b − (a·b)c; projection of b on a = a·b/|a|; section formula (mb + na)/(m + n)." title="One minute, from memory">
+<stem>Before anything else, and without scrolling back, write down — on paper, or with the pen in the corner of the screen — the component formula for $\vec a\cdot\vec b$, the determinant for $\vec a\times\vec b$, the determinant for $[\vec a\ \vec b\ \vec c]$, the expansion of $\vec a\times(\vec b\times\vec c)$, the projection of $\vec b$ on $\vec a$, and the point dividing $AB$ in the ratio $m : n$. Then reveal and check.</stem>
+<sol><p>$\vec a\cdot\vec b = a_1b_1 + a_2b_2 + a_3b_3$. $\quad\vec a\times\vec b = \begin{vmatrix} \hat i & \hat j & \hat k \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \end{vmatrix}$. $\quad[\vec a\ \vec b\ \vec c] = \begin{vmatrix} a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vmatrix}$.</p>
+<p>$\vec a\times(\vec b\times\vec c) = (\vec a\cdot\vec c)\vec b - (\vec a\cdot\vec b)\vec c$. $\quad$ Projection of $\vec b$ on $\vec a$ $= \dfrac{\vec a\cdot\vec b}{|\vec a|}$. $\quad$ Section formula: $\dfrac{m\vec b + n\vec a}{m + n}$.</p>
+<p>Whatever you couldn’t recall is exactly what to revise first. Trying to remember, even when you fail, fixes an idea far better than reading it again.</p></sol>
+</q>
+
+<card>
+<h2>The whole chapter on one page</h2>
+<p>Thirteen lessons, one idea underneath: <strong>a vector is a size and a direction, and every tool in this chapter measures one of the two</strong>. Lengths and dot products measure how much; cross products and box products measure how things are arranged in space. Here is every formula you have met, in the order you met it.</p>
+<tbl><table>
+<thead><tr><th>Idea</th><th>Formula</th><th>Remember</th></tr></thead>
+<tbody>
+<tr><td>Head minus tail</td><td>$\overrightarrow{AB} = \vec b - \vec a$</td><td>where you go, minus where you start</td></tr>
+<tr><td>Resultant of two</td><td>$|\vec a + \vec b|^2 = a^2 + b^2 + 2ab\cos\theta$</td><td>equal lengths: $2a\cos\tfrac{\theta}{2}$</td></tr>
+<tr><td>Length, unit vector</td><td>$|\vec r| = \sqrt{x^2 + y^2 + z^2}$, $\;\hat r = \vec r/|\vec r|$</td><td>Pythagoras twice</td></tr>
+<tr><td>Direction cosines</td><td>$l, m, n = \dfrac{x}{r}, \dfrac{y}{r}, \dfrac{z}{r}$, $\;l^2 + m^2 + n^2 = 1$</td><td>they are $\hat r$; $\sum\sin^2 = 2$</td></tr>
+<tr><td>Section formula</td><td>$\dfrac{m\vec b + n\vec a}{m + n}$; external $\dfrac{m\vec b - n\vec a}{m - n}$</td><td>the weights cross over; unknown ratio: $k : 1$</td></tr>
+<tr><td>Centres of a triangle</td><td>$G = \dfrac{\vec a + \vec b + \vec c}{3}$, $\;I = \dfrac{a\vec a + b\vec b + c\vec c}{a + b + c}$, $\;H = \vec a + \vec b + \vec c - 2\vec o$</td><td>incentre weighted by opposite sides</td></tr>
+<tr><td>Lines and planes of points</td><td>line $(1 - t)\vec a + t\vec b$; coplanar $\overrightarrow{AD} = x\overrightarrow{AB} + y\overrightarrow{AC}$</td><td>coefficients add up to 1</td></tr>
+<tr><td>Independence</td><td>2 vectors: not collinear; 3: not coplanar</td><td>compare coefficients only then</td></tr>
+<tr><td>Dot product</td><td>$|\vec a||\vec b|\cos\theta = a_1b_1 + a_2b_2 + a_3b_3$</td><td>$= 0 \iff$ perpendicular</td></tr>
+<tr><td>Squaring</td><td>$|\vec a \pm \vec b|^2 = a^2 + b^2 \pm 2\,\vec a\cdot\vec b$</td><td>school algebra in disguise</td></tr>
+<tr><td>Projection</td><td>$\dfrac{\vec a\cdot\vec b}{|\vec a|}$; vector $\dfrac{\vec a\cdot\vec b}{|\vec a|^2}\vec a$</td><td>divide by the one you project on</td></tr>
+<tr><td>Along and across</td><td>$\vec b_\perp = \vec b - \dfrac{\vec a\cdot\vec b}{|\vec a|^2}\vec a$</td><td>its length = distance to the line</td></tr>
+<tr><td>Bisectors</td><td>$\hat a + \hat b$ (internal), $\hat a - \hat b$ (external)</td><td>unit vectors first</td></tr>
+<tr><td>Cauchy–Schwarz</td><td>$|\vec a\cdot\vec b| \le |\vec a||\vec b|$</td><td>largest values; equality iff parallel</td></tr>
+<tr><td>Cross product</td><td>$|\vec a||\vec b|\sin\theta\,\hat n$ = determinant</td><td>minus in the middle; check with two dots</td></tr>
+<tr><td>Areas</td><td>parallelogram $|\vec a\times\vec b|$; triangle $\tfrac12|\overrightarrow{AB}\times\overrightarrow{AC}|$</td><td>from diagonals: $\tfrac12|\vec d_1\times\vec d_2|$</td></tr>
+<tr><td>Distance to a line</td><td>$\dfrac{|\overrightarrow{AP}\times\vec u|}{|\vec u|}$</td><td>area over base</td></tr>
+<tr><td>Lagrange</td><td>$|\vec a\times\vec b|^2 + (\vec a\cdot\vec b)^2 = a^2b^2$</td><td>$\sin^2 + \cos^2 = 1$</td></tr>
+<tr><td>Box product</td><td>$[\vec a\ \vec b\ \vec c] = \vec a\cdot(\vec b\times\vec c)$ = determinant</td><td>volume; tetrahedron $\tfrac16$; $= 0 \iff$ coplanar</td></tr>
+<tr><td>Gram</td><td>$[\vec a\ \vec b\ \vec c]^2 = \det(\text{all the dot products})$</td><td>boxes from lengths and angles</td></tr>
+<tr><td>Triple cross</td><td>$\vec a\times(\vec b\times\vec c) = (\vec a\cdot\vec c)\vec b - (\vec a\cdot\vec b)\vec c$</td><td>BAC − CAB; the middle gets the plus</td></tr>
+<tr><td>Four vectors</td><td>$(\vec a\times\vec b)\cdot(\vec c\times\vec d) = (\vec a\cdot\vec c)(\vec b\cdot\vec d) - (\vec a\cdot\vec d)(\vec b\cdot\vec c)$</td><td>Lagrange, in general</td></tr>
+<tr><td>Reciprocal system</td><td>$\vec a\,' = \dfrac{\vec b\times\vec c}{[\vec a\ \vec b\ \vec c]}$, …</td><td>$\vec a\cdot\vec a\,' = 1$, $\vec a\cdot\vec b\,' = 0$</td></tr>
+</tbody>
+</table></tbl>
+</card>
+
+<card>
+<h2>Which tool?</h2>
+<p>Most of the work in a vector question is choosing the right tool, and the question nearly always tells you which one if you know what to listen for. Read it for one of these signals:</p>
+<tbl><table>
+<thead><tr><th>If the question mentions…</th><th>reach for…</th><th>Lesson</th></tr></thead>
+<tbody>
+<tr><td>two forces, a resultant, “equal magnitudes”</td><td>the parallelogram law, $2a\cos\tfrac{\theta}{2}$</td><td>2</td></tr>
+<tr><td>a regular polygon, letters only</td><td>name two sides, chase the others head to tail</td><td>2</td></tr>
+<tr><td>angles with the axes, “equally inclined”</td><td>$l^2 + m^2 + n^2 = 1$</td><td>3</td></tr>
+<tr><td>dividing a segment, a median, a centroid, “in what ratio”</td><td>the section formula; unknown ratio $k : 1$</td><td>4</td></tr>
+<tr><td>two lines inside a triangle crossing</td><td>describe the point on each line, compare coefficients</td><td>5</td></tr>
+<tr><td>“non-coplanar $\vec a, \vec b, \vec c$” and an equation in them</td><td>compare coefficients</td><td>5</td></tr>
+<tr><td>an angle, “perpendicular”, $|\vec a + \vec b|$</td><td>the dot product, and squaring</td><td>6</td></tr>
+<tr><td>unit vectors adding up to $\vec 0$</td><td>square the sum: $\sum\vec a\cdot\vec b = -\tfrac32$</td><td>6</td></tr>
+<tr><td>a projection, a component, “along”, a shadow</td><td>$\vec a\cdot\vec b/|\vec a|$ and its vector form</td><td>7</td></tr>
+<tr><td>“lies in the plane of $\vec a$ and $\vec b$”, a rotation</td><td>$x\vec a + y\vec b$, then dot with each condition</td><td>7</td></tr>
+<tr><td>an angle bisector</td><td>$\hat a + \hat b$</td><td>7</td></tr>
+<tr><td>orthocentre, circumcentre, “perpendicular” in a triangle</td><td>dot products; $\vec h = \vec a + \vec b + \vec c - 2\vec o$</td><td>8</td></tr>
+<tr><td>a greatest or least value</td><td>Cauchy–Schwarz, or a square $\ge 0$</td><td>8</td></tr>
+<tr><td>perpendicular to two vectors, a normal</td><td>the cross product</td><td>9</td></tr>
+<tr><td>two of $|\vec a|$, $|\vec b|$, $\vec a\cdot\vec b$, $|\vec a\times\vec b|$ given</td><td>Lagrange’s identity</td><td>9</td></tr>
+<tr><td>an area, a distance from a line</td><td>$|\vec a\times\vec b|$, area over base</td><td>10</td></tr>
+<tr><td>the sides of a triangle as vectors</td><td>$\vec a + \vec b + \vec c = \vec 0$, so $\vec a\times\vec b = \vec b\times\vec c = \vec c\times\vec a$</td><td>10</td></tr>
+<tr><td>coplanar, a volume, a tetrahedron</td><td>the box product</td><td>11</td></tr>
+<tr><td>a box given by lengths and angles</td><td>the Gram determinant</td><td>11</td></tr>
+<tr><td>$\vec a\times(\vec b\times\vec c)$, “perpendicular to $\vec a$ and in the plane of $\vec b, \vec c$”</td><td>BAC − CAB</td><td>12</td></tr>
+<tr><td>$\vec r\times\vec a = \vec b\times\vec a$</td><td>collect, read “parallel”: $\vec r = \vec b + t\vec a$</td><td>13</td></tr>
+<tr><td>$\vec a\times\vec r = \vec b$ with $\vec a\cdot\vec r = k$</td><td>cross with $\vec a$, then BAC − CAB</td><td>13</td></tr>
+<tr><td>$\vec c = x\vec a + y\vec b + z(\vec a\times\vec b)$</td><td>dot with each of the three</td><td>13</td></tr>
+</tbody>
+</table></tbl>
+</card>
+
+<card>
+<h2>Say the plan before you calculate</h2>
+<p>Strong solvers spend the first fifteen seconds of a question deciding <em>what</em> to compute, and only then compute it. Two examples of that habit, written out in full.</p>
+<derive tag="Worked example" title="A section formula meets a cross product" predict>
+<p><strong>Question.</strong> $A$ divides the segment from $P(-1, -1, 2)$ to $Q(5, 5, 10)$ internally in the ratio $r : 1$. If $\overrightarrow{OQ}\cdot\overrightarrow{OA} - \tfrac15|\overrightarrow{OP}\times\overrightarrow{OA}|^2 = 10$, find $r$.</p>
+<p><strong>The plan, in words.</strong> “The ratio means the section formula. Then I need one dot product and one cross product of $\vec a$ with fixed vectors. In the cross product, $\vec p\times\vec p$ will vanish.”</p>
+<p><strong>The calculation.</strong> $\vec a = \dfrac{r\vec q + \vec p}{r + 1}$. Then $\vec q\cdot\vec a = \dfrac{r|\vec q|^2 + \vec p\cdot\vec q}{r + 1} = \dfrac{150r + 10}{r + 1}$, and $\vec p\times\vec a = \dfrac{r\,(\vec p\times\vec q)}{r + 1}$ with $\vec p\times\vec q = -20\hat i + 20\hat j$, of squared length 800. The equation becomes $\dfrac{150r + 10}{r + 1} - \dfrac{160r^2}{(r + 1)^2} = 10$, which simplifies to $-20r^2 + 140r = 0$, so $r = 7$. (This is a JEE Main 2025 question.)</p>
+</derive>
+<derive tag="Worked example" title="Hidden “unit vectors adding to zero”" predict>
+<p><strong>Question.</strong> $\vec a$, $\vec b$, $\vec c$ are unit vectors with $|\vec a - \vec b|^2 + |\vec b - \vec c|^2 + |\vec c - \vec a|^2 = 9$. Find $|2\vec a + 5\vec b + 5\vec c|$.</p>
+<p><strong>The plan.</strong> “9 is the largest that sum can ever be (Lesson 8), so the three unit vectors must add up to zero. Then $\vec b + \vec c = -\vec a$ and the rest is one line.”</p>
+<p><strong>The calculation.</strong> The sum is $6 - 2\sum\vec a\cdot\vec b = 9$, so $\sum\vec a\cdot\vec b = -\tfrac32$ and $|\vec a + \vec b + \vec c|^2 = 3 - 3 = 0$. Then $2\vec a + 5(\vec b + \vec c) = 2\vec a - 5\vec a = -3\vec a$, of length 3. (IIT-JEE 2012 — and a near-twin of a JEE Main 2026 question in Lesson 6.)</p>
+</derive>
+</card>
+
+<card>
+<h2>The traps examiners love</h2>
+<ul>
+<li><strong>The angle between two vectors</strong> is measured tail to tail. At a head-to-tail corner you see $\pi - \theta$.</li>
+<li><strong>Projection on which?</strong> Divide by the length of the vector you project <em>on</em> — and by its square for the vector projection.</li>
+<li><strong>Normalise first.</strong> A unit vector divides by the length, not the length squared; $\vec a + \vec b$ bisects the angle only if $|\vec a| = |\vec b|$.</li>
+<li><strong>Weights cross over</strong> in the section formula: $m$, next to $A$, multiplies $\vec b$.</li>
+<li><strong>Compare coefficients</strong> only for independent vectors.</li>
+<li><strong>No cancelling</strong>: $\vec a\cdot\vec b = \vec a\cdot\vec c$ gives $\vec b - \vec c \perp \vec a$; $\vec a\times\vec b = \vec a\times\vec c$ gives $\vec b - \vec c \parallel \vec a$.</li>
+<li><strong>The middle minus</strong> in the cross-product determinant. Always check: the answer must be perpendicular to both.</li>
+<li><strong>Order and brackets matter</strong> for cross products: $\vec b\times\vec a = -\vec a\times\vec b$, and $(\vec a\times\vec b)\times\vec c \ne \vec a\times(\vec b\times\vec c)$.</li>
+<li><strong>Two answers</strong>: a unit vector perpendicular to two vectors, or a “possible value” of a parameter, often comes with a $\pm$. Check which one the options want.</li>
+<li><strong>Consistency</strong>: $\vec a\times\vec r = \vec b$ has a solution only if $\vec a\cdot\vec b = 0$.</li>
+</ul>
+</card>
+
+<q type="reveal" answer="The first component: it should be (1)(−1) − (−1)(−1) = −2, not 1 − 1 = 0. The correct answer is −2i − j − k." title="Spot the slip">
+<stem>A student wrote: $(\hat j - \hat k)\times(\hat i - \hat j - \hat k) = (1 - 1)\hat i - (0 + 1)\hat j + (0 - 1)\hat k = -\hat j - \hat k$. Use the perpendicularity check to show the answer is wrong, then find the slip.</stem>
+<sol><p>Check: $(-\hat j - \hat k)\cdot(\hat i - \hat j - \hat k) = 0 + 1 + 1 = 2 \ne 0$, so the answer can’t be perpendicular to the second vector. Something is wrong.</p>
+<p>Redo it with $\vec a = (0, 1, -1)$ and $\vec b = (1, -1, -1)$. $\hat i$: $a_2b_3 - a_3b_2 = (1)(-1) - (-1)(-1) = -1 - 1 = -2$; the student wrote $1 - 1$, a sign slip in the first product. $\hat j$: $-(a_1b_3 - a_3b_1) = -(0 + 1) = -1$ ✓. $\hat k$: $a_1b_2 - a_2b_1 = 0 - 1 = -1$ ✓.</p>
+<p>The correct answer is $-2\hat i - \hat j - \hat k$, and now both checks give 0.</p></sol>
+</q>
+
+<callout kind="breather" title="Victory lap">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>You have reached the end of the chapter’s new material. Get up, walk to the far side of the room and back.</p>
+<p>When you sit down, a game is waiting. It is meant to be fast, so it goes better with fresh eyes.</p>
+</callout>
+
+<lab sim="va-run-lab" title="Fjord Run">
+<p>Ten quick calculations, with new numbers every run: dot and cross products, lengths, projections, box products, direction cosines, parallel and perpendicular tests, and a few facts. You get 25 seconds for each. Every right answer carries you one buoy further, and a question type you miss comes back later in the run with fresh numbers. Keys 1, 2 and 3 work too.</p>
+<p><strong>How to use it:</strong> play one run without looking anything up. Note the kinds of question you missed, find them on the page above, then play a second run. Your best score is kept on this device. One run a day for a week does more for your speed than an evening of rereading.</p>
+</lab>
+
+<q type="single" answer="C" title="Name the tool first">
+<stem>$\vec a$ and $\vec b$ are unit vectors and $\vec a + 2\vec b$ is perpendicular to $5\vec a - 4\vec b$. The angle between $\vec a$ and $\vec b$ is</stem>
+<opt>$30^\circ$</opt>
+<opt>$45^\circ$</opt>
+<opt>$60^\circ$</opt>
+<opt>$90^\circ$</opt>
+<sol><p>“Perpendicular” means a dot product equal to zero: $(\vec a + 2\vec b)\cdot(5\vec a - 4\vec b) = 5 - 8 + (10 - 4)\,\vec a\cdot\vec b = -3 + 6\,\vec a\cdot\vec b = 0$. So $\vec a\cdot\vec b = \tfrac12$ and the angle is $60^\circ$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" title="Name the tool first">
+<stem>The volume of the parallelepiped whose edges are $\vec a + \vec b$, $\vec b + \vec c$ and $\vec c + \vec a$ is 12. The volume of the parallelepiped with edges $\vec a$, $\vec b$, $\vec c$ is</stem>
+<opt>24</opt>
+<opt>6</opt>
+<opt>4</opt>
+<opt>12</opt>
+<sol><p>Edges given as combinations: the box product is the coefficient determinant times $[\vec a\ \vec b\ \vec c]$, and for these combinations that determinant is 2. So $2|[\vec a\ \vec b\ \vec c]| = 12$, and the volume is 6. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="integer" answer="2" title="Name the tool first">
+<stem>$|\vec a| = 2$, $|\vec b| = 3$ and $|\vec a\times\vec b| = 4\sqrt2$. Find $|\vec a\cdot\vec b|$.</stem>
+<sol><p>Two lengths and a cross product given: Lagrange. $(\vec a\cdot\vec b)^2 = |\vec a|^2|\vec b|^2 - |\vec a\times\vec b|^2 = 36 - 32 = 4$, so $|\vec a\cdot\vec b| = 2$. <strong>Answer: 2.</strong></p></sol>
+</q>
+
+<card>
+<callout kind="recap" title="Ten things to say in your sleep">
+<ol>
+<li>Head minus tail: $\overrightarrow{AB} = \vec b - \vec a$.</li>
+<li>Section formula: $\dfrac{m\vec b + n\vec a}{m + n}$ — the weights cross over.</li>
+<li>$l^2 + m^2 + n^2 = 1$, because direction cosines are a unit vector.</li>
+<li>Compare coefficients only for independent vectors.</li>
+<li>$\vec a\cdot\vec b = |\vec a||\vec b|\cos\theta = a_1b_1 + a_2b_2 + a_3b_3$; zero means perpendicular.</li>
+<li>Projection of $\vec b$ on $\vec a$: $\vec a\cdot\vec b/|\vec a|$.</li>
+<li>$\vec a\times\vec b$: the determinant, minus in the middle, perpendicular to both, length = area.</li>
+<li>$|\vec a\times\vec b|^2 + (\vec a\cdot\vec b)^2 = |\vec a|^2|\vec b|^2$.</li>
+<li>$[\vec a\ \vec b\ \vec c]$ = volume; zero means coplanar; tetrahedron is a sixth.</li>
+<li>$\vec a\times(\vec b\times\vec c) = (\vec a\cdot\vec c)\vec b - (\vec a\cdot\vec b)\vec c$ — the middle gets the plus.</li>
+</ol>
+</callout>
+</card>

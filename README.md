@@ -46,7 +46,7 @@ another device or browser. Backups are interchangeable with the single-file vers
 | `tools/verify_emi.py` | The Electromagnetic Induction checks used by `verify_answers.py`: re-derives every answer independently (rods on rails, falling magnets and LR circuits are simulated step by step, rotating-rod emfs integrated, the square-loop mutual inductance summed from the Biot–Savart law) and reads every option’s numbers, with their units, so only the keyed one may match |
 | `tools/verify_integrals.py` | The Indefinite Integration checks used by `verify_answers.py`: reads every option’s LaTeX as a function and differentiates it numerically, so only the keyed antiderivative may give back the integrand; values are recomputed by numerical integration, and the Antiderivative Pairs cards are checked too |
 
-The first visit loads about 0.6 MB instead of the whole 16 MB course. Each chapter (1–6.9 MB; at most about 0.3 MB once compressed) loads when
+The first visit loads about 0.6 MB instead of the whole 16 MB course. Each chapter (1–6.9 MB; at most about 0.35 MB once compressed) loads when
 you need it, and opening a chapter overview fetches it in the background.
 
 ## Adding or updating chapters
@@ -85,7 +85,11 @@ Their lessons use light markup — `<card>`, `<callout kind="…">`, `<q type="�
 `theme.css`). A lab can start in a given state with extra `data-…` attributes on `<lab>`, and a line
 `/* include: shared/rush.js */` in `labs.js` pulls in the shared quick-fire game engine. `"compactVec": true` in
 `chapter.json` (used by Vector Algebra) redraws KaTeX's `\vec` arrows with a lighter, pixel-identical markup, which
-keeps a chapter with thousands of vectors fast. Everything else is ordinary HTML and passes through, which Indefinite
+keeps a chapter with thousands of vectors fast. `"revision": 2` (3, …) in `chapter.json` marks a chapter that has been
+rewritten so that its lessons and questions no longer line up with the earlier version (Vector Algebra is at revision 2):
+its question ids become `<id>.v2.<lesson>.<k>` and its handwriting pages `<id>.v2/<lesson>`, so answers and notes saved
+for the old version — in a browser or in an old backup — are never shown on the new lessons. They are not deleted, just
+no longer read. Everything else is ordinary HTML and passes through, which Indefinite
 Integration uses twice: a `<div class="ii-steps">` worked example is revealed one line at a time (wired up in its `labs.js`),
 and a `<template class="ii-data">` placed right after a `<lab>` holds formulas, typeset at build time, that the lab shows
 inside its own controls. Electromagnetic Induction keeps its thirteen labs as one file each in `content/emi/labs/` (pulled

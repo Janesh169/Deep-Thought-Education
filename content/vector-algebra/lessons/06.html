@@ -1,47 +1,44 @@
-<q type="single" answer="A" title="Flashback · Lesson 5">
-<stem>$\vec a$ and $\vec b$ are non-zero and not parallel, and $x\vec a + y\vec b = \vec 0$. Then</stem>
-<opt>$x = 0$ and $y = 0$</opt>
-<opt>$x = -y$</opt>
-<opt>$x = y$, but not necessarily 0</opt>
-<opt>nothing can be said about $x$ and $y$</opt>
-<sol><p>If $x \ne 0$, then $\vec a = -\tfrac{y}{x}\vec b$ would be parallel to $\vec b$. So $x = 0$, and then $y\vec b = \vec 0$ forces $y = 0$. Two non-parallel vectors are independent. <strong>Answer (A).</strong></p></sol>
-</q>
-
 <card>
-<h2>Pulling at an angle</h2>
-<p>A rowing boat has drifted out onto the lake with no one in it, and Vayu is sent to tow it back. The tow cable can’t pull flat along the water: Vayu flies above, so the cable rises at an angle $\theta$. Vayu pulls with a force of 40 N and drags the boat 50 m.</p>
-<?py fig(460, 200,
-  path('M0 150 Q115 142 230 150 Q345 158 460 150 L460 200 L0 200 Z', 'water') +
-  path('M70 150 L90 162 L170 162 L190 150 Z', 'ln') +
-  seg(180, 150, 380, 34, '', False, True) + drone(392, 28, 0.6, 'va-hover', '--T:2.6s;--d:-3px') +
-  vec(180, 150, 300, 80.4, '~F', 'a', 0.55, 14) + vec(180, 150, 300, 150, '', 'w') + seg(300, 80.4, 300, 150, '', True, True) +
-  arc(180, 150, 36, 0, 30, 'θ', 'w', 48) + note(240, 168, '|F| cos θ', 'sm') +
-  vec(70, 188, 190, 188, '~d', 'v', 0.5, -12) + note(260, 192, 'the boat moves this way', 'sm', 'start'),
-  'Only the part of the pull along the motion, |F| cos θ, does any work. The upward part lifts on the boat but moves it nowhere.',
-  'A boat on water towed by a cable rising at angle theta to a drone; the force along the cable and its horizontal shadow are drawn') ?>
-<p>The vertical part of the pull just lifts on the bow. Only the part along the water, $40\cos\theta$, moves the boat, so the work done is $40 \times 50 \times \cos\theta$ joules. “Length times length times the cosine of the angle between them” comes up so often that it gets its own name.</p>
+<h2>Why the midday sun is hotter</h2>
+<p>At five in the evening the Sun is just as bright as it was at noon — the light leaving it hasn’t changed, and the air it passes through has changed only a little. Yet the ground is far cooler in the evening sun. The reason is geometry.</p>
+<?py fig(460, 215,
+  line(20, 170, 200, 170, 'ln') + line(230, 170, 450, 170, 'ln') +
+  poly2([(80, 30), (80, 170), (140, 170), (140, 30)], 'shade-w') + line(80, 30, 80, 170, 'ln thin wrn') + line(140, 30, 140, 170, 'ln thin wrn') +
+  '<line class="ln wrn" x1="80" y1="170" x2="140" y2="170" style="stroke-width:6;opacity:.6"/>' + note(110, 192, 'Sun overhead: the beam') + note(110, 207, 'lands on a small patch') +
+  poly2([(178, 93), (270, 170), (363, 170), (271, 93)], 'shade-w') + line(178, 93, 270, 170, 'ln thin wrn') + line(271, 93, 363, 170, 'ln thin wrn') +
+  '<line class="ln wrn" x1="270" y1="170" x2="363" y2="170" style="stroke-width:6;opacity:.6"/>' + note(330, 192, 'Sun low: the same beam') + note(330, 207, 'is spread over a wider patch') +
+  seg(363, 170, 363, 70, '', True, True) + arc(363, 170, 40, 90, 140, 'θ', 'w', 54) + note(372, 66, 'normal', 'sm', 'start'),
+  'The same beam of sunlight, with the Sun overhead and with the Sun low. Tilted by θ from the vertical, the beam covers 1/cos θ times as much ground, so each square metre receives cos θ times the energy.',
+  'Left: a vertical beam of light falling on a short strip of ground. Right: a slanted beam of the same width falling on a longer strip; the angle theta between the beam and the vertical is marked') ?>
+<p>Picture a beam of sunlight one metre wide. When the Sun is straight overhead, the beam lands on one square metre of ground. When the Sun is low, the beam arrives at a slant and smears the same light over a much bigger patch, so each square metre receives less. Tilt the beam by an angle $\theta$ away from the vertical and the patch grows by a factor $1/\cos\theta$, so the energy per square metre shrinks by a factor $\cos\theta$. Johann Heinrich Lambert put this into his book on light, <em>Photometria</em>, in 1760; it is why the tropics are hot and the poles cold, why solar panels are tilted to face the Sun, and how 3D video games decide how brightly to light a matte surface.</p>
+<p>The same pattern — <em>one length, times another length, times the cosine of the angle between them</em> — appears everywhere. Pull a suitcase with a force $F$ along a handle tilted at $\theta$ to the floor, drag it a distance $d$, and the work you do is $Fd\cos\theta$: only the part of the pull along the floor moves the suitcase. A combination that turns up this often deserves a name of its own.</p>
 </card>
 
 <card>
 <h2>The dot product</h2>
 <p>For vectors $\vec a$ and $\vec b$ with angle $\theta$ between them (tails together, $0 \le \theta \le \pi$), the <strong>dot product</strong> or <strong>scalar product</strong> is the <em>number</em></p>
 $$\vec a\cdot\vec b = |\vec a|\,|\vec b|\cos\theta$$
-<p>If either vector is $\vec 0$, the dot product is 0. The answer is a scalar, not a vector: that is where the second name comes from.</p>
-<p>The sign of $\cos\theta$ tells you a lot at a glance:</p>
+<p>If either vector is $\vec 0$, the dot product is 0. The answer is a scalar, not a vector — that is where the second name comes from. And because $\cos\theta$ changes sign at $90^\circ$, the sign of the dot product tells you at a glance roughly how two vectors are related:</p>
 <?py fig(460, 150,
   vec(25, 110, 125, 110, '~a', 'a', 0.8, -14) + vec(25, 110, 95, 55, '~b', 'v', 0.75, 12) + arc(25, 110, 24, 0, 38.2, 'θ', 'w') + note(80, 140, 'acute: a·b > 0') +
   vec(175, 110, 275, 110, '~a', 'a', 0.8, -14) + vec(175, 110, 175, 40, '~b', 'v', 0.7, 12) + rtm(175, 110, 0, 90, 10) + note(225, 140, 'right angle: a·b = 0') +
   vec(335, 110, 435, 110, '~a', 'a', 0.8, -14) + vec(335, 110, 280, 50, '~b', 'v', 0.7, -12) + arc(335, 110, 24, 0, 132.5, 'θ', 'w', 36) + note(385, 140, 'obtuse: a·b < 0'),
-  'The dot product is positive when the vectors roughly agree in direction, zero when they are perpendicular, and negative when they roughly disagree.',
+  'The dot product is positive when two vectors roughly agree in direction, zero when they are perpendicular, and negative when they roughly disagree.',
   'Three pairs of arrows: an acute angle, a right angle and an obtuse angle, with the sign of the dot product under each') ?>
 <callout kind="key" title="The perpendicularity test">
-<p>For non-zero vectors, $\vec a\cdot\vec b = 0 \iff \vec a \perp \vec b$. This one fact answers a huge number of JEE questions.</p>
+<p>For non-zero vectors, $\vec a\cdot\vec b = 0 \iff \vec a \perp \vec b$. This one fact answers a remarkable number of JEE questions: set a dot product to zero and you have an equation.</p>
 </callout>
-<p>At the extremes, $\vec a\cdot\vec b = |\vec a||\vec b|$ when they point the same way ($\theta = 0$), and $-|\vec a||\vec b|$ when they point opposite ways.</p>
+<p>At the two extremes, $\vec a\cdot\vec b = |\vec a||\vec b|$ when the vectors point the same way ($\theta = 0$) and $-|\vec a||\vec b|$ when they point in opposite directions. Since $|\cos\theta| \le 1$, the dot product can never be bigger than that in size: $|\vec a\cdot\vec b| \le |\vec a||\vec b|$. Lesson 8 turns this innocent-looking inequality into a tool for finding largest values.</p>
 </card>
 
 <lab sim="va-dot-lab" title="The dot product as a shadow">
-<p>The green half of the plane is where $\vec a\cdot\vec b > 0$, the red half where it is negative, and the dashed line through $O$ is where it is exactly zero. <strong>Try:</strong> (1) Drag $\vec b$ across the dashed line and watch the sign flip. (2) Look at the two readouts: $|\vec a||\vec b|\cos\theta$ and $a_1b_1 + a_2b_2$ always agree; the next card explains why. (3) The thick bar is the “shadow” of $\vec b$ on the line of $\vec a$: the dot product is $|\vec a|$ times that shadow.</p>
+<p>Drag the heads of $\vec a$ and $\vec b$. The green half of the plane is where $\vec a\cdot\vec b > 0$, the red half where it is negative, and the dashed line through $O$ is where it is exactly zero.</p>
+<p><strong>Try these, in order:</strong></p>
+<ol>
+<li>Drag $\vec b$ across the dashed line and watch the sign of $\vec a\cdot\vec b$ flip.</li>
+<li>Compare the two readouts, $|\vec a||\vec b|\cos\theta$ and $a_1b_1 + a_2b_2$. They always agree; the card after next explains why.</li>
+<li>The thick bar is the “shadow” of $\vec b$ on the line of $\vec a$. The dot product is $|\vec a|$ times the length of that shadow — the idea behind Lesson 7.</li>
+</ol>
 </lab>
 
 <card>
@@ -52,10 +49,10 @@ $$\vec a\cdot\vec b = |\vec a|\,|\vec b|\cos\theta$$
 <tr><td>Commutative</td><td>$\vec a\cdot\vec b = \vec b\cdot\vec a$</td></tr>
 <tr><td>Distributive</td><td>$\vec a\cdot(\vec b + \vec c) = \vec a\cdot\vec b + \vec a\cdot\vec c$</td></tr>
 <tr><td>Numbers come out</td><td>$(\lambda\vec a)\cdot\vec b = \lambda(\vec a\cdot\vec b) = \vec a\cdot(\lambda\vec b)$</td></tr>
-<tr><td>A vector with itself</td><td>$\vec a\cdot\vec a = |\vec a|^2$ (often written $\vec a^{\,2}$)</td></tr>
+<tr><td>A vector with itself</td><td>$\vec a\cdot\vec a = |\vec a|^2$, often written $\vec a^{\,2}$</td></tr>
 </tbody>
 </table></tbl>
-<p>The unit vectors along the axes have length 1 and are perpendicular to each other, so their dot products form a tiny table:</p>
+<p>The last row is the one you will use most: to find a length, dot a vector with itself. The unit vectors along the axes have length 1 and are at right angles to each other, so their dot products make a tiny table:</p>
 <tbl><table>
 <thead><tr><th>$\cdot$</th><th>$\hat i$</th><th>$\hat j$</th><th>$\hat k$</th></tr></thead>
 <tbody>
@@ -64,33 +61,42 @@ $$\vec a\cdot\vec b = |\vec a|\,|\vec b|\cos\theta$$
 <tr><td>$\hat k$</td><td>0</td><td>0</td><td>1</td></tr>
 </tbody>
 </table></tbl>
+<callout kind="trap" title="A dot product cannot be cancelled">
+<p>$\vec a\cdot\vec b = \vec a\cdot\vec c$ does <strong>not</strong> mean $\vec b = \vec c$. It means $\vec a\cdot(\vec b - \vec c) = 0$: the difference $\vec b - \vec c$ is perpendicular to $\vec a$, and there are infinitely many such vectors. For instance $\hat i\cdot\hat j = \hat i\cdot\hat k = 0$, but $\hat j \ne \hat k$.</p>
+</callout>
 </card>
 
 <card>
 <h2>The dot product in components</h2>
-<p>Expand $(a_1\hat i + a_2\hat j + a_3\hat k)\cdot(b_1\hat i + b_2\hat j + b_3\hat k)$ using the distributive law. Of the nine terms, the six with different unit vectors are zero, and the three with matching ones survive:</p>
+<p>Expand $(a_1\hat i + a_2\hat j + a_3\hat k)\cdot(b_1\hat i + b_2\hat j + b_3\hat k)$ using the distributive law. Of the nine terms, the six that pair different unit vectors are zero, and the three that pair matching ones survive:</p>
 $$\vec a\cdot\vec b = a_1b_1 + a_2b_2 + a_3b_3$$
-<p>Multiply matching components and add. Combined with the definition, it gives the angle between any two vectors given in components:</p>
+<p>Multiply matching components and add. Combined with the definition, this gives the angle between any two vectors written in components:</p>
 $$\cos\theta = \frac{a_1b_1 + a_2b_2 + a_3b_3}{\sqrt{a_1^2 + a_2^2 + a_3^2}\,\sqrt{b_1^2 + b_2^2 + b_3^2}}$$
+<p><strong>Example.</strong> For $\vec a = 2\hat i - \hat j + \hat k$ and $\vec b = \hat i + \hat j + 2\hat k$: $\vec a\cdot\vec b = 2 - 1 + 2 = 3$, and both vectors have length $\sqrt6$. So $\cos\theta = \tfrac36 = \tfrac12$, and the angle between them is $60^\circ$.</p>
 <derive tag="Why" title="Why the two formulas agree">
-<p>Put $\vec a$ and $\vec b$ tail to tail and look at the triangle they make with $\vec a - \vec b$. The cosine rule says</p>
-$$|\vec a - \vec b|^2 = |\vec a|^2 + |\vec b|^2 - 2|\vec a||\vec b|\cos\theta$$
-<p>In components the left side is $(a_1 - b_1)^2 + (a_2 - b_2)^2 + (a_3 - b_3)^2 = |\vec a|^2 + |\vec b|^2 - 2(a_1b_1 + a_2b_2 + a_3b_3)$. Comparing the two lines, $|\vec a||\vec b|\cos\theta = a_1b_1 + a_2b_2 + a_3b_3$.</p>
+<p>Put $\vec a$ and $\vec b$ tail to tail. They form a triangle with $\vec a - \vec b$ as its third side, and the cosine rule says</p>
+$$|\vec a - \vec b|^2 = |\vec a|^2 + |\vec b|^2 - 2|\vec a||\vec b|\cos\theta.$$
+<p>In components, the left side is $(a_1 - b_1)^2 + (a_2 - b_2)^2 + (a_3 - b_3)^2 = |\vec a|^2 + |\vec b|^2 - 2(a_1b_1 + a_2b_2 + a_3b_3)$. Comparing the two lines, $|\vec a||\vec b|\cos\theta = a_1b_1 + a_2b_2 + a_3b_3$.</p>
 </derive>
 </card>
 
 <q type="integer" answer="-5" title="Multiply and add">
 <stem>Find $(2\hat i - \hat j + 3\hat k)\cdot(\hat i + 4\hat j - \hat k)$.</stem>
-<sol><p>$2(1) + (-1)(4) + 3(-1) = 2 - 4 - 3 = -5$. Negative, so the angle between them is obtuse. <strong>Answer: −5.</strong></p></sol>
+<sol><p>$2(1) + (-1)(4) + 3(-1) = 2 - 4 - 3 = -5$. It is negative, so the angle between the two vectors is obtuse. <strong>Answer: −5.</strong></p></sol>
 </q>
 
 <q type="single" answer="B" title="An angle from components">
 <stem>The angle between $\hat i + \hat j$ and $\hat j + \hat k$ is</stem>
-<opt>$30°$</opt>
-<opt>$60°$</opt>
-<opt>$90°$</opt>
-<opt>$120°$</opt>
-<sol><p>$\cos\theta = \dfrac{0 + 1 + 0}{\sqrt2\,\sqrt2} = \dfrac12$, so $\theta = 60°$. (Picture two face-diagonals of a cube meeting at a corner: they and the third face-diagonal form an equilateral triangle.) <strong>Answer (B).</strong></p></sol>
+<opt>$30^\circ$</opt>
+<opt>$60^\circ$</opt>
+<opt>$90^\circ$</opt>
+<opt>$120^\circ$</opt>
+<sol><p>$\cos\theta = \dfrac{0 + 1 + 0}{\sqrt2\,\sqrt2} = \dfrac12$, so $\theta = 60^\circ$. You can see it in a cube: these are two face diagonals meeting at a corner, and together with a third face diagonal they form an equilateral triangle. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="numeric" answer="2.5" title="Make them perpendicular">
+<stem>For what value of $\lambda$ are $2\hat i + \lambda\hat j + \hat k$ and $\hat i - 2\hat j + 3\hat k$ perpendicular?</stem>
+<sol><p>Set the dot product to zero: $2 - 2\lambda + 3 = 0$, so $\lambda = \tfrac52 = 2.5$. <strong>Answer: 2.5.</strong></p></sol>
 </q>
 
 <q type="single" answer="C" pyq="JEE Main 2019">
@@ -100,49 +106,40 @@ $$|\vec a - \vec b|^2 = |\vec a|^2 + |\vec b|^2 - 2|\vec a||\vec b|\cos\theta$$
 <opt>$\left(-\tfrac12, 4, 0\right)$</opt>
 <opt>$\left(\tfrac12, 4, -2\right)$</opt>
 <hint>$\vec b = 2\vec a$: compare components. $\vec a \perp \vec c$: set the dot product to zero.</hint>
-<sol><p>$\vec b = 2\vec a$: the $\hat i$ and $\hat k$ parts already match ($4 = 2 \cdot 2$, $6 = 2 \cdot 3$); the $\hat j$ part gives $3 - \lambda_2 = 2\lambda_1$.</p>
+<sol><p>$\vec b = 2\vec a$: the $\hat i$ and $\hat k$ parts already match ($4 = 2 \cdot 2$, $6 = 2 \cdot 3$), and the $\hat j$ part gives $3 - \lambda_2 = 2\lambda_1$.</p>
 <p>$\vec a\cdot\vec c = 6 + 6\lambda_1 + 3(\lambda_3 - 1) = 0$, so $\lambda_3 = -1 - 2\lambda_1$.</p>
-<p>Test the options: $\lambda_1 = -\tfrac12$ gives $\lambda_2 = 4$ and $\lambda_3 = 0$ ✓. The others fail $\lambda_2 = 3 - 2\lambda_1$. <strong>Answer (C).</strong></p></sol>
+<p>Now test the options. $\lambda_1 = -\tfrac12$ gives $\lambda_2 = 4$ and $\lambda_3 = 0$ ✓. Each of the others breaks $\lambda_2 = 3 - 2\lambda_1$. <strong>Answer (C).</strong></p></sol>
 </q>
 
 <callout kind="breather" title="Blink and breathe">
 <div class="breathe" aria-hidden="true"><i></i></div>
-<p>Blink slowly a few times and take three easy breaths with the ring. Next: the trick that makes dot products so powerful, squaring a sum.</p>
+<p>Close your eyes for a few seconds, blink slowly a few times, and take three easy breaths with the ring.</p>
+<p>Then: the trick that makes dot products so powerful — squaring a sum.</p>
 </callout>
 
 <card>
 <h2>Squaring a sum</h2>
-<p>Because $\vec v\cdot\vec v = |\vec v|^2$, any length can be found by dotting a vector with itself, and the algebra is just like $(x + y)^2$:</p>
+<p>Because $\vec v\cdot\vec v = |\vec v|^2$, any length can be found by dotting a vector with itself — and the algebra is exactly the algebra of $(x + y)^2$:</p>
 $$|\vec a \pm \vec b|^2 = |\vec a|^2 + |\vec b|^2 \pm 2\,\vec a\cdot\vec b$$
 $$(\vec a + \vec b)\cdot(\vec a - \vec b) = |\vec a|^2 - |\vec b|^2$$
 $$|\vec a + \vec b + \vec c|^2 = |\vec a|^2 + |\vec b|^2 + |\vec c|^2 + 2(\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a)$$
 <callout kind="intuition" label="Memory hook" title="It’s school algebra in disguise">
-<p>Expand as if the vectors were numbers, then translate: every square becomes $|\ |^2$, every product becomes a dot. The only difference: $2ab$ becomes $2\,\vec a\cdot\vec b$, which can be zero, negative, anything.</p>
+<p>Expand as if the vectors were numbers, then translate: every square becomes $|\ \,|^2$ and every product becomes a dot. The only difference is that the cross term $2\,\vec a\cdot\vec b$ can be positive, zero or negative, depending on the angle.</p>
 </callout>
-<p>Three consequences worth knowing by sight:</p>
+<p>Three consequences are worth knowing by sight, because each is a shape you can picture:</p>
 <ul>
 <li>$|\vec a + \vec b| = |\vec a - \vec b| \iff \vec a\cdot\vec b = 0$: a parallelogram has equal diagonals exactly when it is a rectangle.</li>
-<li>$|\vec a + \vec b|^2 + |\vec a - \vec b|^2 = 2\left(|\vec a|^2 + |\vec b|^2\right)$, the parallelogram law.</li>
+<li>$|\vec a + \vec b|^2 + |\vec a - \vec b|^2 = 2\left(|\vec a|^2 + |\vec b|^2\right)$: the sum of the squares of a parallelogram’s diagonals equals the sum of the squares of its four sides — the <strong>parallelogram law</strong>.</li>
 <li>If $|\vec a| = |\vec b|$, then $(\vec a + \vec b)\cdot(\vec a - \vec b) = 0$: the diagonals of a rhombus are perpendicular.</li>
 </ul>
+<p><strong>Example.</strong> $\vec a$ and $\vec b$ are unit vectors with $|\vec a + \vec b| = \sqrt3$. Squaring, $1 + 1 + 2\,\vec a\cdot\vec b = 3$, so $\vec a\cdot\vec b = \tfrac12$ and the angle between them is $60^\circ$. Then $|\vec a - \vec b|^2 = 2 - 1 = 1$. (Or, from the parallelogram law, $3 + |\vec a - \vec b|^2 = 4$.) You never needed the vectors themselves — only their lengths and one dot product.</p>
 </card>
 
 <q type="integer" answer="2" pyq="JEE Main 2020">
 <stem>Let $\vec a$, $\vec b$ and $\vec c$ be three unit vectors such that $|\vec a - \vec b|^2 + |\vec a - \vec c|^2 = 8$. Then $|\vec a + 2\vec b|^2 + |\vec a + 2\vec c|^2$ is equal to ______.</stem>
-<hint>Expand each square. Unit vectors make every $|\ |^2$ equal to 1.</hint>
-<sol><p>$|\vec a - \vec b|^2 = 2 - 2\vec a\cdot\vec b$, so the condition reads $4 - 2(\vec a\cdot\vec b + \vec a\cdot\vec c) = 8$, giving $\vec a\cdot\vec b + \vec a\cdot\vec c = -2$.</p>
-<p>Then $|\vec a + 2\vec b|^2 + |\vec a + 2\vec c|^2 = (1 + 4 + 4\vec a\cdot\vec b) + (1 + 4 + 4\vec a\cdot\vec c) = 10 + 4(-2) = 2$. (Since each dot product is at least $-1$, both must equal $-1$: in fact $\vec b = \vec c = -\vec a$.) <strong>Answer: 2.</strong></p></sol>
-</q>
-
-<q type="single" answer="C" pyq="JEE Main 2025">
-<stem>Let $\vec a$ and $\vec b$ be two unit vectors such that the angle between them is $\dfrac{\pi}{3}$. If $\lambda\vec a + 2\vec b$ and $3\vec a - \lambda\vec b$ are perpendicular to each other, then the number of values of $\lambda$ in $[-1, 3]$ is</stem>
-<opt>3</opt>
-<opt>1</opt>
-<opt>0</opt>
-<opt>2</opt>
-<sol><p>$\vec a\cdot\vec b = \cos\tfrac{\pi}{3} = \tfrac12$. Perpendicular means $(\lambda\vec a + 2\vec b)\cdot(3\vec a - \lambda\vec b) = 0$:</p>
-<p>$3\lambda - \lambda^2(\vec a\cdot\vec b) + 6(\vec a\cdot\vec b) - 2\lambda = \lambda - \tfrac{\lambda^2}{2} + 3 = 0$, i.e. $\lambda^2 - 2\lambda - 6 = 0$, so $\lambda = 1 \pm \sqrt7$.</p>
-<p>$1 + \sqrt7 \approx 3.65$ and $1 - \sqrt7 \approx -1.65$: neither lies in $[-1, 3]$. <strong>Answer (C).</strong></p></sol>
+<hint>Expand each square. For unit vectors every $|\ \,|^2$ is 1.</hint>
+<sol><p>$|\vec a - \vec b|^2 = 2 - 2\,\vec a\cdot\vec b$, so the condition reads $4 - 2(\vec a\cdot\vec b + \vec a\cdot\vec c) = 8$, giving $\vec a\cdot\vec b + \vec a\cdot\vec c = -2$.</p>
+<p>Then $|\vec a + 2\vec b|^2 + |\vec a + 2\vec c|^2 = (1 + 4 + 4\,\vec a\cdot\vec b) + (1 + 4 + 4\,\vec a\cdot\vec c) = 10 + 4(-2) = 2$. (Each dot product is at least $-1$, so both must equal $-1$: in fact $\vec b = \vec c = -\vec a$.) <strong>Answer: 2.</strong></p></sol>
 </q>
 
 <q type="single" answer="A" title="An NCERT classic">
@@ -151,8 +148,19 @@ $$|\vec a + \vec b + \vec c|^2 = |\vec a|^2 + |\vec b|^2 + |\vec c|^2 + 2(\vec a
 <opt>$12$</opt>
 <opt>$\sqrt{12}$</opt>
 <opt>$10\sqrt2$</opt>
-<sol><p>The conditions say $\vec a\cdot(\vec b + \vec c) = 0$, $\vec b\cdot(\vec c + \vec a) = 0$ and $\vec c\cdot(\vec a + \vec b) = 0$. Adding them: $2(\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a) = 0$.</p>
+<sol><p>The conditions are $\vec a\cdot(\vec b + \vec c) = 0$, $\vec b\cdot(\vec c + \vec a) = 0$ and $\vec c\cdot(\vec a + \vec b) = 0$. Adding them: $2(\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a) = 0$.</p>
 <p>So $|\vec a + \vec b + \vec c|^2 = 9 + 16 + 25 + 0 = 50$, and $|\vec a + \vec b + \vec c| = 5\sqrt2$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2025">
+<stem>Let $\vec a$ and $\vec b$ be two unit vectors such that the angle between them is $\dfrac{\pi}{3}$. If $\lambda\vec a + 2\vec b$ and $3\vec a - \lambda\vec b$ are perpendicular to each other, then the number of values of $\lambda$ in $[-1, 3]$ is</stem>
+<opt>3</opt>
+<opt>1</opt>
+<opt>0</opt>
+<opt>2</opt>
+<sol><p>$\vec a\cdot\vec b = \cos\tfrac{\pi}{3} = \tfrac12$. Perpendicular means $(\lambda\vec a + 2\vec b)\cdot(3\vec a - \lambda\vec b) = 0$. Expanding like school algebra:</p>
+<p>$3\lambda - \lambda^2(\vec a\cdot\vec b) + 6(\vec a\cdot\vec b) - 2\lambda = \lambda - \tfrac{\lambda^2}{2} + 3 = 0$, i.e. $\lambda^2 - 2\lambda - 6 = 0$, so $\lambda = 1 \pm \sqrt7$.</p>
+<p>$1 + \sqrt7 \approx 3.65$ and $1 - \sqrt7 \approx -1.65$: neither lies in $[-1, 3]$. <strong>Answer (C).</strong></p></sol>
 </q>
 
 <q type="single" answer="C" pyq="JEE Main 2025">
@@ -162,29 +170,53 @@ $$|\vec a + \vec b + \vec c|^2 = |\vec a|^2 + |\vec b|^2 + |\vec c|^2 + 2(\vec a
 <opt>$2 + \sqrt2$</opt>
 <opt>$1 + \sqrt2$</opt>
 <hint>Let $p = |\vec a + \vec b|$ and $q = |\vec a - \vec b|$. The given ratio fixes $p/q$, and the parallelogram law fixes $p^2 + q^2$.</hint>
-<sol><p>From $\dfrac{p + q}{p - q} = \sqrt2 + 1$: $\dfrac{p}{q} = \dfrac{(\sqrt2 + 1) + 1}{(\sqrt2 + 1) - 1} = \dfrac{\sqrt2 + 2}{\sqrt2} = 1 + \sqrt2$.</p>
-<p>Parallelogram law with $|\vec a| = |\vec b|$: $p^2 + q^2 = 4|\vec a|^2$. With $p^2 = (3 + 2\sqrt2)q^2$: $q^2(4 + 2\sqrt2) = 4|\vec a|^2$.</p>
-<p>So $\dfrac{p^2}{|\vec a|^2} = \dfrac{4(3 + 2\sqrt2)}{4 + 2\sqrt2} = \dfrac{2(3 + 2\sqrt2)}{2 + \sqrt2} = \dfrac{2(3 + 2\sqrt2)(2 - \sqrt2)}{2} = 6 - 3\sqrt2 + 4\sqrt2 - 4 = 2 + \sqrt2$. <strong>Answer (C).</strong></p></sol>
+<sol><p>From $\dfrac{p + q}{p - q} = \sqrt2 + 1$ (componendo and dividendo): $\dfrac{p}{q} = \dfrac{(\sqrt2 + 1) + 1}{(\sqrt2 + 1) - 1} = \dfrac{\sqrt2 + 2}{\sqrt2} = 1 + \sqrt2$.</p>
+<p>The parallelogram law with $|\vec a| = |\vec b|$ gives $p^2 + q^2 = 4|\vec a|^2$. With $p^2 = (3 + 2\sqrt2)q^2$, that is $q^2(4 + 2\sqrt2) = 4|\vec a|^2$.</p>
+<p>So $\dfrac{p^2}{|\vec a|^2} = \dfrac{4(3 + 2\sqrt2)}{4 + 2\sqrt2} = \dfrac{2(3 + 2\sqrt2)}{2 + \sqrt2} = (3 + 2\sqrt2)(2 - \sqrt2) = 6 - 3\sqrt2 + 4\sqrt2 - 4 = 2 + \sqrt2$. <strong>Answer (C).</strong></p></sol>
 </q>
 
 <card>
-<h2>Two more uses</h2>
-<p><strong>Work.</strong> A constant force $\vec F$ moving its point of application through a displacement $\vec d$ does work $W = \vec F\cdot\vec d$, which is Vayu’s $40 \times 50 \times \cos\theta$ in vector form. Only the component of the force along the motion counts.</p>
-<p><strong>The Cauchy–Schwarz inequality.</strong> Since $|\cos\theta| \le 1$,</p>
-$$|\vec a\cdot\vec b| \le |\vec a|\,|\vec b|$$
-<p>with equality only when the vectors are parallel. It is a quick way to find the largest value of a linear expression on a sphere: $2x + 3y + 6z = (2, 3, 6)\cdot(x, y, z) \le 7\sqrt{x^2 + y^2 + z^2}$, with equality when $(x, y, z)$ points along $(2, 3, 6)$. It also proves the triangle inequality: $|\vec a + \vec b|^2 = a^2 + b^2 + 2\,\vec a\cdot\vec b \le a^2 + b^2 + 2ab = (a + b)^2$.</p>
+<h2>When vectors add up to nothing</h2>
+<p>If $\vec a + \vec b + \vec c = \vec 0$, the vectors form a closed triangle, and squaring tells you every angle in it. Move one vector across and square: $\vec a + \vec b = -\vec c$ gives</p>
+$$|\vec a|^2 + |\vec b|^2 + 2\,\vec a\cdot\vec b = |\vec c|^2,$$
+<p>so each dot product is fixed by the three lengths alone. For three <strong>unit</strong> vectors adding to zero, squaring the whole sum gives $3 + 2(\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a) = 0$, so</p>
+$$\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a = -\tfrac32,$$
+<p>and each pair is at $120^\circ$ — like the three blades of a ceiling fan, or the sides of an equilateral triangle drawn head to tail. The argument also runs backwards: if three unit vectors have $\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a = -\tfrac32$, then $|\vec a + \vec b + \vec c|^2 = 0$, so they must add up to $\vec 0$.</p>
+</card>
+
+<q type="single" answer="D" pyq="JEE Main 2026">
+<stem>For three unit vectors $\vec a, \vec b, \vec c$ satisfying $|\vec a - \vec b|^2 + |\vec b - \vec c|^2 + |\vec c - \vec a|^2 = 9$ and $|2\vec a + k\vec b + k\vec c| = 3$, the positive value of $k$ is</stem>
+<opt>3</opt>
+<opt>6</opt>
+<opt>4</opt>
+<opt>5</opt>
+<hint>Expand the first condition to find $\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a$. Then look at $|\vec a + \vec b + \vec c|^2$.</hint>
+<sol><p>$|\vec a - \vec b|^2 + |\vec b - \vec c|^2 + |\vec c - \vec a|^2 = 6 - 2(\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a) = 9$, so the sum of the dot products is $-\tfrac32$.</p>
+<p>Then $|\vec a + \vec b + \vec c|^2 = 3 + 2\left(-\tfrac32\right) = 0$, so $\vec a + \vec b + \vec c = \vec 0$ and $\vec b + \vec c = -\vec a$.</p>
+<p>$|2\vec a + k(\vec b + \vec c)| = |(2 - k)\vec a| = |2 - k| = 3$, so $k = 5$ or $k = -1$. The positive value is 5. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<card>
+<h2>Work done by a force</h2>
+<p>A constant force $\vec F$ that moves its point of application through a displacement $\vec d$ does work</p>
+$$W = \vec F\cdot\vec d = |\vec F||\vec d|\cos\theta$$
+<p>— the suitcase from the start of the lesson, in vector form. Only the component of the force along the motion counts; a force at right angles to the motion does no work at all. When several forces act, the total work is $(\vec F_1 + \vec F_2 + \cdots)\cdot\vec d$, the work of their resultant.</p>
 </card>
 
 <q type="integer" answer="17" title="Work done">
-<stem>A force $\vec F = 2\hat i + 3\hat j - \hat k$ (newtons) moves a particle from $A(1, 0, 2)$ to $B(3, 4, 1)$ (metres). Find the work done, in joules.</stem>
-<sol><p>$\vec d = \vec{AB} = 2\hat i + 4\hat j - \hat k$, so $W = \vec F\cdot\vec d = 4 + 12 + 1 = 17$ J. <strong>Answer: 17.</strong></p></sol>
+<stem>A force $\vec F = 2\hat i + 3\hat j - \hat k$ (in newtons) moves a particle from $A(1, 0, 2)$ to $B(3, 4, 1)$ (in metres). Find the work done, in joules.</stem>
+<sol><p>The displacement is head minus tail: $\vec d = \overrightarrow{AB} = 2\hat i + 4\hat j - \hat k$. So $W = \vec F\cdot\vec d = 4 + 12 + 1 = 17$ J. <strong>Answer: 17.</strong></p></sol>
 </q>
 
-<q type="integer" answer="14" title="The biggest it can be">
-<stem>Real numbers $x, y, z$ satisfy $x^2 + y^2 + z^2 = 4$. Find the greatest value of $2x - 3y + 6z$.</stem>
-<sol><p>$2x - 3y + 6z = (2, -3, 6)\cdot(x, y, z) \le |(2, -3, 6)|\,|(x, y, z)| = 7 \times 2 = 14$, reached when $(x, y, z) = \tfrac27(2, -3, 6)$. <strong>Answer: 14.</strong></p></sol>
-</q>
-
-<callout kind="recap" label="Mission log" title="Lesson 6 in five lines">
-<p>Vayu’s tow does $\vec F\cdot\vec d = |\vec F||\vec d|\cos\theta$ of work. $\vec a\cdot\vec b = |\vec a||\vec b|\cos\theta = a_1b_1 + a_2b_2 + a_3b_3$, a scalar; positive, zero or negative as $\theta$ is acute, right or obtuse; zero means perpendicular. $\hat i\cdot\hat i = 1$, $\hat i\cdot\hat j = 0$; $\vec a\cdot\vec a = |\vec a|^2$. Expand like school algebra: $|\vec a \pm \vec b|^2 = a^2 + b^2 \pm 2\,\vec a\cdot\vec b$. $|\vec a\cdot\vec b| \le |\vec a||\vec b|$ gives maxima and the triangle inequality.</p>
+<card>
+<callout kind="recap">
+<ul>
+<li>$\vec a\cdot\vec b = |\vec a||\vec b|\cos\theta = a_1b_1 + a_2b_2 + a_3b_3$ — a scalar. Positive, zero or negative as $\theta$ is acute, right or obtuse; for non-zero vectors, zero means perpendicular.</li>
+<li>Commutative and distributive; $\vec a\cdot\vec a = |\vec a|^2$; $\hat i\cdot\hat i = 1$, $\hat i\cdot\hat j = 0$. A dot product can’t be cancelled.</li>
+<li>$\cos\theta = \dfrac{\vec a\cdot\vec b}{|\vec a||\vec b|}$ gives the angle between any two vectors.</li>
+<li>Square sums like school algebra: $|\vec a \pm \vec b|^2 = a^2 + b^2 \pm 2\,\vec a\cdot\vec b$. Equal diagonals ⇔ rectangle; equal sides ⇔ perpendicular diagonals; $|\vec a + \vec b|^2 + |\vec a - \vec b|^2 = 2(a^2 + b^2)$.</li>
+<li>Three unit vectors with $\vec a + \vec b + \vec c = \vec 0$: $\sum\vec a\cdot\vec b = -\tfrac32$, each pair at $120^\circ$ — and conversely.</li>
+<li>Work: $W = \vec F\cdot\vec d$.</li>
+</ul>
 </callout>
+</card>

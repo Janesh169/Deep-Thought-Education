@@ -1,45 +1,29 @@
-<q type="single" answer="C" title="Flashback · Lesson 4">
-<stem>The centroid of the triangle with vertices $(2, 1, 0)$, $(4, 5, 3)$ and $(0, 3, -6)$ is</stem>
-<opt>$(3, 4, -\tfrac32)$</opt>
-<opt>$(6, 9, -3)$</opt>
-<opt>$(2, 3, -1)$</opt>
-<opt>$(2, 3, 1)$</opt>
-<sol><p>Average the coordinates: $\left(\tfrac{2 + 4 + 0}{3},\ \tfrac{1 + 5 + 3}{3},\ \tfrac{0 + 3 - 6}{3}\right) = (2, 3, -1)$. <strong>Answer (C).</strong></p></sol>
-</q>
-
 <card>
-<h2>Two thrusters, one lake</h2>
-<p>Vayu’s steering motor has failed. It can still fly, but only by firing two fixed thrusters: one pushes it along $\vec a$, the other along $\vec b$, and each burst moves it by exactly that vector (forwards or backwards). Can it still reach every point of the lake?</p>
-<?py fig(440, 210,
-  path('M0 210 L0 60 Q110 20 230 40 Q350 60 440 30 L440 210 Z', 'water') +
-  lattice(80, 180, (70, -26), (40, -60), (0, 0, 440, 210)) +
-  vec(80, 180, 150, 154, '~a', 'a', 0.6, -14) + vec(80, 180, 120, 120, '~b', 'v', 0.5, 14) +
-  vec(80, 180, 290, 102, '', 'a', thin=True) + vec(290, 102, 330, 42, '', 'v', thin=True) + pt(330, 42, 'T', 'w', 12, 2) +
-  drone(40, 196, 0.5) + note(330, 190, 'T = 3a + b'),
-  'With two thrusters along a and b (not parallel), Vayu moves on a slanted grid of whole-number combinations, and fractions of bursts fill in the gaps: every point of the plane is x a + y b for exactly one pair x, y.',
-  'A lake with a slanted grid made of lines parallel to a and to b, and a path of three a-steps and one b-step reaching a target T') ?>
-<p>Yes, as long as $\vec a$ and $\vec b$ are not parallel. Every spot is some combination $x\vec a + y\vec b$. If the two thrusters happened to point along the same line, Vayu would be stuck on that line forever. This lesson is about exactly that difference.</p>
+<h2>Three colours make them all</h2>
+<p>Put a drop of water on your phone screen and look at a white area through it. The drop acts as a magnifying glass, and the white falls apart into tiny stripes or dots of just three colours: <strong>red</strong>, <strong>green</strong> and <strong>blue</strong>. Every colour the screen shows is some amount of red, plus some amount of green, plus some amount of blue. Yellow is red plus green; a pale sky is a lot of blue with a little of the other two.</p>
+<p>Now imagine a screen that had lost its blue dots. It could still make reds, oranges, yellows and greens — any mixture of the two colours it has left — but never a single shade of blue. Two ingredients reach only so far; adding a third, genuinely different one opens up everything.</p>
+<p>Vectors behave in exactly the same way. Mix two arrows in different amounts, $x\vec a + y\vec b$, and you can reach every point of a plane, but never step out of it. Add a third arrow that sticks out of that plane and you can reach the whole of space. This lesson is about that idea — and about the move it makes possible, which quietly solves a large share of JEE’s vector questions.</p>
 </card>
 
 <card>
 <h2>Linear combinations</h2>
-<p>A vector of the form $x\vec a + y\vec b + z\vec c$, with $x, y, z$ real numbers, is a <strong>linear combination</strong> of $\vec a, \vec b, \vec c$. Three questions drive this whole lesson:</p>
+<p>A vector of the form $x\vec a + y\vec b + z\vec c$, where $x$, $y$, $z$ are real numbers, is called a <strong>linear combination</strong> of $\vec a$, $\vec b$ and $\vec c$. Three questions about linear combinations run through this lesson:</p>
 <ol>
-<li>When is one vector a multiple of another? (collinear)</li>
-<li>When can every vector in a plane be built from two given ones? (a basis of the plane)</li>
-<li>When are three vectors stuck in one plane? (coplanar)</li>
+<li>When is one vector just a multiple of another? (They are <strong>collinear</strong>.)</li>
+<li>When can every vector of a plane be built out of two given ones? (When the two are not collinear.)</li>
+<li>When are three vectors stuck in one plane? (They are <strong>coplanar</strong>.)</li>
 </ol>
 </card>
 
 <card>
 <h2>Collinear vectors and collinear points</h2>
 <p>Two vectors are collinear exactly when one is a multiple of the other: $\vec b = \lambda\vec a$ (for $\vec a \ne \vec 0$).</p>
-<p>Three <strong>points</strong> $A, B, C$ are collinear when the arrows $\vec{AB}$ and $\vec{AC}$ are collinear: $\vec{AC} = t\,\vec{AB}$. Rearranged with position vectors, this gives three equivalent tests:</p>
+<p>Three <strong>points</strong> $A$, $B$, $C$ are collinear when the arrows $\overrightarrow{AB}$ and $\overrightarrow{AC}$ are collinear, that is, when $\overrightarrow{AC} = t\,\overrightarrow{AB}$ for some number $t$. Rearranging that with position vectors gives three versions of the same test, each handy in a different kind of question:</p>
 <tbl><table>
 <thead><tr><th>Test for collinear points $A, B, C$</th><th>Where it is handy</th></tr></thead>
 <tbody>
-<tr><td>$\vec{AC} = t\,\vec{AB}$ for some $t$</td><td>numbers given: check that the components are proportional</td></tr>
-<tr><td>$\vec c = (1 - t)\,\vec a + t\,\vec b$</td><td>$C$ on the line through $A$ and $B$</td></tr>
+<tr><td>$\overrightarrow{AC} = t\,\overrightarrow{AB}$ for some $t$</td><td>numbers given: check that the components are proportional</td></tr>
+<tr><td>$\vec c = (1 - t)\,\vec a + t\,\vec b$</td><td>describing every point of the line $AB$</td></tr>
 <tr><td>$x\vec a + y\vec b + z\vec c = \vec 0$ with $x + y + z = 0$, not all zero</td><td>vectors given only as letters</td></tr>
 </tbody>
 </table></tbl>
@@ -48,11 +32,12 @@
   vec(70, 80.5, 200, 56, '~AB', 'a', 0.5, 15) + vec(200, 56, 330, 31.4, '', 'a', 0.5, 15, dash=True) + note(300, 80, 'AC = 2 AB', 'sm'),
   'A, B and C lie on one line exactly when AC is a multiple of AB.',
   'Three points on a dashed line, with arrows from A to B and from B to C') ?>
+<p>The second row deserves a name of its own. As $t$ runs through all real numbers, $\vec r = (1 - t)\,\vec a + t\,\vec b = \vec a + t(\vec b - \vec a)$ visits every point of the line through $A$ and $B$: $t = 0$ is $A$, $t = 1$ is $B$, $t = \tfrac12$ is the midpoint, and negative $t$ is behind $A$. This is the <strong>vector equation of the line</strong> $AB$, and it is the tool for finding where two lines cross.</p>
 </card>
 
 <q type="integer" answer="4" title="On the line?">
 <stem>The points $A(1, 2, 3)$, $B(2, 4, 1)$ and $C(x, 8, -3)$ are collinear. Find $x$.</stem>
-<sol><p>$\vec{AB} = \hat i + 2\hat j - 2\hat k$ and $\vec{AC} = (x - 1)\hat i + 6\hat j - 6\hat k$. The $\hat j$ and $\hat k$ components say $\vec{AC} = 3\vec{AB}$, so $x - 1 = 3$ and $x = 4$. <strong>Answer: 4.</strong></p></sol>
+<sol><p>$\overrightarrow{AB} = \hat i + 2\hat j - 2\hat k$ and $\overrightarrow{AC} = (x - 1)\hat i + 6\hat j - 6\hat k$. The $\hat j$ and $\hat k$ components both say $\overrightarrow{AC} = 3\overrightarrow{AB}$, so $x - 1 = 3$ and $x = 4$. <strong>Answer: 4.</strong></p></sol>
 </q>
 
 <q type="single" answer="B" title="A very old favourite">
@@ -61,25 +46,41 @@
 <opt>$-40$</opt>
 <opt>$20$</opt>
 <opt>$-20$</opt>
-<sol><p>$\vec{AB} = -20\hat i - 11\hat j$ and $\vec{AC} = (a - 60)\hat i - 55\hat j$. The $\hat j$ components give $\vec{AC} = 5\vec{AB}$, so $a - 60 = -100$ and $a = -40$. <strong>Answer (B).</strong></p></sol>
+<sol><p>$\overrightarrow{AB} = -20\hat i - 11\hat j$ and $\overrightarrow{AC} = (a - 60)\hat i - 55\hat j$. The $\hat j$ components give $\overrightarrow{AC} = 5\overrightarrow{AB}$, so $a - 60 = -100$ and $a = -40$. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" title="Letters only">
+<stem>$\vec a$, $\vec b$, $\vec c$ are non-coplanar vectors. The points with position vectors $\vec a - 2\vec b + 3\vec c$, $\ 2\vec a + 3\vec b - 4\vec c$ and $\ -7\vec b + 10\vec c$ are</stem>
+<opt>collinear</opt>
+<opt>the vertices of a right-angled triangle</opt>
+<opt>the vertices of an equilateral triangle</opt>
+<opt>not collinear, but nothing more can be said</opt>
+<hint>Find $\overrightarrow{AB}$ and $\overrightarrow{AC}$ by head minus tail and compare them.</hint>
+<sol><p>$\overrightarrow{AB} = (2\vec a + 3\vec b - 4\vec c) - (\vec a - 2\vec b + 3\vec c) = \vec a + 5\vec b - 7\vec c$ and $\overrightarrow{AC} = (-7\vec b + 10\vec c) - (\vec a - 2\vec b + 3\vec c) = -\vec a - 5\vec b + 7\vec c$. So $\overrightarrow{AC} = -\overrightarrow{AB}$: the three points lie on one line, with $A$ the midpoint of $BC$. <strong>Answer (A).</strong></p></sol>
 </q>
 
 <card>
 <h2>Two directions fill a plane</h2>
-<p>Take two non-collinear vectors $\vec a$ and $\vec b$. Any vector $\vec r$ in their plane can be written as</p>
+<p>Take two vectors $\vec a$ and $\vec b$ that are <strong>not</strong> collinear. Then any vector $\vec r$ in their plane can be written as</p>
 $$\vec r = x\,\vec a + y\,\vec b$$
-<p>in <strong>exactly one</strong> way. To see it, draw lines through the head of $\vec r$ parallel to $\vec a$ and $\vec b$: they cut off $x\vec a$ and $y\vec b$, and the parallelogram does the rest.</p>
+<p>in <strong>exactly one</strong> way. To see why it can be done, draw lines through the head of $\vec r$ parallel to $\vec a$ and to $\vec b$: they cut off $x\vec a$ and $y\vec b$ along the two directions, and the parallelogram does the rest.</p>
 <?py fig(380, 190,
-  pt(50, 165, 'O', '', -10, 12) + vec(50, 165, 140, 140, '~a', 'a', 0.5, 14) + vec(50, 165, 90, 105, '~b', 'v', 0.45, -14) +
+  pt(50, 165, 'O', '', -10, 12) + vec(50, 165, 140, 140, '~a', 'a', 0.55, -15) + vec(50, 165, 90, 105, '~b', 'v', 0.45, 15) +
   vec(50, 165, 260, 106, '', 'a', thin=True) + vec(50, 165, 110, 75, '', 'v', thin=True) + seg(260, 106, 320, 16, 'v', True) + seg(110, 75, 320, 16, 'a', True) +
   vec(50, 165, 320, 16, '~r', 'w', 0.6, 14) + vt(232, 130, 'x~a', 'a') + vt(60, 100, 'y~b', 'v'),
-  'Lines through the tip of r, parallel to a and b, split r into x a + y b. With a and b not parallel, the split is unique.',
+  'Lines through the tip of r, parallel to a and to b, split r into x a + y b. With a and b not parallel, the split is unique.',
   'A vector r from O with its parallelogram decomposition into x a along a and y b along b') ?>
-<p><strong>Why only one way?</strong> If $x\vec a + y\vec b = x'\vec a + y'\vec b$, then $(x - x')\vec a = (y' - y)\vec b$. A multiple of $\vec a$ equal to a multiple of $\vec b$, with $\vec a \not\parallel \vec b$, is only possible if both multiples are zero. So $x = x'$ and $y = y'$.</p>
+<p>Why only one way? Suppose $x\vec a + y\vec b = x'\vec a + y'\vec b$. Then $(x - x')\vec a = (y' - y)\vec b$: a multiple of $\vec a$ equals a multiple of $\vec b$. Since $\vec a$ and $\vec b$ point along different lines, that can only happen if both multiples are zero, so $x = x'$ and $y = y'$.</p>
 </card>
 
 <lab sim="va-golf-lab" title="Vector Golf">
-<p>Seven holes. On each one, choose whole numbers $x$ and $y$ so that $x\vec a + y\vec b$ lands on the flag, then press <em>Putt</em>. Write the two component equations first and you’ll get holes in one. <strong>One hole is impossible:</strong> when you find it, press <em>Unreachable!</em>. <em>Show the a–b grid</em> draws the slanted grid Vayu flies on; on the impossible hole, watch what happens to it.</p>
+<p>Seven holes. On each one, choose whole numbers $x$ and $y$ so that $x\vec a + y\vec b$ lands on the flag, then press <em>Putt</em>.</p>
+<p><strong>How to play well:</strong></p>
+<ol>
+<li>Before you touch the sliders, write the two component equations — one for the $x$-coordinate of the flag, one for the $y$-coordinate — and solve them. That is a hole in one every time.</li>
+<li>One hole is impossible. When you find it, press <em>Unreachable!</em> and look at $\vec a$ and $\vec b$ to see why.</li>
+<li>Turn on <em>Show the a–b grid</em>: it draws every whole-number combination as a slanted grid. On the impossible hole, watch what happens to that grid.</li>
+</ol>
 </lab>
 
 <q type="single" answer="A" title="Build it from two">
@@ -88,44 +89,44 @@ $$\vec r = x\,\vec a + y\,\vec b$$
 <opt>$2\vec a + 3\vec b$</opt>
 <opt>$5\vec a + \vec b$</opt>
 <opt>$\vec a + 3\vec b$</opt>
-<sol><p>$x(1, 1) + y(2, -1) = (7, 1)$: $x + 2y = 7$ and $x - y = 1$. Subtracting, $3y = 6$, so $y = 2$ and $x = 3$. <strong>Answer (A).</strong></p></sol>
+<sol><p>$x(1, 1) + y(2, -1) = (7, 1)$ gives two equations: $x + 2y = 7$ and $x - y = 1$. Subtracting, $3y = 6$, so $y = 2$ and $x = 3$. <strong>Answer (A).</strong></p></sol>
 </q>
 
 <callout kind="breather" title="Roll your neck">
 <div class="breathe" aria-hidden="true"><i></i></div>
-<p>Let your head drop gently to one side, then the other. One breath with the ring. Next: the same idea in three dimensions.</p>
+<p>Let your head drop gently towards one shoulder, then the other. One slow breath with the ring on each side.</p>
+<p>Then: the same idea in three dimensions, and the move it unlocks.</p>
 </callout>
 
 <card>
 <h2>Independence, and three dimensions</h2>
-<p>Vectors $\vec a, \vec b, \vec c$ are <strong>linearly independent</strong> if the only way to make $x\vec a + y\vec b + z\vec c = \vec 0$ is $x = y = z = 0$. Otherwise they are <strong>dependent</strong>: one of them can be built from the others.</p>
+<p>Vectors $\vec a$, $\vec b$, $\vec c$ are <strong>linearly independent</strong> if the only way to make $x\vec a + y\vec b + z\vec c = \vec 0$ is to take $x = y = z = 0$. Otherwise they are <strong>dependent</strong>: some non-trivial combination vanishes, and then one of them can be built out of the others.</p>
 <tbl><table>
 <thead><tr><th>Number of vectors</th><th>Dependent exactly when…</th></tr></thead>
 <tbody>
 <tr><td>two</td><td>they are collinear</td></tr>
 <tr><td>three</td><td>they are coplanar (all parallel to one plane)</td></tr>
-<tr><td>four or more, in space</td><td>always: there is no room for a fourth independent direction</td></tr>
+<tr><td>four or more, in space</td><td>always — there is no room for a fourth independent direction</td></tr>
 </tbody>
 </table></tbl>
-<?py fig(420, 220,
-  (V := Ob(175, 120, 40, 0.95, 205)).face([(-1.6, -0.6, 0), (2.4, -0.6, 0), (2.4, 4.0, 0), (-1.6, 4.0, 0)], 'shade') +
+<?py fig(420, 175,
+  (V := Ob(175, 112, 40, 0.95, 205)).face([(-1.6, -0.6, 0), (2.4, -0.6, 0), (2.4, 4.0, 0), (-1.6, 4.0, 0)], 'shade') +
   V.vec((0, 0, 0), (2.0, 0.3, 0), '~a', 'a', 0.6, -13) + V.vec((0, 0, 0), (-0.6, 3.0, 0), '~b', 'a', 0.6, 13) + V.vec((0, 0, 0), (1.3, 3.2, 0), '~c', 'v', 0.75, -14) +
   V.vec((0, 0, 0), (0.2, 1.0, 2.4), '~d', 'w', 0.75, 13) + V.pt((0, 0, 0)) + note(355, 30, 'a, b, c lie in one plane:', 'sm') + note(355, 46, 'coplanar, so dependent', 'sm') + note(355, 72, 'd sticks out of it', 'sm'),
-  'a, b and c are coplanar: c is a combination of a and b. d is not in their plane, so a, b and d are independent and every vector in space is built from them.',
+  'a, b and c are coplanar: c is a combination of a and b. d is not in their plane, so a, b and d are independent, and every vector in space can be built from them.',
   'A shaded plane containing three arrows a, b and c, and a fourth arrow d rising out of the plane') ?>
-<p>In space, any three <strong>non-coplanar</strong> vectors $\vec a, \vec b, \vec c$ play the role $\hat i, \hat j, \hat k$ play: every vector is $\vec r = x\vec a + y\vec b + z\vec c$ for exactly one triple $(x, y, z)$. That uniqueness gives the most useful move in the chapter.</p>
+<p>In space, any three <strong>non-coplanar</strong> vectors $\vec a$, $\vec b$, $\vec c$ can play the part that $\hat i$, $\hat j$, $\hat k$ play: every vector is $\vec r = x\vec a + y\vec b + z\vec c$ for exactly one triple $(x, y, z)$. Such a set is called a <strong>basis</strong>. The uniqueness gives the most useful move in the chapter.</p>
 <callout kind="key" title="Comparing coefficients">
-<p>If $\vec a, \vec b, \vec c$ are non-coplanar and $x\vec a + y\vec b + z\vec c = x'\vec a + y'\vec b + z'\vec c$, then $x = x'$, $y = y'$ and $z = z'$. One vector equation becomes three ordinary equations.</p>
+<p>If $\vec a$, $\vec b$, $\vec c$ are non-coplanar and $x\vec a + y\vec b + z\vec c = x'\vec a + y'\vec b + z'\vec c$, then $x = x'$, $y = y'$ and $z = z'$. One vector equation becomes three ordinary equations. (In a plane, with two non-collinear vectors, it becomes two.)</p>
 </callout>
 <callout kind="trap" title="Only for independent vectors">
-<p>You may compare coefficients only when the vectors are independent (non-collinear in the plane, non-coplanar in space). With $\vec b = 2\vec a$, the equation $3\vec a + \vec b = \vec a + 2\vec b$ is true, yet $3 \ne 1$.</p>
+<p>You may compare coefficients only when the vectors are independent — non-collinear in a plane, non-coplanar in space. With $\vec b = 2\vec a$, the equation $3\vec a + \vec b = \vec a + 2\vec b$ is true (both sides are $5\vec a$), yet $3 \ne 1$.</p>
 </callout>
-<p>The same thinking handles <strong>coplanar points</strong>: $A, B, C, D$ lie in one plane exactly when $\vec{AD} = x\,\vec{AB} + y\,\vec{AC}$ for some $x, y$. Lesson 9 turns this into a single determinant.</p>
 </card>
 
 <q type="integer" answer="-1" title="Compare coefficients">
 <stem>$\vec a$ and $\vec b$ are non-collinear, and $(2x - 1)\vec a + (y + 2)\vec b = 3\vec a - \vec b$. Find $x + y$.</stem>
-<sol><p>Since $\vec a \not\parallel \vec b$, compare coefficients: $2x - 1 = 3$ and $y + 2 = -1$, so $x = 2$, $y = -3$ and $x + y = -1$. <strong>Answer: −1.</strong></p></sol>
+<sol><p>Because $\vec a$ and $\vec b$ are not parallel, the coefficients must match: $2x - 1 = 3$ and $y + 2 = -1$. So $x = 2$, $y = -3$ and $x + y = -1$. <strong>Answer: −1.</strong></p></sol>
 </q>
 
 <q type="multi" answer="A,C" title="Dependent or not?">
@@ -134,23 +135,65 @@ $$\vec r = x\,\vec a + y\,\vec b$$
 <opt>$\{\hat i,\ \hat j\}$</opt>
 <opt>$\{\hat i,\ \hat j,\ \hat i + \hat j\}$</opt>
 <opt>$\{\hat i,\ \hat j,\ \hat k\}$</opt>
-<sol><p>(A) $2\vec a - (2\vec a) = \vec 0$ with non-zero coefficients: dependent. (B) $\hat i$, $\hat j$ are not parallel: independent. (C) $\hat i + \hat j - (\hat i + \hat j) = \vec 0$, all three lie in the $xy$-plane: dependent. (D) the axes are not coplanar: independent. <strong>Answer: A, C.</strong></p></sol>
-</q>
-
-<q type="integer" answer="2" pyq="JEE Main 2023">
-<stem>Let $\vec a$, $\vec b$ and $\vec c$ be three non-zero non-coplanar vectors. Let the position vectors of four points $A$, $B$, $C$ and $D$ be $\vec a - \vec b + \vec c$, $\ \lambda\vec a - 3\vec b + 4\vec c$, $\ -\vec a + 2\vec b - 3\vec c$ and $\ 2\vec a - 4\vec b + 6\vec c$ respectively. If $\vec{AB}$, $\vec{AC}$ and $\vec{AD}$ are coplanar, then $\lambda$ is equal to ______.</stem>
-<hint>Coplanar means $\vec{AD} = x\,\vec{AC} + y\,\vec{AB}$. Find the three arrows by head minus tail, then compare the coefficients of $\vec b$ and $\vec c$ first: they don’t involve $\lambda$.</hint>
-<sol><p>$\vec{AB} = (\lambda - 1)\vec a - 2\vec b + 3\vec c$, $\ \vec{AC} = -2\vec a + 3\vec b - 4\vec c$, $\ \vec{AD} = \vec a - 3\vec b + 5\vec c$.</p>
-<p>Write $\vec{AD} = x\,\vec{AB} + y\,\vec{AC}$ and compare coefficients (allowed, since $\vec a, \vec b, \vec c$ are non-coplanar):</p>
-<p>$\vec b$: $-3 = -2x + 3y$; $\ \vec c$: $5 = 3x - 4y$. These give $y = 1$, $x = 3$.</p>
-<p>$\vec a$: $1 = (\lambda - 1)x - 2y = 3(\lambda - 1) - 2$, so $\lambda = 2$. <strong>Answer: 2.</strong></p></sol>
+<sol><p>(A) $2\vec a - (2\vec a) = \vec 0$ uses non-zero coefficients: dependent. (B) $\hat i$ and $\hat j$ are not parallel: independent. (C) $\hat i + \hat j - (\hat i + \hat j) = \vec 0$, and all three lie in the $xy$-plane: dependent. (D) The three axes are not coplanar: independent. <strong>Answer: A, C.</strong></p></sol>
 </q>
 
 <q type="reveal" answer="No. They are independent, so not coplanar." title="Think, then reveal">
 <stem>Are the vectors $\hat i + \hat j$, $\ \hat j + \hat k$ and $\ \hat k + \hat i$ coplanar? Decide before you reveal.</stem>
-<sol><p>Suppose $x(\hat i + \hat j) + y(\hat j + \hat k) + z(\hat k + \hat i) = \vec 0$. Comparing components: $x + z = 0$, $x + y = 0$, $y + z = 0$. Adding all three, $x + y + z = 0$, and then each one is zero. Only the trivial combination works, so the three vectors are independent and <strong>not</strong> coplanar.</p></sol>
+<sol><p>Suppose $x(\hat i + \hat j) + y(\hat j + \hat k) + z(\hat k + \hat i) = \vec 0$. Comparing components: $x + z = 0$, $x + y = 0$ and $y + z = 0$. Adding all three gives $x + y + z = 0$, and subtracting each equation from that leaves $y = 0$, $z = 0$, $x = 0$. Only the trivial combination works, so the three vectors are independent and <strong>not</strong> coplanar.</p></sol>
 </q>
 
-<callout kind="recap" label="Mission log" title="Lesson 5 in five lines">
-<p>With non-parallel thrusters $\vec a$, $\vec b$, Vayu reaches every point of the lake: $\vec r = x\vec a + y\vec b$, uniquely. Collinear vectors: $\vec b = \lambda\vec a$; collinear points: $\vec{AC} = t\,\vec{AB}$. Two vectors are dependent iff collinear; three iff coplanar; four in space always. Three non-coplanar vectors build everything in space, uniquely, so you can compare coefficients, but only for independent vectors. Coplanar points: $\vec{AD} = x\,\vec{AB} + y\,\vec{AC}$.</p>
+<card>
+<h2>Where two lines cross</h2>
+<p>Here is the move at work on a kind of question that JEE Advanced loves. Two lines are drawn inside a triangle, and you are asked in what ratio their crossing point cuts each of them.</p>
+<p><strong>Example.</strong> In triangle $OAB$, $D$ is the midpoint of $OB$ and $E$ divides $OA$ so that $OE : EA = 2 : 1$. The lines $AD$ and $BE$ meet at $P$. Find $AP : PD$ and $BP : PE$.</p>
+<?py fig(420, 200,
+  poly2([(60, 180), (380, 170), (170, 30)], 'shade') + path('M60 180 L380 170 L170 30 Z', 'ln') +
+  seg(380, 170, 115, 105, 'a') + seg(170, 30, 273.3, 173.3, 'v') +
+  pt(60, 180, 'O', '', -12, 10) + pt(380, 170, 'A', '', 12, 8) + pt(170, 30, 'B', '', 0, -6) +
+  pt(115, 105, 'D', '', -14, 2) + pt(273.3, 173.3, 'E', '', 0, 22) + pt(247.5, 137.5, 'P', 'a', 4, -10),
+  'D is the midpoint of OB; E is two-thirds of the way from O to A. Every point of AD and every point of BE can be written in terms of a and b; P is the point where the two descriptions agree.',
+  'Triangle OAB with the line from A to D, the midpoint of OB, and the line from B to E on OA, crossing at P') ?>
+<p>Put the origin at $O$ and call $\overrightarrow{OA} = \vec a$, $\overrightarrow{OB} = \vec b$. They are not parallel, so we will be allowed to compare coefficients. The two special points are $\vec d = \tfrac12\vec b$ and $\vec e = \tfrac23\vec a$.</p>
+<p><strong>Describe $P$ twice.</strong> On the line $AD$, $\vec p = \vec a + s(\vec d - \vec a) = (1 - s)\,\vec a + \tfrac{s}{2}\,\vec b$. On the line $BE$, $\vec p = \vec b + t(\vec e - \vec b) = \tfrac{2t}{3}\,\vec a + (1 - t)\,\vec b$.</p>
+<p><strong>Compare coefficients.</strong> $1 - s = \tfrac{2t}{3}$ and $\tfrac{s}{2} = 1 - t$. Substituting $t = 1 - \tfrac{s}{2}$ into the first: $1 - s = \tfrac23 - \tfrac{s}{3}$, so $s = \tfrac12$ and $t = \tfrac34$.</p>
+<p><strong>Read off the ratios.</strong> $s = \tfrac12$ puts $P$ halfway from $A$ to $D$, so $AP : PD = 1 : 1$. $t = \tfrac34$ puts $P$ three-quarters of the way from $B$ to $E$, so $BP : PE = 3 : 1$. As a check, both descriptions give $\vec p = \tfrac12\vec a + \tfrac14\vec b$.</p>
+<callout kind="intuition" title="The recipe">
+<p>Choose two independent vectors to describe everything. Write the unknown point as a point of each line, each with its own parameter. Compare coefficients, solve for the two parameters, and read the ratios from them. It works for any two lines in a plane — the medians, bisectors and cevians of a triangle, or the diagonals of a trapezium.</p>
 </callout>
+</card>
+
+<q type="integer" answer="3" title="Your turn">
+<stem>In triangle $ABC$, $D$ is the point of $BC$ with $BD : DC = 1 : 2$, and $E$ is the midpoint of $CA$. The lines $AD$ and $BE$ meet at $P$. If $AP : PD = k : 1$, find $k$.</stem>
+<hint>Put the origin at $A$, with $\vec b$ and $\vec c$ as the two independent vectors. Then $\vec d = \dfrac{2\vec b + \vec c}{3}$ (the weights cross over) and $\vec e = \tfrac12\vec c$.</hint>
+<sol><p>With $A$ as the origin: on $AD$, $\vec p = s\,\vec d = \tfrac{2s}{3}\,\vec b + \tfrac{s}{3}\,\vec c$. On $BE$, $\vec p = \vec b + t(\vec e - \vec b) = (1 - t)\,\vec b + \tfrac{t}{2}\,\vec c$.</p>
+<p>Comparing coefficients: $\tfrac{2s}{3} = 1 - t$ and $\tfrac{s}{3} = \tfrac{t}{2}$. The second gives $t = \tfrac{2s}{3}$, and then the first gives $\tfrac{4s}{3} = 1$, so $s = \tfrac34$. $P$ is three-quarters of the way from $A$ to $D$: $AP : PD = 3 : 1$. (And $t = \tfrac12$, so $P$ is also the midpoint of $BE$.) <strong>Answer: 3.</strong></p></sol>
+</q>
+
+<card>
+<h2>Coplanar points</h2>
+<p>The same thinking handles <strong>four points</strong>. $A$, $B$, $C$, $D$ lie in one plane exactly when the three arrows from one of them are coplanar:</p>
+$$\overrightarrow{AD} = x\,\overrightarrow{AB} + y\,\overrightarrow{AC} \quad\text{for some } x, y.$$
+<p>In position vectors this says $\vec d = (1 - x - y)\,\vec a + x\,\vec b + y\,\vec c$: a combination of $\vec a$, $\vec b$, $\vec c$ whose <strong>coefficients add up to 1</strong>. That is the three-point version of the line equation $(1 - t)\vec a + t\vec b$, whose coefficients also add up to 1. Lesson 11 turns the whole test into a single determinant.</p>
+</card>
+
+<q type="integer" answer="2" pyq="JEE Main 2023">
+<stem>Let $\vec a$, $\vec b$ and $\vec c$ be three non-zero non-coplanar vectors. Let the position vectors of four points $A$, $B$, $C$ and $D$ be $\vec a - \vec b + \vec c$, $\ \lambda\vec a - 3\vec b + 4\vec c$, $\ -\vec a + 2\vec b - 3\vec c$ and $\ 2\vec a - 4\vec b + 6\vec c$ respectively. If $\overrightarrow{AB}$, $\overrightarrow{AC}$ and $\overrightarrow{AD}$ are coplanar, then $\lambda$ is equal to ______.</stem>
+<hint>Coplanar means $\overrightarrow{AD} = x\,\overrightarrow{AB} + y\,\overrightarrow{AC}$. Find the three arrows by head minus tail, then compare the coefficients of $\vec b$ and $\vec c$ first — they don’t involve $\lambda$.</hint>
+<sol><p>$\overrightarrow{AB} = (\lambda - 1)\vec a - 2\vec b + 3\vec c$, $\ \overrightarrow{AC} = -2\vec a + 3\vec b - 4\vec c$, $\ \overrightarrow{AD} = \vec a - 3\vec b + 5\vec c$.</p>
+<p>Write $\overrightarrow{AD} = x\,\overrightarrow{AB} + y\,\overrightarrow{AC}$ and compare coefficients, which is allowed because $\vec a$, $\vec b$, $\vec c$ are non-coplanar. From $\vec b$: $-3 = -2x + 3y$. From $\vec c$: $5 = 3x - 4y$. These give $y = 1$ and $x = 3$.</p>
+<p>From $\vec a$: $1 = (\lambda - 1)x - 2y = 3(\lambda - 1) - 2$, so $\lambda = 2$. <strong>Answer: 2.</strong></p></sol>
+</q>
+
+<card>
+<callout kind="recap">
+<ul>
+<li>Collinear vectors: $\vec b = \lambda\vec a$. Collinear points: $\overrightarrow{AC} = t\,\overrightarrow{AB}$, or a vanishing combination whose coefficients add to 0.</li>
+<li>The line through $A$ and $B$: $\vec r = (1 - t)\vec a + t\vec b$ — coefficients adding to 1.</li>
+<li>Two non-collinear vectors build every vector of their plane, uniquely; three non-coplanar vectors build every vector in space, uniquely. Two vectors are dependent iff collinear, three iff coplanar, four in space always.</li>
+<li><strong>Compare coefficients</strong> — but only for independent vectors.</li>
+<li>Where two lines cross: describe the point on each line with its own parameter, compare coefficients, read off the ratios.</li>
+<li>Coplanar points: $\overrightarrow{AD} = x\,\overrightarrow{AB} + y\,\overrightarrow{AC}$.</li>
+</ul>
+</callout>
+</card>

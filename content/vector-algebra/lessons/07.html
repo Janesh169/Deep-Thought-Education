@@ -1,24 +1,21 @@
-<q type="integer" answer="0" title="Flashback · Lesson 6">
-<stem>Find $(3\hat i - 2\hat j + \hat k)\cdot(2\hat i + 4\hat j + 2\hat k)$, and decide what it tells you about the two vectors.</stem>
-<sol><p>$6 - 8 + 2 = 0$: the two vectors are perpendicular. <strong>Answer: 0.</strong></p></sol>
-</q>
-
 <card>
-<h2>Headwind or crosswind?</h2>
-<p>Vayu is flying a straight survey line along the lake when the wind picks up, blowing at an angle to its course. The flight computer needs two numbers. How much of the wind is a <strong>headwind</strong> (along the route, slowing Vayu down), and how much is a <strong>crosswind</strong> (sideways, pushing it off the line)?</p>
-<?py fig(460, 200,
-  seg(20, 150, 440, 150, '', True, True) + note(430, 168, 'the survey line', 'sm', 'end') + drone(120, 150, 0.6) +
-  vec(120, 150, 360, 70, '~w', 'v', 0.55, 14) +
-  vec(120, 150, 360, 150, '', 'w') + vec(360, 150, 360, 70, '', 'p', dash=True) + rtm(360, 150, 180, 90, 10) +
-  note(240, 172, 'along the line (headwind or tailwind)', 'sm') + note(372, 110, 'across: crosswind', 'sm', 'start'),
-  'Every wind splits uniquely into a part along the route and a part perpendicular to it. The dot product finds both.',
-  'A drone on a dashed route line with a wind arrow w at an angle, split into a part along the line and a perpendicular part') ?>
-<p>That split, into a part <em>along</em> a direction and a part <em>across</em> it, is the most useful thing the dot product does.</p>
+<h2>Landing in a crosswind</h2>
+<p>Runways are numbered by the compass direction they point in, divided by ten: an aircraft landing on runway 27 is heading 270°, due west. Now suppose the airport’s report — the METAR from Lesson 1 — says the wind is <code>30020KT</code>: 20 knots, from 300°. The wind is not straight down the runway; it arrives $30^\circ$ off to one side.</p>
+<?py fig(460, 220,
+  '<rect class="ln" x="30" y="150" width="400" height="30" rx="3"/>' + line(60, 165, 400, 165, 'ln thin dash') + note(412, 171, '27', 'sm', 'end') +
+  path('M95 165 l16 -7 v14 z', 'ln acc') + note(120, 200, 'landing heading 270° (due west) ←', 'sm', 'start') +
+  vec(180, 50, 310, 125, '~w', 'v', 0.6, -15) + vec(180, 50, 310, 50, '', 'w') + vec(310, 50, 310, 125, '', 'p', dash=True) + rtm(310, 50, 180, 270, 10) +
+  arc(180, 50, 36, -30, 0, '30°', 'w', 52) +
+  note(245, 40, 'headwind: 20 cos 30° ≈ 17 kt') + note(318, 92, 'crosswind:', 'sm', 'start') + note(318, 108, '20 sin 30° = 10 kt', 'sm', 'start'),
+  'The wind, 20 knots at 30° to the runway, splits into a part along the runway (a headwind, which helps) and a part across it (a crosswind, which pushes the aircraft sideways).',
+  'A horizontal runway marked 27, with an aircraft landing towards the west, and a wind arrow at 30 degrees to the runway split into a headwind along the runway and a crosswind across it') ?>
+<p>The pilot needs two numbers. The part of the wind blowing straight down the runway, against the aircraft, is a <strong>headwind</strong>: it is helpful, because it lowers the speed over the ground at touchdown. The part blowing <em>across</em> the runway is a <strong>crosswind</strong>: it pushes the aircraft sideways, and every aircraft’s flight manual lists the strongest crosswind its test pilots have demonstrated landing in. Here the headwind is $20\cos 30^\circ \approx 17$ knots and the crosswind $20\sin 30^\circ = 10$ knots.</p>
+<p>Splitting a vector into a part <em>along</em> a direction and a part <em>across</em> it is the most useful thing the dot product does. This lesson is about that split, and about the many questions it answers.</p>
 </card>
 
 <card>
 <h2>Projections: the shadow of a vector</h2>
-<p>Shine a light straight down onto the line of $\vec a$. The shadow of $\vec b$ on that line has signed length $|\vec b|\cos\theta$. This number is the <strong>scalar projection</strong> (or component) of $\vec b$ on $\vec a$:</p>
+<p>Shine a light straight down onto the line of $\vec a$. The shadow of $\vec b$ on that line has a signed length $|\vec b|\cos\theta$. This number is the <strong>scalar projection</strong> — or <strong>component</strong> — of $\vec b$ on $\vec a$, and the dot product gives it directly:</p>
 $$\text{projection of } \vec b \text{ on } \vec a \;=\; |\vec b|\cos\theta \;=\; \frac{\vec a\cdot\vec b}{|\vec a|} \;=\; \vec b\cdot\hat a$$
 <?py fig(420, 190,
   seg(20, 150, 410, 150, 'a', True, True) + pt(60, 150, 'O', '', -10, 16) + vec(60, 150, 230, 150, '~a', 'a', 0.5, 14) +
@@ -26,11 +23,12 @@ $$\text{projection of } \vec b \text{ on } \vec a \;=\; |\vec b|\cos\theta \;=\;
   '<line class="ln wrn" x1="60" y1="150" x2="300" y2="150" style="stroke-width:6;opacity:.45"/>' +
   arc(60, 150, 34, 0, 24.6, 'θ', 'w', 48) + note(180, 176, '|b| cos θ = a·b / |a|', 'sm'),
   'The projection of b on a is the length of b’s shadow on the line of a. It is negative when the angle is obtuse and the shadow falls backwards.',
-  'Vector a along a dashed line and vector b at angle theta; a perpendicular drop from the head of b marks its shadow on the line') ?>
-<p>It is negative when $\theta$ is obtuse. Turn the shadow back into a vector by pointing it along $\hat a$, and you get the <strong>vector projection</strong>:</p>
-$$\vec b_\parallel = \left(\frac{\vec a\cdot\vec b}{|\vec a|^2}\right)\vec a = (\vec b\cdot\hat a)\,\hat a$$
+  'Vector a along a dashed line and vector b at angle theta; a perpendicular dropped from the head of b marks its shadow on the line') ?>
+<p>The projection is negative when $\theta$ is obtuse — the shadow falls behind $O$. Turn the shadow back into a vector by pointing it along $\hat a$ and you get the <strong>vector projection</strong> of $\vec b$ on $\vec a$:</p>
+$$\vec b_\parallel = (\vec b\cdot\hat a)\,\hat a = \left(\frac{\vec a\cdot\vec b}{|\vec a|^2}\right)\vec a$$
+<p>So the components of a vector along the axes are just its projections on $\hat i$, $\hat j$ and $\hat k$: $x = \vec r\cdot\hat i$, $y = \vec r\cdot\hat j$, $z = \vec r\cdot\hat k$. That gives a neat way to write any vector, $\vec r = (\vec r\cdot\hat i)\hat i + (\vec r\cdot\hat j)\hat j + (\vec r\cdot\hat k)\hat k$, which matters again in Lesson 13.</p>
 <callout kind="trap" title="Which one are you projecting ON?">
-<p>The projection of $\vec b$ on $\vec a$ divides by $|\vec a|$; the projection of $\vec a$ on $\vec b$ divides by $|\vec b|$. The dot product on top is the same; the bottom is the length of the vector you project <em>on</em>. Mixing them up is the most common slip in this topic.</p>
+<p>The projection of $\vec b$ on $\vec a$ divides by $|\vec a|$; the projection of $\vec a$ on $\vec b$ divides by $|\vec b|$. The dot product on top is the same; the length underneath always belongs to the vector you project <em>on</em>. Mixing them up is the commonest slip in this topic. And remember: the scalar projection divides by $|\vec a|$, the vector projection by $|\vec a|^2$.</p>
 </callout>
 </card>
 
@@ -40,18 +38,28 @@ $$\vec b_\parallel = \left(\frac{\vec a\cdot\vec b}{|\vec a|^2}\right)\vec a = (
 <opt>$4$</opt>
 <opt>$\tfrac49$</opt>
 <opt>$\tfrac{4}{3\sqrt2}$</opt>
-<sol><p>$\dfrac{(4)(1) + (1)(-2) + (1)(2)}{|\hat i - 2\hat j + 2\hat k|} = \dfrac{4}{3}$. (Option C divides by the length squared, D by the length of the wrong vector.) <strong>Answer (A).</strong></p></sol>
+<sol><p>$\dfrac{(4)(1) + (1)(-2) + (1)(2)}{|\hat i - 2\hat j + 2\hat k|} = \dfrac{4}{3}$. Option (C) divides by the length squared, and (D) by the length of the wrong vector, $|4\hat i + \hat j + \hat k| = 3\sqrt2$. <strong>Answer (A).</strong></p></sol>
 </q>
 
 <card>
 <h2>Along and across</h2>
-<p>Whatever is left of $\vec b$ after taking away its part along $\vec a$ is perpendicular to $\vec a$:</p>
+<p>Whatever is left of $\vec b$ after its along-part is taken away is perpendicular to $\vec a$. So every vector splits, in exactly one way, into a part parallel to $\vec a$ and a part perpendicular to it:</p>
 $$\vec b = \underbrace{\frac{\vec a\cdot\vec b}{|\vec a|^2}\,\vec a}_{\text{along }\vec a} \;+\; \underbrace{\left(\vec b - \frac{\vec a\cdot\vec b}{|\vec a|^2}\,\vec a\right)}_{\text{across }\vec a}$$
-<p>Check by dotting the second part with $\vec a$: $\vec a\cdot\vec b - \dfrac{\vec a\cdot\vec b}{|\vec a|^2}|\vec a|^2 = 0$. And because the two parts are perpendicular, Pythagoras holds: $|\vec b|^2 = |\vec b_\parallel|^2 + |\vec b_\perp|^2$. The length of the “across” part is the distance from the head of $\vec b$ to the line of $\vec a$.</p>
+<p>To check that the second part really is perpendicular, dot it with $\vec a$: $\vec a\cdot\vec b - \dfrac{\vec a\cdot\vec b}{|\vec a|^2}|\vec a|^2 = 0$. Because the two parts are at right angles, Pythagoras holds: $|\vec b|^2 = |\vec b_\parallel|^2 + |\vec b_\perp|^2$.</p>
+<p>The across-part has a meaning of its own. Its length is the <strong>distance from the head of $\vec b$ to the line of $\vec a$</strong>. So to find the distance from a point $P$ to the line through $A$ in the direction $\hat u$, split $\overrightarrow{AP}$:</p>
+$$d^2 = |\overrightarrow{AP}|^2 - (\overrightarrow{AP}\cdot\hat u)^2$$
+<p>(Lesson 10 gives a second formula for the same distance, using the cross product.)</p>
 </card>
 
 <lab sim="va-split-lab" title="Along and across">
-<p><strong>Try:</strong> (1) Drag $\vec b$ until the “along” arrow vanishes: that is exactly when $\vec a\cdot\vec b = 0$. (2) Drag $\vec b$ behind $O$: the along-part flips to point backwards (a negative projection). (3) Turn on <em>Swap</em>: projecting $\vec a$ on $\vec b$ gives a different picture and a different number. (4) <em>Bisect the angle</em> comes up two cards from now.</p>
+<p>Drag the heads of $\vec a$ and $\vec b$.</p>
+<p><strong>Try these, in order:</strong></p>
+<ol>
+<li>Drag $\vec b$ until the along-arrow vanishes. That happens exactly when $\vec a\cdot\vec b = 0$.</li>
+<li>Drag $\vec b$ behind $O$. The along-part flips to point backwards: a negative projection.</li>
+<li>Turn on <em>Swap</em>. Projecting $\vec a$ on $\vec b$ gives a different picture and a different number.</li>
+<li><em>Bisect the angle</em> belongs to the card after the breather.</li>
+</ol>
 </lab>
 
 <q type="single" answer="B" pyq="JEE Main 2025">
@@ -61,7 +69,7 @@ $$\vec b = \underbrace{\frac{\vec a\cdot\vec b}{|\vec a|^2}\,\vec a}_{\text{alon
 <opt>16</opt>
 <opt>18</opt>
 <sol><p>The two parts add up to $\vec a$: $\vec a = \dfrac{1}{11}\left(48 - 4,\ 16 - 5,\ -16 - 17\right) = \dfrac{1}{11}(44, 11, -33) = 4\hat i + \hat j - 3\hat k$.</p>
-<p>So $\alpha^2 + \beta^2 + \gamma^2 = 16 + 1 + 9 = 26$. (Check: the second part really is perpendicular to $\vec b$: $-12 - 5 + 17 = 0$.) <strong>Answer (B).</strong></p></sol>
+<p>So $\alpha^2 + \beta^2 + \gamma^2 = 16 + 1 + 9 = 26$. (As a check, the second part really is perpendicular to $\vec b$: $-12 - 5 + 17 = 0$.) <strong>Answer (B).</strong></p></sol>
 </q>
 
 <q type="single" answer="A" pyq="JEE Main 2025">
@@ -71,71 +79,84 @@ $$\vec b = \underbrace{\frac{\vec a\cdot\vec b}{|\vec a|^2}\,\vec a}_{\text{alon
 <opt>252</opt>
 <opt>232</opt>
 <hint>The two parts are perpendicular, so $|\vec v_1|^2 + |\vec v_2|^2 = |\vec v|^2$. You only need $\lambda$.</hint>
-<sol><p>$\vec u\cdot\vec v = 6 - 1 = 5$, $|\vec u| = \sqrt{10}$, $|\vec v| = \sqrt{5 + \lambda^2}$. Then $\dfrac{5}{\sqrt{10}\sqrt{5 + \lambda^2}} = \dfrac{\sqrt5}{2\sqrt7}$ gives $\sqrt{50}\sqrt{5 + \lambda^2} = 10\sqrt7$, so $5 + \lambda^2 = 14$.</p>
+<sol><p>$\vec u\cdot\vec v = 6 - 1 = 5$, $|\vec u| = \sqrt{10}$ and $|\vec v| = \sqrt{5 + \lambda^2}$. The angle condition is $\dfrac{5}{\sqrt{10}\sqrt{5 + \lambda^2}} = \dfrac{\sqrt5}{2\sqrt7}$, which gives $\sqrt{50}\sqrt{5 + \lambda^2} = 10\sqrt7$, so $5 + \lambda^2 = 14$.</p>
 <p>By Pythagoras, $|\vec v_1|^2 + |\vec v_2|^2 = |\vec v|^2 = 14$. <strong>Answer (A).</strong></p></sol>
 </q>
 
+<q type="integer" answer="18" title="How far from the line?">
+<stem>Find the square of the distance from the point $P(6, 1, 1)$ to the line through $A(1, 0, 0)$ in the direction of $\hat i + 2\hat j + 2\hat k$.</stem>
+<sol><p>$\overrightarrow{AP} = 5\hat i + \hat j + \hat k$, with $|\overrightarrow{AP}|^2 = 27$. The unit vector along the line is $\hat u = \tfrac13(1, 2, 2)$, so the along-part has length $\overrightarrow{AP}\cdot\hat u = \tfrac13(5 + 2 + 2) = 3$. The across-part, by Pythagoras, has squared length $27 - 9 = 18$. <strong>Answer: 18.</strong></p></sol>
+</q>
+
 <q type="single" answer="B" pyq="AIEEE 2012">
-<stem>Let $ABCD$ be a parallelogram such that $\vec{AB} = \vec q$, $\vec{AD} = \vec p$ and $\angle BAD$ is an acute angle. If $\vec r$ is the vector that coincides with the altitude directed from the vertex $B$ to the side $AD$, then $\vec r$ is given by</stem>
+<stem>Let $ABCD$ be a parallelogram such that $\overrightarrow{AB} = \vec q$, $\overrightarrow{AD} = \vec p$ and $\angle BAD$ is an acute angle. If $\vec r$ is the vector that coincides with the altitude directed from the vertex $B$ to the side $AD$, then $\vec r$ is given by</stem>
 <opt>$\vec r = 3\vec q - \dfrac{3(\vec p\cdot\vec q)}{\vec p\cdot\vec p}\,\vec p$</opt>
 <opt>$\vec r = -\vec q + \dfrac{\vec p\cdot\vec q}{\vec p\cdot\vec p}\,\vec p$</opt>
 <opt>$\vec r = \vec q - \dfrac{\vec p\cdot\vec q}{\vec p\cdot\vec p}\,\vec p$</opt>
 <opt>$\vec r = -3\vec q + \dfrac{3(\vec p\cdot\vec q)}{\vec p\cdot\vec p}\,\vec p$</opt>
-<hint>Take $A$ as the origin. The foot $F$ of the altitude on $AD$ is the vector projection of $\vec q$ on $\vec p$. Then $\vec r = \vec{BF}$, head minus tail.</hint>
-<sol><p>With $A$ as the origin, $B$ is at $\vec q$ and the foot of the perpendicular from $B$ to line $AD$ is $\vec f = \dfrac{\vec p\cdot\vec q}{\vec p\cdot\vec p}\,\vec p$, the projection of $\vec q$ along $\vec p$.</p>
-<p>The altitude runs from $B$ to $F$: $\vec r = \vec f - \vec q = -\vec q + \dfrac{\vec p\cdot\vec q}{\vec p\cdot\vec p}\,\vec p$. (Option C is the same segment pointing the wrong way, from $F$ to $B$.) <strong>Answer (B).</strong></p></sol>
+<hint>Take $A$ as the origin. The foot $F$ of the altitude on $AD$ is the vector projection of $\vec q$ on $\vec p$. Then $\vec r = \overrightarrow{BF}$, head minus tail.</hint>
+<sol><p>With $A$ as the origin, $B$ is at $\vec q$, and the foot of the perpendicular from $B$ to the line $AD$ is the along-part of $\vec q$: $\vec f = \dfrac{\vec p\cdot\vec q}{\vec p\cdot\vec p}\,\vec p$.</p>
+<p>The altitude runs from $B$ to $F$, so $\vec r = \vec f - \vec q = -\vec q + \dfrac{\vec p\cdot\vec q}{\vec p\cdot\vec p}\,\vec p$ — minus the across-part. Option (C) is the same segment pointing the wrong way, from $F$ to $B$. <strong>Answer (B).</strong></p></sol>
 </q>
 
 <callout kind="breather" title="Shake it out">
 <div class="breathe" aria-hidden="true"><i></i></div>
-<p>Shake out your hands and wrists, then take two slow breaths with the ring. Next: bisectors, and vectors that add up to nothing.</p>
+<p>Shake out your hands and wrists, then take two slow breaths with the ring.</p>
+<p>Then: bisecting an angle, mirrors, and building vectors to order.</p>
 </callout>
 
 <card>
 <h2>Bisecting an angle</h2>
-<p>Add two <em>unit</em> vectors $\hat a$ and $\hat b$. They have equal lengths, so they form a rhombus, and the diagonal of a rhombus bisects its angle. So $\hat a + \hat b$ points along the <strong>internal bisector</strong> of the angle between $\vec a$ and $\vec b$, and $\hat a - \hat b$ along the <strong>external</strong> one. The two diagonals of a rhombus are perpendicular, and indeed $(\hat a + \hat b)\cdot(\hat a - \hat b) = 1 - 1 = 0$.</p>
+<p>Add two <em>unit</em> vectors $\hat a$ and $\hat b$. They have equal lengths, so the parallelogram they make is a rhombus, and the diagonal of a rhombus bisects its angle. So $\hat a + \hat b$ points along the <strong>internal bisector</strong> of the angle between $\vec a$ and $\vec b$. The other diagonal, $\hat a - \hat b$, points along the <strong>external</strong> bisector; the two diagonals of a rhombus are perpendicular, and indeed $(\hat a + \hat b)\cdot(\hat a - \hat b) = 1 - 1 = 0$.</p>
 <?py fig(380, 190,
   poly2([(60, 165), (190, 165), (290.7, 82.8), (160.7, 82.8)], 'shade-w') +
   vec(60, 165, 300, 165, '', 'a', thin=True) + vec(60, 165, 240, 18, '', 'v', thin=True) + vt(292, 184, '~a', 'a') + vt(234, 16, '~b', 'v', 'end') +
   vec(60, 165, 190, 165, '^a', 'a', 0.5, -15) + vec(60, 165, 160.7, 82.8, '^b', 'v', 0.5, 14) + seg(190, 165, 290.7, 82.8, '', True, True) + seg(160.7, 82.8, 290.7, 82.8, '', True, True) +
   vec(60, 165, 290.7, 82.8, '^a + ^b', 'w', 0.82, -16) + arc(60, 165, 44, 0, 19.6, '', 'w') + arc(60, 165, 52, 19.6, 39.2, '', 'w'),
-  'Unit vectors along a and b make a rhombus. Its diagonal, â + b̂, splits the angle between a and b into two equal halves.',
+  'The unit vectors along a and b make a rhombus. Its diagonal, â + b̂, splits the angle between a and b into two equal halves.',
   'Unit vectors a-hat and b-hat from O forming a rhombus, with the diagonal a-hat plus b-hat bisecting the angle') ?>
-<p>Example: for $\vec a = 2\hat i - \hat j + 2\hat k$ ($|\vec a| = 3$) and $\vec b = 3\hat i + 4\hat k$ ($|\vec b| = 5$), the internal bisector is along $\tfrac13(2, -1, 2) + \tfrac15(3, 0, 4) = \tfrac{1}{15}(19, -5, 22)$, that is, along $19\hat i - 5\hat j + 22\hat k$.</p>
+<p><strong>Example.</strong> For $\vec a = 2\hat i - \hat j + 2\hat k$ ($|\vec a| = 3$) and $\vec b = 3\hat i + 4\hat k$ ($|\vec b| = 5$), the internal bisector points along $\tfrac13(2, -1, 2) + \tfrac15(3, 0, 4) = \tfrac{1}{15}(19, -5, 22)$, that is, along $19\hat i - 5\hat j + 22\hat k$.</p>
 <callout kind="trap" title="Unit vectors first">
-<p>$\vec a + \vec b$ bisects the angle only when $|\vec a| = |\vec b|$. Always normalise first.</p>
+<p>$\vec a + \vec b$ bisects the angle only when $|\vec a| = |\vec b|$. With unequal lengths the parallelogram is not a rhombus, and its diagonal leans towards the longer vector. Always normalise first.</p>
 </callout>
 </card>
 
+<q type="single" answer="A" title="Three units along the bisector">
+<stem>Let $\vec a = 7\hat i - 4\hat j - 4\hat k$ and $\vec b = -2\hat i - \hat j + 2\hat k$. The vector of length 3 along the internal bisector of the angle between $\vec a$ and $\vec b$, pointing into that angle, is</stem>
+<opt>$\dfrac{1}{\sqrt6}(\hat i - 7\hat j + 2\hat k)$</opt>
+<opt>$\dfrac13(\hat i - 7\hat j + 2\hat k)$</opt>
+<opt>$\dfrac{1}{\sqrt6}(5\hat i - 5\hat j - 2\hat k)$</opt>
+<opt>$\dfrac{1}{\sqrt6}(-\hat i + 7\hat j - 2\hat k)$</opt>
+<sol><p>$|\vec a| = 9$ and $|\vec b| = 3$, so $\hat a + \hat b = \tfrac19(7, -4, -4) + \tfrac19(-6, -3, 6) = \tfrac19(1, -7, 2)$. The direction is $(1, -7, 2)$, of length $\sqrt{54} = 3\sqrt6$, and a vector of length 3 along it is $\dfrac{3}{3\sqrt6}(1, -7, 2) = \dfrac{1}{\sqrt6}(\hat i - 7\hat j + 2\hat k)$.</p>
+<p>(C) is the trap: it adds $\vec a + \vec b = (5, -5, -2)$ without normalising, and so leans towards the longer vector $\vec a$. (D) points out of the angle, and (B) has the wrong length. <strong>Answer (A).</strong></p></sol>
+</q>
+
 <card>
-<h2>When vectors add up to nothing</h2>
-<p>If $\vec a + \vec b + \vec c = \vec 0$, move one vector across and square: $\vec a + \vec b = -\vec c$ gives</p>
-$$|\vec a|^2 + |\vec b|^2 + 2\,\vec a\cdot\vec b = |\vec c|^2$$
-<p>so every dot product is fixed by the three lengths. For three <strong>unit</strong> vectors adding to zero, squaring the whole sum gives $3 + 2(\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a) = 0$, so</p>
-$$\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a = -\tfrac32$$
-<p>and each pair is at $120°$, like the three blades of a ceiling fan, or the sides of an equilateral triangle drawn head to tail.</p>
+<h2>Mirrors</h2>
+<p>A mirror keeps one part of a vector and flips the other. Reflect $\vec r$ in a <strong>plane</strong> with unit normal $\hat n$: the part along the mirror survives and the part along $\hat n$ reverses, so</p>
+$$\vec r\,' = \vec r - 2(\vec r\cdot\hat n)\,\hat n.$$
+<p>That is exactly how a ray of light bounces off a flat mirror, and how a billiard ball comes off a cushion. Reflecting in a <strong>line</strong> along $\hat u$ does the opposite — it keeps the along-part and flips the across-part — so $\vec r\,' = 2(\vec r\cdot\hat u)\,\hat u - \vec r$. In every case the length doesn’t change, which is a useful check.</p>
 </card>
 
-<q type="single" answer="D" pyq="JEE Main 2026">
-<stem>For three unit vectors $\vec a, \vec b, \vec c$ satisfying $|\vec a - \vec b|^2 + |\vec b - \vec c|^2 + |\vec c - \vec a|^2 = 9$ and $|2\vec a + k\vec b + k\vec c| = 3$, the positive value of $k$ is</stem>
-<opt>3</opt>
-<opt>6</opt>
-<opt>4</opt>
-<opt>5</opt>
-<hint>Expand the first condition to find $\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a$. Then look at $|\vec a + \vec b + \vec c|^2$.</hint>
-<sol><p>$|\vec a - \vec b|^2 + |\vec b - \vec c|^2 + |\vec c - \vec a|^2 = 6 - 2(\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a) = 9$, so the sum of dot products is $-\tfrac32$.</p>
-<p>Then $|\vec a + \vec b + \vec c|^2 = 3 + 2\left(-\tfrac32\right) = 0$: $\vec a + \vec b + \vec c = \vec 0$, so $\vec b + \vec c = -\vec a$.</p>
-<p>$|2\vec a + k(\vec b + \vec c)| = |(2 - k)\vec a| = |2 - k| = 3$, so $k = 5$ or $k = -1$. The positive value is 5. <strong>Answer (D).</strong></p></sol>
+<q type="single" answer="C" title="A mirror at 45°">
+<stem>The vector $\hat i + 2\hat j$ is reflected in the line through the origin along $\hat i + \hat j$. The reflected vector is</stem>
+<opt>$-\hat i - 2\hat j$</opt>
+<opt>$\hat i - 2\hat j$</opt>
+<opt>$2\hat i + \hat j$</opt>
+<opt>$-2\hat i - \hat j$</opt>
+<sol><p>$\hat u = \tfrac{1}{\sqrt2}(1, 1, 0)$ and $\vec r\cdot\hat u = \tfrac{3}{\sqrt2}$, so $\vec r\,' = 2 \cdot \tfrac{3}{\sqrt2} \cdot \tfrac{1}{\sqrt2}(1, 1, 0) - (1, 2, 0) = (3, 3, 0) - (1, 2, 0) = (2, 1, 0)$. It makes sense: reflecting in the line $y = x$ swaps the two coordinates. The length is still $\sqrt5$. <strong>Answer (C).</strong></p></sol>
 </q>
 
 <card>
 <h2>Building a vector to order</h2>
-<p>A favourite JEE pattern: “a vector $\vec u$ lies in the plane of $\vec a$ and $\vec b$, and satisfies two more conditions”. The recipe never changes:</p>
+<p>A favourite JEE pattern reads: “a vector $\vec u$ lies in the plane of $\vec a$ and $\vec b$, and satisfies two more conditions.” The recipe never changes.</p>
 <ol>
-<li>Coplanar with $\vec a$ and $\vec b$ means $\vec u = x\vec a + y\vec b$ (Lesson 5).</li>
-<li>Turn each condition into an equation by dotting: $\vec u\cdot\vec c = 0$ becomes $x(\vec a\cdot\vec c) + y(\vec b\cdot\vec c) = 0$.</li>
+<li>Lying in the plane of $\vec a$ and $\vec b$ means $\vec u = x\vec a + y\vec b$ (Lesson 5).</li>
+<li>Turn each condition into an equation by dotting: $\vec u\cdot\vec c = 0$ becomes $x(\vec a\cdot\vec c) + y(\vec b\cdot\vec c) = 0$; a projection or a length works the same way.</li>
 <li>Solve the two equations for $x$ and $y$. Work out the dot products $\vec a\cdot\vec a$, $\vec a\cdot\vec b$, $\vec b\cdot\vec b$, … once, at the start.</li>
 </ol>
+<p>The same recipe <strong>rotates</strong> a vector. Turning $\vec a$ through a right angle within some plane produces a vector of the same length, perpendicular to $\vec a$, in that plane — three conditions, and the recipe handles each.</p>
+<p><strong>Example.</strong> $\vec a = \hat i + 2\hat j + 2\hat k$ is turned through a right angle, passing through the positive $x$-axis on the way. Where does it end up? It turns in the plane of $\vec a$ and $\hat i$, so the new vector is $\vec b = x\vec a + y\hat i$. Perpendicular to $\vec a$: $9x + y = 0$, so $\vec b = x(\vec a - 9\hat i) = x(-8, 2, 2)$. Same length: $|x|\sqrt{72} = 3$, so $|x| = \tfrac{1}{2\sqrt2}$. Having passed the $x$-axis, it must lean towards $+\hat i$, which needs $x < 0$. So $\vec b = \tfrac{1}{\sqrt2}(4\hat i - \hat j - \hat k)$. Check: $\vec a\cdot\vec b = \tfrac{1}{\sqrt2}(4 - 2 - 2) = 0$ and $|\vec b|^2 = \tfrac{18}{2} = 9$ ✓.</p>
 </card>
 
 <q type="single" answer="A" pyq="JEE Main 2018">
@@ -146,13 +167,23 @@ $$\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a = -\tfrac32$$
 <opt>84</opt>
 <sol><p>$\vec a\cdot\vec a = 14$, $\vec a\cdot\vec b = 2$, $\vec b\cdot\vec b = 2$. Write $\vec u = x\vec a + y\vec b$.</p>
 <p>$\vec u\cdot\vec a = 14x + 2y = 0$ and $\vec u\cdot\vec b = 2x + 2y = 24$. So $y = -7x$, then $-12x = 24$: $x = -2$, $y = 14$.</p>
-<p>$\vec u = -2(2, 3, -1) + 14(0, 1, 1) = (-4, 8, 16)$, and $|\vec u|^2 = 16 + 64 + 256 = 336$. (Quicker: $|\vec u|^2 = \vec u\cdot(x\vec a + y\vec b) = x(0) + y(24) = 336$.) <strong>Answer (A).</strong></p></sol>
+<p>$\vec u = -2(2, 3, -1) + 14(0, 1, 1) = (-4, 8, 16)$, and $|\vec u|^2 = 16 + 64 + 256 = 336$. (Quicker: $|\vec u|^2 = \vec u\cdot(x\vec a + y\vec b) = x \cdot 0 + y \cdot 24 = 336$.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="IIT-JEE 2011">
+<stem>Let $\vec a = \hat i + \hat j + \hat k$, $\vec b = \hat i - \hat j + \hat k$ and $\vec c = \hat i - \hat j - \hat k$ be three vectors. A vector $\vec v$ in the plane of $\vec a$ and $\vec b$, whose projection on $\vec c$ is $\dfrac{1}{\sqrt3}$, is given by</stem>
+<opt>$\hat i - 3\hat j + 3\hat k$</opt>
+<opt>$-3\hat i - 3\hat j - \hat k$</opt>
+<opt>$3\hat i - \hat j + 3\hat k$</opt>
+<opt>$\hat i + 3\hat j - 3\hat k$</opt>
+<sol><p>$\vec v = x\vec a + y\vec b = (x + y,\ x - y,\ x + y)$: its first and third components are always equal. That alone rules out (A), (B) and (D).</p>
+<p>Confirming (C): $x + y = 3$ and $x - y = -1$ give $x = 1$, $y = 2$, and the projection on $\vec c$ is $\dfrac{\vec v\cdot\vec c}{|\vec c|} = \dfrac{3 + 1 - 3}{\sqrt3} = \dfrac{1}{\sqrt3}$ ✓. <strong>Answer (C).</strong></p></sol>
 </q>
 
 <q type="integer" answer="1494" pyq="JEE Main 2021">
 <stem>Let $\vec a = 2\hat i - \hat j + 2\hat k$ and $\vec b = \hat i + 2\hat j - \hat k$. Let a vector $\vec v$ be in the plane containing $\vec a$ and $\vec b$. If $\vec v$ is perpendicular to the vector $3\hat i + 2\hat j - \hat k$ and its projection on $\vec a$ is 19 units, then $|2\vec v|^2$ is equal to ______.</stem>
-<sol><p>Let $\vec c = 3\hat i + 2\hat j - \hat k$. Then $\vec a\cdot\vec c = 2$, $\vec b\cdot\vec c = 8$, $\vec a\cdot\vec a = 9$, $\vec a\cdot\vec b = -2$. Write $\vec v = x\vec a + y\vec b$.</p>
-<p>$\vec v\cdot\vec c = 2x + 8y = 0$, so $x = -4y$. Projection on $\vec a$: $\dfrac{\vec v\cdot\vec a}{3} = 19$, so $9x - 2y = 57$, giving $-38y = 57$: $y = -\tfrac32$, $x = 6$.</p>
+<sol><p>Let $\vec c = 3\hat i + 2\hat j - \hat k$. Then $\vec a\cdot\vec c = 2$, $\vec b\cdot\vec c = 8$, $\vec a\cdot\vec a = 9$ and $\vec a\cdot\vec b = -2$. Write $\vec v = x\vec a + y\vec b$.</p>
+<p>$\vec v\cdot\vec c = 2x + 8y = 0$, so $x = -4y$. The projection on $\vec a$ is $\dfrac{\vec v\cdot\vec a}{3} = 19$, so $9x - 2y = 57$, giving $-38y = 57$: $y = -\tfrac32$ and $x = 6$.</p>
 <p>$\vec v = 6(2, -1, 2) - \tfrac32(1, 2, -1) = \left(\tfrac{21}{2}, -9, \tfrac{27}{2}\right)$, so $2\vec v = (21, -18, 27)$ and $|2\vec v|^2 = 441 + 324 + 729 = 1494$. <strong>Answer: 1494.</strong></p></sol>
 </q>
 
@@ -173,17 +204,29 @@ $$\vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a = -\tfrac32$$
 <opt>$\dfrac{1}{\sqrt3}(\hat i - \hat j + \hat k)$</opt>
 <opt>$\dfrac{1}{\sqrt3}(-\hat i + \hat j - \hat k)$</opt>
 <opt>$\dfrac{1}{\sqrt2}(-\hat i + \hat k)$</opt>
-<sol><p>$\vec c = x\vec a + y\vec b$ with $\vec c\cdot\vec a = 6x + 3y = 0$ (since $\vec a\cdot\vec a = 6$, $\vec a\cdot\vec b = 3$), so $y = -2x$ and $\vec c = x(\vec a - 2\vec b) = x(-3, 0, 3)$.</p>
+<sol><p>$\vec c = x\vec a + y\vec b$ with $\vec c\cdot\vec a = 6x + 3y = 0$ (since $\vec a\cdot\vec a = 6$ and $\vec a\cdot\vec b = 3$), so $y = -2x$ and $\vec c = x(\vec a - 2\vec b) = x(-3, 0, 3)$.</p>
 <p>Normalising, $\hat c = \pm\dfrac{1}{\sqrt2}(-\hat i + \hat k)$. The other options are perpendicular to $\vec a$ but do not lie in the plane of $\vec a$ and $\vec b$. <strong>Answer (D).</strong></p></sol>
 </q>
 
-<card>
-<h2>Geometry with the dot product</h2>
-<p><strong>The angle in a semicircle is a right angle.</strong> Put the centre at the origin, the diameter from $-\vec a$ to $\vec a$, and any point $\vec p$ on the circle, so $|\vec p| = |\vec a|$. Then $(\vec p - \vec a)\cdot(\vec p + \vec a) = |\vec p|^2 - |\vec a|^2 = 0$.</p>
-<p><strong>The cosine rule.</strong> In triangle $ABC$ with $\vec{CA} = \vec b$ and $\vec{CB} = \vec a$, $\;AB^2 = |\vec a - \vec b|^2 = a^2 + b^2 - 2ab\cos C$.</p>
-<p><strong>The centroid identity.</strong> With the centroid at the origin ($\vec a + \vec b + \vec c = \vec 0$), expanding $|\vec a - \vec b|^2 + |\vec b - \vec c|^2 + |\vec c - \vec a|^2$ gives $3(GA^2 + GB^2 + GC^2)$. So $GA^2 + GB^2 + GC^2 = \tfrac13(AB^2 + BC^2 + CA^2)$, the shortcut promised in Lesson 4.</p>
-</card>
+<q type="single" answer="B" pyq="IIT-JEE 2010">
+<stem>Two adjacent sides of a parallelogram $ABCD$ are given by $\overrightarrow{AB} = 2\hat i + 10\hat j + 11\hat k$ and $\overrightarrow{AD} = -\hat i + 2\hat j + 2\hat k$. The side $AD$ is rotated by an acute angle $\alpha$ in the plane of the parallelogram so that $AD$ becomes $AD'$. If $AD'$ makes a right angle with the side $AB$, then the cosine of the angle $\alpha$ is given by</stem>
+<opt>$\dfrac89$</opt>
+<opt>$\dfrac{\sqrt{17}}{9}$</opt>
+<opt>$\dfrac19$</opt>
+<opt>$\dfrac{4\sqrt5}{9}$</opt>
+<hint>Find the angle $\theta$ between $\overrightarrow{AB}$ and $\overrightarrow{AD}$ first. Turning $AD$ away from $AB$ by $\alpha$ takes the angle from $\theta$ to $90^\circ$.</hint>
+<sol><p>$|\overrightarrow{AB}| = 15$, $|\overrightarrow{AD}| = 3$ and $\overrightarrow{AB}\cdot\overrightarrow{AD} = -2 + 20 + 22 = 40$, so $\cos\theta = \tfrac{40}{45} = \tfrac89$ — an acute angle.</p>
+<p>Rotating $AD$ in the plane, away from $AB$, until the angle becomes $90^\circ$ takes $\alpha = 90^\circ - \theta$. So $\cos\alpha = \sin\theta = \sqrt{1 - \tfrac{64}{81}} = \dfrac{\sqrt{17}}{9}$. <strong>Answer (B).</strong></p></sol>
+</q>
 
-<callout kind="recap" label="Mission log" title="Lesson 7 in five lines">
-<p>Vayu splits the wind into headwind $(\vec w\cdot\hat u)\hat u$ and crosswind $\vec w - (\vec w\cdot\hat u)\hat u$. Projection of $\vec b$ on $\vec a$: $\dfrac{\vec a\cdot\vec b}{|\vec a|}$ (divide by the one you project on); vector projection $\dfrac{\vec a\cdot\vec b}{|\vec a|^2}\vec a$; the rest is perpendicular, and Pythagoras holds. $\hat a + \hat b$ bisects the angle, $\hat a - \hat b$ the outside angle. If $\vec a + \vec b + \vec c = \vec 0$, square it. Coplanar with $\vec a, \vec b$: write $x\vec a + y\vec b$ and dot.</p>
+<card>
+<callout kind="recap">
+<ul>
+<li>Scalar projection of $\vec b$ on $\vec a$: $\dfrac{\vec a\cdot\vec b}{|\vec a|} = \vec b\cdot\hat a$ — divide by the vector you project <em>on</em>. Vector projection: $\dfrac{\vec a\cdot\vec b}{|\vec a|^2}\vec a$.</li>
+<li>Every vector splits uniquely into along and across: $\vec b = \vec b_\parallel + \vec b_\perp$, with $|\vec b|^2 = |\vec b_\parallel|^2 + |\vec b_\perp|^2$. The across-part’s length is the distance to the line.</li>
+<li>Internal bisector along $\hat a + \hat b$, external along $\hat a - \hat b$ — unit vectors first.</li>
+<li>Mirror in a plane: $\vec r - 2(\vec r\cdot\hat n)\hat n$; in a line: $2(\vec r\cdot\hat u)\hat u - \vec r$.</li>
+<li>“In the plane of $\vec a$ and $\vec b$”: write $x\vec a + y\vec b$ and dot with each condition. Rotations are the same recipe with “same length” as one condition.</li>
+</ul>
 </callout>
+</card>

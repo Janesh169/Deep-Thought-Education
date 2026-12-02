@@ -1,278 +1,255 @@
-<q type="reveal" answer="a·b = a₁b₁ + a₂b₂ + a₃b₃; a × b = the determinant with rows (i, j, k), a, b; [a b c] = the determinant with rows a, b, c; a × (b × c) = (a·c)b − (a·b)c; projection of b on a = a·b/|a|." title="One-minute memory check">
-<stem>Before anything else, and without scrolling back: write down (on paper, or with the pen in the corner of the screen) the component formula for $\vec a\cdot\vec b$, the determinant for $\vec a\times\vec b$, the determinant for $[\vec a\ \vec b\ \vec c]$, the expansion of $\vec a\times(\vec b\times\vec c)$, and the projection of $\vec b$ on $\vec a$. Then reveal and check.</stem>
-<sol><p>$\vec a\cdot\vec b = a_1b_1 + a_2b_2 + a_3b_3$. $\quad\vec a\times\vec b = \begin{vmatrix} \hat i & \hat j & \hat k \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \end{vmatrix}$. $\quad[\vec a\ \vec b\ \vec c] = \begin{vmatrix} a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vmatrix}$.</p>
-<p>$\vec a\times(\vec b\times\vec c) = (\vec a\cdot\vec c)\vec b - (\vec a\cdot\vec b)\vec c$. $\quad$ Projection of $\vec b$ on $\vec a$ $= \dfrac{\vec a\cdot\vec b}{|\vec a|}$.</p>
-<p>Anything you couldn’t recall is exactly what to revise first. Trying to remember, even when you fail, fixes an idea far better than rereading it.</p></sol>
-</q>
-
 <card>
-<h2>The whole chapter on one page</h2>
-<tbl><table>
-<thead><tr><th>Idea</th><th>Formula</th><th>Remember</th></tr></thead>
-<tbody>
-<tr><td>Head minus tail</td><td>$\vec{AB} = \vec b - \vec a$</td><td>where you go, minus where you start</td></tr>
-<tr><td>Length, unit vector</td><td>$|\vec r| = \sqrt{x^2 + y^2 + z^2}$, $\;\hat r = \vec r/|\vec r|$</td><td>Pythagoras twice</td></tr>
-<tr><td>Direction cosines</td><td>$l, m, n = \dfrac{x}{r}, \dfrac{y}{r}, \dfrac{z}{r}$, $\;l^2 + m^2 + n^2 = 1$</td><td>they are $\hat r$; $\sum\sin^2 = 2$</td></tr>
-<tr><td>Section formula</td><td>$\dfrac{m\vec b + n\vec a}{m + n}$; external $\dfrac{m\vec b - n\vec a}{m - n}$</td><td>weights cross over</td></tr>
-<tr><td>Centroid, incentre</td><td>$\dfrac{\vec a + \vec b + \vec c}{3}$; $\;\dfrac{a\vec a + b\vec b + c\vec c}{a + b + c}$</td><td>incentre weighted by opposite sides</td></tr>
-<tr><td>Collinear, coplanar</td><td>$\vec{AC} = t\,\vec{AB}$; $\;\vec c = x\vec a + y\vec b \iff [\vec a\ \vec b\ \vec c] = 0$</td><td>compare coefficients only if independent</td></tr>
-<tr><td>Dot product</td><td>$|\vec a||\vec b|\cos\theta = a_1b_1 + a_2b_2 + a_3b_3$</td><td>$= 0 \iff$ perpendicular</td></tr>
-<tr><td>Squaring</td><td>$|\vec a \pm \vec b|^2 = a^2 + b^2 \pm 2\,\vec a\cdot\vec b$</td><td>school algebra in disguise</td></tr>
-<tr><td>Projection</td><td>$\dfrac{\vec a\cdot\vec b}{|\vec a|}$; vector $\dfrac{\vec a\cdot\vec b}{|\vec a|^2}\vec a$</td><td>divide by the one you project on</td></tr>
-<tr><td>Bisector</td><td>$\hat a + \hat b$ (internal), $\hat a - \hat b$ (external)</td><td>unit vectors first</td></tr>
-<tr><td>Cross product</td><td>$|\vec a||\vec b|\sin\theta\,\hat n$ = determinant</td><td>minus in the middle; check with two dots</td></tr>
-<tr><td>Areas</td><td>parallelogram $|\vec a\times\vec b|$, triangle $\tfrac12|\vec{AB}\times\vec{AC}|$</td><td>diagonals: $\tfrac12|\vec d_1\times\vec d_2|$</td></tr>
-<tr><td>Lagrange</td><td>$|\vec a\times\vec b|^2 + (\vec a\cdot\vec b)^2 = a^2b^2$</td><td>$\sin^2 + \cos^2 = 1$</td></tr>
-<tr><td>Box product</td><td>$[\vec a\ \vec b\ \vec c] = \vec a\cdot(\vec b\times\vec c)$ = determinant</td><td>volume; tetrahedron $\tfrac16$</td></tr>
-<tr><td>Triple cross</td><td>$\vec a\times(\vec b\times\vec c) = (\vec a\cdot\vec c)\vec b - (\vec a\cdot\vec b)\vec c$</td><td>BAC − CAB; middle gets the plus</td></tr>
-<tr><td>Four vectors</td><td>$(\vec a\times\vec b)\cdot(\vec c\times\vec d) = (\vec a\cdot\vec c)(\vec b\cdot\vec d) - (\vec a\cdot\vec d)(\vec b\cdot\vec c)$</td><td>Lagrange in general</td></tr>
-</tbody>
-</table></tbl>
+<h2>The box that builds a crystal</h2>
+<p>A grain of table salt is a crystal: sodium and chloride ions stacked in a pattern that repeats, perfectly, about a million times from one side of the grain to the other. The smallest box that repeats to build the whole crystal is its <strong>unit cell</strong>. For salt it is a cube with edges about 564 picometres long. Many minerals are less tidy: their unit cells are slanted boxes, with edges of different lengths meeting at angles that are not right angles.</p>
+<?py fig(440, 240,
+  (V := Ob(150, 185, 46, 0.7, 215)).ppd((0.4, 3.2, 0), (2.2, 0.8, 0), (0.6, 1.0, 2.4)) +
+  V.vec((0, 0, 0), (0.4, 3.2, 0), '~b', 'a', 0.55, -14) + V.vec((0, 0, 0), (2.2, 0.8, 0), '~c', 'a', 0.6, 14) + V.vec((0, 0, 0), (0.6, 1.0, 2.4), '~a', 'v', 0.6, 14) +
+  V.seg((0.6, 1.0, 2.4), (0.6, 1.0, 0), 'w', True, False) + V.lab((0.6, 1.0, 1.2), 'h', 'w', 12) +
+  V.vec((1.3, 2.0, 0), (1.3, 2.0, 1.2), '^n', 'w', 0.8, -12) +
+  note(345, 40, 'base area = |b × c|', 'sm') + note(345, 58, 'height h = a · n̂', 'sm') + note(345, 82, 'volume = a · (b × c)', 'sm'),
+  'A slanted box — a parallelepiped — on three edges a, b, c from one corner. Its base, the parallelogram on b and c, has area |b × c|; its height is the component of a along the unit normal n̂ to the base.',
+  'A slanted box on three edge vectors from one corner, with the height drawn from the top of a down to the base, and the unit normal n-hat') ?>
+<p>To find the density of a crystal you need the volume of its unit cell, and for a slanted cell that means the volume of a box known only by its three edge vectors $\vec a$, $\vec b$, $\vec c$. Such a box is called a <strong>parallelepiped</strong>: six faces, each a parallelogram. Its volume is base times height, and both pieces are things we can already compute. The base is the parallelogram on $\vec b$ and $\vec c$, with area $|\vec b\times\vec c|$. The height is the part of $\vec a$ perpendicular to the base — the projection of $\vec a$ on the unit normal $\hat n = \dfrac{\vec b\times\vec c}{|\vec b\times\vec c|}$. Multiply them:</p>
+$$\text{volume} = |\vec b\times\vec c|\cdot\left|\vec a\cdot\frac{\vec b\times\vec c}{|\vec b\times\vec c|}\right| = \big|\,\vec a\cdot(\vec b\times\vec c)\,\big|$$
 </card>
 
 <card>
-<h2>Which tool?</h2>
-<p>Most of the work in a vector question is choosing the right tool. Read the question for one of these signals:</p>
-<tbl><table>
-<thead><tr><th>If the question mentions…</th><th>reach for…</th></tr></thead>
-<tbody>
-<tr><td>an angle, “perpendicular”, $|\vec a + \vec b|$</td><td>the dot product, and squaring</td></tr>
-<tr><td>a projection, a component, a shadow, “along”</td><td>$\vec a\cdot\vec b/|\vec a|$ and its vector form</td></tr>
-<tr><td>perpendicular to two vectors, a normal, an area</td><td>the cross product</td></tr>
-<tr><td>coplanar, a volume, a tetrahedron</td><td>the box product</td></tr>
-<tr><td>“lies in the plane of $\vec a$ and $\vec b$”</td><td>$x\vec a + y\vec b$, then dot with each condition</td></tr>
-<tr><td>$\vec r\times\vec a = \ldots$, $\ \vec a\times(\vec b\times\vec c)$</td><td>collect and read “parallel”, or cross with the known vector; BAC − CAB</td></tr>
-<tr><td>unit vectors that add up to $\vec 0$</td><td>square the sum</td></tr>
-<tr><td>a greatest or least value</td><td>$|\vec a\cdot\vec b| \le |\vec a||\vec b|$, or complete a square</td></tr>
-<tr><td>two of $|\vec a|$, $|\vec b|$, $\vec a\cdot\vec b$, $|\vec a\times\vec b|$</td><td>Lagrange’s identity</td></tr>
-<tr><td>dividing a segment, a median, a centroid</td><td>the section formula</td></tr>
-</tbody>
-</table></tbl>
-</card>
-
-<card>
-<h2>The traps examiners love</h2>
+<h2>The scalar triple product</h2>
+<p>The number $\vec a\cdot(\vec b\times\vec c)$ is the <strong>scalar triple product</strong> of $\vec a$, $\vec b$, $\vec c$, also called the <strong>box product</strong> and written $[\vec a\ \vec b\ \vec c]$. Its size is the volume of the box on the three vectors; its sign says which way round the three edges go:</p>
 <ul>
-<li><strong>The angle between vectors</strong> is measured tail to tail. Head to tail you see $\pi - \theta$.</li>
-<li><strong>Projection on which?</strong> Divide by the length of the vector you project <em>on</em>.</li>
-<li><strong>The middle minus</strong> in the cross-product determinant. Always check: the answer must be perpendicular to both.</li>
-<li><strong>Order matters</strong> for cross products ($\vec b\times\vec a = -\vec a\times\vec b$), and <strong>brackets matter</strong>: $(\vec a\times\vec b)\times\vec c \ne \vec a\times(\vec b\times\vec c)$.</li>
-<li><strong>Comparing coefficients</strong> is allowed only for independent vectors.</li>
-<li><strong>Unit vectors before bisecting</strong>: $\vec a + \vec b$ bisects only if $|\vec a| = |\vec b|$.</li>
-<li><strong>Two answers</strong>: a unit vector perpendicular to two vectors, or a “possible value” of a parameter, often comes with a $\pm$. Check which one the options want.</li>
-<li><strong>$|\vec a|^2$, not $|\vec a|$</strong>: the vector projection divides by the length squared; the unit vector divides by the length.</li>
+<li>$[\vec a\ \vec b\ \vec c] > 0$: $\vec a, \vec b, \vec c$ form a right-handed set, like $\hat i, \hat j, \hat k$;</li>
+<li>$[\vec a\ \vec b\ \vec c] < 0$: they form a left-handed set;</li>
+<li>$[\vec a\ \vec b\ \vec c] = 0$: the box is flat.</li>
 </ul>
+<p>In components it is a determinant, with the three vectors as its rows:</p>
+$$[\vec a\ \vec b\ \vec c] = \begin{vmatrix} a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vmatrix}$$
+<p>(Dotting $\vec a$ into the determinant for $\vec b\times\vec c$ just replaces its top row $\hat i, \hat j, \hat k$ by $a_1, a_2, a_3$.)</p>
 </card>
 
-<q type="reveal" answer="The middle term: the j-component must be −[(0)(−1) − (−1)(1)] = −1, and the i-component is −2, not 0. The correct answer is −2i − j − k." title="Spot the slip">
-<stem>A student wrote: $(\hat j - \hat k)\times(\hat i - \hat j - \hat k) = (1 - 1)\hat i - (0 + 1)\hat j + (0 - 1)\hat k = -\hat j - \hat k$. Use the perpendicularity check to show the answer is wrong, then find the slip.</stem>
-<sol><p>Check: $(-\hat j - \hat k)\cdot(\hat i - \hat j - \hat k) = 0 + 1 + 1 = 2 \ne 0$, so the answer can’t be perpendicular to the second vector. Something is wrong.</p>
-<p>Redo it with $\vec a = (0, 1, -1)$, $\vec b = (1, -1, -1)$. $\hat i$: $a_2b_3 - a_3b_2 = (1)(-1) - (-1)(-1) = -1 - 1 = -2$; the student wrote $1 - 1$, a sign slip in the first product. $\hat j$: $-(a_1b_3 - a_3b_1) = -(0 + 1) = -1$ ✓. $\hat k$: $a_1b_2 - a_2b_1 = 0 - 1 = -1$ ✓.</p>
-<p>Correct answer: $-2\hat i - \hat j - \hat k$, and now both checks give 0.</p></sol>
+<q type="integer" answer="2" title="A box from face diagonals">
+<stem>Find $[\,\hat i + \hat j\ \ \hat j + \hat k\ \ \hat k + \hat i\,]$.</stem>
+<sol><p>$\begin{vmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{vmatrix} = 1(1 - 0) - 1(0 - 1) + 0 = 2$. It is not zero, which confirms what you found in Lesson 5: these three vectors are not coplanar. <strong>Answer: 2.</strong></p></sol>
 </q>
 
-<lab sim="va-run-lab" title="Fjord Run">
-<p>Ten quick calculations with new numbers every run: dot and cross products, lengths, projections, box products, direction cosines, parallel and perpendicular tests, and a few facts. You get 25 seconds each; every right answer flies Vayu to the next buoy, and a question type you miss comes back later in the run with fresh numbers. Your best score is kept on this device. Keys 1, 2 and 3 work too. One run a day for a week does more for your speed than an evening of rereading.</p>
+<card>
+<h2>Shuffling the box</h2>
+<p>Because it is a volume, the box product barely cares about order, and every rule below is either a fact about volumes or a fact about determinants:</p>
+<tbl><table>
+<thead><tr><th>Rule</th><th>In symbols</th></tr></thead>
+<tbody>
+<tr><td>Cyclic shifts change nothing</td><td>$[\vec a\ \vec b\ \vec c] = [\vec b\ \vec c\ \vec a] = [\vec c\ \vec a\ \vec b]$</td></tr>
+<tr><td>Swapping two flips the sign</td><td>$[\vec a\ \vec c\ \vec b] = -[\vec a\ \vec b\ \vec c]$</td></tr>
+<tr><td>Dot and cross can trade places</td><td>$\vec a\cdot(\vec b\times\vec c) = (\vec a\times\vec b)\cdot\vec c$</td></tr>
+<tr><td>A repeated vector gives zero</td><td>$[\vec a\ \vec a\ \vec b] = 0$ — and so does any pair of parallel vectors</td></tr>
+<tr><td>Numbers come out</td><td>$[\lambda\vec a\ \vec b\ \vec c] = \lambda[\vec a\ \vec b\ \vec c]$</td></tr>
+<tr><td>It splits over sums</td><td>$[\vec a + \vec d\ \ \vec b\ \ \vec c] = [\vec a\ \vec b\ \vec c] + [\vec d\ \vec b\ \vec c]$</td></tr>
+<tr><td>The unit cube</td><td>$[\hat i\ \hat j\ \hat k] = 1$</td></tr>
+</tbody>
+</table></tbl>
+<callout kind="intuition" label="Memory hook" title="Rotate the box, or turn it inside out">
+<p>Shifting $\vec a \to \vec b \to \vec c \to \vec a$ round the same cycle as the $\hat i\hat j\hat k$ wheel just turns the box round: the same volume, the same sign. Swapping two edges gives the mirror image, the box turned inside out: the same volume, the opposite sign. And “dot and cross trade places” is the first rule in disguise: $(\vec a\times\vec b)\cdot\vec c = \vec c\cdot(\vec a\times\vec b) = [\vec c\ \vec a\ \vec b] = [\vec a\ \vec b\ \vec c]$.</p>
+</callout>
+</card>
+
+<lab sim="va-box-lab" title="The box product">
+<p>$\vec a$ and $\vec b$ make the base; you control $\vec c$. Turn the view by dragging the empty space.</p>
+<p><strong>Try these, in order:</strong></p>
+<ol>
+<li>Change only the <em>lean</em> of $\vec c$. The box tilts, but its volume doesn’t change, because its height doesn’t.</li>
+<li>Bring the <em>height</em> to zero. The box goes flat and $[\vec a\ \vec b\ \vec c] = 0$.</li>
+<li>Push the height below zero. The box product turns negative: the set has become left-handed.</li>
+<li>Turn on <em>Tetrahedron inside</em> to see the pyramid on the same three edges. It is exactly one sixth of the box.</li>
+</ol>
 </lab>
 
-<callout kind="breather" title="Last stretch">
+<card>
+<h2>Coplanar vectors, coplanar points, and tetrahedra</h2>
+<p>A box has zero volume exactly when it is flat, so</p>
+$$\vec a,\ \vec b,\ \vec c \text{ are coplanar} \iff [\vec a\ \vec b\ \vec c] = 0.$$
+<p>That turns Lesson 5’s question — can $\vec c$ be built from $\vec a$ and $\vec b$? — into a single determinant, and it also tells you when three vectors make a basis: exactly when their box product is not zero. For <strong>four points</strong>, $A$, $B$, $C$, $D$ are coplanar exactly when $[\overrightarrow{AB}\ \overrightarrow{AC}\ \overrightarrow{AD}] = 0$.</p>
+<p>A <strong>tetrahedron</strong> on the same three edges fills one sixth of the box: its triangular base is half the parallelogram, and a pyramid is a third of the prism on the same base, so</p>
+$$\text{volume of tetrahedron } ABCD = \tfrac16\big|[\overrightarrow{AB}\ \overrightarrow{AC}\ \overrightarrow{AD}]\big|.$$
+</card>
+
+<q type="single" answer="A" title="A pyramid in space">
+<stem>The volume of the tetrahedron with vertices $A(1, 1, 1)$, $B(2, 1, 3)$, $C(3, 2, 2)$ and $D(3, 3, 4)$ is</stem>
+<opt>$\tfrac56$</opt>
+<opt>$5$</opt>
+<opt>$\tfrac53$</opt>
+<opt>$\tfrac52$</opt>
+<sol><p>$\overrightarrow{AB} = (1, 0, 2)$, $\overrightarrow{AC} = (2, 1, 1)$, $\overrightarrow{AD} = (2, 2, 3)$, and $[\overrightarrow{AB}\ \overrightarrow{AC}\ \overrightarrow{AD}] = 1(3 - 2) - 0 + 2(4 - 2) = 5$. The tetrahedron is a sixth of that: $\tfrac56$. (5 is the whole box.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="IIT-JEE 2007">
+<stem>The number of distinct real values of $\lambda$ for which the vectors $-\lambda^2\hat i + \hat j + \hat k$, $\ \hat i - \lambda^2\hat j + \hat k$ and $\ \hat i + \hat j - \lambda^2\hat k$ are coplanar is</stem>
+<opt>zero</opt>
+<opt>one</opt>
+<opt>two</opt>
+<opt>three</opt>
+<hint>Write $t = -\lambda^2$. The determinant with $t$ on the diagonal and 1 everywhere else factorises: add all the rows together first.</hint>
+<sol><p>With $t = -\lambda^2$, the box product is $\begin{vmatrix} t & 1 & 1 \\ 1 & t & 1 \\ 1 & 1 & t \end{vmatrix}$. Adding the rows gives a factor $(t + 2)$, and the whole determinant is $(t + 2)(t - 1)^2$.</p>
+<p>So $t = -2$ or $t = 1$, i.e. $\lambda^2 = 2$ or $\lambda^2 = -1$. Only the first has real solutions: $\lambda = \pm\sqrt2$, two values. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2019">
+<stem>Let $\vec a = \hat i + 2\hat j + 4\hat k$, $\ \vec b = \hat i + \lambda\hat j + 4\hat k$ and $\vec c = 2\hat i + 4\hat j + (\lambda^2 - 1)\hat k$ be coplanar vectors. Then the non-zero vector $\vec a\times\vec c$ is</stem>
+<opt>$-10\hat i + 5\hat j$</opt>
+<opt>$-10\hat i - 5\hat j$</opt>
+<opt>$10\hat i - 5\hat j$</opt>
+<opt>$5\hat i - 10\hat j$</opt>
+<hint>Coplanar: set the determinant to zero and factorise. Then check which value of $\lambda$ makes $\vec a\times\vec c$ non-zero.</hint>
+<sol><p>$\begin{vmatrix} 1 & 2 & 4 \\ 1 & \lambda & 4 \\ 2 & 4 & \lambda^2 - 1 \end{vmatrix} = \lambda^3 - 2\lambda^2 - 9\lambda + 18 = (\lambda - 2)(\lambda^2 - 9) = 0$, so $\lambda = 2$ or $\pm3$.</p>
+<p>For $\lambda = \pm3$, $\vec c = 2\hat i + 4\hat j + 8\hat k = 2\vec a$, and $\vec a\times\vec c = \vec 0$. So $\lambda = 2$, $\vec c = 2\hat i + 4\hat j + 3\hat k$, and</p>
+<p>$\vec a\times\vec c = (6 - 16)\hat i - (3 - 8)\hat j + (4 - 4)\hat k = -10\hat i + 5\hat j$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Main 2020">
+<stem>Let the volume of a parallelepiped whose coterminous edges are given by $\vec u = \hat i + \hat j + \lambda\hat k$, $\ \vec v = \hat i + \hat j + 3\hat k$ and $\vec w = 2\hat i + \hat j + \hat k$ be 1 cu. unit. If $\theta$ is the angle between the edges $\vec u$ and $\vec w$, then $\cos\theta$ can be</stem>
+<opt>$\dfrac{5}{7}$</opt>
+<opt>$\dfrac{7}{6\sqrt3}$</opt>
+<opt>$\dfrac{5}{3\sqrt3}$</opt>
+<opt>$\dfrac{7}{6\sqrt6}$</opt>
+<sol><p>$[\vec u\ \vec v\ \vec w] = \begin{vmatrix} 1 & 1 & \lambda \\ 1 & 1 & 3 \\ 2 & 1 & 1 \end{vmatrix} = 1(1 - 3) - 1(1 - 6) + \lambda(1 - 2) = 3 - \lambda$. A volume of 1 means $|3 - \lambda| = 1$: $\lambda = 2$ or $4$.</p>
+<p>$\lambda = 4$ gives $\cos\theta = \dfrac{2 + 1 + 4}{\sqrt{18}\,\sqrt6} = \dfrac{7}{6\sqrt3}$ ✓. ($\lambda = 2$ gives $\tfrac56$, which is not offered.) <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Advanced 2013">
+<stem>Let $\overrightarrow{PR} = 3\hat i + \hat j - 2\hat k$ and $\overrightarrow{SQ} = \hat i - 3\hat j - 4\hat k$ determine diagonals of a parallelogram $PQRS$ and $\overrightarrow{PT} = \hat i + 2\hat j + 3\hat k$ be another vector. Then the volume of the parallelepiped determined by the vectors $\overrightarrow{PT}$, $\overrightarrow{PQ}$ and $\overrightarrow{PS}$ is</stem>
+<opt>5</opt>
+<opt>20</opt>
+<opt>10</opt>
+<opt>30</opt>
+<hint>Recover the sides from the diagonals: $\overrightarrow{PR} = \overrightarrow{PQ} + \overrightarrow{PS}$ and $\overrightarrow{SQ} = \overrightarrow{PQ} - \overrightarrow{PS}$.</hint>
+<sol><p>$\overrightarrow{PQ} = \tfrac12(\overrightarrow{PR} + \overrightarrow{SQ}) = 2\hat i - \hat j - 3\hat k$ and $\overrightarrow{PS} = \tfrac12(\overrightarrow{PR} - \overrightarrow{SQ}) = \hat i + 2\hat j + \hat k$.</p>
+<p>$[\overrightarrow{PT}\ \overrightarrow{PQ}\ \overrightarrow{PS}] = \begin{vmatrix} 1 & 2 & 3 \\ 2 & -1 & -3 \\ 1 & 2 & 1 \end{vmatrix} = 1(-1 + 6) - 2(2 + 3) + 3(4 + 1) = 5 - 10 + 15 = 10$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="JEE Advanced 2023">
+<stem>Let the position vectors of the points $P$, $Q$, $R$ and $S$ be $\vec a = \hat i + 2\hat j - 5\hat k$, $\ \vec b = 3\hat i + 6\hat j + 3\hat k$, $\ \vec c = \tfrac{17}{5}\hat i + \tfrac{16}{5}\hat j + 7\hat k$ and $\vec d = 2\hat i + \hat j + \hat k$, respectively. Then which of the following statements is true?</stem>
+<opt>The points $P$, $Q$, $R$ and $S$ are NOT coplanar</opt>
+<opt>$\dfrac{\vec b + 2\vec d}{3}$ is the position vector of a point which divides $PR$ internally in the ratio $5 : 4$</opt>
+<opt>$\dfrac{\vec b + 2\vec d}{3}$ is the position vector of a point which divides $PR$ externally in the ratio $5 : 4$</opt>
+<opt>The square of the magnitude of the vector $\vec b\times\vec d$ is 95</opt>
+<sol><p>$\dfrac{\vec b + 2\vec d}{3} = \tfrac13(7, 8, 5)$. The point dividing $PR$ internally in the ratio $5 : 4$ is $\dfrac{5\vec c + 4\vec a}{9} = \tfrac19(17 + 4,\ 16 + 8,\ 35 - 20) = \tfrac19(21, 24, 15) = \tfrac13(7, 8, 5)$ — the same point. So (B) is true and (C) false.</p>
+<p>That point lies on $PR$ <em>and</em> on $QS$ (it divides $QS$ in the ratio $2 : 1$), so the two segments cross and the four points are coplanar: (A) is false. Finally $\vec b\times\vec d = (3, 6, 3)\times(2, 1, 1) = (3, 3, -9)$, whose squared length is 99, not 95. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="integer" answer="5" pyq="JEE Advanced 2013">
+<stem>Consider the set of eight vectors $V = \{a\hat i + b\hat j + c\hat k : a, b, c \in \{-1, 1\}\}$. Three non-coplanar vectors can be chosen from $V$ in $2^p$ ways. Then $p$ is ______.</stem>
+<hint>The eight vectors are the four diagonals of a cube, each taken in both directions.</hint>
+<sol><p>The eight vectors come in four opposite pairs, $\pm\vec v$, along the four long diagonals of a cube. A choice of three is coplanar if it contains an opposite pair (those two are collinear): there are $4 \times 6 = 24$ such choices. Any three vectors along three <em>different</em> diagonals are not coplanar — for instance $[(1, 1, 1)\ (1, 1, -1)\ (1, -1, 1)] = -4 \ne 0$, and the others are the same up to signs and symmetry.</p>
+<p>So the count is $\binom83 - 24 = 56 - 24 = 32 = 2^5$. (Or directly: choose 3 of the 4 diagonals in 4 ways, then a direction on each in $2^3$ ways.) <strong>Answer: 5.</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Unclench">
 <div class="breathe" aria-hidden="true"><i></i></div>
-<p>Stand up, reach for the ceiling, then let your arms drop loosely. One breath with the ring, then two rounds of past papers: one idea each first, then two ideas at once.</p>
+<p>Check your jaw, your shoulders and your hands, and let go of whatever is tight. Three breaths with the ring.</p>
+<p>Then: the identities that make box products fast, and a box known only by its lengths and angles.</p>
 </callout>
 
 <card>
-<h2>Round 1: one idea each</h2>
-<p>Every question below needs one main tool. Name the tool before you start calculating.</p>
+<h2>Boxes built from other vectors</h2>
+<p>When the three edges are given as combinations of $\vec a$, $\vec b$, $\vec c$, the box product is the determinant of the <strong>coefficients</strong> times $[\vec a\ \vec b\ \vec c]$:</p>
+$$[\,l_1\vec a + m_1\vec b + n_1\vec c\ \ \ l_2\vec a + m_2\vec b + n_2\vec c\ \ \ l_3\vec a + m_3\vec b + n_3\vec c\,] = \begin{vmatrix} l_1 & m_1 & n_1 \\ l_2 & m_2 & n_2 \\ l_3 & m_3 & n_3 \end{vmatrix}[\vec a\ \vec b\ \vec c]$$
+<p>To see why, expand using “it splits over sums” and “a repeated vector gives zero”: only the terms with $\vec a$, $\vec b$, $\vec c$ in some order survive, and they come with exactly the signs of a determinant. Three special cases come up again and again:</p>
+<tbl><table>
+<thead><tr><th>Identity</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>$[\vec a + \vec b\ \ \vec b + \vec c\ \ \vec c + \vec a] = 2[\vec a\ \vec b\ \vec c]$</td><td>the coefficient determinant $\begin{vmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{vmatrix} = 2$</td></tr>
+<tr><td>$[\vec a - \vec b\ \ \vec b - \vec c\ \ \vec c - \vec a] = 0$</td><td>the three add up to $\vec 0$, so they are coplanar</td></tr>
+<tr><td>$[\vec a\times\vec b\ \ \vec b\times\vec c\ \ \vec c\times\vec a] = [\vec a\ \vec b\ \vec c]^2$</td><td>proved in Lesson 12 with the vector triple product</td></tr>
+</tbody>
+</table></tbl>
 </card>
 
-<q type="single" answer="B" pyq="JEE Main 2026">
-<stem>Let the vectors $\vec a = -\hat i + \hat j + 3\hat k$ and $\vec b = \hat i + 3\hat j + \hat k$. For some $\lambda, \mu \in \mathbb R$, let $\vec c = \lambda\vec a + \mu\vec b$. If $\vec c\cdot(3\hat i - 6\hat j + 2\hat k) = 10$ and $\vec c\cdot(\hat i + \hat j + \hat k) = -2$, then $|\vec c|^2$ is equal to</stem>
-<opt>8</opt>
-<opt>12</opt>
-<opt>14</opt>
-<opt>15</opt>
-<sol><p>Dot each condition: $\vec a\cdot(3, -6, 2) = -3$, $\vec b\cdot(3, -6, 2) = -13$, $\vec a\cdot(1, 1, 1) = 3$, $\vec b\cdot(1, 1, 1) = 5$. So $-3\lambda - 13\mu = 10$ and $3\lambda + 5\mu = -2$. Adding: $-8\mu = 8$, $\mu = -1$, $\lambda = 1$.</p>
-<p>$\vec c = \vec a - \vec b = -2\hat i - 2\hat j + 2\hat k$, so $|\vec c|^2 = 12$. <strong>Answer (B).</strong></p></sol>
+<q type="single" answer="B" pyq="JEE Main 2014">
+<stem>If $[\,\vec a\times\vec b\ \ \vec b\times\vec c\ \ \vec c\times\vec a\,] = \lambda\,[\,\vec a\ \vec b\ \vec c\,]^2$, then $\lambda$ is equal to</stem>
+<opt>0</opt>
+<opt>1</opt>
+<opt>2</opt>
+<opt>3</opt>
+<sol><p>This is the identity in the table: the box product of the three cross products is the square of $[\vec a\ \vec b\ \vec c]$. A quick check with $\vec a, \vec b, \vec c = \hat i, \hat j, \hat k$: the cross products are $\hat k, \hat i, \hat j$, and $[\hat k\ \hat i\ \hat j] = 1 = 1^2$. <strong>Answer (B).</strong></p></sol>
 </q>
 
-<q type="single" answer="B" pyq="JEE Main 2025">
-<stem>If $\vec a$ is a non-zero vector such that its projections on the vectors $2\hat i - \hat j + 2\hat k$, $\ \hat i + 2\hat j - 2\hat k$ and $\hat k$ are equal, then a unit vector along $\vec a$ is</stem>
-<opt>$\dfrac{1}{\sqrt{155}}(-7\hat i + 9\hat j + 5\hat k)$</opt>
-<opt>$\dfrac{1}{\sqrt{155}}(7\hat i + 9\hat j + 5\hat k)$</opt>
-<opt>$\dfrac{1}{\sqrt{155}}(7\hat i + 9\hat j - 5\hat k)$</opt>
-<opt>$\dfrac{1}{\sqrt{155}}(-7\hat i + 9\hat j - 5\hat k)$</opt>
-<sol><p>With $\vec a = (x, y, z)$, the three projections are $\dfrac{2x - y + 2z}{3}$, $\dfrac{x + 2y - 2z}{3}$ and $z$. Setting each equal to $z$: $2x - y = z$ and $x + 2y = 5z$.</p>
-<p>Then $y = 2x - z$, so $5x - 2z = 5z$: $x = \tfrac75 z$, $y = \tfrac95 z$. So $\vec a \parallel 7\hat i + 9\hat j + 5\hat k$, of length $\sqrt{155}$. <strong>Answer (B).</strong></p></sol>
+<q type="single" answer="A" pyq="AIEEE 2009">
+<stem>If $\vec u$, $\vec v$, $\vec w$ are non-coplanar vectors and $p$, $q$ are real numbers, then the equality $[3\vec u\ \ p\vec v\ \ p\vec w] - [p\vec v\ \ \vec w\ \ q\vec u] - [2\vec w\ \ q\vec v\ \ q\vec u] = 0$ holds for</stem>
+<opt>exactly one value of $(p, q)$</opt>
+<opt>exactly two values of $(p, q)$</opt>
+<opt>more than two but not all values of $(p, q)$</opt>
+<opt>all values of $(p, q)$</opt>
+<hint>Pull the numbers out, then rearrange each bracket into the order $\vec u, \vec v, \vec w$, counting sign changes.</hint>
+<sol><p>$[3\vec u\ p\vec v\ p\vec w] = 3p^2[\vec u\ \vec v\ \vec w]$. $\;[p\vec v\ \vec w\ q\vec u] = pq[\vec v\ \vec w\ \vec u] = pq[\vec u\ \vec v\ \vec w]$ (a cyclic shift). $\;[2\vec w\ q\vec v\ q\vec u] = 2q^2[\vec w\ \vec v\ \vec u] = -2q^2[\vec u\ \vec v\ \vec w]$ (one swap).</p>
+<p>So the equation is $(3p^2 - pq + 2q^2)[\vec u\ \vec v\ \vec w] = 0$, and since $[\vec u\ \vec v\ \vec w] \ne 0$, we need $3p^2 - pq + 2q^2 = 0$. As a quadratic in $p$ its discriminant is $q^2 - 24q^2 < 0$ unless $q = 0$, which then forces $p = 0$. Only $(0, 0)$ works. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>A box known only by lengths and angles</h2>
+<p>Sometimes a question gives you the lengths of three edges and the angles between them, but never the vectors. Multiply the determinant of $\vec a, \vec b, \vec c$ (as rows) by the determinant of the same vectors as columns: the product of the two matrices has the dot products $\vec a\cdot\vec a$, $\vec a\cdot\vec b$, … as its entries. So</p>
+$$[\vec a\ \vec b\ \vec c]^2 = \begin{vmatrix} \vec a\cdot\vec a & \vec a\cdot\vec b & \vec a\cdot\vec c \\ \vec b\cdot\vec a & \vec b\cdot\vec b & \vec b\cdot\vec c \\ \vec c\cdot\vec a & \vec c\cdot\vec b & \vec c\cdot\vec c \end{vmatrix}$$
+<p>— the <strong>Gram determinant</strong>, and every entry in it is something lengths and angles tell you. The same trick with two different triples gives $[\vec a\ \vec b\ \vec c][\vec p\ \vec q\ \vec r]$ as the determinant of the nine dot products $\vec a\cdot\vec p$, $\vec a\cdot\vec q$, ….</p>
+<p><strong>Example.</strong> Three unit vectors make an angle $\theta$ with each other in pairs. The Gram determinant has 1 on the diagonal and $\cos\theta$ everywhere else, and it equals $(1 - \cos\theta)^2(1 + 2\cos\theta)$. So the box has volume $(1 - \cos\theta)\sqrt{1 + 2\cos\theta}$ — which is zero when $\cos\theta = -\tfrac12$: three unit vectors at $120^\circ$ to each other lie flat in a plane, as Lesson 6 found.</p>
+</card>
+
+<q type="single" answer="A" pyq="IIT-JEE 2008">
+<stem>The edges of a parallelepiped are of unit length and are parallel to non-coplanar unit vectors $\hat a$, $\hat b$, $\hat c$ such that $\hat a\cdot\hat b = \hat b\cdot\hat c = \hat c\cdot\hat a = \dfrac12$. Then the volume of the parallelepiped is</stem>
+<opt>$\dfrac{1}{\sqrt2}$</opt>
+<opt>$\dfrac{1}{2\sqrt2}$</opt>
+<opt>$\dfrac{\sqrt3}{2}$</opt>
+<opt>$\dfrac{1}{\sqrt3}$</opt>
+<sol><p>The Gram determinant is $\begin{vmatrix} 1 & \tfrac12 & \tfrac12 \\ \tfrac12 & 1 & \tfrac12 \\ \tfrac12 & \tfrac12 & 1 \end{vmatrix} = 1\left(1 - \tfrac14\right) - \tfrac12\left(\tfrac12 - \tfrac14\right) + \tfrac12\left(\tfrac14 - \tfrac12\right) = \tfrac34 - \tfrac18 - \tfrac18 = \tfrac12$.</p>
+<p>So $[\hat a\ \hat b\ \hat c]^2 = \tfrac12$ and the volume is $\tfrac{1}{\sqrt2}$. (With the formula from the example: $\cos\theta = \tfrac12$ gives $\tfrac12\sqrt2 = \tfrac{1}{\sqrt2}$.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<h2>Two more boxes in disguise</h2>
+<p><strong>The moment of a force about an axis.</strong> Lesson 9’s moment $\overrightarrow{PA}\times\vec F$ is about a point. A door, though, turns about a line — its hinges — and only the part of the moment along that line matters. If the axis passes through $P$ in the direction $\hat u$, the moment about the axis is $(\overrightarrow{PA}\times\vec F)\cdot\hat u = [\overrightarrow{PA}\ \vec F\ \hat u]$, a box product.</p>
+<p><strong>The shortest distance between two skew lines.</strong> Two lines in space that neither meet nor run parallel are <em>skew</em>. Take the line through $A$ along $\vec d_1$ and the line through $B$ along $\vec d_2$, and build the box on $\overrightarrow{AB}$, $\vec d_1$ and $\vec d_2$. Its base, the parallelogram on $\vec d_1$ and $\vec d_2$, is parallel to both lines, and its height is the gap between them:</p>
+$$\text{shortest distance} = \frac{\big|[\overrightarrow{AB}\ \vec d_1\ \vec d_2]\big|}{|\vec d_1\times\vec d_2|} = \frac{\text{volume}}{\text{base area}}.$$
+<p>The lines meet exactly when that box is flat — when $[\overrightarrow{AB}\ \vec d_1\ \vec d_2] = 0$ with $\vec d_1 \not\parallel \vec d_2$. You will meet this formula again in 3D geometry.</p>
+</card>
+
+<q type="single" answer="A" title="The gap between skew lines">
+<stem>The shortest distance between the line through $(1, 2, 3)$ in the direction $\hat i + \hat k$ and the line through $(2, 1, 0)$ in the direction $\hat j + \hat k$ is</stem>
+<opt>$\sqrt3$</opt>
+<opt>$3$</opt>
+<opt>$\dfrac{1}{\sqrt3}$</opt>
+<opt>$\sqrt6$</opt>
+<sol><p>$\vec d_1\times\vec d_2 = (1, 0, 1)\times(0, 1, 1) = (0 - 1)\hat i - (1 - 0)\hat j + (1 - 0)\hat k = -\hat i - \hat j + \hat k$, of length $\sqrt3$. With $\overrightarrow{AB} = (1, -1, -3)$, the box product is $(1, -1, -3)\cdot(-1, -1, 1) = -1 + 1 - 3 = -3$.</p>
+<p>Distance $= \dfrac{3}{\sqrt3} = \sqrt3$. Option (B) is the volume without dividing by the base. <strong>Answer (A).</strong></p></sol>
 </q>
 
 <q type="single" answer="D" pyq="JEE Main 2025">
-<stem>Let $\vec a = 3\hat i - \hat j + 2\hat k$, $\ \vec b = \vec a\times(\hat i - 2\hat k)$ and $\vec c = \vec b\times\hat k$. Then the projection of $\vec c - 2\hat j$ on $\vec a$ is</stem>
-<opt>$2\sqrt7$</opt>
-<opt>$\sqrt{14}$</opt>
-<opt>$3\sqrt7$</opt>
-<opt>$2\sqrt{14}$</opt>
-<sol><p>$\vec b = (3, -1, 2)\times(1, 0, -2) = (2 - 0)\hat i - (-6 - 2)\hat j + (0 + 1)\hat k = 2\hat i + 8\hat j + \hat k$. Then $\vec c = (2, 8, 1)\times(0, 0, 1) = 8\hat i - 2\hat j$.</p>
-<p>$\vec c - 2\hat j = 8\hat i - 4\hat j$, and its projection on $\vec a$ is $\dfrac{24 + 4 + 0}{\sqrt{14}} = \dfrac{28}{\sqrt{14}} = 2\sqrt{14}$. <strong>Answer (D).</strong></p></sol>
-</q>
-
-<q type="integer" answer="16" pyq="JEE Main 2025">
-<stem>Let $\vec c$ be the projection vector of $\vec b = \lambda\hat i + 4\hat k$, $\lambda > 0$, on the vector $\vec a = \hat i + 2\hat j + 2\hat k$. If $|\vec a + \vec c| = 7$, then the area of the parallelogram formed by the vectors $\vec b$ and $\vec c$ is ______.</stem>
-<sol><p>$\vec c = \dfrac{\vec a\cdot\vec b}{|\vec a|^2}\vec a = \dfrac{\lambda + 8}{9}\vec a$, so $|\vec a + \vec c| = 3\left(1 + \dfrac{\lambda + 8}{9}\right) = 7$, giving $\lambda + 8 = 12$: $\lambda = 4$ and $\vec c = \tfrac43\vec a$.</p>
-<p>Area $= |\vec b\times\vec c| = \tfrac43|\vec b\times\vec a|$, and $\vec b\times\vec a = (4, 0, 4)\times(1, 2, 2) = -8\hat i - 4\hat j + 8\hat k$, of length 12. Area $= \tfrac43 \times 12 = 16$. <strong>Answer: 16.</strong></p></sol>
-</q>
-
-<q type="single" answer="D" pyq="JEE Main 2026">
-<stem>Let $\vec a = \hat i - 2\hat j + 3\hat k$, $\ \vec b = 2\hat i + \hat j - \hat k$, $\ \vec c = \lambda\hat i + \hat j + \hat k$ and $\vec v = \vec a\times\vec b$. If $\vec v\cdot\vec c = 11$ and the length of the projection of $\vec b$ on $\vec c$ is $p$, then $9p^2$ is equal to</stem>
+<stem>Let $\vec a = 2\hat i - 3\hat j + \hat k$, $\ \vec b = 3\hat i + 2\hat j + 5\hat k$ and a vector $\vec c$ be such that $(\vec a - \vec c)\times\vec b = -18\hat i - 3\hat j + 12\hat k$ and $\vec a\cdot\vec c = 3$. If $\vec b\times\vec c = \vec d$, then $|\vec a\cdot\vec d|$ is equal to</stem>
+<opt>18</opt>
 <opt>9</opt>
-<opt>6</opt>
-<opt>4</opt>
 <opt>12</opt>
-<sol><p>$\vec v = (2 - 3)\hat i - (-1 - 6)\hat j + (1 + 4)\hat k = -\hat i + 7\hat j + 5\hat k$. $\;\vec v\cdot\vec c = -\lambda + 12 = 11$, so $\lambda = 1$.</p>
-<p>$p = \dfrac{|\vec b\cdot\vec c|}{|\vec c|} = \dfrac{|2 + 1 - 1|}{\sqrt3} = \dfrac{2}{\sqrt3}$, so $9p^2 = 12$. <strong>Answer (D).</strong></p></sol>
+<opt>15</opt>
+<hint>You never need $\vec c$ itself. Expand $(\vec a - \vec c)\times\vec b$ to find $\vec c\times\vec b$, and hence $\vec d$.</hint>
+<sol><p>$\vec a\times\vec b = (-15 - 2)\hat i - (10 - 3)\hat j + (4 + 9)\hat k = -17\hat i - 7\hat j + 13\hat k$.</p>
+<p>$(\vec a - \vec c)\times\vec b = \vec a\times\vec b - \vec c\times\vec b = -18\hat i - 3\hat j + 12\hat k$ gives $\vec c\times\vec b = \hat i - 4\hat j + \hat k$, so $\vec d = \vec b\times\vec c = -\hat i + 4\hat j - \hat k$.</p>
+<p>$\vec a\cdot\vec d = -2 - 12 - 1 = -15$, so $|\vec a\cdot\vec d| = 15$. That is $|[\vec a\ \vec b\ \vec c]|$, found without ever finding $\vec c$ — the condition $\vec a\cdot\vec c = 3$ was never needed. <strong>Answer (D).</strong></p></sol>
 </q>
 
-<q type="single" answer="A" pyq="JEE Main 2020">
-<stem>Let $\vec a$, $\vec b$ and $\vec c$ be three unit vectors such that $\vec a + \vec b + \vec c = \vec 0$. If $\lambda = \vec a\cdot\vec b + \vec b\cdot\vec c + \vec c\cdot\vec a$ and $\vec d = \vec a\times\vec b + \vec b\times\vec c + \vec c\times\vec a$, then the ordered pair $(\lambda, \vec d)$ is equal to</stem>
-<opt>$\left(-\tfrac32,\ 3\,\vec a\times\vec b\right)$</opt>
-<opt>$\left(\tfrac32,\ 3\,\vec c\times\vec b\right)$</opt>
-<opt>$\left(\tfrac32,\ 2\,\vec a\times\vec c\right)$</opt>
-<opt>$\left(-\tfrac32,\ 3\,\vec c\times\vec b\right)$</opt>
-<sol><p>Square the sum: $3 + 2\lambda = 0$, so $\lambda = -\tfrac32$.</p>
-<p>Replace $\vec c$ by $-\vec a - \vec b$: $\vec b\times\vec c = \vec b\times(-\vec a - \vec b) = \vec a\times\vec b$ and $\vec c\times\vec a = (-\vec a - \vec b)\times\vec a = \vec a\times\vec b$. So $\vec d = 3\,\vec a\times\vec b$. (Option D is $-3\,\vec a\times\vec b$.) <strong>Answer (A).</strong></p></sol>
-</q>
-
-<q type="single" answer="C" pyq="JEE Main 2020">
-<stem>Let $\vec a = \hat i - 2\hat j + \hat k$ and $\vec b = \hat i - \hat j + \hat k$ be two vectors. If $\vec c$ is a vector such that $\vec b\times\vec c = \vec b\times\vec a$ and $\vec c\cdot\vec a = 0$, then $\vec c\cdot\vec b$ is equal to</stem>
-<opt>$-\tfrac32$</opt>
-<opt>$\tfrac12$</opt>
-<opt>$-\tfrac12$</opt>
-<opt>$-1$</opt>
-<sol><p>Collect and read “parallel”: $\vec b\times(\vec c - \vec a) = \vec 0$, so $\vec c = \vec a + t\vec b$. Then $\vec c\cdot\vec a = 6 + 4t = 0$ gives $t = -\tfrac32$.</p>
-<p>$\vec c\cdot\vec b = \vec a\cdot\vec b + t|\vec b|^2 = 4 - \tfrac32 \times 3 = -\tfrac12$. <strong>Answer (C).</strong></p></sol>
-</q>
-
-<q type="integer" answer="128" pyq="JEE Main 2025">
-<stem>Let $\vec a = \hat i + 2\hat j + \hat k$, $\ \vec b = 3\hat i - 3\hat j + 3\hat k$, $\ \vec c = 2\hat i - \hat j + 2\hat k$ and $\vec d$ be a vector such that $\vec b\times\vec d = \vec c\times\vec d$ and $\vec a\cdot\vec d = 4$. Then $|\vec a\times\vec d|^2$ is equal to ______.</stem>
-<sol><p>$(\vec b - \vec c)\times\vec d = \vec 0$, so $\vec d = t(\vec b - \vec c) = t(1, -2, 1)$. $\;\vec a\cdot\vec d = t(1 - 4 + 1) = -2t = 4$, so $t = -2$ and $\vec d = (-2, 4, -2)$.</p>
-<p>$\vec a\times\vec d = (-4 - 4)\hat i - (-2 + 2)\hat j + (4 + 4)\hat k = -8\hat i + 8\hat k$, so $|\vec a\times\vec d|^2 = 128$. <strong>Answer: 128.</strong></p></sol>
-</q>
-
-<q type="single" answer="D" pyq="JEE Main 2026">
-<stem>Let $\vec a$, $\vec b$, $\vec c$ be vectors such that $\vec a\times\vec b = 2(\vec a\times\vec c)$. If $|\vec a| = 1$, $|\vec b| = 4$, $|\vec c| = 2$, and the angle between $\vec b$ and $\vec c$ is $60°$, then $|\vec a\cdot\vec c|$ is equal to</stem>
-<opt>2</opt>
-<opt>4</opt>
-<opt>0</opt>
-<opt>1</opt>
-<sol><p>$\vec a\times(\vec b - 2\vec c) = \vec 0$, so $\vec b - 2\vec c = t\vec a$. Its length: $|\vec b - 2\vec c|^2 = 16 + 16 - 4\,\vec b\cdot\vec c = 32 - 4(4)(2)\left(\tfrac12\right) = 16$, so $|t| = 4$.</p>
-<p>Dot $\vec b - 2\vec c = t\vec a$ with $\vec c$: $\vec b\cdot\vec c - 2|\vec c|^2 = 4 - 8 = -4 = t\,(\vec a\cdot\vec c)$, so $|\vec a\cdot\vec c| = \tfrac{4}{|t|} = 1$. <strong>Answer (D).</strong></p></sol>
+<q type="single" answer="C" pyq="JEE Main 2023">
+<stem>Let $\vec a = 2\hat i + 7\hat j - \hat k$, $\ \vec b = 3\hat i + 5\hat k$ and $\vec c = \hat i - \hat j + 2\hat k$. Let $\vec d$ be a vector which is perpendicular to both $\vec a$ and $\vec b$, and $\vec c\cdot\vec d = 12$. Then $(-\hat i + \hat j - \hat k)\cdot(\vec c\times\vec d)$ is equal to</stem>
+<opt>48</opt>
+<opt>42</opt>
+<opt>44</opt>
+<opt>24</opt>
+<sol><p>Perpendicular to both $\vec a$ and $\vec b$ means $\vec d = t(\vec a\times\vec b)$, and $\vec a\times\vec b = (35 - 0)\hat i - (10 + 3)\hat j + (0 - 21)\hat k = 35\hat i - 13\hat j - 21\hat k$.</p>
+<p>$\vec c\cdot\vec d = t(35 + 13 - 42) = 6t = 12$, so $t = 2$ and $\vec d = 70\hat i - 26\hat j - 42\hat k$.</p>
+<p>The answer is the box product $[\,-\hat i + \hat j - \hat k\ \ \vec c\ \ \vec d\,] = \begin{vmatrix} -1 & 1 & -1 \\ 1 & -1 & 2 \\ 70 & -26 & -42 \end{vmatrix} = -1(42 + 52) - 1(-42 - 140) - 1(-26 + 70) = -94 + 182 - 44 = 44$. <strong>Answer (C).</strong></p></sol>
 </q>
 
 <card>
-<h2>Round 2: two ideas at once</h2>
-<p>These combine two tools. Work out the plan in words first (“find $\lambda$ from the projection, then the cross product”), and only then calculate.</p>
-</card>
-
-<q type="single" answer="A" pyq="JEE Main 2025">
-<stem>Let the point $A$ divide the line segment joining the points $P(-1, -1, 2)$ and $Q(5, 5, 10)$ internally in the ratio $r : 1$ $(r > 0)$. If $O$ is the origin and $(\vec{OQ}\cdot\vec{OA}) - \dfrac15|\vec{OP}\times\vec{OA}|^2 = 10$, then the value of $r$ is</stem>
-<opt>7</opt>
-<opt>14</opt>
-<opt>3</opt>
-<opt>$\sqrt7$</opt>
-<hint>Section formula: $\vec{OA} = \dfrac{r\,\vec q + \vec p}{r + 1}$. In the cross product, $\vec p\times\vec p = \vec 0$ kills a term.</hint>
-<sol><p>$\vec{OA} = \dfrac{r\vec q + \vec p}{r + 1}$. Then $\vec{OQ}\cdot\vec{OA} = \dfrac{r|\vec q|^2 + \vec p\cdot\vec q}{r + 1} = \dfrac{150r + 10}{r + 1}$ (since $|\vec q|^2 = 150$, $\vec p\cdot\vec q = 10$).</p>
-<p>$\vec{OP}\times\vec{OA} = \dfrac{r\,(\vec p\times\vec q)}{r + 1}$ and $\vec p\times\vec q = -20\hat i + 20\hat j$, of squared length 800. So the equation is</p>
-<p>$\dfrac{150r + 10}{r + 1} - \dfrac{160r^2}{(r + 1)^2} = 10 \;\Rightarrow\; (150r + 10)(r + 1) - 160r^2 = 10(r + 1)^2 \;\Rightarrow\; -20r^2 + 140r = 0$, so $r = 7$. <strong>Answer (A).</strong></p></sol>
-</q>
-
-<q type="single" answer="C" pyq="JEE Main 2026">
-<stem>Let $\vec{AB} = 2\hat i + 4\hat j - 5\hat k$ and $\vec{AD} = \hat i + 2\hat j + \lambda\hat k$, $\lambda \in \mathbb R$. Let the projection of the vector $\vec v = \hat i + \hat j + \hat k$ on the diagonal $\vec{AC}$ of the parallelogram $ABCD$ be of length one unit. If $\alpha, \beta$, where $\alpha > \beta$, are the roots of the equation $\lambda^2x^2 - 6\lambda x + 5 = 0$, then $2\alpha - \beta$ is equal to</stem>
-<opt>1</opt>
-<opt>4</opt>
-<opt>3</opt>
-<opt>6</opt>
-<sol><p>$\vec{AC} = \vec{AB} + \vec{AD} = 3\hat i + 6\hat j + (\lambda - 5)\hat k$. Projection 1: $(\vec v\cdot\vec{AC})^2 = |\vec{AC}|^2$, i.e. $(\lambda + 4)^2 = 45 + (\lambda - 5)^2$, so $18\lambda = 54$ and $\lambda = 3$.</p>
-<p>$9x^2 - 18x + 5 = 0$ has roots $\tfrac53$ and $\tfrac13$, so $2\alpha - \beta = \tfrac{10}{3} - \tfrac13 = 3$. <strong>Answer (C).</strong></p></sol>
-</q>
-
-<q type="single" answer="C" pyq="JEE Main 2025">
-<stem>Let $\vec a = 2\hat i - \hat j + 3\hat k$, $\ \vec b = 3\hat i - 5\hat j + \hat k$ and $\vec c$ be a vector such that $\vec a\times\vec c = \vec c\times\vec b$ and $(\vec a + \vec c)\cdot(\vec b + \vec c) = 168$. Then the maximum value of $|\vec c|^2$ is</stem>
-<opt>462</opt>
-<opt>77</opt>
-<opt>308</opt>
-<opt>154</opt>
-<sol><p>$\vec a\times\vec c + \vec b\times\vec c = \vec 0$, so $(\vec a + \vec b)\times\vec c = \vec 0$ and $\vec c = t(\vec a + \vec b) = t(5, -6, 4)$, with $|\vec a + \vec b|^2 = 77$.</p>
-<p>$(\vec a + \vec c)\cdot(\vec b + \vec c) = \vec a\cdot\vec b + \vec c\cdot(\vec a + \vec b) + |\vec c|^2 = 14 + 77t + 77t^2 = 168$, so $t^2 + t - 2 = 0$: $t = 1$ or $-2$. Then $|\vec c|^2 = 77t^2$ is 77 or 308; the maximum is 308. <strong>Answer (C).</strong></p></sol>
-</q>
-
-<q type="single" answer="C" pyq="JEE Main 2026">
-<stem>Let $\vec a = 2\hat i - 5\hat j + 5\hat k$ and $\vec b = \hat i - \hat j + 3\hat k$. If $\vec c$ is a vector such that $2(\vec a\times\vec c) + 3(\vec b\times\vec c) = \vec 0$ and $(\vec a - \vec b)\cdot\vec c = -97$, then $|\vec c\times\hat k|^2$ is equal to</stem>
-<opt>193</opt>
-<opt>233</opt>
-<opt>218</opt>
-<opt>205</opt>
-<sol><p>$(2\vec a + 3\vec b)\times\vec c = \vec 0$, so $\vec c = t(2\vec a + 3\vec b) = t(7, -13, 19)$. $\;(\vec a - \vec b)\cdot\vec c = t(1, -4, 2)\cdot(7, -13, 19) = 97t = -97$, so $t = -1$ and $\vec c = (-7, 13, -19)$.</p>
-<p>For any $\vec c = (c_1, c_2, c_3)$, $\vec c\times\hat k = c_2\hat i - c_1\hat j$, so $|\vec c\times\hat k|^2 = c_1^2 + c_2^2 = 49 + 169 = 218$. <strong>Answer (C).</strong></p></sol>
-</q>
-
-<q type="single" answer="A" pyq="JEE Main 2025">
-<stem>Let the angle $\theta$, $0 < \theta < \dfrac{\pi}{2}$, between two unit vectors $\hat a$ and $\hat b$ be $\sin^{-1}\!\left(\dfrac{\sqrt{65}}{9}\right)$. If the vector $\vec c = 3\hat a + 6\hat b + 9(\hat a\times\hat b)$, then the value of $9(\vec c\cdot\hat a) - 3(\vec c\cdot\hat b)$ is</stem>
-<opt>29</opt>
-<opt>24</opt>
-<opt>27</opt>
-<opt>31</opt>
-<sol><p>$\cos\theta = \sqrt{1 - \tfrac{65}{81}} = \tfrac49$, so $\hat a\cdot\hat b = \tfrac49$. The cross-product part is perpendicular to both, so it drops out of both dot products.</p>
-<p>$\vec c\cdot\hat a = 3 + 6 \cdot \tfrac49 = \tfrac{17}{3}$ and $\vec c\cdot\hat b = 3 \cdot \tfrac49 + 6 = \tfrac{22}{3}$. So $9 \cdot \tfrac{17}{3} - 3 \cdot \tfrac{22}{3} = 51 - 22 = 29$. <strong>Answer (A).</strong></p></sol>
-</q>
-
-<q type="single" answer="C" pyq="JEE Main 2025">
-<stem>Let $\hat a$ be a unit vector perpendicular to the vectors $\vec b = \hat i - 2\hat j + 3\hat k$ and $\vec c = 2\hat i + 3\hat j - \hat k$, and makes an angle of $\cos^{-1}\!\left(-\dfrac13\right)$ with the vector $\hat i + \hat j + \hat k$. If $\hat a$ makes an angle of $\dfrac{\pi}{3}$ with the vector $\hat i + \alpha\hat j + \hat k$, then the value of $\alpha$ is</stem>
-<opt>$\sqrt6$</opt>
-<opt>$-\sqrt3$</opt>
-<opt>$-\sqrt6$</opt>
-<opt>$\sqrt3$</opt>
-<sol><p>$\vec b\times\vec c = (2 - 9)\hat i - (-1 - 6)\hat j + (3 + 4)\hat k = -7\hat i + 7\hat j + 7\hat k$, so $\hat a = \pm\tfrac{1}{\sqrt3}(-1, 1, 1)$. The angle with $(1, 1, 1)$ has cosine $-\tfrac13$, which picks $\hat a = \tfrac{1}{\sqrt3}(1, -1, -1)$.</p>
-<p>Then $\hat a\cdot(1, \alpha, 1) = \dfrac{-\alpha}{\sqrt3} = \dfrac12\sqrt{2 + \alpha^2}$. This needs $\alpha < 0$, and squaring gives $4\alpha^2 = 3(2 + \alpha^2)$, so $\alpha^2 = 6$ and $\alpha = -\sqrt6$. <strong>Answer (C).</strong></p></sol>
-</q>
-
-<q type="single" answer="D" pyq="JEE Main 2026">
-<stem>Let $\vec a = 2\hat i - \hat j + \hat k$ and $\vec b = \lambda\hat j + 2\hat k$, $\lambda \in \mathbb Z$. Let $\vec c = \vec a\times\vec b$ and $\vec d$ be a vector of magnitude 2 in the $yz$-plane. If $|\vec c| = \sqrt{53}$, then the maximum possible value of $(\vec c\cdot\vec d)^2$ is</stem>
-<opt>104</opt>
-<opt>26</opt>
-<opt>52</opt>
-<opt>208</opt>
-<hint>Only the $y$- and $z$-components of $\vec c$ meet $\vec d$. Then use $|\vec u\cdot\vec d| \le |\vec u||\vec d|$.</hint>
-<sol><p>$\vec c = (-2 - \lambda)\hat i - 4\hat j + 2\lambda\hat k$, so $|\vec c|^2 = 5\lambda^2 + 4\lambda + 20 = 53$: $5\lambda^2 + 4\lambda - 33 = 0$, giving $\lambda = -3$ (the other root, $\tfrac{11}{5}$, is not an integer). So $\vec c = \hat i - 4\hat j - 6\hat k$.</p>
-<p>With $\vec d = (0, d_2, d_3)$: $\vec c\cdot\vec d = -4d_2 - 6d_3 = (-4, -6)\cdot(d_2, d_3) \le \sqrt{52} \times 2$ in size, with equality possible. So the maximum of $(\vec c\cdot\vec d)^2$ is $4 \times 52 = 208$. <strong>Answer (D).</strong></p></sol>
-</q>
-
-<q type="single" answer="D" pyq="JEE Main 2026">
-<stem>For a triangle $ABC$, let $\vec p = \vec{BC}$, $\vec q = \vec{CA}$ and $\vec r = \vec{BA}$. If $|\vec p| = 2\sqrt3$, $|\vec q| = 2$ and $\cos\theta = \dfrac{1}{\sqrt3}$, where $\theta$ is the angle between $\vec p$ and $\vec q$, then $|\vec p\times(\vec q - 3\vec r)|^2 + 3|\vec r|^2$ is equal to</stem>
-<opt>340</opt>
-<opt>220</opt>
-<opt>410</opt>
-<opt>200</opt>
-<hint>$\vec r = \vec{BA} = \vec{BC} + \vec{CA}$.</hint>
-<sol><p>$\vec r = \vec p + \vec q$, so $\vec q - 3\vec r = -3\vec p - 2\vec q$ and $\vec p\times(\vec q - 3\vec r) = -2\,\vec p\times\vec q$.</p>
-<p>$|\vec p\times\vec q|^2 = |\vec p|^2|\vec q|^2\sin^2\theta = 12 \times 4 \times \tfrac23 = 32$, so the first term is $4 \times 32 = 128$.</p>
-<p>$|\vec r|^2 = |\vec p|^2 + |\vec q|^2 + 2\,\vec p\cdot\vec q = 12 + 4 + 2(2\sqrt3)(2)\tfrac{1}{\sqrt3} = 24$, so $3|\vec r|^2 = 72$. Total: $200$. <strong>Answer (D).</strong></p></sol>
-</q>
-
-<q type="single" answer="A" pyq="JEE Main 2022">
-<stem>Let $\vec a = \hat i - \hat j + 2\hat k$ and let $\vec b$ be a vector such that $\vec a\times\vec b = 2\hat i - \hat k$ and $\vec a\cdot\vec b = 3$. Then the projection of $\vec b$ on the vector $\vec a - \vec b$ is</stem>
-<opt>$\dfrac{2}{\sqrt{21}}$</opt>
-<opt>$2\sqrt{\dfrac37}$</opt>
-<opt>$\dfrac23\sqrt{\dfrac73}$</opt>
-<opt>$\dfrac23$</opt>
-<sol><p>Cross with $\vec a$: $(\vec a\cdot\vec b)\vec a - |\vec a|^2\vec b = \vec a\times(2\hat i - \hat k)$, i.e. $3\vec a - 6\vec b = \hat i + 5\hat j + 2\hat k$. So $6\vec b = (3, -3, 6) - (1, 5, 2) = (2, -8, 4)$ and $\vec b = \tfrac13(1, -4, 2)$.</p>
-<p>$\vec a - \vec b = \tfrac13(2, 1, 4)$, of length $\tfrac{\sqrt{21}}{3}$, and $\vec b\cdot(\vec a - \vec b) = \vec a\cdot\vec b - |\vec b|^2 = 3 - \tfrac{21}{9} = \tfrac23$. Projection $= \dfrac{2/3}{\sqrt{21}/3} = \dfrac{2}{\sqrt{21}}$. <strong>Answer (A).</strong></p></sol>
-</q>
-
-<q type="integer" answer="5" pyq="JEE Main 2025">
-<stem>Let $\vec a = \hat i + \hat j + \hat k$, $\ \vec b = 3\hat i + 2\hat j - \hat k$, $\ \vec c = \lambda\hat j + \mu\hat k$ and $\hat d$ be a unit vector such that $\vec a\times\hat d = \vec b\times\hat d$ and $\vec c\cdot\hat d = 1$. If $\vec c$ is perpendicular to $\vec a$, then $|3\lambda\hat d + \mu\vec c|^2$ is equal to ______.</stem>
-<sol><p>$(\vec a - \vec b)\times\hat d = \vec 0$, so $\hat d = \pm\tfrac13(-2, -1, 2)$. $\;\vec c \perp \vec a$ gives $\mu = -\lambda$, so $\vec c = \lambda(0, 1, -1)$.</p>
-<p>$\vec c\cdot\hat d = \pm\tfrac{\lambda}{3}(-1 - 2) = \mp\lambda = 1$. Take $\hat d = \tfrac13(-2, -1, 2)$, $\lambda = -1$, $\mu = 1$: $3\lambda\hat d = (2, 1, -2)$ and $\mu\vec c = (0, -1, 1)$, so the sum is $(2, 0, -1)$ with squared length 5. (The other sign gives the same vector.) <strong>Answer: 5.</strong></p></sol>
-</q>
-
-<callout kind="recap" label="Mission log" title="Vayu’s last flight of the chapter">
-<p>Vayu can now be told where to go (vectors and components), find meeting points (section formula), steer with fixed thrusters (linear combinations), split the wind (dot products and projections), point a camera square to a hillside (cross products), measure its cargo pod (box products) and see what really pushes its rotors (vector triple products). Every one of those is a JEE question type. Come back to Fjord Run tomorrow, and in a week: questions you answer from memory, spaced out over days, are the ones that stay.</p>
+<callout kind="recap">
+<ul>
+<li>$[\vec a\ \vec b\ \vec c] = \vec a\cdot(\vec b\times\vec c)$ = the determinant with rows $\vec a$, $\vec b$, $\vec c$; its size is the volume of the box, its sign the handedness.</li>
+<li>Cyclic shifts keep it; swaps flip its sign; dot and cross trade places; any repeated or parallel pair gives 0.</li>
+<li>Coplanar ⇔ $[\vec a\ \vec b\ \vec c] = 0$; four points via $[\overrightarrow{AB}\ \overrightarrow{AC}\ \overrightarrow{AD}]$; tetrahedron $= \tfrac16$ of the box.</li>
+<li>Combinations: coefficient determinant × $[\vec a\ \vec b\ \vec c]$. $[\vec a\times\vec b\ \ \vec b\times\vec c\ \ \vec c\times\vec a] = [\vec a\ \vec b\ \vec c]^2$.</li>
+<li>Gram: $[\vec a\ \vec b\ \vec c]^2$ = the determinant of all the dot products — for boxes given by lengths and angles.</li>
+<li>Moment about an axis $[\overrightarrow{PA}\ \vec F\ \hat u]$; skew-line distance $\dfrac{|[\overrightarrow{AB}\ \vec d_1\ \vec d_2]|}{|\vec d_1\times\vec d_2|}$.</li>
+</ul>
 </callout>
+</card>

@@ -14,6 +14,13 @@ Add (or rebuild) one chapter that is written as its own source folder, content/<
 chapter.json may also set "compactVec": true, for chapters with thousands of vector arrows: each KaTeX \\vec is then
 rewritten into a 3-element form drawn by CSS (see compact_vec below), which keeps the page's DOM small.
 
+chapter.json may also set "revision": 2 (3, …) when a chapter is rewritten so that its questions or lessons no longer
+line up with the earlier version. Progress is stored by question id and handwriting by lesson page, so without this an
+answer saved for the old question 3.2 would be shown on whatever the new 3.2 is, and old ink would land on new text.
+With a revision above 1, every question id becomes "<id>.v<revision>.<lesson>.<k>" and the chapter's ink pages
+"<id>.v<revision>/<lesson>", so nothing saved for an earlier version (in this browser or in an old backup) can match
+the new one. The old data is left where it is, untouched; it is simply never read again.
+
 It writes chapters/<id>.js, puts the chapter into the manifest in index.html, adds its pieces to the
 search index (assets/search-index.js), and patches assets/app.css, assets/app.js and tools/search.js
 between marker comments. Re-running it replaces its own earlier output, so it is safe to run again —
@@ -129,13 +136,13 @@ def figures(src, where):
     return re.sub(r'<\?py(.*?)\?>', run, src, flags=re.S)
 
 
-def question(m, cid, lesson, k, where):
+def question(m, cid, lesson, k, where, rev=1):
     a = attrs(m.group(1))
     body = m.group(2)
     qtype = a.get('type', 'single')
     if qtype not in KIND:
         raise BuildError('%s: unknown question type %r' % (where, qtype))
-    qid = '%s.%d.%d' % (cid, lesson, k)
+    qid = ('%s.v%d.%d.%d' % (cid, rev, lesson, k)) if rev > 1 else '%s.%d.%d' % (cid, lesson, k)
     pyq = a.get('pyq', '')
 
     def part(tag, required=True):
@@ -233,7 +240,7 @@ def lesson_html(src, ch, meta, where):
 
     def q(m):
         k[0] += 1
-        h, info = question(m, cid, n, k[0], where)
+        h, info = question(m, cid, n, k[0], where, revision(ch))
         qs.append(info)
         return h
     src = re.sub(r'<q\b([^>]*)>(.*?)</q>', q, src, flags=re.S)
@@ -263,13 +270,38 @@ def marked(text, cid, part, block, anchor_re=None, before=True, comment=('/*', '
     return text[:i] + wrapped + '\n' + text[i:]
 
 
+def revision(ch):
+    """The chapter's content revision (chapter.json "revision", default 1); see the docstring."""
+    r = ch.get('revision', 1)
+    if not isinstance(r, int) or r < 1:
+        raise BuildError('chapter.json: "revision" must be a whole number from 1 up, got %r' % (r,))
+    return r
+
+
+INK_KEY = "enter(r.ch.id + '/' + r.n, art)"
+INK_KEY_REV = "enter(r.ch.id + (r.ch.rev > 1 ? '.v' + r.ch.rev : '') + '/' + r.n, art)"
+
+
+def ink_keys(app):
+    """Handwriting is saved per lesson page under "<chapter>/<lesson>". Make the app add a rewritten chapter's revision
+    to that key ("<chapter>.v2/<lesson>", from the manifest's "rev"), so old notes never land on new lessons. Chapters
+    without a revision keep exactly the keys they had. Safe to run again."""
+    if INK_KEY_REV in app:
+        return app
+    if app.count(INK_KEY) != 1:
+        raise BuildError('assets/app.js: the ink module no longer contains %r exactly once; update ink_keys()' % INK_KEY)
+    return app.replace(INK_KEY, INK_KEY_REV)
+
+
 # KaTeX draws every \vec as a 14-element box with its own copy of the arrow's SVG path. In a chapter with thousands of
 # vectors that triples the page's DOM. compact_vec() rewrites each one as a 3-element grid that draws the same arrow
 # from one CSS mask (content/vector-algebra/theme.css: .katex .kv), keeping KaTeX's own offsets: --y is how far the
 # arrow sits above the baseline, --x the italic skew. Anything that doesn't match the expected shape is left alone.
+# The letter under the arrow may not contain another accent: without that guard a \hat (which never matches) would
+# let the match run on into the next \vec on the same line and swallow everything in between.
 VEC_ACCENT = re.compile(
     r'<span class="mord katex-accent"><span class="vlist-t( vlist-t2)?"><span class="vlist-r"><span class="vlist" style="height:[\d.]+em;">'
-    r'<span style="top:-3em;"><span class="pstrut" style="height:3em;"></span>(?P<base>.*?)</span>'
+    r'<span style="top:-3em;"><span class="pstrut" style="height:3em;"></span>(?P<base>(?:(?!katex-accent|accent-body).)*?)</span>'
     r'<span style="top:(?P<t>-?[\d.]+)em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:(?P<l>-?[\d.]+)em;">'
     r'<span class="katex-overlay" style="height:0.714em;width:0.471em;"><svg [^>]*viewBox="0 0 471 714"[^>]*><path d="[^"]*"/></svg></span></span></span></span>'
     r'(?:<span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:[\d.]+em;"><span></span></span></span></span></span>|</span></span></span>)')
@@ -333,6 +365,8 @@ def build(src_dir, repo=REPO):
     entry['lessons'] = [{'n': l['n'], 'title': l['title'], 'summary': l['summary'], 'minutes': l['minutes'], 'questions': l['questions']} for l in ch['lessons']]
     entry['sections'] = ch['sections']
     entry['lab'] = os.path.exists(os.path.join(src_dir, 'labs.js'))
+    if revision(ch) > 1:
+        entry['rev'] = revision(ch)
     ids = [c['id'] for c in manifest['chapters']]
     if cid in ids:
         manifest['chapters'][ids.index(cid)] = entry
@@ -380,7 +414,7 @@ def build(src_dir, repo=REPO):
     theme_p = os.path.join(src_dir, 'theme.css')
     if os.path.exists(theme_p):
         sizes['assets/app.css'] = write(css_p, marked(read(css_p), cid, 'theme', read(theme_p)))
-    app = read(app_p)
+    app = ink_keys(read(app_p))
     amb_p = os.path.join(src_dir, 'ambient.js')
     if os.path.exists(amb_p):
         amb = json.loads(re.search(r'/\*\s*scene\s*(\{.*?\})\s*\*/', read(amb_p), re.S).group(1))

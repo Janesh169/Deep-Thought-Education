@@ -1,0 +1,231 @@
+<card>
+<h2>How to use these two rounds</h2>
+<p>Everything in this lesson is a real exam question. The first round is JEE Main, from 2019 to 2026; the second is JEE Advanced and the IIT-JEE before it, where the questions are longer, several options can be correct, and one idea is rarely enough.</p>
+<p>Treat each question in three steps. <strong>Name the tool</strong> before you write anything — the “Which tool?” map in Lesson 14 is the list to choose from. <strong>Say the plan in words</strong>: “find $\lambda$ from the projection, then the cross product”. <strong>Only then calculate.</strong> If you are stuck for more than a minute, open the hint: it gives the plan, not the answer. Aim for about three minutes a question in the first round and five in the second, and don’t look at the solution until you have committed to an answer.</p>
+<callout kind="story" title="Why past papers, and why now">
+<p>Questions you answer from memory, spaced out over days, are the ones that stay. Do one round today and the other tomorrow; then come back to the questions you missed in a week, on paper, before you look at the solutions again.</p>
+</callout>
+</card>
+
+<card>
+<h2>Round 1: JEE Main</h2>
+<p>Each of these needs one main tool, sometimes two. Name it first.</p>
+</card>
+
+<q type="single" answer="B" pyq="JEE Main 2026">
+<stem>Let the vectors $\vec a = -\hat i + \hat j + 3\hat k$ and $\vec b = \hat i + 3\hat j + \hat k$. For some $\lambda, \mu \in \mathbb R$, let $\vec c = \lambda\vec a + \mu\vec b$. If $\vec c\cdot(3\hat i - 6\hat j + 2\hat k) = 10$ and $\vec c\cdot(\hat i + \hat j + \hat k) = -2$, then $|\vec c|^2$ is equal to</stem>
+<opt>8</opt>
+<opt>12</opt>
+<opt>14</opt>
+<opt>15</opt>
+<hint>Plan: $\vec c = \lambda\vec a + \mu\vec b$ is already in the form of Lesson 7’s recipe. Dot it with each of the two given vectors to get two equations in $\lambda$ and $\mu$.</hint>
+<sol><p>Dot each condition: $\vec a\cdot(3, -6, 2) = -3$, $\vec b\cdot(3, -6, 2) = -13$, $\vec a\cdot(1, 1, 1) = 3$, $\vec b\cdot(1, 1, 1) = 5$. So $-3\lambda - 13\mu = 10$ and $3\lambda + 5\mu = -2$. Adding: $-8\mu = 8$, $\mu = -1$, $\lambda = 1$.</p>
+<p>$\vec c = \vec a - \vec b = -2\hat i - 2\hat j + 2\hat k$, so $|\vec c|^2 = 12$. <strong>Answer (B).</strong></p></sol>
+</q>
+<q type="single" answer="B" pyq="JEE Main 2025">
+<stem>If $\vec a$ is a non-zero vector such that its projections on the vectors $2\hat i - \hat j + 2\hat k$, $\ \hat i + 2\hat j - 2\hat k$ and $\hat k$ are equal, then a unit vector along $\vec a$ is</stem>
+<opt>$\dfrac{1}{\sqrt{155}}(-7\hat i + 9\hat j + 5\hat k)$</opt>
+<opt>$\dfrac{1}{\sqrt{155}}(7\hat i + 9\hat j + 5\hat k)$</opt>
+<opt>$\dfrac{1}{\sqrt{155}}(7\hat i + 9\hat j - 5\hat k)$</opt>
+<opt>$\dfrac{1}{\sqrt{155}}(-7\hat i + 9\hat j - 5\hat k)$</opt>
+<hint>Plan: write $\vec a = (x, y, z)$ and set the three projections equal. Two equations fix the direction of $\vec a$, which is all a unit vector needs.</hint>
+<sol><p>With $\vec a = (x, y, z)$, the three projections are $\dfrac{2x - y + 2z}{3}$, $\dfrac{x + 2y - 2z}{3}$ and $z$. Setting each equal to $z$: $2x - y = z$ and $x + 2y = 5z$.</p>
+<p>Then $y = 2x - z$, so $5x - 2z = 5z$: $x = \tfrac75 z$, $y = \tfrac95 z$. So $\vec a \parallel 7\hat i + 9\hat j + 5\hat k$, of length $\sqrt{155}$. <strong>Answer (B).</strong></p></sol>
+</q>
+<q type="single" answer="D" pyq="JEE Main 2025">
+<stem>Let $\vec a = 3\hat i - \hat j + 2\hat k$, $\ \vec b = \vec a\times(\hat i - 2\hat k)$ and $\vec c = \vec b\times\hat k$. Then the projection of $\vec c - 2\hat j$ on $\vec a$ is</stem>
+<opt>$2\sqrt7$</opt>
+<opt>$\sqrt{14}$</opt>
+<opt>$3\sqrt7$</opt>
+<opt>$2\sqrt{14}$</opt>
+<hint>Plan: two cross products, one after the other, then one projection. Check each cross product with a dot product before moving on.</hint>
+<sol><p>$\vec b = (3, -1, 2)\times(1, 0, -2) = (2 - 0)\hat i - (-6 - 2)\hat j + (0 + 1)\hat k = 2\hat i + 8\hat j + \hat k$. Then $\vec c = (2, 8, 1)\times(0, 0, 1) = 8\hat i - 2\hat j$.</p>
+<p>$\vec c - 2\hat j = 8\hat i - 4\hat j$, and its projection on $\vec a$ is $\dfrac{24 + 4 + 0}{\sqrt{14}} = \dfrac{28}{\sqrt{14}} = 2\sqrt{14}$. <strong>Answer (D).</strong></p></sol>
+</q>
+<q type="single" answer="D" pyq="JEE Main 2026">
+<stem>Let $\vec a = \hat i - 2\hat j + 3\hat k$, $\ \vec b = 2\hat i + \hat j - \hat k$, $\ \vec c = \lambda\hat i + \hat j + \hat k$ and $\vec v = \vec a\times\vec b$. If $\vec v\cdot\vec c = 11$ and the length of the projection of $\vec b$ on $\vec c$ is $p$, then $9p^2$ is equal to</stem>
+<opt>9</opt>
+<opt>6</opt>
+<opt>4</opt>
+<opt>12</opt>
+<hint>Plan: the cross product gives $\vec v$; $\vec v\cdot\vec c = 11$ fixes $\lambda$; then project $\vec b$ on $\vec c$.</hint>
+<sol><p>$\vec v = (2 - 3)\hat i - (-1 - 6)\hat j + (1 + 4)\hat k = -\hat i + 7\hat j + 5\hat k$. $\;\vec v\cdot\vec c = -\lambda + 12 = 11$, so $\lambda = 1$.</p>
+<p>$p = \dfrac{|\vec b\cdot\vec c|}{|\vec c|} = \dfrac{|2 + 1 - 1|}{\sqrt3} = \dfrac{2}{\sqrt3}$, so $9p^2 = 12$. <strong>Answer (D).</strong></p></sol>
+</q>
+<q type="single" answer="B" pyq="JEE Main 2019">
+<stem>Let $\alpha \in \mathbb R$ and the three vectors $\vec a = \alpha\hat i + \hat j + 3\hat k$, $\ \vec b = 2\hat i + \hat j - \alpha\hat k$ and $\vec c = \alpha\hat i - 2\hat j + 3\hat k$. Then the set $S = \{\alpha : \vec a, \vec b \text{ and } \vec c \text{ are coplanar}\}$</stem>
+<opt>is a singleton</opt>
+<opt>is empty</opt>
+<opt>contains exactly two positive numbers</opt>
+<opt>contains exactly two numbers, only one of which is positive</opt>
+<hint>Plan: coplanar means the box product is zero. Expand the determinant and ask for which real $\alpha$ it can vanish.</hint>
+<sol><p>$\begin{vmatrix} \alpha & 1 & 3 \\ 2 & 1 & -\alpha \\ \alpha & -2 & 3 \end{vmatrix} = \alpha(3 - 2\alpha) - (6 + \alpha^2) + 3(-4 - \alpha) = -3\alpha^2 - 18 = -3(\alpha^2 + 6)$.</p>
+<p>This is never zero for real $\alpha$, so the vectors are never coplanar. <strong>Answer (B).</strong></p></sol>
+</q>
+<q type="single" answer="C" pyq="JEE Main 2020">
+<stem>Let $\vec a = \hat i - 2\hat j + \hat k$ and $\vec b = \hat i - \hat j + \hat k$ be two vectors. If $\vec c$ is a vector such that $\vec b\times\vec c = \vec b\times\vec a$ and $\vec c\cdot\vec a = 0$, then $\vec c\cdot\vec b$ is equal to</stem>
+<opt>$-\tfrac32$</opt>
+<opt>$\tfrac12$</opt>
+<opt>$-\tfrac12$</opt>
+<opt>$-1$</opt>
+<hint>Plan: Move 1 of Lesson 13 — collect the cross products on one side and read “parallel”.</hint>
+<sol><p>Collect and read “parallel”: $\vec b\times(\vec c - \vec a) = \vec 0$, so $\vec c = \vec a + t\vec b$. Then $\vec c\cdot\vec a = 6 + 4t = 0$ gives $t = -\tfrac32$.</p>
+<p>$\vec c\cdot\vec b = \vec a\cdot\vec b + t|\vec b|^2 = 4 - \tfrac32 \times 3 = -\tfrac12$. <strong>Answer (C).</strong></p></sol>
+</q>
+<q type="integer" answer="128" pyq="JEE Main 2025">
+<stem>Let $\vec a = \hat i + 2\hat j + \hat k$, $\ \vec b = 3\hat i - 3\hat j + 3\hat k$, $\ \vec c = 2\hat i - \hat j + 2\hat k$ and $\vec d$ be a vector such that $\vec b\times\vec d = \vec c\times\vec d$ and $\vec a\cdot\vec d = 4$. Then $|\vec a\times\vec d|^2$ is equal to ______.</stem>
+<hint>Plan: Move 1 again: $(\vec b - \vec c)\times\vec d = \vec 0$ fixes the direction of $\vec d$.</hint>
+<sol><p>$(\vec b - \vec c)\times\vec d = \vec 0$, so $\vec d = t(\vec b - \vec c) = t(1, -2, 1)$. $\;\vec a\cdot\vec d = t(1 - 4 + 1) = -2t = 4$, so $t = -2$ and $\vec d = (-2, 4, -2)$.</p>
+<p>$\vec a\times\vec d = (-4 - 4)\hat i - (-2 + 2)\hat j + (4 + 4)\hat k = -8\hat i + 8\hat k$, so $|\vec a\times\vec d|^2 = 128$. <strong>Answer: 128.</strong></p></sol>
+</q>
+<q type="integer" answer="5" pyq="JEE Main 2025">
+<stem>Let $\vec a = \hat i + \hat j + \hat k$, $\ \vec b = 3\hat i + 2\hat j - \hat k$, $\ \vec c = \lambda\hat j + \mu\hat k$ and $\hat d$ be a unit vector such that $\vec a\times\hat d = \vec b\times\hat d$ and $\vec c\cdot\hat d = 1$. If $\vec c$ is perpendicular to $\vec a$, then $|3\lambda\hat d + \mu\vec c|^2$ is equal to ______.</stem>
+<hint>Plan: Move 1 gives the direction of $\hat d$ up to sign; $\vec c \perp \vec a$ links $\lambda$ and $\mu$; $\vec c\cdot\hat d = 1$ fixes the rest.</hint>
+<sol><p>$(\vec a - \vec b)\times\hat d = \vec 0$, so $\hat d = \pm\tfrac13(-2, -1, 2)$. $\;\vec c \perp \vec a$ gives $\mu = -\lambda$, so $\vec c = \lambda(0, 1, -1)$.</p>
+<p>$\vec c\cdot\hat d = \pm\tfrac{\lambda}{3}(-1 - 2) = \mp\lambda = 1$. Take $\hat d = \tfrac13(-2, -1, 2)$, $\lambda = -1$, $\mu = 1$: $3\lambda\hat d = (2, 1, -2)$ and $\mu\vec c = (0, -1, 1)$, so the sum is $(2, 0, -1)$ with squared length 5. (The other sign gives the same vector.) <strong>Answer: 5.</strong></p></sol>
+</q>
+<q type="single" answer="A" pyq="JEE Main 2022">
+<stem>Let $\vec a = \hat i - \hat j + 2\hat k$ and let $\vec b$ be a vector such that $\vec a\times\vec b = 2\hat i - \hat k$ and $\vec a\cdot\vec b = 3$. Then the projection of $\vec b$ on the vector $\vec a - \vec b$ is</stem>
+<opt>$\dfrac{2}{\sqrt{21}}$</opt>
+<opt>$2\sqrt{\dfrac37}$</opt>
+<opt>$\dfrac23\sqrt{\dfrac73}$</opt>
+<opt>$\dfrac23$</opt>
+<hint>Plan: Move 2 of Lesson 13 — cross the first equation with $\vec a$ and use BAC − CAB to find $\vec b$.</hint>
+<sol><p>Cross with $\vec a$: $(\vec a\cdot\vec b)\vec a - |\vec a|^2\vec b = \vec a\times(2\hat i - \hat k)$, i.e. $3\vec a - 6\vec b = \hat i + 5\hat j + 2\hat k$. So $6\vec b = (3, -3, 6) - (1, 5, 2) = (2, -8, 4)$ and $\vec b = \tfrac13(1, -4, 2)$.</p>
+<p>$\vec a - \vec b = \tfrac13(2, 1, 4)$, of length $\tfrac{\sqrt{21}}{3}$, and $\vec b\cdot(\vec a - \vec b) = \vec a\cdot\vec b - |\vec b|^2 = 3 - \tfrac{21}{9} = \tfrac23$. Projection $= \dfrac{2/3}{\sqrt{21}/3} = \dfrac{2}{\sqrt{21}}$. <strong>Answer (A).</strong></p></sol>
+</q>
+<q type="integer" answer="1" pyq="JEE Main 2020">
+<stem>If the vectors $\vec p = (a + 1)\hat i + a\hat j + a\hat k$, $\ \vec q = a\hat i + (a + 1)\hat j + a\hat k$ and $\vec r = a\hat i + a\hat j + (a + 1)\hat k$ ($a \in \mathbb R$) are coplanar and $3(\vec p\cdot\vec q)^2 - \lambda|\vec r\times\vec q|^2 = 0$, then the value of $\lambda$ is ______.</stem>
+<hint>Add all three rows of the determinant into the first: a factor $(3a + 1)$ appears.</hint>
+<sol><p>$\begin{vmatrix} a + 1 & a & a \\ a & a + 1 & a \\ a & a & a + 1 \end{vmatrix} = 3a + 1$, so coplanar means $a = -\tfrac13$, giving $\vec p = \tfrac13(2, -1, -1)$, $\vec q = \tfrac13(-1, 2, -1)$, $\vec r = \tfrac13(-1, -1, 2)$.</p>
+<p>$\vec p\cdot\vec q = \tfrac19(-2 - 2 + 1) = -\tfrac13$, so $3(\vec p\cdot\vec q)^2 = \tfrac13$. By Lagrange, $|\vec r\times\vec q|^2 = |\vec r|^2|\vec q|^2 - (\vec r\cdot\vec q)^2 = \tfrac23 \cdot \tfrac23 - \tfrac19 = \tfrac13$. So $\lambda = 1$. <strong>Answer: 1.</strong></p></sol>
+</q>
+<q type="single" answer="C" pyq="JEE Main 2026">
+<stem>Let $\overrightarrow{AB} = 2\hat i + 4\hat j - 5\hat k$ and $\overrightarrow{AD} = \hat i + 2\hat j + \lambda\hat k$, $\lambda \in \mathbb R$. Let the projection of the vector $\vec v = \hat i + \hat j + \hat k$ on the diagonal $\overrightarrow{AC}$ of the parallelogram $ABCD$ be of length one unit. If $\alpha, \beta$, where $\alpha > \beta$, are the roots of the equation $\lambda^2x^2 - 6\lambda x + 5 = 0$, then $2\alpha - \beta$ is equal to</stem>
+<opt>1</opt>
+<opt>4</opt>
+<opt>3</opt>
+<opt>6</opt>
+<hint>Plan: the diagonal is $\overrightarrow{AB} + \overrightarrow{AD}$. A projection of length 1 gives an equation for $\lambda$; then solve the quadratic.</hint>
+<sol><p>$\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{AD} = 3\hat i + 6\hat j + (\lambda - 5)\hat k$. Projection 1: $(\vec v\cdot\overrightarrow{AC})^2 = |\overrightarrow{AC}|^2$, i.e. $(\lambda + 4)^2 = 45 + (\lambda - 5)^2$, so $18\lambda = 54$ and $\lambda = 3$.</p>
+<p>$9x^2 - 18x + 5 = 0$ has roots $\tfrac53$ and $\tfrac13$, so $2\alpha - \beta = \tfrac{10}{3} - \tfrac13 = 3$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" title="An old favourite">
+<stem>Let $\vec a = \hat i - \hat k$, $\ \vec b = x\hat i + \hat j + (1 - x)\hat k$ and $\vec c = y\hat i + x\hat j + (1 + x - y)\hat k$. Then $[\vec a\ \vec b\ \vec c]$ depends on</stem>
+<opt>only $x$</opt>
+<opt>only $y$</opt>
+<opt>neither $x$ nor $y$</opt>
+<opt>both $x$ and $y$</opt>
+<hint>Plan: write the determinant and expand along the first row, which has a zero in it.</hint>
+<sol><p>$\begin{vmatrix} 1 & 0 & -1 \\ x & 1 & 1 - x \\ y & x & 1 + x - y \end{vmatrix} = 1\big((1 + x - y) - x(1 - x)\big) - 0 + (-1)(x^2 - y) = 1 + x - y - x + x^2 - x^2 + y = 1.$</p>
+<p>Every $x$ and $y$ cancels: the box always has volume 1. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Between rounds">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Stand up, stretch your arms overhead, and take three slow breaths with the ring before the second round.</p>
+<p>Round 2 is harder on purpose. Getting half of it right on a first attempt is a good result.</p>
+</callout>
+
+<card>
+<h2>Round 2: JEE Advanced</h2>
+<p>These combine ideas, and several have more than one correct option — in the exam, a wrong option selected costs marks, so be sure of each one you pick. The questions without a year are classics of the same standard.</p>
+</card>
+
+<q type="integer" answer="108" pyq="JEE Advanced 2020">
+<stem>In a triangle $PQR$, let $\vec a = \overrightarrow{QR}$, $\vec b = \overrightarrow{RP}$ and $\vec c = \overrightarrow{PQ}$. If $|\vec a| = 3$, $|\vec b| = 4$ and
+$$\frac{\vec a\cdot(\vec c - \vec b)}{\vec c\cdot(\vec a - \vec b)} = \frac{|\vec a|}{|\vec a| + |\vec b|},$$
+then the value of $|\vec a\times\vec b|^2$ is ______.</stem>
+<hint>Plan: the sides go round the triangle, so $\vec c = -\vec a - \vec b$. Rewrite everything in terms of $x = \vec a\cdot\vec b$, solve for $x$, then use Lagrange.</hint>
+<sol><p>With $\vec c = -\vec a - \vec b$ and $x = \vec a\cdot\vec b$: $\vec a\cdot\vec c = -9 - x$ and $\vec b\cdot\vec c = -x - 16$.</p>
+<p>Numerator: $\vec a\cdot\vec c - \vec a\cdot\vec b = -9 - 2x$. Denominator: $\vec c\cdot\vec a - \vec c\cdot\vec b = (-9 - x) - (-x - 16) = 7$. So $\dfrac{-9 - 2x}{7} = \dfrac37$, giving $x = -6$.</p>
+<p>Lagrange: $|\vec a\times\vec b|^2 = 9 \cdot 16 - 36 = 108$. <strong>Answer: 108.</strong></p></sol>
+</q>
+
+<q type="multi" answer="A,C" pyq="JEE Advanced 2020">
+<stem>Let $a$ and $b$ be positive real numbers. Suppose $\overrightarrow{PQ} = a\hat i + b\hat j$ and $\overrightarrow{PS} = a\hat i - b\hat j$ are adjacent sides of a parallelogram $PQRS$. Let $\vec u$ and $\vec v$ be the projection vectors of $\vec w = \hat i + \hat j$ along $\overrightarrow{PQ}$ and $\overrightarrow{PS}$, respectively. If $|\vec u| + |\vec v| = |\vec w|$ and if the area of the parallelogram $PQRS$ is 8, then which of the following statements is/are TRUE?</stem>
+<opt>$a + b = 4$</opt>
+<opt>$a - b = 2$</opt>
+<opt>The length of the diagonal $PR$ of the parallelogram $PQRS$ is 4</opt>
+<opt>$\vec w$ is an angle bisector of the vectors $\overrightarrow{PQ}$ and $\overrightarrow{PS}$</opt>
+<hint>Plan: the area gives $ab$; the projection condition, written out, gives a relation between $a$ and $b$.</hint>
+<sol><p>Area: $|\overrightarrow{PQ}\times\overrightarrow{PS}| = |-ab - ab| = 2ab = 8$, so $ab = 4$.</p>
+<p>$|\vec u| = \dfrac{a + b}{\sqrt{a^2 + b^2}}$ and $|\vec v| = \dfrac{|a - b|}{\sqrt{a^2 + b^2}}$. Their sum equals $|\vec w| = \sqrt2$. If $a \ge b$, the numerators add to $2a$, so $4a^2 = 2(a^2 + b^2)$ and $a = b$; if $a < b$ they add to $2b$ and the same argument gives $b = a$, a contradiction. So $a = b = 2$.</p>
+<p>(A) $a + b = 4$ ✓. (B) $a - b = 0$ ✗. (C) $\overrightarrow{PR} = \overrightarrow{PQ} + \overrightarrow{PS} = 4\hat i$, of length 4 ✓. (D) $\overrightarrow{PQ} = (2, 2)$ and $\overrightarrow{PS} = (2, -2)$ are equally long, so their bisector is along their sum, $\hat i$ — not $\vec w$ ✗. <strong>Answer: A, C.</strong></p></sol>
+</q>
+
+<q type="multi" answer="A,B,C" pyq="JEE Advanced 2021">
+<stem>Let $O$ be the origin and $\overrightarrow{OA} = 2\hat i + 2\hat j + \hat k$, $\ \overrightarrow{OB} = \hat i - 2\hat j + 2\hat k$ and $\overrightarrow{OC} = \tfrac12\big(\overrightarrow{OB} - \lambda\overrightarrow{OA}\big)$ for some $\lambda > 0$. If $|\overrightarrow{OB}\times\overrightarrow{OC}| = \dfrac92$, then which of the following statements is (are) TRUE?</stem>
+<opt>Projection of $\overrightarrow{OC}$ on $\overrightarrow{OA}$ is $-\dfrac32$</opt>
+<opt>Area of the triangle $OAB$ is $\dfrac92$</opt>
+<opt>Area of the triangle $ABC$ is $\dfrac92$</opt>
+<opt>The acute angle between the diagonals of the parallelogram with adjacent sides $\overrightarrow{OA}$ and $\overrightarrow{OC}$ is $\dfrac{\pi}{3}$</opt>
+<hint>Plan: notice that $\overrightarrow{OA}$ and $\overrightarrow{OB}$ are perpendicular and both have length 3. In $\overrightarrow{OB}\times\overrightarrow{OC}$, the term $\overrightarrow{OB}\times\overrightarrow{OB}$ vanishes, which fixes $\lambda$.</hint>
+<sol><p>$|\overrightarrow{OA}| = |\overrightarrow{OB}| = 3$ and $\overrightarrow{OA}\cdot\overrightarrow{OB} = 2 - 4 + 2 = 0$, so $|\overrightarrow{OA}\times\overrightarrow{OB}| = 9$. Then $\overrightarrow{OB}\times\overrightarrow{OC} = -\tfrac{\lambda}{2}\,\overrightarrow{OB}\times\overrightarrow{OA}$ has length $\tfrac{9\lambda}{2} = \tfrac92$, so $\lambda = 1$ and $\overrightarrow{OC} = \tfrac12(-1, -4, 1)$.</p>
+<p>(A) $\dfrac{\overrightarrow{OC}\cdot\overrightarrow{OA}}{3} = \dfrac{\tfrac12(-2 - 8 + 1)}{3} = -\dfrac32$ ✓. (B) $\tfrac12 \times 9 = \tfrac92$ ✓. (C) $\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}$ and $\overrightarrow{AC} = \tfrac12\overrightarrow{AB} - \overrightarrow{OA}$, so $\overrightarrow{AB}\times\overrightarrow{AC} = -\overrightarrow{AB}\times\overrightarrow{OA} = -\overrightarrow{OB}\times\overrightarrow{OA}$, of length 9: area $\tfrac92$ ✓.</p>
+<p>(D) The diagonals are $\overrightarrow{OA} + \overrightarrow{OC} = \tfrac32(1, 0, 1)$ and $\overrightarrow{OA} - \overrightarrow{OC} = \tfrac12(5, 8, 1)$. Their dot product is $\tfrac92$ and their lengths are $\tfrac{3}{\sqrt2}$ and $\tfrac{3\sqrt{10}}{2}$, so the cosine of the angle is $\tfrac{1}{\sqrt5}$ — not $\tfrac12$ ✗. <strong>Answer: A, B, C.</strong></p></sol>
+</q>
+
+<q type="single" answer="A" title="A rotation">
+<stem>The vector $\hat i + \hat j + \hat k$ is rotated through a right angle, passing through the positive $x$-axis on the way. The vector in its new position is</stem>
+<opt>$\dfrac{1}{\sqrt2}(2\hat i - \hat j - \hat k)$</opt>
+<opt>$\dfrac{1}{\sqrt2}(-2\hat i + \hat j + \hat k)$</opt>
+<opt>$\dfrac{1}{\sqrt3}(2\hat i - \hat j - \hat k)$</opt>
+<opt>$2\hat i - \hat j - \hat k$</opt>
+<hint>Plan: it turns in the plane of $\vec a$ and $\hat i$, so the answer is $x\vec a + y\hat i$ — perpendicular to $\vec a$, of the same length, and leaning towards $+\hat i$. (Lesson 7.)</hint>
+<sol><p>$\vec b = x\vec a + y\hat i$. Perpendicular to $\vec a$: $3x + y = 0$, so $\vec b = x(\vec a - 3\hat i) = x(-2, 1, 1)$. The same length as $\vec a$: $|x|\sqrt6 = \sqrt3$, so $|x| = \tfrac{1}{\sqrt2}$.</p>
+<p>Having passed the positive $x$-axis, $\vec b$ must have a positive $\hat i$ component, so $x < 0$ and $\vec b = \tfrac{1}{\sqrt2}(2\hat i - \hat j - \hat k)$. (B) went the other way round; (C) and (D) have the wrong length. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" title="An IIT classic">
+<stem>$\vec a$, $\vec b$, $\vec c$ are non-coplanar unit vectors such that $\vec a\times(\vec b\times\vec c) = \dfrac{\vec b + \vec c}{\sqrt2}$. The angle between $\vec a$ and $\vec b$ is</stem>
+<opt>$\dfrac{3\pi}{4}$</opt>
+<opt>$\dfrac{\pi}{4}$</opt>
+<opt>$\dfrac{\pi}{2}$</opt>
+<opt>$\pi$</opt>
+<hint>Plan: BAC − CAB, then compare coefficients — allowed, because $\vec b$ and $\vec c$ are not parallel.</hint>
+<sol><p>$(\vec a\cdot\vec c)\vec b - (\vec a\cdot\vec b)\vec c = \tfrac{1}{\sqrt2}\vec b + \tfrac{1}{\sqrt2}\vec c$, so $\vec a\cdot\vec b = -\tfrac{1}{\sqrt2}$, and the angle is $\tfrac{3\pi}{4}$. (The same question as JEE Main 2016 in Lesson 12, with different numbers.) <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="multi" answer="A,C" title="Along, across, and the cross product">
+<stem>Let $\vec a$ and $\vec b$ be non-collinear unit vectors. If $\vec u = \vec a - (\vec a\cdot\vec b)\,\vec b$ and $\vec v = \vec a\times\vec b$, then $|\vec v|$ is equal to</stem>
+<opt>$|\vec u|$</opt>
+<opt>$|\vec u| + |\vec u\cdot\vec a|$</opt>
+<opt>$|\vec u| + |\vec u\cdot\vec b|$</opt>
+<opt>$|\vec u| + \vec u\cdot(\vec a + \vec b)$</opt>
+<hint>Plan: $\vec u$ is the part of $\vec a$ across $\vec b$ (Lesson 7). How long is it, and what is $\vec u\cdot\vec b$?</hint>
+<sol><p>With $\theta$ the angle between the unit vectors, $\vec u$ is the across-part of $\vec a$, so $|\vec u| = \sin\theta = |\vec a\times\vec b| = |\vec v|$: (A) is true.</p>
+<p>$\vec u\cdot\vec b = \cos\theta - \cos\theta = 0$, so (C) says the same thing as (A): true. But $\vec u\cdot\vec a = 1 - \cos^2\theta = \sin^2\theta \ne 0$, so (B) and (D) add something positive and are false. <strong>Answer: A, C.</strong></p></sol>
+</q>
+
+<q type="single" answer="B" title="Three unit vectors in a ring">
+<stem>$\vec a$, $\vec b$, $\vec c$ are unit vectors with $\vec a + \vec b + \vec c = \vec 0$. Which of these is true?</stem>
+<opt>$\vec a\times\vec b = \vec b\times\vec c = \vec c\times\vec a = \vec 0$</opt>
+<opt>$\vec a\times\vec b = \vec b\times\vec c = \vec c\times\vec a \ne \vec 0$</opt>
+<opt>$\vec a\times\vec b = \vec b\times\vec c = \vec a\times\vec c \ne \vec 0$</opt>
+<opt>$\vec a\times\vec b$, $\vec b\times\vec c$ and $\vec c\times\vec a$ are mutually perpendicular</opt>
+<sol><p>From Lesson 10, $\vec a + \vec b + \vec c = \vec 0$ makes the three cross products equal. They are not zero: the vectors are at $120^\circ$ to each other, so each cross product has length $\sin 120^\circ = \tfrac{\sqrt3}{2}$. (C) has $\vec a\times\vec c = -\vec c\times\vec a$, the wrong sign; equal vectors can’t be mutually perpendicular, so (D) is out. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" title="Farthest from the origin">
+<stem>Two non-collinear unit vectors $\hat a$ and $\hat b$ make an acute angle. A point $P$ moves so that at time $t$ its position vector is $\overrightarrow{OP} = \hat a\cos t + \hat b\sin t$. When $P$ is farthest from the origin, let $M$ be the length of $OP$ and $\hat u$ the unit vector along $\overrightarrow{OP}$. Then</stem>
+<opt>$\hat u = \dfrac{\hat a + \hat b}{|\hat a + \hat b|}$ and $M = (1 + \hat a\cdot\hat b)^{1/2}$</opt>
+<opt>$\hat u = \dfrac{\hat a - \hat b}{|\hat a - \hat b|}$ and $M = (1 + \hat a\cdot\hat b)^{1/2}$</opt>
+<opt>$\hat u = \dfrac{\hat a + \hat b}{|\hat a + \hat b|}$ and $M = (1 + 2\hat a\cdot\hat b)^{1/2}$</opt>
+<opt>$\hat u = \dfrac{\hat a - \hat b}{|\hat a - \hat b|}$ and $M = (1 + 2\hat a\cdot\hat b)^{1/2}$</opt>
+<hint>Plan: square the length — it is school algebra in disguise — and maximise over $t$.</hint>
+<sol><p>$|\overrightarrow{OP}|^2 = \cos^2 t + \sin^2 t + 2\sin t\cos t\,(\hat a\cdot\hat b) = 1 + (\hat a\cdot\hat b)\sin 2t$. With $\hat a\cdot\hat b > 0$, this is largest at $t = \tfrac{\pi}{4}$, where $M^2 = 1 + \hat a\cdot\hat b$.</p>
+<p>At $t = \tfrac{\pi}{4}$, $\overrightarrow{OP} = \tfrac{1}{\sqrt2}(\hat a + \hat b)$, which points along $\hat a + \hat b$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<card>
+<callout kind="recap" title="Where to go from here">
+<ul>
+<li>For every question you missed, find its row in the “Which tool?” map of Lesson 14, and reread the lesson that row points to.</li>
+<li>Redo the missed questions on paper in a few days, without the hints.</li>
+<li>Keep Fjord Run for warm-ups: one run before each study session keeps the calculations quick.</li>
+<li>Vectors are the language of the next chapter, three-dimensional geometry: lines, planes and the distances between them are built from exactly the tools you now have.</li>
+</ul>
+</callout>
+</card>

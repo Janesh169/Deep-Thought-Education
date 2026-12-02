@@ -1,0 +1,179 @@
+<card>
+<h2>Newton’s bucket</h2>
+<p>In the <em>Principia</em>, Newton describes an experiment you can do in a kitchen. Hang a bucket of water from a twisted cord and let it go. The bucket starts to spin, and soon the water spins with it — and as it does, the surface stops being flat. The water climbs the walls and sinks in the middle, into a smooth curved dish.</p>
+<?py fig(440, 225,
+  path('M110 96 Q220 204 330 96 L330 190 L110 190 Z', 'water') + path('M110 96 Q220 204 330 96', 'ln acc') +
+  path('M110 40 L110 190 L330 190 L330 40', 'ln') +
+  seg(220, 14, 220, 205, '', True, True) + vec(220, 64, 220, 22, '~ω', 'v', 0.9, 14) +
+  path('M196 44 A 24 7 0 1 0 244 44', 'ln thin vio', ' marker-end="url(#ah-v)"') +
+  pt(220, 170, '', '') + vec(220, 170, 300, 140, '~r', 'a', 0.5, -14) + pt(300, 140, '', 'a') +
+  vec(300, 140, 246, 140, '', 'w') + note(352, 132, 'ω × (ω × r):', 'sm', 'start') + note(352, 148, 'straight at the axis', 'sm', 'start'),
+  'A drop at r from a point on the axis of a spinning bucket must be pulled towards the axis to keep going round. That pull is ω × (ω × r): two cross products that point straight at the axis.',
+  'A cross-section of a bucket of spinning water, its surface curved up at the walls; a vertical axis with the spin vector omega; a drop of water at position r and an arrow from the drop horizontally towards the axis') ?>
+<p>Every drop is travelling in a circle round the axis, and a body moving in a circle needs a push towards the centre of that circle. If the bucket spins with angular velocity $\vec\omega$ — a vector along the axis, its length the rate of spin — a drop at position $\vec r$ (measured from a point on the axis) has velocity $\vec\omega\times\vec r$, and the push it needs per unit mass is</p>
+$$\vec\omega\times(\vec\omega\times\vec r).$$
+<p>Two cross products in a row. Physically, this vector must point <em>horizontally</em>, straight at the axis, with size $\omega^2$ times the drop’s distance from the axis — the familiar $\omega^2 r$ of circular motion. But it is not at all obvious from the formula that two cross products should do that. This lesson shows why they do, and what $\vec a\times(\vec b\times\vec c)$ is in general.</p>
+</card>
+
+<card>
+<h2>The vector triple product</h2>
+<p>Start with $\vec b\times\vec c$: it sticks straight out of the plane of $\vec b$ and $\vec c$. Crossing it with anything gives a vector perpendicular to <em>it</em> — which means a vector lying back in the plane of $\vec b$ and $\vec c$. So $\vec a\times(\vec b\times\vec c)$ must be a combination of $\vec b$ and $\vec c$, and in fact</p>
+$$\vec a\times(\vec b\times\vec c) = (\vec a\cdot\vec c)\,\vec b - (\vec a\cdot\vec b)\,\vec c$$
+<?py fig(440, 230,
+  (V := Ob(180, 170, 46, 0.75, 215)).face([(-1.0, -1.2, 0), (2.6, -1.2, 0), (2.6, 3.4, 0), (-1.0, 3.4, 0)], 'shade') +
+  V.vec((0, 0, 0), (2.2, 0.4, 0), '~b', 'a', 0.7, -14) + V.vec((0, 0, 0), (0.3, 2.6, 0), '~c', 'a', 0.75, 14) +
+  V.vec((0, 0, 0), (0, 0, 2.2), '~b × ~c', 'p', 0.9, -26, dash=True) + V.vec((0, 0, 0), (1.0, -0.2, 1.6), '~a', 'v', 0.75, -14) +
+  V.vec((0, 0, 0), (-0.27, -1.37, 0), '', 'w') + V.lab((-0.27, -1.37, 0), '~a × (~b × ~c)', 'w', -8, 18, 'end') +
+  note(360, 34, 'b × c stands up out of the plane;', 'sm') + note(360, 50, 'crossing it again with a', 'sm') + note(360, 66, 'lands back in the plane of b, c', 'sm'),
+  'a × (b × c) is perpendicular to b × c, so it lies in the shaded plane of b and c: it is a combination of b and c, namely (a·c) b − (a·b) c.',
+  'A shaded plane containing b and c, the vector b × c standing up from it, a vector a above the plane, and a × (b × c) lying in the plane') ?>
+<callout kind="intuition" label="Memory hook" title="BAC − CAB, and the middle gets the plus">
+<p>Read the right-hand side with the vector first: $\vec{\mathbf b}(\vec{\mathbf a}\cdot\vec{\mathbf c}) - \vec{\mathbf c}(\vec{\mathbf a}\cdot\vec{\mathbf b})$ — “BAC minus CAB”. A second way that works for <em>both</em> bracketings: <strong>the middle vector gets the plus sign</strong>, multiplied by the dot product of the other two; then subtract the other vector inside the bracket, multiplied by the dot product of the remaining two.</p>
+</callout>
+<p>With the brackets the other way round,</p>
+$$(\vec a\times\vec b)\times\vec c = (\vec a\cdot\vec c)\,\vec b - (\vec b\cdot\vec c)\,\vec a,$$
+<p>which lies in the plane of $\vec a$ and $\vec b$. The middle vector, $\vec b$, again gets the plus. The two answers are different, which is the clearest possible proof that the cross product is not associative.</p>
+<derive tag="Check" title="Why the formula is right">
+<p>Choose axes to make the arithmetic small: $\vec b = (b_1, 0, 0)$ along the $x$-axis, $\vec c = (c_1, c_2, 0)$ in the $xy$-plane, and $\vec a = (a_1, a_2, a_3)$ anything at all.</p>
+<p>Then $\vec b\times\vec c = (0,\ 0,\ b_1c_2)$ and $\vec a\times(\vec b\times\vec c) = (a_2b_1c_2,\ -a_1b_1c_2,\ 0)$.</p>
+<p>The formula gives $(\vec a\cdot\vec c)\vec b - (\vec a\cdot\vec b)\vec c = (a_1c_1 + a_2c_2)(b_1, 0, 0) - a_1b_1(c_1, c_2, 0) = (a_2c_2b_1,\ -a_1b_1c_2,\ 0)$ — the same. Both sides are built from lengths and angles, which don’t depend on how the axes are chosen, so the identity holds for all vectors.</p>
+</derive>
+</card>
+
+<card>
+<h2>Back to the bucket</h2>
+<p>Apply BAC − CAB with $\vec a = \vec b = \vec\omega$ and $\vec c = \vec r$:</p>
+$$\vec\omega\times(\vec\omega\times\vec r) = (\vec\omega\cdot\vec r)\,\vec\omega - |\vec\omega|^2\,\vec r = -\,|\vec\omega|^2\left(\vec r - \frac{\vec\omega\cdot\vec r}{|\vec\omega|^2}\,\vec\omega\right).$$
+<p>The bracket is the across-part of $\vec r$ from Lesson 7: $\vec r$ with its component along the axis removed — the arrow from the axis out to the drop. So the push points from the drop straight back to the axis, with size $\omega^2$ times the drop’s distance from the axis, exactly as Newton’s bucket needs. In general, for a unit vector $\hat n$,</p>
+$$\hat n\times(\vec v\times\hat n) = \vec v - (\vec v\cdot\hat n)\,\hat n:$$
+<p>two cross products with a unit vector strip away the part of $\vec v$ along it. It is the “across” part of Lesson 7, written a second way.</p>
+</card>
+
+<lab sim="va-bac-lab" title="Back into the plane">
+<p>$\vec b$ and $\vec c$ lie in the shaded plane; turn $\vec a$ with the sliders, and the view by dragging the empty space.</p>
+<p><strong>Try these, in order:</strong></p>
+<ol>
+<li>However you aim $\vec a$, the orange arrow $\vec a\times(\vec b\times\vec c)$ stays in the plane of $\vec b$ and $\vec c$; the check readout stays at 0.</li>
+<li>Follow the green dashed arrows: they build the answer as $(\vec a\cdot\vec c)\vec b$ followed by $-(\vec a\cdot\vec b)\vec c$, head to tail.</li>
+<li>Switch to $(\vec a\times\vec b)\times\vec c$. Now the shaded plane is the plane of $\vec a$ and $\vec b$, and the answer is a different vector.</li>
+</ol>
+</lab>
+
+<q type="single" answer="B" title="Mind the brackets">
+<stem>$(\hat i\times\hat j)\times\hat j$ equals</stem>
+<opt>$\vec 0$</opt>
+<opt>$-\hat i$</opt>
+<opt>$\hat i$</opt>
+<opt>$\hat k$</opt>
+<sol><p>$\hat i\times\hat j = \hat k$, then $\hat k\times\hat j = -\hat i$ (against the wheel). By the formula: $(\hat i\cdot\hat j)\hat j - (\hat j\cdot\hat j)\hat i = 0 - \hat i$ ✓. Compare $\hat i\times(\hat j\times\hat j) = \hat i\times\vec 0 = \vec 0$, option (A): same three vectors, different brackets, different answer. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2016">
+<stem>Let $\vec a$, $\vec b$ and $\vec c$ be three unit vectors such that $\vec a\times(\vec b\times\vec c) = \dfrac{\sqrt3}{2}(\vec b + \vec c)$. If $\vec b$ is not parallel to $\vec c$, then the angle between $\vec a$ and $\vec b$ is</stem>
+<opt>$\dfrac{3\pi}{4}$</opt>
+<opt>$\dfrac{\pi}{2}$</opt>
+<opt>$\dfrac{2\pi}{3}$</opt>
+<opt>$\dfrac{5\pi}{6}$</opt>
+<hint>Expand the left side with BAC − CAB, then compare the coefficients of $\vec b$ and $\vec c$. Why is comparing allowed here?</hint>
+<sol><p>$(\vec a\cdot\vec c)\vec b - (\vec a\cdot\vec b)\vec c = \tfrac{\sqrt3}{2}\vec b + \tfrac{\sqrt3}{2}\vec c$. Because $\vec b \not\parallel \vec c$ (Lesson 5), the coefficients must match: $\vec a\cdot\vec b = -\tfrac{\sqrt3}{2}$.</p>
+<p>For unit vectors that is $\cos\theta$, so $\theta = \tfrac{5\pi}{6}$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="single" answer="A" pyq="JEE Main 2015">
+<stem>Let $\vec a$, $\vec b$ and $\vec c$ be three non-zero vectors such that no two of them are collinear and $(\vec a\times\vec b)\times\vec c = \dfrac13|\vec b||\vec c|\,\vec a$. If $\theta$ is the angle between the vectors $\vec b$ and $\vec c$, then a value of $\sin\theta$ is</stem>
+<opt>$\dfrac{2\sqrt2}{3}$</opt>
+<opt>$\dfrac{\sqrt2}{3}$</opt>
+<opt>$\dfrac23$</opt>
+<opt>$-\dfrac{2\sqrt2}{3}$</opt>
+<sol><p>$(\vec a\times\vec b)\times\vec c = (\vec a\cdot\vec c)\vec b - (\vec b\cdot\vec c)\vec a = \tfrac13|\vec b||\vec c|\,\vec a$. As $\vec a \not\parallel \vec b$, compare coefficients: $\vec a\cdot\vec c = 0$ and $-\vec b\cdot\vec c = \tfrac13|\vec b||\vec c|$.</p>
+<p>So $\cos\theta = -\tfrac13$ and $\sin\theta = \sqrt{1 - \tfrac19} = \tfrac{2\sqrt2}{3}$ — positive, because $0 \le \theta \le \pi$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Spin, gently">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Stand up and turn slowly round once, feet flat, arms loose. Sit down and take three breaths with the ring.</p>
+<p>Then: the patterns that keep coming back, and products of four vectors.</p>
+</callout>
+
+<card>
+<h2>Patterns that come back</h2>
+<tbl><table>
+<thead><tr><th>Pattern</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>The same vector twice</td><td>$\vec a\times(\vec a\times\vec b) = (\vec a\cdot\vec b)\,\vec a - |\vec a|^2\,\vec b$</td></tr>
+<tr><td>Strip the part along a unit vector</td><td>$\hat n\times(\vec v\times\hat n) = \vec v - (\vec v\cdot\hat n)\,\hat n$</td></tr>
+<tr><td>Summed over the axes</td><td>$\hat i\times(\vec a\times\hat i) + \hat j\times(\vec a\times\hat j) + \hat k\times(\vec a\times\hat k) = 2\vec a$</td></tr>
+<tr><td>Jacobi identity</td><td>$\vec a\times(\vec b\times\vec c) + \vec b\times(\vec c\times\vec a) + \vec c\times(\vec a\times\vec b) = \vec 0$</td></tr>
+<tr><td>Dot of two cross products</td><td>$(\vec a\times\vec b)\cdot(\vec c\times\vec d) = (\vec a\cdot\vec c)(\vec b\cdot\vec d) - (\vec a\cdot\vec d)(\vec b\cdot\vec c)$</td></tr>
+<tr><td>Cross of two cross products</td><td>$(\vec a\times\vec b)\times(\vec c\times\vec d) = [\vec a\ \vec b\ \vec d]\,\vec c - [\vec a\ \vec b\ \vec c]\,\vec d$</td></tr>
+</tbody>
+</table></tbl>
+<p>The third row follows from the second: each term is $\vec a$ minus its component along one axis, and $3\vec a - \vec a = 2\vec a$. The fifth comes from swapping dot and cross, $(\vec a\times\vec b)\cdot(\vec c\times\vec d) = \vec a\cdot\big(\vec b\times(\vec c\times\vec d)\big)$, then BAC − CAB; with $\vec c = \vec a$ and $\vec d = \vec b$ it is Lagrange’s identity from Lesson 9. The sixth comes from treating $\vec a\times\vec b$ as a single vector and using BAC − CAB.</p>
+<p>That last row hides a surprise. Expanding $(\vec a\times\vec b)\times(\vec c\times\vec d)$ the other way — treating $\vec c\times\vec d$ as the single vector — gives $[\vec a\ \vec c\ \vec d]\,\vec b - [\vec b\ \vec c\ \vec d]\,\vec a$. The two answers must be equal, and rearranging them expresses any vector $\vec d$ in terms of three non-coplanar vectors $\vec a$, $\vec b$, $\vec c$:</p>
+$$[\vec a\ \vec b\ \vec c]\,\vec d = [\vec d\ \vec b\ \vec c]\,\vec a + [\vec a\ \vec d\ \vec c]\,\vec b + [\vec a\ \vec b\ \vec d]\,\vec c.$$
+<p>(Each coefficient is the box with $\vec d$ put in place of one of $\vec a$, $\vec b$, $\vec c$ — Cramer’s rule, in vector form.)</p>
+<derive tag="Proof" title="The box of cross products is the square of the box">
+<p>We want $[\vec a\times\vec b\ \ \vec b\times\vec c\ \ \vec c\times\vec a] = (\vec a\times\vec b)\cdot\big((\vec b\times\vec c)\times(\vec c\times\vec a)\big)$.</p>
+<p>Use the last row of the table with $\vec b\times\vec c$ in the first slot: $(\vec b\times\vec c)\times(\vec c\times\vec a) = [\vec b\ \vec c\ \vec a]\,\vec c - [\vec b\ \vec c\ \vec c]\,\vec a = [\vec a\ \vec b\ \vec c]\,\vec c - 0$.</p>
+<p>So the whole thing is $(\vec a\times\vec b)\cdot\vec c\;[\vec a\ \vec b\ \vec c] = [\vec a\ \vec b\ \vec c]^2$.</p>
+</derive>
+</card>
+
+<card>
+<h2>A vector perpendicular to one and in the plane of two</h2>
+<p>A common request: find a vector that is <strong>perpendicular to $\vec a$</strong> and <strong>lies in the plane of $\vec b$ and $\vec c$</strong>. Lying in the plane of $\vec b$ and $\vec c$ means being perpendicular to their normal $\vec b\times\vec c$. So the vector is perpendicular to both $\vec a$ and $\vec b\times\vec c$, which makes it parallel to their cross product:</p>
+$$\vec v \parallel \vec a\times(\vec b\times\vec c) = (\vec a\cdot\vec c)\,\vec b - (\vec a\cdot\vec b)\,\vec c.$$
+<p>The same reasoning reads the other way, too. A vector perpendicular to $\vec x$ and to $\vec y\times\vec z$ must be a multiple of $\vec x\times(\vec y\times\vec z)$ — and that is the whole of the next question.</p>
+</card>
+
+<q type="multi" answer="A,B,C" pyq="JEE Advanced 2014">
+<stem>Let $\vec x$, $\vec y$ and $\vec z$ be three vectors each of magnitude $\sqrt2$ and the angle between each pair of them is $\dfrac{\pi}{3}$. If $\vec a$ is a non-zero vector perpendicular to $\vec x$ and $\vec y\times\vec z$, and $\vec b$ is a non-zero vector perpendicular to $\vec y$ and $\vec z\times\vec x$, then</stem>
+<opt>$\vec b = (\vec b\cdot\vec z)(\vec z - \vec x)$</opt>
+<opt>$\vec a = (\vec a\cdot\vec y)(\vec y - \vec z)$</opt>
+<opt>$\vec a\cdot\vec b = -(\vec a\cdot\vec y)(\vec b\cdot\vec z)$</opt>
+<opt>$\vec a = (\vec a\cdot\vec y)(\vec z - \vec y)$</opt>
+<hint>Each pair has dot product $\sqrt2\cdot\sqrt2\cos\tfrac{\pi}{3} = 1$. $\vec a$ is parallel to $\vec x\times(\vec y\times\vec z)$; expand it.</hint>
+<sol><p>Every pair has dot product 1, and each vector dotted with itself gives 2. $\vec a$ is perpendicular to $\vec x$ and to $\vec y\times\vec z$, so $\vec a = \lambda\,\vec x\times(\vec y\times\vec z) = \lambda\big((\vec x\cdot\vec z)\vec y - (\vec x\cdot\vec y)\vec z\big) = \lambda(\vec y - \vec z)$. Then $\vec a\cdot\vec y = \lambda(2 - 1) = \lambda$, so $\vec a = (\vec a\cdot\vec y)(\vec y - \vec z)$: (B) is true and (D) false.</p>
+<p>In the same way, $\vec b = \mu\,\vec y\times(\vec z\times\vec x) = \mu(\vec z - \vec x)$ with $\mu = \vec b\cdot\vec z$: (A) is true.</p>
+<p>Finally $\vec a\cdot\vec b = \lambda\mu(\vec y - \vec z)\cdot(\vec z - \vec x) = \lambda\mu(1 - 1 - 2 + 1) = -\lambda\mu = -(\vec a\cdot\vec y)(\vec b\cdot\vec z)$: (C) is true. <strong>Answer: A, B, C.</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="AIEEE 2011">
+<stem>If $\vec a = \dfrac{1}{\sqrt{10}}(3\hat i + \hat k)$ and $\vec b = \dfrac17(2\hat i + 3\hat j - 6\hat k)$, then the value of $(2\vec a - \vec b)\cdot\big[(\vec a\times\vec b)\times(\vec a + 2\vec b)\big]$ is</stem>
+<opt>5</opt>
+<opt>3</opt>
+<opt>$-3$</opt>
+<opt>$-5$</opt>
+<hint>First find $|\vec a|$, $|\vec b|$ and $\vec a\cdot\vec b$. They are very friendly numbers.</hint>
+<sol><p>$|\vec a| = |\vec b| = 1$ and $\vec a\cdot\vec b = \dfrac{6 + 0 - 6}{7\sqrt{10}} = 0$.</p>
+<p>$(\vec a\times\vec b)\times\vec a = (\vec a\cdot\vec a)\vec b - (\vec b\cdot\vec a)\vec a = \vec b$ and $(\vec a\times\vec b)\times\vec b = (\vec a\cdot\vec b)\vec b - (\vec b\cdot\vec b)\vec a = -\vec a$. So the bracket is $\vec b - 2\vec a$.</p>
+<p>$(2\vec a - \vec b)\cdot(\vec b - 2\vec a) = -|2\vec a - \vec b|^2 = -(4 + 1 - 0) = -5$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="integer" answer="5" pyq="IIT-JEE 2010">
+<stem>If $\vec a$ and $\vec b$ are vectors in space given by $\vec a = \dfrac{\hat i - 2\hat j}{\sqrt5}$ and $\vec b = \dfrac{2\hat i + \hat j + 3\hat k}{\sqrt{14}}$, then the value of $(2\vec a + \vec b)\cdot\big[(\vec a\times\vec b)\times(\vec a - 2\vec b)\big]$ is ______.</stem>
+<sol><p>Again $|\vec a| = |\vec b| = 1$ and $\vec a\cdot\vec b = \dfrac{2 - 2 + 0}{\sqrt{70}} = 0$. Exactly as in the previous question, $(\vec a\times\vec b)\times\vec a = \vec b$ and $(\vec a\times\vec b)\times\vec b = -\vec a$, so the bracket is $\vec b + 2\vec a$.</p>
+<p>$(2\vec a + \vec b)\cdot(2\vec a + \vec b) = 4 + 1 = 5$. (The two questions are a year apart and almost identical — another pair of twins.) <strong>Answer: 5.</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2026">
+<stem>Let $\vec a = -\hat i + \hat j + 2\hat k$, $\ \vec b = \hat i - \hat j - 3\hat k$, $\ \vec c = \vec a\times\vec b$ and $\vec d = \vec c\times\vec a$. Then $(\vec a - \vec b)\cdot\vec d$ is equal to</stem>
+<opt>4</opt>
+<opt>$-4$</opt>
+<opt>$-2$</opt>
+<opt>2</opt>
+<sol><p>$\vec d = (\vec a\times\vec b)\times\vec a = (\vec a\cdot\vec a)\vec b - (\vec b\cdot\vec a)\vec a$ (the middle vector, $\vec b$, gets the plus). Here $|\vec a|^2 = 6$ and $\vec a\cdot\vec b = -1 - 1 - 6 = -8$, so $\vec d = 6\vec b + 8\vec a = -2\hat i + 2\hat j - 2\hat k$.</p>
+<p>$\vec a - \vec b = -2\hat i + 2\hat j + 5\hat k$, and $(\vec a - \vec b)\cdot\vec d = 4 + 4 - 10 = -2$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<callout kind="recap">
+<ul>
+<li>$\vec a\times(\vec b\times\vec c) = (\vec a\cdot\vec c)\vec b - (\vec a\cdot\vec b)\vec c$ — BAC − CAB, in the plane of $\vec b$ and $\vec c$. $(\vec a\times\vec b)\times\vec c = (\vec a\cdot\vec c)\vec b - (\vec b\cdot\vec c)\vec a$. The middle vector gets the plus.</li>
+<li>$\hat n\times(\vec v\times\hat n) = \vec v - (\vec v\cdot\hat n)\hat n$ strips the part along $\hat n$; $\vec\omega\times(\vec\omega\times\vec r)$ points at the axis.</li>
+<li>$(\vec a\times\vec b)\cdot(\vec c\times\vec d) = (\vec a\cdot\vec c)(\vec b\cdot\vec d) - (\vec a\cdot\vec d)(\vec b\cdot\vec c)$; $(\vec a\times\vec b)\times(\vec c\times\vec d) = [\vec a\ \vec b\ \vec d]\vec c - [\vec a\ \vec b\ \vec c]\vec d$.</li>
+<li>Any $\vec d = \dfrac{[\vec d\ \vec b\ \vec c]\vec a + [\vec a\ \vec d\ \vec c]\vec b + [\vec a\ \vec b\ \vec d]\vec c}{[\vec a\ \vec b\ \vec c]}$; and $[\vec a\times\vec b\ \ \vec b\times\vec c\ \ \vec c\times\vec a] = [\vec a\ \vec b\ \vec c]^2$.</li>
+<li>Perpendicular to $\vec a$ and in the plane of $\vec b$, $\vec c$: parallel to $\vec a\times(\vec b\times\vec c)$.</li>
+</ul>
+</callout>
+</card>

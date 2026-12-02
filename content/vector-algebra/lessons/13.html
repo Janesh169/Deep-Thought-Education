@@ -1,0 +1,196 @@
+<card>
+<h2>You can’t divide by a vector</h2>
+<p>With numbers, $3x = 12$ is solved by dividing. With vectors there is nothing to divide by, and the reason is worth seeing. Suppose $\vec a = \hat i + \hat j + \hat k$ and you are told only that $\vec a\cdot\vec r = 6$. That pins down one number — the shadow of $\vec r$ on $\vec a$ — and leaves the rest free: every point of a whole plane, perpendicular to $\vec a$, satisfies it. Told instead that $\vec a\times\vec r = \vec b$, you know the part of $\vec r$ <em>across</em> $\vec a$, but its part along $\vec a$ is free: a whole line of solutions, parallel to $\vec a$.</p>
+<?py fig(440, 230,
+  (V := Ob(200, 150, 42, 0.7, 210)).face([(-1.2, -1.8, 0), (1.6, -1.8, 0), (1.6, 2.6, 0), (-1.2, 2.6, 0)], 'shade') +
+  V.seg((0.2, 0.4, -1.9), (0.2, 0.4, 2.7), 'w', False, False) + V.vec((0.2, 0.4, 1.7), (0.2, 0.4, 2.7), '~a', 'w', 0.5, -12) +
+  V.pt((0.2, 0.4, 0), '', 'a') + note(330, 40, 'a × r = b: a line,', 'sm') + note(330, 56, 'parallel to a', 'sm') +
+  note(345, 196, 'a · r = k: a plane,', 'sm') + note(345, 212, 'perpendicular to a', 'sm') +
+  note(120, 30, 'both together:', 'sm') + note(120, 46, 'exactly one r', 'sm'),
+  'a·r = k leaves a whole plane of solutions, and a × r = b a whole line parallel to a. The line crosses the plane at exactly one point, so the two equations together fix r.',
+  'A shaded plane perpendicular to a vertical line; the line is parallel to the vector a, and it meets the plane at a single marked point') ?>
+<p>Neither equation alone determines $\vec r$. Together they do: the line crosses the plane at exactly one point. That is the pattern of almost every vector-equation question in JEE — some information about $\vec r$ along a direction, some across it — and a short list of moves handles nearly all of them.</p>
+</card>
+
+<card>
+<h2>Move 1: collect, and read “parallel”</h2>
+<p>If the equation has the same vector crossed on both sides, bring everything to one side. A cross product that vanishes means parallel vectors:</p>
+$$\vec r\times\vec a = \vec b\times\vec a \;\Longrightarrow\; (\vec r - \vec b)\times\vec a = \vec 0 \;\Longrightarrow\; \vec r = \vec b + t\,\vec a.$$
+<p>One unknown number $t$ is left, and the question always supplies one more condition — a dot product, a length — to pin it down. It is Lesson 9’s “no cancelling” trap, turned into a method.</p>
+<p><strong>Example.</strong> $\vec a = -\hat i - \hat k$, $\vec b = -\hat i + \hat j$ and $\vec c = \hat i + 2\hat j + 3\hat k$, and $\vec r\times\vec b = \vec c\times\vec b$ with $\vec r\cdot\vec a = 0$. Collecting, $\vec r = \vec c + t\vec b = (1 - t,\ 2 + t,\ 3)$. Then $\vec r\cdot\vec a = -(1 - t) - 3 = 0$ gives $t = 4$, so $\vec r = -3\hat i + 6\hat j + 3\hat k$, and for instance $\vec r\cdot\vec b = 3 + 6 = 9$.</p>
+</card>
+
+<q type="integer" answer="12" pyq="JEE Main 2021">
+<stem>Let $\vec a = \hat i + 2\hat j - \hat k$, $\ \vec b = \hat i - \hat j$ and $\vec c = \hat i - \hat j - \hat k$ be three given vectors. If $\vec r$ is a vector such that $\vec r\times\vec a = \vec c\times\vec a$ and $\vec r\cdot\vec b = 0$, then $\vec r\cdot\vec a$ is equal to ______.</stem>
+<sol><p>Move 1: $(\vec r - \vec c)\times\vec a = \vec 0$, so $\vec r = \vec c + t\vec a = (1 + t,\ -1 + 2t,\ -1 - t)$.</p>
+<p>$\vec r\cdot\vec b = (1 + t) - (-1 + 2t) = 2 - t = 0$, so $t = 2$ and $\vec r = (3, 3, -3)$. Then $\vec r\cdot\vec a = 3 + 6 + 3 = 12$. <strong>Answer: 12.</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2025">
+<stem>Let $\vec a = 2\hat i - \hat j + 3\hat k$, $\ \vec b = 3\hat i - 5\hat j + \hat k$ and $\vec c$ be a vector such that $\vec a\times\vec c = \vec c\times\vec b$ and $(\vec a + \vec c)\cdot(\vec b + \vec c) = 168$. Then the maximum value of $|\vec c|^2$ is</stem>
+<opt>462</opt>
+<opt>77</opt>
+<opt>308</opt>
+<opt>154</opt>
+<sol><p>$\vec a\times\vec c + \vec b\times\vec c = \vec 0$, so $(\vec a + \vec b)\times\vec c = \vec 0$ and $\vec c = t(\vec a + \vec b) = t(5, -6, 4)$, with $|\vec a + \vec b|^2 = 77$.</p>
+<p>$(\vec a + \vec c)\cdot(\vec b + \vec c) = \vec a\cdot\vec b + \vec c\cdot(\vec a + \vec b) + |\vec c|^2 = 14 + 77t + 77t^2 = 168$, so $t^2 + t - 2 = 0$: $t = 1$ or $-2$. Then $|\vec c|^2 = 77t^2$ is 77 or 308; the maximum is 308. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" pyq="JEE Main 2026">
+<stem>Let $\vec a = 2\hat i - 5\hat j + 5\hat k$ and $\vec b = \hat i - \hat j + 3\hat k$. If $\vec c$ is a vector such that $2(\vec a\times\vec c) + 3(\vec b\times\vec c) = \vec 0$ and $(\vec a - \vec b)\cdot\vec c = -97$, then $|\vec c\times\hat k|^2$ is equal to</stem>
+<opt>193</opt>
+<opt>233</opt>
+<opt>218</opt>
+<opt>205</opt>
+<sol><p>$(2\vec a + 3\vec b)\times\vec c = \vec 0$, so $\vec c = t(2\vec a + 3\vec b) = t(7, -13, 19)$. Then $(\vec a - \vec b)\cdot\vec c = t(1, -4, 2)\cdot(7, -13, 19) = 97t = -97$, so $t = -1$ and $\vec c = (-7, 13, -19)$.</p>
+<p>For any $\vec c = (c_1, c_2, c_3)$, $\vec c\times\hat k = c_2\hat i - c_1\hat j$, so $|\vec c\times\hat k|^2 = c_1^2 + c_2^2 = 49 + 169 = 218$. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2026">
+<stem>Let $\vec a$, $\vec b$, $\vec c$ be vectors such that $\vec a\times\vec b = 2(\vec a\times\vec c)$. If $|\vec a| = 1$, $|\vec b| = 4$, $|\vec c| = 2$, and the angle between $\vec b$ and $\vec c$ is $60^\circ$, then $|\vec a\cdot\vec c|$ is equal to</stem>
+<opt>2</opt>
+<opt>4</opt>
+<opt>0</opt>
+<opt>1</opt>
+<sol><p>$\vec a\times(\vec b - 2\vec c) = \vec 0$, so $\vec b - 2\vec c = t\vec a$. Its length: $|\vec b - 2\vec c|^2 = 16 + 16 - 4\,\vec b\cdot\vec c = 32 - 4(4)(2)\left(\tfrac12\right) = 16$, so $|t| = 4$.</p>
+<p>Dot $\vec b - 2\vec c = t\vec a$ with $\vec c$: $\vec b\cdot\vec c - 2|\vec c|^2 = 4 - 8 = -4 = t\,(\vec a\cdot\vec c)$, so $|\vec a\cdot\vec c| = \tfrac{4}{|t|} = 1$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<card>
+<h2>Move 2: cross with the known vector</h2>
+<p>If you are given $\vec a\times\vec r = \vec b$ and $\vec a\cdot\vec r = k$ — the across-part and the along-part, as in the opening picture — cross both sides of the first equation with $\vec a$ and expand with BAC − CAB:</p>
+$$\vec a\times(\vec a\times\vec r) = \vec a\times\vec b \;\Longrightarrow\; (\vec a\cdot\vec r)\,\vec a - |\vec a|^2\,\vec r = \vec a\times\vec b \;\Longrightarrow\; \vec r = \frac{k\,\vec a - \vec a\times\vec b}{|\vec a|^2}.$$
+<callout kind="trap" title="Don’t memorise the final formula">
+<p>The signs flip depending on whether the question says $\vec a\times\vec r$ or $\vec r\times\vec a$, so remember the <em>move</em> — cross with the known vector, then BAC − CAB — and redo the two lines each time. And check that the data are consistent: $\vec a\times\vec r = \vec b$ is only possible if $\vec a\cdot\vec b = 0$, because a cross product is always perpendicular to its factors.</p>
+</callout>
+<p>Often you don’t need $\vec r$ at all. Lagrange’s identity gives its length straight away: $|\vec r|^2 = \dfrac{|\vec a\times\vec r|^2 + (\vec a\cdot\vec r)^2}{|\vec a|^2} = \dfrac{|\vec b|^2 + k^2}{|\vec a|^2}$.</p>
+</card>
+
+<q type="single" answer="A" pyq="JEE Main 2018">
+<stem>Let $\vec a = \hat i + \hat j + \hat k$, $\ \vec c = \hat j - \hat k$ and a vector $\vec b$ be such that $\vec a\times\vec b = \vec c$ and $\vec a\cdot\vec b = 3$. Then $|\vec b|$ equals</stem>
+<opt>$\sqrt{\dfrac{11}{3}}$</opt>
+<opt>$\dfrac{\sqrt{11}}{3}$</opt>
+<opt>$\dfrac{11}{3}$</opt>
+<opt>$\sqrt{\dfrac83}$</opt>
+<sol><p>Move 2: $\vec a\times(\vec a\times\vec b) = \vec a\times\vec c$, so $(\vec a\cdot\vec b)\vec a - |\vec a|^2\vec b = \vec a\times\vec c$, i.e. $3\vec a - 3\vec b = \vec a\times\vec c$.</p>
+<p>$\vec a\times\vec c = (-1 - 1)\hat i - (-1 - 0)\hat j + (1 - 0)\hat k = -2\hat i + \hat j + \hat k$, so $3\vec b = 3\vec a - \vec a\times\vec c = 5\hat i + 2\hat j + 2\hat k$, and $|\vec b| = \tfrac13\sqrt{33} = \sqrt{\tfrac{11}{3}}$.</p>
+<p>The Lagrange shortcut is quicker still: $|\vec b|^2 = \dfrac{|\vec c|^2 + (\vec a\cdot\vec b)^2}{|\vec a|^2} = \dfrac{2 + 9}{3}$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="AIEEE 2010">
+<stem>Let $\vec a = \hat j - \hat k$ and $\vec c = \hat i - \hat j - \hat k$. Then the vector $\vec b$ satisfying $\vec a\times\vec b + \vec c = \vec 0$ and $\vec a\cdot\vec b = 3$ is</stem>
+<opt>$2\hat i - \hat j + 2\hat k$</opt>
+<opt>$\hat i - \hat j - 2\hat k$</opt>
+<opt>$\hat i + \hat j - 2\hat k$</opt>
+<opt>$-\hat i + \hat j - 2\hat k$</opt>
+<sol><p>Here $\vec a\times\vec b = -\vec c$, and the data are consistent because $\vec a\cdot\vec c = -1 + 1 = 0$.</p>
+<p>Move 2: $\vec a\times(\vec a\times\vec b) = -\vec a\times\vec c$, so $(\vec a\cdot\vec b)\vec a - |\vec a|^2\vec b = -\vec a\times\vec c$, i.e. $3\vec a - 2\vec b = -\vec a\times\vec c$.</p>
+<p>With $\vec a = (0, 1, -1)$ and $\vec c = (1, -1, -1)$: $\vec a\times\vec c = -2\hat i - \hat j - \hat k$. So $2\vec b = 3\vec a + \vec a\times\vec c = (0, 3, -3) + (-2, -1, -1) = (-2, 2, -4)$, and $\vec b = -\hat i + \hat j - 2\hat k$. Check: $\vec a\cdot\vec b = 1 + 2 = 3$ ✓. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="integer" answer="24" pyq="JEE Main 2024">
+<stem>Let $\vec a = \hat i + 2\hat j + \hat k$ and $\vec b = 3(\hat i - \hat j + \hat k)$. Let $\vec c$ be the vector such that $\vec a\times\vec c = \vec b$ and $\vec a\cdot\vec c = 3$. Then $\vec a\cdot\big((\vec c\times\vec b) - \vec b - \vec c\big)$ is equal to ______.</stem>
+<hint>You don’t need $\vec c$. Split the bracket: $\vec a\cdot(\vec c\times\vec b)$ is a box product, so swap dot and cross.</hint>
+<sol><p>$\vec a\cdot(\vec c\times\vec b) = (\vec a\times\vec c)\cdot\vec b = \vec b\cdot\vec b = 27$. Next, $\vec a\cdot\vec b = 3(1 - 2 + 1) = 0$, and $\vec a\cdot\vec c = 3$ is given.</p>
+<p>So the answer is $27 - 0 - 3 = 24$. (If you do want $\vec c$, Move 2 gives $\vec c = -\hat i + \hat j + 2\hat k$.) <strong>Answer: 24.</strong></p></sol>
+</q>
+
+<q type="single" answer="D" pyq="JEE Main 2026">
+<stem>Let $\vec a = -\hat i + 2\hat j + 2\hat k$, $\ \vec b = 8\hat i + 7\hat j - 3\hat k$ and $\vec c$ be a vector such that $\vec a\times\vec c = \vec b$. If $\vec c\cdot(\hat i + \hat j + \hat k) = 4$, then $|\vec a + \vec c|^2$ is equal to</stem>
+<opt>33</opt>
+<opt>30</opt>
+<opt>35</opt>
+<opt>27</opt>
+<sol><p>Move 2 with $\vec a\cdot\vec c = s$, unknown for now: $s\,\vec a - 9\vec c = \vec a\times\vec b$, and $\vec a\times\vec b = (-6 - 14)\hat i - (3 - 16)\hat j + (-7 - 16)\hat k = -20\hat i + 13\hat j - 23\hat k$.</p>
+<p>So $\vec c = \tfrac19\big(s\vec a - \vec a\times\vec b\big) = \tfrac19(20 - s,\ 2s - 13,\ 2s + 23)$. The sum of its components is $\tfrac{3s + 30}{9} = 4$, so $s = 2$ and $\vec c = 2\hat i - \hat j + 3\hat k$.</p>
+<p>$\vec a + \vec c = \hat i + \hat j + 5\hat k$, so $|\vec a + \vec c|^2 = 27$. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="multi" answer="B,C" pyq="JEE Advanced 2016">
+<stem>Let $\hat u = u_1\hat i + u_2\hat j + u_3\hat k$ be a unit vector in $\mathbb R^3$ and $\hat w = \dfrac{1}{\sqrt6}(\hat i + \hat j + 2\hat k)$. Given that there exists a vector $\vec v$ in $\mathbb R^3$ such that $|\hat u\times\vec v| = 1$ and $\hat w\cdot(\hat u\times\vec v) = 1$, which of the following statement(s) is (are) correct?</stem>
+<opt>There is exactly one choice for such $\vec v$</opt>
+<opt>There are infinitely many choices for such $\vec v$</opt>
+<opt>If $\hat u$ lies in the $xy$-plane then $|u_1| = |u_2|$</opt>
+<opt>If $\hat u$ lies in the $xz$-plane then $2|u_1| = |u_3|$</opt>
+<hint>A unit vector and a vector of length 1 with dot product 1 must be equal. So what is $\hat u\times\vec v$?</hint>
+<sol><p>$\hat u\times\vec v$ has length 1, and its dot product with the unit vector $\hat w$ is 1, so the angle between them is zero: $\hat u\times\vec v = \hat w$. This is the situation of the opening picture with the along-part missing: $\vec v$ is fixed only up to adding $t\hat u$, so there are infinitely many choices — (B), not (A).</p>
+<p>A solution exists only if $\hat u \perp \hat w$: $u_1 + u_2 + 2u_3 = 0$. In the $xy$-plane ($u_3 = 0$) this gives $u_1 = -u_2$, so $|u_1| = |u_2|$: (C) is true. In the $xz$-plane ($u_2 = 0$) it gives $u_1 = -2u_3$, so $|u_1| = 2|u_3|$, not $2|u_1| = |u_3|$: (D) is false. <strong>Answer: B, C.</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Two minutes away">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Get up, walk to the far side of the room and back, and take three slow breaths with the ring before you sit down.</p>
+<p>Then: two more moves for the harder equations, and the reciprocal system.</p>
+</callout>
+
+<card>
+<h2>Move 3: dot first, then solve</h2>
+<p>When $\vec r$ appears both on its own and inside a dot product, dot the whole equation with a well-chosen vector to find that dot product first.</p>
+<p><strong>Example.</strong> Solve $\vec r + (\vec r\cdot\vec a)\,\vec b = \vec c$. Dot both sides with $\vec a$: $\vec r\cdot\vec a + (\vec r\cdot\vec a)(\vec a\cdot\vec b) = \vec a\cdot\vec c$, so $\vec r\cdot\vec a = \dfrac{\vec a\cdot\vec c}{1 + \vec a\cdot\vec b}$ (provided $\vec a\cdot\vec b \ne -1$). Put that back:</p>
+$$\vec r = \vec c - \frac{\vec a\cdot\vec c}{1 + \vec a\cdot\vec b}\,\vec b.$$
+<p>For harder equations the moves combine. For $\alpha\vec r + \vec r\times\vec a = \vec b$ (with $\alpha \ne 0$): dotting with $\vec a$ kills the cross product and gives $\vec r\cdot\vec a = \dfrac{\vec a\cdot\vec b}{\alpha}$; crossing with $\vec a$ and using BAC − CAB then gives $\vec r$ itself,</p>
+$$\vec r = \frac{\alpha^2\,\vec b + (\vec a\cdot\vec b)\,\vec a + \alpha\,\vec a\times\vec b}{\alpha\,(\alpha^2 + |\vec a|^2)}.$$
+<p>As with Move 2, keep the steps, not the formula.</p>
+</card>
+
+<card>
+<h2>Move 4: write the unknown in a good basis</h2>
+<p>When $\vec a$ and $\vec b$ are not parallel, the three vectors $\vec a$, $\vec b$ and $\vec a\times\vec b$ are non-coplanar, so every vector can be written as</p>
+$$\vec r = x\,\vec a + y\,\vec b + z\,(\vec a\times\vec b).$$
+<p>Dotting with $\vec a$ and $\vec b$ kills the last term and gives two equations for $x$ and $y$; dotting with $\vec a\times\vec b$ kills the first two and gives $z$. If $\vec a$ and $\vec b$ are perpendicular unit vectors, the three are perpendicular unit vectors too, and everything is especially simple: $x = \vec r\cdot\vec a$, $y = \vec r\cdot\vec b$, $z = \vec r\cdot(\vec a\times\vec b)$, and $|\vec r|^2 = x^2 + y^2 + z^2$.</p>
+</card>
+
+<q type="integer" answer="3" pyq="JEE Advanced 2018">
+<stem>Let $\vec a$ and $\vec b$ be two unit vectors such that $\vec a\cdot\vec b = 0$. For some $x, y \in \mathbb R$, let $\vec c = x\vec a + y\vec b + (\vec a\times\vec b)$. If $|\vec c| = 2$ and the vector $\vec c$ is inclined at the same angle $\alpha$ to both $\vec a$ and $\vec b$, then the value of $8\cos^2\alpha$ is ______.</stem>
+<sol><p>$\vec a$, $\vec b$ and $\vec a\times\vec b$ are mutually perpendicular unit vectors. Dotting $\vec c$ with $\vec a$ gives $x = \vec c\cdot\vec a = 2\cos\alpha$, and with $\vec b$ gives $y = 2\cos\alpha$.</p>
+<p>$|\vec c|^2 = x^2 + y^2 + 1 = 8\cos^2\alpha + 1 = 4$, so $8\cos^2\alpha = 3$. <strong>Answer: 3.</strong></p></sol>
+</q>
+
+<q type="integer" answer="4" pyq="JEE Advanced 2014">
+<stem>Let $\vec a$, $\vec b$ and $\vec c$ be three non-coplanar unit vectors such that the angle between every pair of them is $\dfrac{\pi}{3}$. If $\vec a\times\vec b + \vec b\times\vec c = p\vec a + q\vec b + r\vec c$, where $p$, $q$ and $r$ are scalars, then the value of $\dfrac{p^2 + 2q^2 + r^2}{q^2}$ is ______.</stem>
+<hint>Dot both sides with $\vec a$, then $\vec b$, then $\vec c$. Every pair has dot product $\tfrac12$, and write $V = [\vec a\ \vec b\ \vec c]$.</hint>
+<sol><p>Dot with $\vec a$: the left side gives $0 + [\vec a\ \vec b\ \vec c] = V$, the right side $p + \tfrac q2 + \tfrac r2$. Dot with $\vec b$: $0 + 0 = \tfrac p2 + q + \tfrac r2$. Dot with $\vec c$: $V + 0 = \tfrac p2 + \tfrac q2 + r$.</p>
+<p>Subtracting the third equation from the first gives $\tfrac p2 - \tfrac r2 = 0$, so $p = r$. The second then gives $q = -p$, and the first gives $p = V$. So $p : q : r = 1 : -1 : 1$, and $\dfrac{p^2 + 2q^2 + r^2}{q^2} = 1 + 2 + 1 = 4$. <strong>Answer: 4.</strong></p></sol>
+</q>
+
+<card>
+<h2>The reciprocal system</h2>
+<p>Move 4 with a general basis $\vec a$, $\vec b$, $\vec c$ leads to a neat construction. For non-coplanar $\vec a$, $\vec b$, $\vec c$, define</p>
+$$\vec a\,' = \frac{\vec b\times\vec c}{[\vec a\ \vec b\ \vec c]}, \qquad \vec b\,' = \frac{\vec c\times\vec a}{[\vec a\ \vec b\ \vec c]}, \qquad \vec c\,' = \frac{\vec a\times\vec b}{[\vec a\ \vec b\ \vec c]}.$$
+<p>These form the <strong>reciprocal system</strong>. Each one is perpendicular to two of the original vectors, and dotting with the third gives exactly 1:</p>
+$$\vec a\cdot\vec a\,' = \vec b\cdot\vec b\,' = \vec c\cdot\vec c\,' = 1, \qquad \vec a\cdot\vec b\,' = \vec a\cdot\vec c\,' = \cdots = 0.$$
+<p>That makes them perfect for reading off coefficients: if $\vec r = x\vec a + y\vec b + z\vec c$, dotting with $\vec a\,'$ gives $x = \vec r\cdot\vec a\,'$ at once, and so on. Two more facts are worth knowing: $[\vec a\,'\ \vec b\,'\ \vec c\,'] = \dfrac{1}{[\vec a\ \vec b\ \vec c]}$, and $\hat i$, $\hat j$, $\hat k$ are their own reciprocal system. In X-ray crystallography the reciprocal vectors of a crystal’s unit cell (usually multiplied by $2\pi$) are called its <strong>reciprocal lattice</strong>, and they predict the angles at which the crystal scatters X-rays.</p>
+</card>
+
+<q type="single" answer="A" title="Build a reciprocal vector">
+<stem>For $\vec a = \hat i + \hat j$, $\vec b = \hat j + \hat k$ and $\vec c = \hat k + \hat i$, the reciprocal vector $\vec a\,' = \dfrac{\vec b\times\vec c}{[\vec a\ \vec b\ \vec c]}$ is</stem>
+<opt>$\tfrac12(\hat i + \hat j - \hat k)$</opt>
+<opt>$\hat i + \hat j - \hat k$</opt>
+<opt>$\tfrac12(\hat i - \hat j + \hat k)$</opt>
+<opt>$\tfrac12(-\hat i + \hat j + \hat k)$</opt>
+<sol><p>$[\vec a\ \vec b\ \vec c] = 2$ (Lesson 11), and $\vec b\times\vec c = (0, 1, 1)\times(1, 0, 1) = (1 - 0)\hat i - (0 - 1)\hat j + (0 - 1)\hat k = \hat i + \hat j - \hat k$. So $\vec a\,' = \tfrac12(\hat i + \hat j - \hat k)$.</p>
+<p>Check: $\vec a\cdot\vec a\,' = \tfrac12(1 + 1 + 0) = 1$, $\vec b\cdot\vec a\,' = \tfrac12(0 + 1 - 1) = 0$ and $\vec c\cdot\vec a\,' = \tfrac12(1 + 0 - 1) = 0$ ✓. (C) is $\vec c\,'$, and (D) is $\vec b\,'$. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="C" title="A possible value">
+<stem>$\vec a$ and $\vec b$ are vectors such that $|\vec a + \vec b| = \sqrt{29}$ and $\vec a\times(2\hat i + 3\hat j + 4\hat k) = (2\hat i + 3\hat j + 4\hat k)\times\vec b$. A possible value of $(\vec a + \vec b)\cdot(-7\hat i + 2\hat j + 3\hat k)$ is</stem>
+<opt>0</opt>
+<opt>3</opt>
+<opt>4</opt>
+<opt>8</opt>
+<sol><p>Write $\vec u = 2\hat i + 3\hat j + 4\hat k$. Then $\vec a\times\vec u = \vec u\times\vec b = -\vec b\times\vec u$, so $(\vec a + \vec b)\times\vec u = \vec 0$ (Move 1) and $\vec a + \vec b = t\vec u$. Since $|\vec u| = \sqrt{29}$ too, $t = \pm1$.</p>
+<p>$(\vec a + \vec b)\cdot(-7, 2, 3) = t(-14 + 6 + 12) = 4t = \pm4$. Of these, only 4 is offered. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<callout kind="recap">
+<ul>
+<li><strong>Move 1</strong>: $\vec r\times\vec a = \vec b\times\vec a \Rightarrow \vec r = \vec b + t\vec a$; another condition fixes $t$.</li>
+<li><strong>Move 2</strong>: given $\vec a\times\vec r$ and $\vec a\cdot\vec r$, cross with $\vec a$ and use BAC − CAB. Needs $\vec a\cdot\vec b = 0$ for $\vec a\times\vec r = \vec b$. Lagrange gives $|\vec r|$ directly.</li>
+<li><strong>Move 3</strong>: when $\vec r$ sits inside a dot product too, dot the whole equation with a suitable vector first.</li>
+<li><strong>Move 4</strong>: write $\vec r = x\vec a + y\vec b + z(\vec a\times\vec b)$ and dot with each — or $x\vec a + y\vec b + z\vec c$ and dot with each of $\vec a$, $\vec b$, $\vec c$.</li>
+<li>Reciprocal system $\vec a\,' = \dfrac{\vec b\times\vec c}{[\vec a\ \vec b\ \vec c]}$, …: $\vec a\cdot\vec a\,' = 1$, $\vec a\cdot\vec b\,' = 0$, $[\vec a\,'\ \vec b\,'\ \vec c\,'] = 1/[\vec a\ \vec b\ \vec c]$, and $\vec r = (\vec r\cdot\vec a\,')\vec a + (\vec r\cdot\vec b\,')\vec b + (\vec r\cdot\vec c\,')\vec c$.</li>
+<li>When all else fails, write $\vec r = x\hat i + y\hat j + z\hat k$ and turn every condition into an equation.</li>
+</ul>
+</callout>
+</card>

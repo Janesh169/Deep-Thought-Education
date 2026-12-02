@@ -1,40 +1,39 @@
 <card>
-<h2>A drone that won’t move</h2>
-<p>Meet <strong>Vayu</strong>, a small survey drone that lives in a boathouse at the end of a long lake in the hills. Its job is simple: carry medicines and letters to the villages along the shore, and photograph the forest on the slopes.</p>
-<p>On its first morning, base sends Vayu a message: <em>“Fly 300 metres.”</em> Vayu lifts off, hovers a metre above the jetty… and stays there.</p>
-<p>It isn’t broken. The message just isn’t enough. Every point on a circle of radius 300 m around the boathouse is “300 metres away”. One is the village; one is the middle of the lake; one is a cliff.</p>
-<?py fig(520, 240,
-  path('M20 200 Q60 120 40 60 Q90 30 200 40 Q330 20 420 70 Q500 110 470 190 Q380 225 250 210 Q120 230 20 200 Z', 'water') +
-  '<circle class="ln thin dash" cx="170" cy="140" r="88"/>' +
-  ''.join(vec(170, 140, 170 + 88 * cos(rad(a)), 140 - 88 * sin(rad(a)), '', '', dash=True, thin=True) for a in (155, 205, 262, 320, 12)) +
-  vec(170, 140, 170 + 88 * cos(rad(60)), 140 - 88 * sin(rad(60)), '', 'a') +
-  pt(170 + 88 * cos(rad(60)), 140 - 88 * sin(rad(60)), '', 'a') + note(232, 52, 'village') +
-  '<rect class="ln" x="150" y="148" width="40" height="22" rx="3"/>' + note(170, 186, 'boathouse') +
-  drone(170, 128, 0.62, 'va-hover', '--T:2.6s;--d:-4px') +
-  note(392, 120, '“Fly 300 m”:') + note(392, 136, 'any point on the circle') +
-  note(392, 170, '“Fly 300 m, bearing 030°”:') + note(392, 186, 'exactly one point'),
-  'A size alone leaves a whole circle of possible places. A size together with a direction picks out exactly one.',
-  'A lake with a boathouse at the centre of a dashed circle of radius 300 m; faint arrows point to several places on the circle and one bold arrow points to a village') ?>
-<p>The next message says <em>“Fly 300 metres on a bearing of 030°.”</em> Now there is exactly one place to go, and Vayu goes. That second message is a <strong>vector</strong>: a size <em>and</em> a direction, packed into one object.</p>
-<callout kind="story" label="Mission" title="How this chapter works">
-<p>Every lesson starts with a job Vayu can’t do yet, and ends with the job done. Along the way: short cards, a question after almost every idea, labs to play with, and a breather in the middle. Some lessons open with a <strong>Flashback</strong>, a quick question from an earlier lesson. Answering from memory, before you look anything up, is the single best way to make an idea stay with you.</p>
+<h2>Two numbers for the wind</h2>
+<p>Every airport in the world broadcasts its weather as a short coded line called a <strong>METAR</strong>, refreshed every hour or half hour. Pilots read them the way you read a clock. On a hot afternoon a line might contain, among other things,</p>
+<p style="text-align:center"><code>27012KT … 31/24</code></p>
+<p>The second group is easy. The temperature is 31 °C (and the dew point 24 °C): one number tells you everything there is to know about how hot it is. The first group needs more. <strong>270</strong> is the direction the wind blows <em>from</em>, in degrees round the compass — due west — and <strong>12KT</strong> is its speed, 12 knots. Report only “12 knots” and a pilot cannot tell whether the wind will help the take-off, fight it, or push the aircraft sideways off the runway.</p>
+<?py fig(520, 222,
+  '<rect class="ln thin" x="24" y="52" width="140" height="106" rx="12"/>' +
+  '<text class="sm" x="94" y="116" text-anchor="middle" style="font-size:30px;font-weight:650">31 °C</text>' + note(94, 182, 'temperature: one number') +
+  '<circle class="ln thin" cx="360" cy="105" r="72"/>' +
+  ''.join(line(360 + 66 * cos(rad(a)), 105 - 66 * sin(rad(a)), 360 + 72 * cos(rad(a)), 105 - 72 * sin(rad(a)), 'ln thin') for a in range(0, 360, 30)) +
+  note(360, 26, 'N') + note(446, 109, 'E') + note(360, 194, 'S') + note(274, 109, 'W') +
+  vec(290, 105, 430, 105, '', 'a') + note(360, 92, '12 knots') + note(360, 128, 'from 270°') +
+  note(360, 214, 'wind: a size and a direction'),
+  'A temperature is one number. The wind in “27012KT” is two pieces of information that travel together: 12 knots, blowing from the west.',
+  'Left: a box showing 31 degrees Celsius. Right: a compass with an arrow crossing it from west to east, labelled 12 knots from 270 degrees') ?>
+<p>That difference is what this chapter is built on. Some quantities are pinned down by a single number. Others only make sense as a <strong>size and a direction together</strong>, and for those we need a new kind of object — the <strong>vector</strong>.</p>
+<callout kind="story" title="The plan for this chapter">
+<p>Five questions, in order. <strong>What is a vector, and how do two of them add?</strong> (Lessons 1–2.) <strong>How do arrows become numbers, and how do we use them to find points?</strong> (Lessons 3–5.) <strong>What does it mean to multiply two vectors?</strong> There are two answers: the dot product, which measures angles and shadows (Lessons 6–8), and the cross product, which measures areas and turning (Lessons 9–10). <strong>What happens with three vectors at once?</strong> (Lessons 11–13.) Lessons 14 and 15 put the whole toolkit on one page and test it against past JEE Main and Advanced papers. Every lesson has a short breather in the middle — take it.</p>
 </callout>
 </card>
 
 <card>
 <h2>Scalars and vectors</h2>
-<p>A <strong>scalar</strong> is a quantity that one number (with a unit) describes completely: mass, time, temperature, distance, speed, energy, volume. A <strong>vector</strong> needs a magnitude <em>and</em> a direction, and vectors combine by a special rule, the triangle law of the next lesson.</p>
+<p>A <strong>scalar</strong> is a quantity that one number, with its unit, describes completely: mass, time, temperature, distance, speed, energy, density. A <strong>vector</strong> has a magnitude <em>and</em> a direction — and, just as importantly, two vectors combine by a rule that takes both into account. That rule is the triangle law of Lesson 2.</p>
 <tbl><table>
 <thead><tr><th>Scalars</th><th>Vectors</th></tr></thead>
 <tbody>
-<tr><td>distance travelled (300 m)</td><td>displacement (300 m on bearing 030°)</td></tr>
-<tr><td>speed (12 m/s)</td><td>velocity (12 m/s due east)</td></tr>
+<tr><td>distance travelled (400 m)</td><td>displacement (400 m due north)</td></tr>
+<tr><td>speed (12 m/s)</td><td>velocity (12 m/s towards the east)</td></tr>
 <tr><td>mass, time, work, energy</td><td>force, acceleration, momentum</td></tr>
 <tr><td>temperature, density, electric charge</td><td>electric field, weight</td></tr>
 </tbody>
 </table></tbl>
+<p>The first two rows come in pairs, and the pairs can differ wildly. A runner who completes one lap of a 400 m track has covered a <strong>distance</strong> of 400 m, but their <strong>displacement</strong> — the arrow from where they started to where they stopped — is zero, because they are back on the start line.</p>
 <callout kind="trap" title="A direction is not enough">
-<p>Electric current flows one way along a wire, so it seems to have a direction. But two currents meeting at a junction simply add as numbers, whatever the angle between the wires. They don’t follow the triangle law, so current is a <strong>scalar</strong>. To be a vector, a quantity needs a magnitude, a direction <em>and</em> must add by the triangle law.</p>
+<p>Electric current flows one way along a wire, so it seems to have a direction. But when wires meet at a junction their currents simply add as numbers: 2 A and 3 A flowing in make 5 A flowing out, whether the wires meet at 30° or at 150°. Current ignores the angle, so it does not obey the triangle law, and it is a <strong>scalar</strong>. A vector needs a magnitude, a direction <em>and</em> the triangle law.</p>
 </callout>
 </card>
 
@@ -45,45 +44,46 @@
 <opt>The force of the wind on a sail</opt>
 <opt>The electric current in a ceiling fan</opt>
 <opt>The displacement of a train from Mumbai to Pune</opt>
-<sol><p>Velocity, force and displacement each need a direction to be complete, and they combine by the triangle law: vectors. Kinetic energy is a single number. Current has a sense along the wire, but currents add as plain numbers, so it is a scalar. <strong>Answer: A, C, E.</strong></p></sol>
+<sol><p>Velocity, force and displacement are each incomplete without a direction, and they combine by the triangle law — vectors. Kinetic energy is a single number. Current has a sense along its wire, but currents at a junction add as plain numbers, so it is a scalar. <strong>Answer: A, C, E.</strong></p></sol>
 </q>
 
 <card>
-<h2>Drawing a vector</h2>
-<p>We draw a vector as an arrow, a <strong>directed line segment</strong>. The arrow from point $A$ to point $B$ is written $\vec{AB}$, and a single letter like $\vec a$ names a vector without saying where it starts. (Printed books often use bold type, <strong>a</strong>, for the same thing.)</p>
+<h2>Drawing and naming a vector</h2>
+<p>We draw a vector as an arrow — a <strong>directed line segment</strong>. The arrow that starts at a point $A$ and ends at a point $B$ is written $\overrightarrow{AB}$. $A$ is its <strong>initial point</strong> (or tail) and $B$ its <strong>terminal point</strong> (or head). When it doesn’t matter where an arrow starts, we give it a single name such as $\vec a$; printed books often use bold type, <strong>a</strong>, for the same thing.</p>
 <?py fig(440, 140,
   seg(30, 118, 410, 34, '', True, True) + note(392, 26, 'support (the line it lies on)') +
   vec(95, 104, 320, 54, '~AB', 'a', 0.5, 16) +
   pt(95, 104, 'A', '', -2, -14) + pt(320, 54, '', '') + vt(330, 48, 'B', '', 'start') +
   note(95, 128, 'initial point (tail)') + note(330, 80, 'terminal point (head)'),
-  'A directed line segment from A to B. Its length is the magnitude; the support line and the sense (which way along it) together give the direction.',
-  'An arrow from A to B lying on a dashed line, with the tail and head labelled') ?>
+  'A directed line segment from A to B. Its length is the magnitude; the support line and the sense — which way along it the arrow points — together give the direction.',
+  'An arrow from A to B lying on a dashed line, with the tail and the head labelled') ?>
 <ul>
-<li>The <strong>magnitude</strong> (or modulus) $|\vec{AB}|$ is the length of the arrow. It is never negative. You will also see it written $|\vec a|$ or simply $a$.</li>
-<li>The <strong>direction</strong> has two parts: the line the arrow lies on (its <em>support</em>) and the <em>sense</em>, which way along that line it points. $\vec{AB}$ and $\vec{BA}$ share a support but have opposite senses.</li>
+<li>The <strong>magnitude</strong> (or modulus) of $\overrightarrow{AB}$, written $|\overrightarrow{AB}|$, is the length of the arrow. It is never negative. For $\vec a$ we write $|\vec a|$, or simply $a$.</li>
+<li>The <strong>direction</strong> has two parts: the line the arrow lies along, called its <strong>support</strong>, and its <strong>sense</strong> — which way along that line it points. $\overrightarrow{AB}$ and $\overrightarrow{BA}$ have the same support and the same length, but opposite senses.</li>
 </ul>
 </card>
 
 <card>
-<h2>Position vectors: one arrow for every point</h2>
-<p>Fix a point $O$ once and for all, the <strong>origin</strong>. Then every point $P$ gets its own arrow, $\vec{OP}$, called the <strong>position vector</strong> of $P$, usually written $\vec r$ or $\vec p$.</p>
+<h2>An arrow for every point</h2>
+<p>Fix one point $O$, once and for all, and call it the <strong>origin</strong>. Now every point $P$ has an arrow of its own, $\overrightarrow{OP}$, called the <strong>position vector</strong> of $P$. The habit is to name a position vector after its point: $A$ has position vector $\vec a$, $B$ has $\vec b$, and a general point $P$ has $\vec p$ or $\vec r$.</p>
 <?py fig(380, 210,
   axes2(60, 175, 20, 290, 20, 160) + pt(60, 175, 'O', '', -12, 16) +
-  vec(60, 175, 240, 62, '~p', 'a', 0.55, 13) + pt(240, 62, 'P(x, y)', '', 8, -6, anchor='start') +
+  vec(60, 175, 240, 62, '~p', 'a', 0.55, 13) + pt(240, 62, 'P', '', 8, -6, anchor='start') +
   vec(60, 175, 310, 140, '~q', 'v', 0.55, -14) + pt(310, 140, 'Q', '', 10, 4, anchor='start'),
-  'With an origin fixed, points and position vectors are two descriptions of the same thing. Change the origin and every position vector changes; the points themselves stay put.',
+  'With an origin fixed, a point and its position vector are two descriptions of the same thing.',
   'Axes with origin O and arrows from O to two points P and Q') ?>
-<p>This little dictionary, <em>point ↔ arrow from the origin</em>, is what lets us do geometry with algebra. In Lesson 3 we’ll see that if $P = (x, y, z)$ then $|\vec{OP}| = \sqrt{x^2 + y^2 + z^2}$, the distance of $P$ from the origin.</p>
+<p>This little dictionary — <em>point</em> on one side, <em>arrow from the origin</em> on the other — is what lets us do geometry with algebra. If you move the origin, every position vector changes, but the points stay exactly where they were; and, as Lesson 2 will show, so does every arrow that joins two of them.</p>
 </card>
 
-<callout kind="breather" title="Look up">
+<callout kind="breather" title="Far horizon">
 <div class="breathe" aria-hidden="true"><i></i></div>
-<p>Look away from the screen at something far away for a few seconds, then breathe slowly with the ring. Next: the whole family of vector types, each in one picture.</p>
+<p>Look at the farthest thing you can see for twenty seconds, and let the ring set your breathing — in as it grows, out as it shrinks.</p>
+<p>While you do: the knot in a wind report is one nautical mile per hour. The nautical mile was first defined from the Earth itself, as one minute of arc measured along a meridian; today it is fixed at exactly 1852 m.</p>
 </callout>
 
 <card>
 <h2>The family of vectors</h2>
-<p>JEE questions use a handful of names constantly. Each one is a simple idea.</p>
+<p>JEE questions use a handful of names constantly, usually without explaining them. Each one is a simple idea.</p>
 <?py fig(460, 250,
   '<rect class="ln thin" x="8" y="8" width="215" height="112" rx="10"/><rect class="ln thin" x="237" y="8" width="215" height="112" rx="10"/>' +
   '<rect class="ln thin" x="8" y="130" width="215" height="112" rx="10"/><rect class="ln thin" x="237" y="130" width="215" height="112" rx="10"/>' +
@@ -91,48 +91,54 @@
   note(344, 26, 'negative: opposite direction') + vec(262, 100, 342, 52, '~a', 'a', 0.5, 12) + vec(430, 58, 350, 106, '−~a', 'p', 0.5, 12) +
   note(115, 148, 'collinear: parallel supports') + vec(30, 220, 120, 175, '~a', 'a', 0.5, 12) + vec(110, 232, 150, 212, '~b', 'v', 0.4, -12) + vec(210, 168, 150, 198, '~c', 'w', 0.5, 12) +
   note(344, 148, 'co-initial: same starting point') + pt(300, 222) + vec(300, 222, 400, 200, '~a', 'a', 0.75, -10) + vec(300, 222, 338, 162, '~b', 'v', 0.75, 10) + vec(300, 222, 258, 172, '~c', 'w', 0.8, -11),
-  'Equal vectors may sit anywhere; only length and direction count. Collinear vectors only need parallel supports: their lengths and senses can differ (b and a point the same way, “like”; c points the other way, “unlike”).',
+  'Equal vectors may sit anywhere — only length and direction count. Collinear vectors only need parallel supports: b points the same way as a (“like”), c the opposite way (“unlike”), and their lengths differ.',
   'Four panels: two equal arrows; an arrow and its negative; three parallel arrows of different lengths; three arrows from one point') ?>
 <tbl><table>
 <thead><tr><th>Name</th><th>What it means</th></tr></thead>
 <tbody>
-<tr><td>Zero (null) vector $\vec 0$</td><td>Length 0; tail and head coincide ($\vec{AA}$). It has no definite direction, so by convention it counts as parallel to every vector.</td></tr>
+<tr><td>Zero (null) vector $\vec 0$</td><td>Length 0: its head and tail coincide, as in $\overrightarrow{AA}$. It has no particular direction, so by convention it counts as parallel to every vector.</td></tr>
 <tr><td>Unit vector</td><td>Length exactly 1. The unit vector along $\vec a$ is written $\hat a$ (“a hat”).</td></tr>
-<tr><td>Equal vectors</td><td>Same magnitude <em>and</em> same direction, wherever they start.</td></tr>
-<tr><td>Negative of $\vec a$</td><td>Same magnitude, opposite direction: $-\vec a$. So $\vec{BA} = -\vec{AB}$.</td></tr>
-<tr><td>Collinear (parallel) vectors</td><td>Parallel supports, any lengths. <em>Like</em> if they point the same way, <em>unlike</em> if opposite.</td></tr>
-<tr><td>Co-initial vectors</td><td>Same initial point.</td></tr>
+<tr><td>Equal vectors</td><td>The same magnitude <em>and</em> the same direction, wherever they start.</td></tr>
+<tr><td>Negative of $\vec a$</td><td>The same magnitude and the opposite direction, written $-\vec a$. So $\overrightarrow{BA} = -\overrightarrow{AB}$.</td></tr>
+<tr><td>Collinear (parallel) vectors</td><td>Parallel supports, any lengths — <em>like</em> if they point the same way, <em>unlike</em> if they point opposite ways.</td></tr>
+<tr><td>Co-initial vectors</td><td>The same initial point.</td></tr>
 <tr><td>Coplanar vectors</td><td>All parallel to one plane. Any two vectors are coplanar; three may or may not be.</td></tr>
-<tr><td>Free vs localised</td><td>In maths, vectors are <em>free</em>: slide one anywhere without turning it and it is the same vector. A force on a rigid body is <em>localised</em>: its line of action matters.</td></tr>
+<tr><td>Free and localised vectors</td><td>In mathematics vectors are <em>free</em>: slide one anywhere without turning it and it is still the same vector. A force on a rigid body is <em>localised</em> — where it acts, its line of action, matters too.</td></tr>
 </tbody>
 </table></tbl>
-<callout kind="intuition" label="Memory hook" title="Equal vectors are twins with no fixed address">
-<p>Same height, same face, living anywhere. Collinear vectors are only cousins: they share a family line, but can be any size and face either way.</p>
+<callout kind="intuition" label="Memory hook" title="Two questions settle every case">
+<p><strong>Same length? Same direction?</strong> Equal vectors answer yes to both. A negative answers yes, then “exactly opposite”. Collinear vectors only need parallel lines — the length and the sense can be anything.</p>
 </callout>
 </card>
 
 <lab sim="va-equal-lab" title="Make it equal">
-<p>Six small challenges. Drag the tail and the head of your arrow (they snap to tenths of a square). <strong>Try:</strong> make $\vec a$ first in one place, then somewhere completely different. Turn on <em>Show copies of a</em> to see that all those arrows are the same vector. The unit-vector challenge needs care: $|\vec a| = 5$, so $\hat a$ is one fifth of $\vec a$.</p>
+<p>Six small challenges. Drag the tail and the head of your arrow; they snap to tenths of a square.</p>
+<p><strong>Try these, in order:</strong></p>
+<ol>
+<li>Make $\vec a$ in one corner of the grid, then again somewhere completely different. Turn on <em>Show copies of a</em>: every one of those arrows is the same vector.</li>
+<li>For the unit-vector challenge, remember that $|\vec a| = 5$, so $\hat a$ is one fifth of $\vec a$: it has components $0.8$ and $0.6$.</li>
+<li>The last challenge asks for a vector as long as $\vec a$ but perpendicular to it. There are two answers. Can you find both?</li>
+</ol>
 </lab>
 
 <q type="single" answer="B" title="Read the parallelogram">
-<stem>$ABCD$ is a parallelogram (vertices in that order). Which of these vectors is equal to $\vec{AB}$?</stem>
-<opt>$\vec{CD}$</opt>
-<opt>$\vec{DC}$</opt>
-<opt>$\vec{BC}$</opt>
-<opt>$\vec{BA}$</opt>
-<hint>Opposite sides of a parallelogram are parallel and equal in length. Now check the sense: walk from $A$ to $B$, then find the side that points the same way.</hint>
-<sol><p>$AB$ and $DC$ are opposite sides, equal and parallel, and going from $D$ to $C$ is the same way as going from $A$ to $B$. So $\vec{DC} = \vec{AB}$. $\vec{CD}$ is the right length but points the other way: it is $-\vec{AB}$. <strong>Answer (B).</strong></p></sol>
+<stem>$ABCD$ is a parallelogram (vertices in that order). Which of these vectors is equal to $\overrightarrow{AB}$?</stem>
+<opt>$\overrightarrow{CD}$</opt>
+<opt>$\overrightarrow{DC}$</opt>
+<opt>$\overrightarrow{BC}$</opt>
+<opt>$\overrightarrow{BA}$</opt>
+<hint>Opposite sides of a parallelogram are parallel and equally long. Now check the sense: walk from $A$ to $B$, then find the side you walk the same way along.</hint>
+<sol><p>$AB$ and $DC$ are opposite sides, equal and parallel, and going from $D$ to $C$ is the same way as going from $A$ to $B$. So $\overrightarrow{DC} = \overrightarrow{AB}$. $\overrightarrow{CD}$ has the right length but points the other way — it is $-\overrightarrow{AB}$. <strong>Answer (B).</strong></p></sol>
 </q>
 
 <q type="single" answer="B" title="Hexagon hunt">
-<stem>$ABCDEF$ is a regular hexagon. Which vector is equal to $\vec{AB}$?</stem>
-<opt>$\vec{DE}$</opt>
-<opt>$\vec{ED}$</opt>
-<opt>$\vec{FC}$</opt>
-<opt>$\vec{BC}$</opt>
+<stem>$ABCDEF$ is a regular hexagon. Which vector is equal to $\overrightarrow{AB}$?</stem>
+<opt>$\overrightarrow{DE}$</opt>
+<opt>$\overrightarrow{ED}$</opt>
+<opt>$\overrightarrow{FC}$</opt>
+<opt>$\overrightarrow{BC}$</opt>
 <hint>Opposite sides of a regular hexagon are parallel. Which side is opposite $AB$, and which way should you walk along it?</hint>
-<sol><p>The side opposite $AB$ is $DE$, and it is parallel to $AB$ and the same length. Walking $E \to D$ goes the same way as $A \to B$, so $\vec{ED} = \vec{AB}$, while $\vec{DE} = -\vec{AB}$. $\vec{FC}$ is parallel to $\vec{AB}$ and points the same way, but it is a long diagonal, twice as long: $\vec{FC} = 2\vec{AB}$. <strong>Answer (B).</strong></p></sol>
+<sol><p>The side opposite $AB$ is $DE$: parallel to $AB$ and just as long. Walking $E \to D$ goes the same way as $A \to B$, so $\overrightarrow{ED} = \overrightarrow{AB}$, while $\overrightarrow{DE} = -\overrightarrow{AB}$. $\overrightarrow{FC}$ does point the same way as $\overrightarrow{AB}$, but it is a long diagonal, twice as long: $\overrightarrow{FC} = 2\overrightarrow{AB}$. <strong>Answer (B).</strong></p></sol>
 </q>
 
 <q type="multi" answer="A,C" title="True or false, all at once">
@@ -141,36 +147,43 @@
 <opt>Two collinear vectors are always equal.</opt>
 <opt>The zero vector is collinear with every vector.</opt>
 <opt>Two vectors with the same magnitude are equal.</opt>
-<sol><p>(A) True: slide two vectors to a common tail, and the two arrows lie in one plane. (B) False: collinear vectors can have different lengths and opposite senses. (C) True by convention: $\vec 0 = 0\cdot\vec a$ for every $\vec a$. (D) False: equal magnitude is not enough, the directions must match too. <strong>Answer: A, C.</strong></p></sol>
+<sol><p>(A) True: slide the two vectors to a common tail and the two arrows lie in one plane. (B) False: collinear vectors may differ in length and in sense. (C) True, by convention — $\vec 0 = 0\,\vec a$ for every $\vec a$. (D) False: equal magnitudes are not enough, the directions must match as well. <strong>Answer: A, C.</strong></p></sol>
 </q>
 
 <card>
 <h2>The angle between two vectors</h2>
-<p>To measure the angle between $\vec a$ and $\vec b$, slide them so they start at the <strong>same point</strong>. The angle $\theta$ between them then satisfies $0 \le \theta \le \pi$.</p>
+<p>To measure the angle between $\vec a$ and $\vec b$, slide them until they start at the <strong>same point</strong>, tail to tail. The angle $\theta$ between them always satisfies $0 \le \theta \le \pi$: it is $0$ when they point the same way and $\pi$ when they point in opposite directions.</p>
 <?py fig(460, 175,
   pt(70, 120) + vec(70, 120, 190, 120, '~a', 'a', 0.75, 14) + vec(70, 120, 140, 40, '~b', 'v', 0.6, 12) + arc(70, 120, 30, 0, 48.8, 'θ', 'w') + note(120, 160, 'tail to tail: the angle is θ') +
-  vec(250, 120, 370, 120, '~a', 'a', 0.5, 14) + vec(370, 120, 440, 40, '~b', 'v', 0.5, -12) + seg(370, 120, 425, 120, '', True, True) + arc(370, 120, 22, 0, 48.8, 'θ', 'w', 34) + arc(370, 120, 34, 48.8, 180, 'π − θ', 'p', 50) + note(345, 160, 'head to tail: the joint shows π − θ'),
-  'Always put the tails together before reading the angle. At a head-to-tail joint you see the supplement, π − θ.',
-  'Left: two arrows from one point with angle theta. Right: the same arrows head to tail; the angle inside the joint is pi minus theta') ?>
+  vec(250, 120, 370, 120, '~a', 'a', 0.5, 14) + vec(370, 120, 440, 40, '~b', 'v', 0.5, -12) + seg(370, 120, 425, 120, '', True, True) + arc(370, 120, 22, 0, 48.8, 'θ', 'w', 34) + arc(370, 120, 34, 48.8, 180, 'π − θ', 'p', 50) + note(345, 160, 'head to tail: the corner shows π − θ'),
+  'Always put the tails together before you read the angle. Where one arrow ends and the next begins, the corner you see is the supplement, π − θ.',
+  'Left: two arrows from one point with angle theta. Right: the same arrows placed head to tail; the angle inside the corner is pi minus theta') ?>
 <callout kind="trap" title="The head-to-tail angle">
-<p>In a triangle drawn head to tail, the angle you see at a corner is $\pi - \theta$, not $\theta$. A classic slip: in an equilateral triangle $ABC$, the angle between $\vec{AB}$ and $\vec{BC}$ is $120°$, not $60°$.</p>
+<p>When vectors are drawn head to tail — round a triangle, say — the angle you see at a corner is $\pi - \theta$, not $\theta$. The classic slip: in an equilateral triangle $ABC$, the angle between $\overrightarrow{AB}$ and $\overrightarrow{BC}$ is $120^\circ$, not $60^\circ$.</p>
 </callout>
 </card>
 
 <q type="single" answer="C" title="The equilateral trap">
-<stem>$ABC$ is an equilateral triangle. The angle between the vectors $\vec{AB}$ and $\vec{BC}$ is</stem>
-<opt>$60°$</opt>
-<opt>$90°$</opt>
-<opt>$120°$</opt>
-<opt>$150°$</opt>
-<sol><p>Slide $\vec{BC}$ back so its tail sits at $A$ with $\vec{AB}$’s tail. The angle inside the triangle at $B$ is $60°$, but that is the head-to-tail angle; between the vectors themselves it is $180° - 60° = 120°$. <strong>Answer (C).</strong></p></sol>
+<stem>$ABC$ is an equilateral triangle. The angle between the vectors $\overrightarrow{AB}$ and $\overrightarrow{BC}$ is</stem>
+<opt>$60^\circ$</opt>
+<opt>$90^\circ$</opt>
+<opt>$120^\circ$</opt>
+<opt>$150^\circ$</opt>
+<sol><p>The two arrows meet head to tail at $B$, so the $60^\circ$ corner of the triangle is the supplement of the angle we want. Slide $\overrightarrow{BC}$ back until its tail sits at $A$, beside the tail of $\overrightarrow{AB}$: the angle between them is $180^\circ - 60^\circ = 120^\circ$. <strong>Answer (C).</strong></p></sol>
 </q>
 
 <q type="reveal" answer="Time is a scalar." title="Think, then reveal">
 <stem>Time seems to have a direction: it always runs from past to future. Is time a vector?</stem>
-<sol><p>No. Time has no direction <em>in space</em>: you can’t point to it. A time interval is one number, and intervals simply add (3 s + 4 s = 7 s, always). “Past to future” is just the sign of that number. Time is a scalar.</p></sol>
+<sol><p>No. Time has no direction <em>in space</em> — there is nowhere to point it. A time interval is a single number, and intervals simply add (3 s + 4 s = 7 s, always). “Past to future” is only the sign of that number. Time is a scalar.</p></sol>
 </q>
 
-<callout kind="recap" label="Mission log" title="Lesson 1 in five lines">
-<p>Vayu now flies: “300 m on bearing 030°” is a vector. A vector has a magnitude and a direction and adds by the triangle law; a scalar is a single number. $\vec{AB}$ runs from tail $A$ to head $B$, its length $|\vec{AB}| \ge 0$. Position vector of $P$: $\vec{OP}$. Equal means same length and same direction; collinear only means parallel; $\hat a$ has length 1; $\vec 0$ is parallel to everything. The angle between two vectors is measured tail to tail, $0 \le \theta \le \pi$.</p>
+<card>
+<callout kind="recap">
+<ul>
+<li>A <strong>scalar</strong> is one number with a unit. A <strong>vector</strong> has a magnitude and a direction <em>and</em> adds by the triangle law — which is why current, despite its sense, is a scalar.</li>
+<li>$\overrightarrow{AB}$ runs from tail $A$ to head $B$; its magnitude $|\overrightarrow{AB}| \ge 0$ is its length; its direction is its support plus its sense. The position vector of $P$ is $\overrightarrow{OP}$.</li>
+<li><strong>Equal</strong>: same length and same direction, anywhere. <strong>Negative</strong>: same length, opposite direction. <strong>Collinear</strong>: parallel supports, any lengths. <strong>Unit</strong>: length 1, written $\hat a$. $\vec 0$ is parallel to every vector; any two vectors are coplanar.</li>
+<li>The angle between two vectors is measured <strong>tail to tail</strong>, $0 \le \theta \le \pi$. At a head-to-tail corner you see $\pi - \theta$.</li>
+</ul>
 </callout>
+</card>

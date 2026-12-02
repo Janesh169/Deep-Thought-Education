@@ -1,6 +1,6 @@
 /**
  * Labs for Vector Algebra. Shared helpers first (VA: number formatting, vector names on a canvas, a small 3D camera
- * that can be turned by dragging), then eleven labs:
+ * that can be turned by dragging), then twelve labs:
  *   va-equal-lab    (Lesson 1)  six challenges: make your arrow equal to a, its negative, its unit vector, …
  *   va-add-lab      (Lesson 2)  head to tail, the parallelogram, subtraction and scaling, with the triangle inequality
  *   va-3d-lab       (Lesson 3)  a point in space: components, the box, direction cosines and l² + m² + n² = 1
@@ -8,10 +8,11 @@
  *   va-golf-lab     (Lesson 5)  Vector Golf: reach the flag with x·a + y·b, whole numbers only
  *   va-dot-lab      (Lesson 6)  the dot product as a shadow, with the sign map of a·b
  *   va-split-lab    (Lesson 7)  splitting b along and across a; the angle bisector â + b̂
- *   va-cross-lab    (Lesson 8)  a × b in 3D: the parallelogram, the normal and the right-hand rule
- *   va-box-lab      (Lesson 9)  [a b c] as the volume of a box; leaning keeps the volume, flattening kills it
- *   va-bac-lab      (Lesson 10) a × (b × c) always lands back in the plane of b and c
- *   va-run-lab      (Lesson 11) Fjord Run: quick vector calculations with fresh numbers every round
+ *   va-centres-lab  (Lesson 8)  orthocentre, centroid and circumcentre on the Euler line, HG : GO = 2 : 1
+ *   va-cross-lab    (Lesson 9)  a × b in 3D: the parallelogram, the normal and the right-hand rule
+ *   va-box-lab      (Lesson 11) [a b c] as the volume of a box; leaning keeps the volume, flattening kills it
+ *   va-bac-lab      (Lesson 12) a × (b × c) always lands back in the plane of b and c
+ *   va-run-lab      (Lesson 14) Fjord Run: quick vector calculations with fresh numbers every round
  * Everything is drawn from the page's CSS colours, so the labs follow light/dark mode and the chapter tone.
  */
 var VA = (function () {
@@ -593,7 +594,65 @@ Sim.register('va-split-lab', function (stage) {
   });
 }, { unitsWide: 12, aspect: 0.62, minHeight: 380, maxHeight: 500, hint: 'Drag the heads of a and b' });
 
-/* ── Lesson 8 · The cross product in 3D ───────────────────────────────────────────────────────────────────── */
+/* ── Lesson 8 · Centres of a triangle: H, G and O on the Euler line ──────────────────────────────────────────── */
+Sim.register('va-centres-lab', function (stage) {
+  'use strict';
+  var C = VA, show = { alt: true, bis: true, med: false, circ: true };
+  var HA = C.snap(stage.handle({ x: -4.5, y: -2.5, radius: 12 }), 0.25), HB = C.snap(stage.handle({ x: 4.5, y: -2.5, radius: 12 }), 0.25), HC = C.snap(stage.handle({ x: -2, y: 3, radius: 12 }), 0.25);
+  var outH = stage.readout('Orthocentre H'), outO = stage.readout('Circumcentre O'), outR = stage.readout('HG : GO');
+  stage.toggle({ label: 'Altitudes', value: true, onChange: function (on) { show.alt = on; } });
+  stage.toggle({ label: 'Perpendicular bisectors', value: true, onChange: function (on) { show.bis = on; } });
+  stage.toggle({ label: 'Medians', value: false, onChange: function (on) { show.med = on; } });
+  stage.toggle({ label: 'Circumcircle', value: true, onChange: function (on) { show.circ = on; } });
+  function perp(v) { return [-v[1], v[0]]; }
+  /** The whole line through p in direction d, drawn across the stage (the canvas clips it). */
+  function longLine(ctx, s, p, d, color, lw, dash, alpha) {
+    var L = C.len(d) || 1, k = 40 / L, P1 = s.toScreen(p[0] - d[0] * k, p[1] - d[1] * k), P2 = s.toScreen(p[0] + d[0] * k, p[1] + d[1] * k);
+    C.line(ctx, P1[0], P1[1], P2[0], P2[1], color, lw, dash, alpha);
+  }
+  function mark(ctx, s, p, name, color, dx, dy) {
+    var P = s.toScreen(p[0], p[1]); C.disc(ctx, P[0], P[1], 6.5, color);
+    C.text(ctx, name, P[0] + (dx || 13), P[1] + (dy || -13), { size: 16, weight: 800, italic: true, math: true, color: color });
+  }
+  stage.draw(function (ctx, s) {
+    var t = s.theme; s.grid(1);
+    var a = [HA.x, HA.y], b = [HB.x, HB.y], c = [HC.x, HC.y], V = [a, b, c];
+    var PA = s.toScreen(a[0], a[1]), PB = s.toScreen(b[0], b[1]), PC = s.toScreen(c[0], c[1]);
+    var d = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1]));
+    C.poly(ctx, [PA, PB, PC], t.accent, 0.08);
+    [[PA, PB], [PB, PC], [PC, PA]].forEach(function (e) { C.line(ctx, e[0][0], e[0][1], e[1][0], e[1][1], t.ink, 2.2); });
+    ['A', 'B', 'C'].forEach(function (nm, i) {
+      var g0 = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3], out = C.sub(V[i], g0), L = C.len(out) || 1, q = s.toScreen(V[i][0] + out[0] / L * 0.55, V[i][1] + out[1] / L * 0.55);
+      C.text(ctx, nm, q[0], q[1], { size: 16, weight: 700, italic: true, math: true, color: t.ink });
+    });
+    if (Math.abs(d) < 1e-6) {
+      outH('—', 'the three corners are on one line'); outO('—', 'no circle passes through them'); outR('—', '');
+    } else {
+      var sq = V.map(function (v) { return v[0] * v[0] + v[1] * v[1]; });
+      var O = [(sq[0] * (b[1] - c[1]) + sq[1] * (c[1] - a[1]) + sq[2] * (a[1] - b[1])) / d, (sq[0] * (c[0] - b[0]) + sq[1] * (a[0] - c[0]) + sq[2] * (b[0] - a[0])) / d];
+      var G = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3];
+      var H = [a[0] + b[0] + c[0] - 2 * O[0], a[1] + b[1] + c[1] - 2 * O[1]];
+      var R = C.len(C.sub(a, O)), PO = s.toScreen(O[0], O[1]);
+      if (show.circ) { ctx.save(); ctx.strokeStyle = t.ok; ctx.globalAlpha = 0.5; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(PO[0], PO[1], R * s.scale, 0, 7); ctx.stroke(); ctx.restore(); }
+      for (var i = 0; i < 3; i++) {
+        var p = V[i], q = V[(i + 1) % 3], r = V[(i + 2) % 3], mid = [(q[0] + r[0]) / 2, (q[1] + r[1]) / 2];
+        if (show.alt) longLine(ctx, s, p, perp(C.sub(r, q)), t.violet, 1.3, [6, 5], 0.85);
+        if (show.bis) longLine(ctx, s, mid, perp(C.sub(r, q)), t.ok, 1.2, [3, 4], 0.8);
+        if (show.med) { var M = s.toScreen(mid[0], mid[1]), P = s.toScreen(p[0], p[1]); C.line(ctx, P[0], P[1], M[0], M[1], t.accent, 1.3, [6, 4], 0.9); C.disc(ctx, M[0], M[1], 3, t.accent); }
+      }
+      var HO = C.sub(O, H), equi = C.len(HO) < 1e-6;
+      if (!equi) longLine(ctx, s, H, HO, t.warn, 2.4, null, 0.9);
+      mark(ctx, s, H, 'H', t.violet, -14, -12); mark(ctx, s, O, 'O', t.ok, 14, 14); mark(ctx, s, G, 'G', t.warn, 14, -12);
+      var hg = C.len(C.sub(G, H)), go = C.len(C.sub(O, G));
+      outH('(' + C.num(H[0]) + ', ' + C.num(H[1]) + ')', 'h = a + b + c − 2o');
+      outO('(' + C.num(O[0]) + ', ' + C.num(O[1]) + ')', 'R = ' + C.num(R));
+      outR(equi ? 'all one point' : C.num(hg / go, 3) + ' : 1', equi ? 'equilateral: no Euler line' : 'HG = ' + C.num(hg) + ', GO = ' + C.num(go));
+    }
+    C.knob(ctx, s, HA, t.accent); C.knob(ctx, s, HB, t.accent); C.knob(ctx, s, HC, t.accent);
+  });
+}, { unitsWide: 13, aspect: 0.66, minHeight: 400, maxHeight: 540, hint: 'Drag A, B and C' });
+
+/* ── Lesson 9 · The cross product in 3D ───────────────────────────────────────────────────────────────────── */
 Sim.register('va-cross-lab', function (stage) {
   'use strict';
   var C = VA, la = 2, lb = 1.5, th = 60, tilt = 0, swap = false, curl = true, spin = false, view = { yaw: 0.75, pitch: 0.62 }, yawSl, last = 0;
@@ -641,7 +700,7 @@ Sim.register('va-cross-lab', function (stage) {
   });
 }, { unitsWide: 10, aspect: 0.7, minHeight: 430, maxHeight: 560, hint: 'Drag the empty space to turn the view' });
 
-/* ── Lesson 9 · The box product ───────────────────────────────────────────────────────────────────────────── */
+/* ── Lesson 11 · The box product ───────────────────────────────────────────────────────────────────────────── */
 Sim.register('va-box-lab', function (stage) {
   'use strict';
   var C = VA, BASES = [[[3, 0, 0], [1, 2.5, 0]], [[2.5, 0, 0], [0, 2.5, 0]], [[3, -0.5, 0], [-1, 2, 0]]], base = 0, lean = 0.8, hgt = 2, side = 0.5, tet = false, spin = false;
@@ -680,7 +739,7 @@ Sim.register('va-box-lab', function (stage) {
   });
 }, { unitsWide: 10, aspect: 0.7, minHeight: 430, maxHeight: 560, hint: 'Drag the empty space to turn the view' });
 
-/* ── Lesson 10 · a × (b × c) lands in the plane of b and c ────────────────────────────────────────────────── */
+/* ── Lesson 12 · a × (b × c) lands in the plane of b and c ────────────────────────────────────────────────── */
 Sim.register('va-bac-lab', function (stage) {
   'use strict';
   var C = VA, az = 200, el = 35, la = 1.2, which = 'a(bc)', view = { yaw: 0.65, pitch: 0.45 }, yawSl;
@@ -722,7 +781,7 @@ Sim.register('va-bac-lab', function (stage) {
   });
 }, { unitsWide: 10, aspect: 0.7, minHeight: 430, maxHeight: 560, hint: 'Drag the empty space to turn the view' });
 
-/* ── Lesson 11 · Fjord Run ────────────────────────────────────────────────────────────────────────────────── */
+/* ── Lesson 14 · Fjord Run ────────────────────────────────────────────────────────────────────────────────── */
 Sim.register('va-run-lab', function (stage) {
   'use strict';
   var C = VA, ROUND = 10, TIME = 25, KEY = 'jee-prep:va-run-best';
@@ -809,7 +868,7 @@ Sim.register('va-run-lab', function (stage) {
   stage.draw(function (ctx, s) {
     var t = s.theme, cx = s.w / 2, W = Math.min(s.w - 40, 640), top = 18, bandH = Math.min(96, s.h * 0.27);
     outS(String(score), playing ? 'question ' + seen + ' of ' + (seen + queue.length) : ''); outK(String(streak), streak >= 3 ? 'flying' : ''); outB(String(best), 'kept on this device');
-    // the fjord: hills, water, ten buoys and the drone
+    // the fjord: hills, water, ten buoys and the boat
     ctx.save(); ctx.fillStyle = t.violet; ctx.globalAlpha = 0.16; ctx.beginPath(); ctx.moveTo(12, top + bandH * 0.55);
     for (var x = 12; x <= s.w - 12; x += 8) ctx.lineTo(x, top + bandH * (0.18 + 0.2 * Math.sin(x / 61) + 0.1 * Math.sin(x / 23 + 1)));
     ctx.lineTo(s.w - 12, top + bandH * 0.6); ctx.lineTo(12, top + bandH * 0.6); ctx.closePath(); ctx.fill(); ctx.restore();
@@ -817,14 +876,18 @@ Sim.register('va-run-lab', function (stage) {
     var n = ROUND, x0 = 40, x1 = s.w - 40, wy = top + bandH * 0.79;
     for (var k = 0; k <= n; k++) { var bx = x0 + (x1 - x0) * k / n; C.disc(ctx, bx, wy, k === n ? 6 : 4, k === n ? t.warn : t.ink3, k < pos ? 0.35 : 0.9); }
     shown += (Math.min(pos, n) - shown) * 0.08; if (Math.abs(shown - pos) < 0.002) shown = Math.min(pos, n);
-    var bob = C.motion() ? Math.sin(s.time * 2.2) * 2.5 : 0, dx = x0 + (x1 - x0) * shown / n, dy = top + bandH * 0.48 + bob;
-    ctx.save(); ctx.strokeStyle = t.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(dx - 11, dy - 5); ctx.lineTo(dx + 11, dy + 5); ctx.moveTo(dx - 11, dy + 5); ctx.lineTo(dx + 11, dy - 5); ctx.stroke(); ctx.restore();
-    [[-11, -5], [11, 5], [-11, 5], [11, -5]].forEach(function (r) { ctx.save(); ctx.strokeStyle = t.accent; ctx.globalAlpha = 0.8; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(dx + r[0], dy + r[1] - 2, 6, 2, 0, 0, 7); ctx.stroke(); ctx.restore(); });
-    C.disc(ctx, dx, dy, 4, t.accent);
+    // a small sailing boat that rocks gently on the water and sails on one buoy per right answer
+    var bob = C.motion() ? Math.sin(s.time * 2.2) * 1.6 : 0, dx = x0 + (x1 - x0) * shown / n, by = wy - 9 + bob;
+    ctx.save(); ctx.translate(dx, by); ctx.rotate(C.motion() ? Math.sin(s.time * 1.7) * 0.05 : 0);
+    ctx.fillStyle = t.ink; ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(14, 0); ctx.lineTo(9, 7); ctx.lineTo(-9, 7); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 1; ctx.strokeStyle = t.ink; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -24); ctx.stroke();
+    ctx.fillStyle = t.accent; ctx.beginPath(); ctx.moveTo(1.5, -23); ctx.lineTo(1.5, -3); ctx.lineTo(14, -4); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = t.violet; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.moveTo(-1.5, -20); ctx.lineTo(-1.5, -3); ctx.lineTo(-11, -3); ctx.closePath(); ctx.fill();
+    ctx.restore();
     var y = top + bandH + 22;
     if (!card) {
       C.text(ctx, ended ? 'Run over: ' + score + ' points, ' + pos + ' of ' + ROUND + ' buoys' : 'Fjord Run', cx, y + 8, { size: 22, weight: 800, color: t.accent });
-      C.wrap(ctx, ended ? (missedTypes.length ? 'The kinds you missed came back with new numbers. Every run deals new questions: try another one tomorrow, and the formulas will stay with you.' : 'A clean run. Every run deals new numbers: come back tomorrow and beat your best.') : ROUND + ' quick calculations with fresh numbers every time, ' + TIME + ' seconds each. Each right answer flies Vayu to the next buoy. Press Start a run.', cx - W / 2, y + 28, W, { size: 13, color: t.ink2, align: 'left' });
+      C.wrap(ctx, ended ? (missedTypes.length ? 'The kinds you missed came back with new numbers. Every run deals new questions: try another one tomorrow, and the formulas will stay with you.' : 'A clean run. Every run deals new numbers: come back tomorrow and beat your best.') : ROUND + ' quick calculations with fresh numbers every time, ' + TIME + ' seconds each. Each right answer sails you on to the next buoy. Press Start a run.', cx - W / 2, y + 28, W, { size: 13, color: t.ink2, align: 'left' });
       return;
     }
     var frac2 = picked === -1 ? Math.max(0, 1 - (performance.now() - cardAt) / 1000 / TIME) : 0;

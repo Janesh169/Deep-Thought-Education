@@ -331,11 +331,16 @@ def js_string(s):
 
 
 SHARED_CSS = os.path.join(REPO, 'content', 'shared', 'styles.css')
+SHARED_JS = os.path.join(REPO, 'content', 'shared', 'gate.js')
 
 
 def apply_shared(repo=REPO):
-    """Styles every chapter may use (breathers, …): content/shared/styles.css → assets/app.css."""
-    css_p = os.path.join(repo, 'assets', 'app.css')
+    """What every chapter shares: styles (breathers, lesson gates, …) from content/shared/styles.css → assets/app.css,
+    and the lesson gates (content/shared/gate.js: a lesson unfolds one question at a time) → the end of assets/app.js.
+    Returns the size of assets/app.css."""
+    css_p, app_p = os.path.join(repo, 'assets', 'app.css'), os.path.join(repo, 'assets', 'app.js')
+    if os.path.exists(SHARED_JS) and os.path.exists(app_p):
+        write(app_p, marked(read(app_p), 'shared', 'gate', ';\n' + read(SHARED_JS)))
     if os.path.exists(SHARED_CSS):
         return write(css_p, marked(read(css_p), 'shared', 'styles', read(SHARED_CSS)))
     return os.path.getsize(css_p)
@@ -429,8 +434,9 @@ def build(src_dir, repo=REPO):
         block = '    ' + ', '.join(json.dumps(g, ensure_ascii=False).replace('"', "'") for g in groups) + ','
         app = marked(app, cid, 'synonyms', block, r'^  \];\n  var SYN = \{\};')
         write(finder_p, marked(read(finder_p), cid, 'synonyms', block, r'^  \];\n  var SYN = \{\};'))
-    sizes['assets/app.js'] = write(app_p, app)
+    write(app_p, app)
     sizes['assets/app.css'] = apply_shared(repo)
+    sizes['assets/app.js'] = os.path.getsize(app_p)
     return sizes, sum(len(l['questions']) for l in ch['lessons']), sum(q['pyq'] for l in ch['lessons'] for q in l['questions'])
 
 

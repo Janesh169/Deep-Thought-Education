@@ -423,6 +423,10 @@ def build_site(html, out_dir):
              '<script type="application/json" id="manifest">' + man + '</script>\n'
              '<script src="assets/app.js"></script>\n</body>\n</html>\n')
     sizes['index.html'] = write('index.html', index)
+    # shared by every chapter: breather styles and the lesson gates (content/shared/), between marker comments
+    import add_chapter
+    sizes['assets/app.css'] = add_chapter.apply_shared(out_dir)
+    sizes['assets/app.js'] = os.path.getsize(os.path.join(out_dir, 'assets', 'app.js'))
     return sizes
 
 

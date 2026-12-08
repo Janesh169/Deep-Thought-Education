@@ -16,6 +16,11 @@ key results, JEE traps, questions, solutions and labs. It understands formulas t
 or *lab*. Picking a result opens the lesson at that exact spot, highlighted. The Library search box shows
 matches from inside the lessons too.
 
+**Lessons unfold one question at a time.** Everything after a concept check or PYQ stays folded away (only the start of
+the next part shows through, under a lock) until that question has been tried — right, wrong, or with *Show solution*.
+A part that has opened once stays open, even after *Try again*; *Clear all saved answers* folds every lesson up again.
+A search result that is still folded away points at the question in the way, then scrolls to the result once it opens.
+
 Progress, answers, handwritten notes and settings are kept on the device. Use **Export backup** /
 **Import backup** at the bottom of the Library page to save them to a `.json` file or move them to
 another device or browser. Backups are interchangeable with the single-file version of the app.
@@ -31,6 +36,7 @@ another device or browser. Backups are interchangeable with the single-file vers
 | `tools/build.py` | Builds all of the above from the single-file version of the app |
 | `assets/search-index.js` | The search index (every lesson cut into findable pieces). It loads the first time you search |
 | `tools/backup.js` | The Export / Import backup module |
+| `content/shared/gate.js` | Lesson gates: a lesson unfolds one question at a time (every chapter). Patched into the end of `assets/app.js`, its styles (in `content/shared/styles.css`) into `assets/app.css`, by `tools/build.py site`, `tools/add_chapter.py` and `tools/enrich_chapter.py` |
 | `tools/search.js`, `tools/search.css` | Search: ranking, the search panel, jumping to a result |
 | `tools/search_index.py` | Builds the search index, turning each rendered formula back into searchable text |
 | `content/<id>/` | Source of a chapter written on its own (outside the single-file app): `chapter.json`, `lessons/NN.html`, `labs.js`, and optionally `theme.css`, `ambient.js`, `synonyms.txt` |
@@ -136,6 +142,6 @@ python3 tools/enrich_chapter.py current-electricity magnetism
 
 The original lessons are not edited: every addition is wrapped in `<!--enrich-->` comments, so the tool removes
 its previous output before applying, and is safe to re-run. **Run it again after `tools/build.py site`**, which
-rebuilds those chapter files from the single-file app. Styles shared by every chapter (breathers) live in
-`content/shared/styles.css`; the quick-fire game engine both enriched chapters use is `content/shared/rush.js`.
+rebuilds those chapter files from the single-file app. Styles shared by every chapter (breathers, lesson gates) live in
+`content/shared/styles.css`, and the lesson gates themselves in `content/shared/gate.js`; the quick-fire game engine both enriched chapters use is `content/shared/rush.js`.
 

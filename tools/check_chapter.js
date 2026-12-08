@@ -6,9 +6,10 @@
  *
  * For every lesson of each chapter it:
  *   · opens the lesson and fails on any page error, console error or KaTeX error;
+ *   · answers every question, in order, with the key stored in the lesson (options clicked, numbers typed) and
+ *     checks the app marks it correct, then resets it — each answer unfolds the next part of the lesson
+ *     (content/shared/gate.js), and at the end nothing may still be folded away;
  *   · checks that every interactive lab mounted and actually drew something on its canvas;
- *   · answers every question with the key stored in the lesson (options clicked, numbers typed) and
- *     checks the app marks it correct, then resets it;
  *   · with --shots, saves a screenshot of every lab and every figure for a visual review.
  * Needs Playwright (preinstalled here; otherwise `npm i -D playwright`). Exit code 1 on any failure.
  */
@@ -47,6 +48,29 @@ const site = 'file://' + path.resolve(__dirname, '..', 'index.html');
       await page.waitForTimeout(300);
       if (await art.locator('.katex-error').count()) problems.push(where + ': KaTeX error');
 
+      // questions: answer each with its own key and expect the app to mark it correct
+      const qs = art.locator('section.q');
+      for (let i = 0; i < await qs.count(); i++) {
+        const q = qs.nth(i), type = await q.getAttribute('data-type'), ans = await q.getAttribute('data-answer'), qid = await q.getAttribute('data-qid');
+        total++;
+        if (await q.evaluate((el) => el.classList.contains('is-locked'))) { await q.locator('.q__retry').click(); }
+        if (type === 'single' || type === 'multi') {
+          const keys = ans.split(','), nopt = await q.locator('.opt').count();
+          if (keys.some((k) => k.charCodeAt(0) - 65 >= nopt)) { problems.push(qid + ': answer ' + ans + ' but only ' + nopt + ' options'); continue; }
+          for (const k of keys) await q.locator('.opt[data-key="' + k + '"]').click();
+          await q.locator('.q__check').click();
+        } else if (type === 'integer' || type === 'numeric') {
+          await q.locator('.q__num input').fill(ans); await q.locator('.q__check').click();
+        } else { await q.locator('.q__reveal').click(); await q.locator('.q__selfbtn[data-s="c"]').click(); }
+        const ok = await q.evaluate((el) => el.classList.contains('is-correct'));
+        if (!ok) problems.push(qid + ': the app did not accept its own answer ' + ans);
+        if (!(await q.locator('.q__solution').isVisible())) problems.push(qid + ': solution not shown after answering');
+        await q.locator('.q__retry').click();
+      }
+      // lesson gates (content/shared/gate.js): answering the questions in order must have opened the whole lesson
+      const folded = await art.locator(':scope > .gate-held, :scope > .gate-peek, .q > .gate:not(.is-opening)').count();
+      if (folded) problems.push(where + ': ' + folded + ' block(s) still folded away after every question was answered');
+
       // labs: scroll each into view, let it draw, and look for ink on the canvas
       const sims = art.locator('.sim');
       for (let i = 0; i < await sims.count(); i++) {
@@ -67,25 +91,6 @@ const site = 'file://' + path.resolve(__dirname, '..', 'index.html');
         for (let i = 0; i < await figs.count(); i++) { await figs.nth(i).scrollIntoViewIfNeeded(); await page.waitForTimeout(700); await figs.nth(i).screenshot({ path: path.join(shots, id + '-L' + l + '-fig' + (i + 1) + '.png') }); }
       }
 
-      // questions: answer each with its own key and expect the app to mark it correct
-      const qs = art.locator('section.q');
-      for (let i = 0; i < await qs.count(); i++) {
-        const q = qs.nth(i), type = await q.getAttribute('data-type'), ans = await q.getAttribute('data-answer'), qid = await q.getAttribute('data-qid');
-        total++;
-        if (await q.evaluate((el) => el.classList.contains('is-locked'))) { await q.locator('.q__retry').click(); }
-        if (type === 'single' || type === 'multi') {
-          const keys = ans.split(','), nopt = await q.locator('.opt').count();
-          if (keys.some((k) => k.charCodeAt(0) - 65 >= nopt)) { problems.push(qid + ': answer ' + ans + ' but only ' + nopt + ' options'); continue; }
-          for (const k of keys) await q.locator('.opt[data-key="' + k + '"]').click();
-          await q.locator('.q__check').click();
-        } else if (type === 'integer' || type === 'numeric') {
-          await q.locator('.q__num input').fill(ans); await q.locator('.q__check').click();
-        } else { await q.locator('.q__reveal').click(); await q.locator('.q__selfbtn[data-s="c"]').click(); }
-        const ok = await q.evaluate((el) => el.classList.contains('is-correct'));
-        if (!ok) problems.push(qid + ': the app did not accept its own answer ' + ans);
-        if (!(await q.locator('.q__solution').isVisible())) problems.push(qid + ': solution not shown after answering');
-        await q.locator('.q__retry').click();
-      }
       console.log('✓ ' + where + ': ' + (await qs.count()) + ' questions, ' + (await sims.count()) + ' labs');
     }
   }

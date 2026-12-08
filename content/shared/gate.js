@@ -52,7 +52,7 @@
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'gate';
     b.innerHTML = '<span class="gate__ico">' + LOCK + '</span><span class="gate__text"><b>Answer to unlock the next part</b>' +
-      '<small>Checkpoint ' + n + ' of ' + qs.length + ' · any attempt counts</small></span>';
+      '<small>Checkpoint ' + n + ' of ' + qs.length + '</small></span>';
     b.setAttribute('aria-label', 'The rest of this lesson opens once you have tried this question (checkpoint ' + n + ' of ' + qs.length + '). Go to the question.');
     return b;
   }

@@ -2739,7 +2739,7 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
     // inside a closed hint / solution? point at the question instead
     var shown = el, closed = el.closest('[hidden]');
     if (closed && closed !== art) shown = closed.closest('.q') || closed.parentElement || el;
-    // still folded away behind an unanswered question (content/shared/gate.js)? point at that question for now
+    // still folded away behind an unanswered question (content/shared/gate.js)? search is free to browse: open the way
     if (window.LessonGate) shown = LessonGate.reach(shown);
     var blk = shown.closest('.lesson > *'); if (blk) blk.classList.add('in');
     setTimeout(function () {
@@ -2930,11 +2930,14 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
  * remembered on the device (localStorage 'jee-prep:gates'), and any question that carries an answer counts as passed
  * too, so answers restored from a backup open their parts. "Clear all saved answers" closes everything again.
  *
+ * Search is free to browse: opening a search result that is still folded away opens the lesson down to it, at once,
+ * and that part stays open too (the questions above it count as passed checkpoints, answered or not).
+ *
  * It only adds classes to the lesson's existing blocks and puts the badge inside the question it belongs to, never a
  * new block of its own: handwriting is stored by the position of each block in the lesson, which must not change.
  *
- *   LessonGate.reach(el)   the element to point at for `el`: itself, or the question that still holds it back
- *                          (used by search; the result is scrolled to once that question has been tried)
+ *   LessonGate.reach(el)   make `el` visible: open its lesson down to the block it is in, without animation, so it can
+ *                          be scrolled to straight away; returns `el` (used by search)
  */
 (function () {
   'use strict';
@@ -3023,20 +3026,11 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
     }
   }
 
-  /** After something opened: labs redraw at their new size, and a search result waiting behind the gate is shown. */
+  /** After something opened: labs redraw at their new size. */
   function after(art, ms) {
     setTimeout(function () {
       if (window.Sim && Sim.refreshAll) Sim.refreshAll();
       window.dispatchEvent(new Event('resize'));
-      var w = waiting; if (!w || !art || w.art !== art) return;
-      if (Date.now() > w.until) { waiting = null; return; }
-      var blk = blockOf(w.el); if (!blk || blk.classList.contains('gate-held') || blk.classList.contains('gate-peek')) return;
-      waiting = null; blk.classList.add('in');
-      setTimeout(function () {
-        w.el.scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto', block: 'center' });
-        w.el.classList.remove('fd-flash'); void w.el.offsetWidth; w.el.classList.add('fd-flash');
-        setTimeout(function () { w.el.classList.remove('fd-flash'); }, 2600);
-      }, 500);
     }, ms);
   }
 
@@ -3105,14 +3099,15 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
     }
   });
 
-  var waiting = null;
   window.LessonGate = {
     reach: function (el) {
       var blk = el && blockOf(el), art = blk && blk.parentElement;
-      if (!blk || !(blk.classList.contains('gate-held') || blk.classList.contains('gate-peek')) || !art.__gate || !art.__gate.q) return el;
-      waiting = { art: art, el: el, until: Date.now() + 30 * 60 * 1000 };
-      if (window.FX && FX.toast) FX.toast('<span><b>Your result is a little further on</b> · answer this question to open the way</span>', 4600);
-      return art.__gate.q;
+      if (!blk || !(blk.classList.contains('gate-held') || blk.classList.contains('gate-peek'))) return el;
+      // every question above the result counts as passed, so the lesson stays open down to it
+      var kids = Array.prototype.slice.call(art.children), at = kids.indexOf(blk);
+      kids.slice(0, at).forEach(function (q) { if (isQ(q)) passed[q.dataset.qid] = 1; });
+      save(); apply(art, false); after(art, 0);
+      return el;
     },
   };
 

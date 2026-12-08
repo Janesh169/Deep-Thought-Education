@@ -19,7 +19,7 @@ matches from inside the lessons too.
 **Lessons unfold one question at a time.** Everything after a concept check or PYQ stays folded away (only the start of
 the next part shows through, under a lock) until that question has been tried — right, wrong, or with *Show solution*.
 A part that has opened once stays open, even after *Try again*; *Clear all saved answers* folds every lesson up again.
-A search result that is still folded away points at the question in the way, then scrolls to the result once it opens.
+Search is free to browse: opening a result that is still folded away opens the lesson down to it, and it stays open.
 
 Progress, answers, handwritten notes and settings are kept on the device. Use **Export backup** /
 **Import backup** at the bottom of the Library page to save them to a `.json` file or move them to

@@ -476,7 +476,7 @@
     // inside a closed hint / solution? point at the question instead
     var shown = el, closed = el.closest('[hidden]');
     if (closed && closed !== art) shown = closed.closest('.q') || closed.parentElement || el;
-    // still folded away behind an unanswered question (content/shared/gate.js)? point at that question for now
+    // still folded away behind an unanswered question (content/shared/gate.js)? search is free to browse: open the way
     if (window.LessonGate) shown = LessonGate.reach(shown);
     var blk = shown.closest('.lesson > *'); if (blk) blk.classList.add('in');
     setTimeout(function () {

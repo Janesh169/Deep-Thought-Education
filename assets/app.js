@@ -939,7 +939,8 @@
   /* ── reading progress + scroll-in reveals ── */
   var readBar = $('#readBar'), readRaf = 0;
   function updateRead() {
-    var max = document.documentElement.scrollHeight - innerHeight;
+    // the whole lesson counts, including what is still folded away (content/shared/gate.js)
+    var max = document.documentElement.scrollHeight + (route.lesson && window.LessonGate && LessonGate.folded ? LessonGate.folded() : 0) - innerHeight;
     readBar.style.transform = 'scaleX(' + (route.lesson && max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
   }
   window.addEventListener('scroll', function () { if (!readRaf) readRaf = requestAnimationFrame(function () { readRaf = 0; updateRead(); }); }, { passive: true });
@@ -2936,6 +2937,7 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
  * It only adds classes to the lesson's existing blocks and puts the badge inside the question it belongs to, never a
  * new block of its own: handwriting is stored by the position of each block in the lesson, which must not change.
  *
+ *   LessonGate.folded()    the height still folded away in the open lesson (the reading bar adds it to the page's)
  *   LessonGate.reach(el)   make `el` visible: open its lesson down to the block it is in, without animation, so it can
  *                          be scrolled to straight away; returns `el` (used by search)
  */
@@ -3099,7 +3101,27 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
     }
   });
 
+  /** How much taller the open lesson would be with nothing folded away (so the reading bar can count the whole lesson).
+   *  Measured by unfolding everything for an instant, without a repaint in between; cached per checkpoint and width. */
+  function folded() {
+    var art = view.querySelector('.lesson:not([hidden])'), g = art && art.__gate;
+    if (!g || !g.q || !g.peek) return 0;
+    var key = g.q.dataset.qid + '|' + art.clientWidth;
+    if (g.fold && g.fold.key === key) return g.fold.h;
+    var held = Array.prototype.filter.call(art.children, function (el) { return el.classList.contains('gate-held'); });
+    var shut = art.offsetHeight;
+    held.forEach(function (el) { el.classList.remove('gate-held'); });
+    g.peek.classList.remove('gate-peek'); g.b.style.display = 'none';
+    var open = art.offsetHeight;
+    held.forEach(function (el) { el.classList.add('gate-held'); });
+    g.peek.classList.add('gate-peek'); g.b.style.display = '';
+    var h = Math.max(0, open - shut);
+    if (!art.querySelector(':scope > .gate-opening')) g.fold = { key: key, h: h }; // mid-unfold heights are not final
+    return h;
+  }
+
   window.LessonGate = {
+    folded: folded,
     reach: function (el) {
       var blk = el && blockOf(el), art = blk && blk.parentElement;
       if (!blk || !(blk.classList.contains('gate-held') || blk.classList.contains('gate-peek'))) return el;

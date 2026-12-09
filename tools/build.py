@@ -291,6 +291,11 @@ def patch_shell(js):
     js = rep(js, "    $('#libList').innerHTML = h;\n  }\n",
              "    $('#libList').innerHTML = h;\n    if (window.Finder && q) Finder.lib(q, $('#libList'));\n  }\n", what='renderLib')
     js = rep(js, 'placeholder="Find a chapter or lesson"', 'placeholder="Find a chapter, lesson, formula or idea"', what='lib placeholder')
+    # reading bar: measured against the whole lesson, including the part the lesson gates still fold away
+    js = rep(js, "    var max = document.documentElement.scrollHeight - innerHeight;\n",
+             "    // the whole lesson counts, including what is still folded away (content/shared/gate.js)\n"
+             "    var max = document.documentElement.scrollHeight + (route.lesson && window.LessonGate && LessonGate.folded ? LessonGate.folded() : 0) - innerHeight;\n",
+             what='updateRead')
     js = rep(js, "  summaries();\n  // Restore saved answers, then show the right page.\n",
              LOADER + "  summaries();\n  // Restore saved answers, then show the right page.\n", what='boot')
     return js

@@ -1222,15 +1222,17 @@ html.fd-open { overflow: hidden; }
 .emi-time a { color: inherit; text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 /* chapter:emi:theme:end */
 /* chapter:fundamental-mechanisms:theme:start */
-/* "jade" (Fundamental Mechanisms): a calm jade green for the curly arrows that carry electrons, on a night of deep
-   green, garnet and ink blue. Two colours of its own run through every figure and lab of the chapter, borrowed from
-   electrostatic-potential maps: coral red (--nu) for whatever is electron-rich — the attacker — and sky blue (--el)
-   for whatever is electron-poor — the target. The background drifts slowly and stays dim for long sessions. */
-[data-tone="jade"] { --accent: #5fe0a4; --accent-ink: #00230f; --violet: #c9a7ff; --nu: #ff7f6e; --el: #6cc6ff; }
-:root[data-tone="jade"] { --bg0: #070b0a; --c1: #0f4a36; --c2: #4a1822; --c3: #112f5c; --c4: #2a1f48; --blob-alpha: .5; }
-[data-theme="light"][data-tone="jade"], [data-theme="light"] [data-tone="jade"] { --accent: #0b7a48; --accent-ink: #ffffff; --violet: #7440c8; --nu: #c4361f; --el: #0a6db3; }
-:root[data-theme="light"][data-tone="jade"] { --bg0: #f2f7f3; --c1: #c2ecd6; --c2: #ffd6cf; --c3: #cfe2ff; --c4: #e4daff; --blob-alpha: .78; }
-:root[data-tone="jade"] .blob { animation-duration: 84s; }
+/* "orchid" (Fundamental Mechanisms): an orchid-magenta for the curly arrows that carry electrons, on an ink-plum night
+   with deep teal, indigo and umber drifting underneath. Magenta is the one hue free of the chapter's other signals: two
+   colours borrowed from electrostatic-potential maps run through every figure and lab — coral red (--nu) for whatever
+   is electron-rich, the attacker, and sky blue (--el) for whatever is electron-poor, the target — while gold marks
+   leaving groups and green means a correct answer. Nitrogen atoms (--violet) sit at a cool blue-violet so they never
+   read as arrows. The background drifts slowly and stays dim for long sessions. */
+[data-tone="orchid"] { --accent: #f283e2; --accent-ink: #2b0627; --violet: #a7a2ff; --nu: #ff7f6e; --el: #6cc6ff; }
+:root[data-tone="orchid"] { --bg0: #0a0812; --c1: #4f1a52; --c2: #0e3f4d; --c3: #1f2a6e; --c4: #4a2b16; --blob-alpha: .5; }
+[data-theme="light"][data-tone="orchid"], [data-theme="light"] [data-tone="orchid"] { --accent: #a3238f; --accent-ink: #ffffff; --violet: #5446c4; --nu: #c4361f; --el: #0a6db3; }
+:root[data-theme="light"][data-tone="orchid"] { --bg0: #f8f3f8; --c1: #f2cfec; --c2: #cdeaf0; --c3: #d8ddff; --c4: #f5e0c8; --blob-alpha: .78; }
+:root[data-tone="orchid"] .blob { animation-duration: 84s; }
 
 /* ── Figures: atoms tinted by element, attacker / target halos, curly arrows ── */
 .fig .fm-t-n { fill: var(--violet); }

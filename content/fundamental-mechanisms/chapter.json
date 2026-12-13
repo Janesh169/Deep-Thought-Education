@@ -3,7 +3,7 @@
   "title": "Fundamental Mechanisms",
   "subject": "Chemistry",
   "unit": "Organic Chemistry",
-  "tone": "jade",
+  "tone": "orchid",
   "tagline": "Top scorers don’t memorise two hundred reactions. They run four engines: the carbonyl, the α-carbon, nitrogen’s lone pair and charge stability. Find the attacker, find the target, and the product falls out — for aldehydes, ketones, carboxylic acids, their derivatives and amines. Grignards, aldols, Cannizzaro, decarboxylation, carbylamine, Hinsberg, diazonium salts and pKa, with labs you can tap, heat and play.",
   "sections": [
     { "title": "The Operating System", "lessons": [1] },

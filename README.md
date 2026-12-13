@@ -86,7 +86,7 @@ Eight chapters live in `content/<id>/` rather than in the single-file app:
 | Vector Algebra | `content/vector-algebra/` | fjord · Wind harp |
 | Indefinite Integration | `content/indefinite-integration/` | dune · Hourglass |
 | Electromagnetic Induction | `content/emi/` | copper · Night substation |
-| Fundamental Mechanisms | `content/fundamental-mechanisms/` | jade · Fume hood |
+| Fundamental Mechanisms | `content/fundamental-mechanisms/` | orchid · Fume hood |
 
 Their lessons use light markup — `<card>`, `<callout kind="…">`, `<q type="…" answer="…" pyq="…">`, `<lab sim="…">`,
 `$…$` maths with `\ce{…}` chemistry, and `<?py fig(…) ?>` figures drawn with `tools/chemfig.py`, `tools/physfig.py`, `tools/vecfig.py`, `tools/calcfig.py`, `tools/emfig.py` and `tools/orgfig.py`

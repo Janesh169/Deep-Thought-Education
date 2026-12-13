@@ -1105,8 +1105,14 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
 /* chapter:emi:scene:start */
       substation: { name: "Night substation", note: "A still summer night beside a small substation: soft air, and the transformers’ warm 100 Hz hum, its overtones drifting slowly as the town’s load rises and falls." },
 /* chapter:emi:scene:end */
+/* chapter:fundamental-mechanisms:scene:start */
+      hood: { name: "Fume hood", note: "A quiet lab after hours: the steady hush of a fume hood drawing air, and beneath it the soft swirl of a magnetic stirrer turning slowly in a flask." },
+/* chapter:fundamental-mechanisms:scene:end */
     };
     var MAP = { electrostatics: 'wind', 'current-electricity': 'rain', thermodynamics: 'fire', magnetism: 'aurora' };
+/* chapter:fundamental-mechanisms:map:start */
+    MAP["fundamental-mechanisms"] = 'hood';
+/* chapter:fundamental-mechanisms:map:end */
 /* chapter:emi:map:start */
     MAP["emi"] = 'substation';
 /* chapter:emi:map:end */
@@ -1484,6 +1490,40 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
         return finish(out, stops, 0.92);
       },
 /* chapter:emi:build:end */
+/* chapter:fundamental-mechanisms:build:start */
+      hood: function (c) {
+        var out = c.createGain(), stops = [];
+        // the room: a low, dark bed that breathes very slowly
+        var room = loop(c, noise('brown', 9), stops), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 300;
+        var g = c.createGain(); g.gain.value = 0.42; room.connect(lp); lp.connect(g); g.connect(out); lfo(c, 0.013, 0.06, g.gain, stops);
+        // the hood: a broad, steady airflow hush, its brightness drifting a little as the sash draws air
+        var air = loop(c, noise('pink', 7), stops), bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 760; bp.Q.value = 0.35;
+        var hlp = c.createBiquadFilter(); hlp.type = 'lowpass'; hlp.frequency.value = 2400;
+        var ga = c.createGain(); ga.gain.value = 0.2; air.connect(bp); bp.connect(hlp); hlp.connect(ga); ga.connect(out);
+        lfo(c, 0.021, 0.025, ga.gain, stops, 1.3); lfo(c, 0.009, 160, bp.frequency, stops);
+        // the stirrer: liquid turning in a flask — a soft, narrow swirl of noise whose level rises and falls with each
+        // turn of the stirring bar (about three turns a second), very gently, so it soothes rather than ticks
+        var swirl = loop(c, noise('pink', 7), stops), sb = c.createBiquadFilter(); sb.type = 'bandpass'; sb.frequency.value = 520; sb.Q.value = 2.2;
+        var gs = c.createGain(); gs.gain.value = 0.05; swirl.connect(sb); sb.connect(gs); connectPanned(c, gs, out, -0.18);
+        lfo(c, 3.1, 0.012, gs.gain, stops); lfo(c, 0.031, 0.015, gs.gain, stops, 0.4); lfo(c, 0.017, 70, sb.frequency, stops, 2.2);
+        // the vortex: a brighter, airier ripple of the same liquid that wanders slowly in level and pitch
+        var vort = loop(c, noise('pink', 7), stops), vb = c.createBiquadFilter(); vb.type = 'bandpass'; vb.frequency.value = 1300; vb.Q.value = 1.4;
+        var gv = c.createGain(); gv.gain.value = 0.016; vort.connect(vb); vb.connect(gv); connectPanned(c, gv, out, -0.12);
+        function wander(t) {
+          gv.gain.setTargetAtTime(0.009 + Math.random() * 0.016, t, 4 + Math.random() * 4);
+          vb.frequency.setTargetAtTime(1050 + Math.random() * 520, t, 6 + Math.random() * 5);
+        }
+        wander(c.currentTime + 0.05);
+        stops.push(scheduler(c, 0.07, wander));
+        // the stirrer's motor: a faint, warm hum, low-passed so it is felt more than heard
+        var hum = c.createGain(), mlp = c.createBiquadFilter(); hum.gain.value = 0.006; mlp.type = 'lowpass'; mlp.frequency.value = 320;
+        hum.connect(mlp); mlp.connect(out);
+        [[100, 1], [200, 0.3]].forEach(function (h) {
+          [-0.04, 0.04].forEach(function (d) { var o = c.createOscillator(), og = c.createGain(); og.gain.value = h[1]; o.type = 'sine'; o.frequency.value = h[0] + d; o.connect(og); og.connect(hum); o.start(); stops.push(function () { try { o.stop(); } catch (e) { /* stopped */ } }); });
+        });
+        return finish(out, stops, 0.9);
+      },
+/* chapter:fundamental-mechanisms:build:end */
       focus: function (c) {
         var out = c.createGain(), stops = [];
         var b = loop(c, noise('brown', 9), stops), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 650;
@@ -2366,6 +2406,9 @@ var PF = (function () {function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function
 /* chapter:emi:synonyms:start */
     'emi | electromagnetic induction | induction', 'emf | electromotive force | induced emf | induced voltage', 'flux | magnetic flux | phi | weber | wb', 'flux linkage | n phi | linkage', 'faraday | faradays law | faraday law', 'lenz | lenzs law | lenz law | opposes the change', 'motional emf | bvl | moving rod | rod on rails', 'eddy | eddy current | eddy currents | foucault current', 'induced electric field | curly field | non conservative field | nonconservative', 'self inductance | inductance | back emf | l di dt | henry', 'mutual inductance | mutual induction | coupling', 'coupling coefficient | coefficient of coupling | k sqrt l1 l2', 'transformer | step up | step down | turns ratio', 'generator | dynamo | ac generator | alternator', 'lr circuit | rl circuit | time constant | l/r | tau', 'magnetic energy | energy stored in inductor | half l i squared | energy density', 'terminal velocity | magnetic braking | magnetic drag', 'faraday disc | homopolar | rotating disc', 'rotating rod | half b omega l squared', 'induced charge | delta phi by r | charge flown',
 /* chapter:emi:synonyms:end */
+/* chapter:fundamental-mechanisms:synonyms:start */
+    'nucleophile | attacker | electron rich | lone pair donor', 'electrophile | target | electron poor | electron deficient', 'curly arrow | curved arrow | electron pushing | arrow pushing', 'carbonyl | c=o | carbonyl group', 'nucleophilic addition | addition to carbonyl', 'acyl substitution | nucleophilic acyl substitution | addition elimination', 'leaving group | lg', 'tetrahedral intermediate | alkoxide intermediate', 'grignard | rmgx | organomagnesium', 'lialh4 | lithium aluminium hydride | lah', 'nabh4 | sodium borohydride', 'cyanohydrin | hcn addition', 'bisulphite | bisulfite | nahso3', 'oxime | hydroxylamine | nh2oh', 'hydrazone | hydrazine', 'semicarbazone | semicarbazide', '2,4-dnp | dnp | brady | 2,4-dinitrophenylhydrazine', 'imine | schiff base', 'enamine | secondary amine with ketone', 'gem diol | geminal diol | hydrate', 'gem dihalide | geminal dihalide', 'esterification | fischer esterification | ester formation', 'saponification | ester hydrolysis', 'acetylation | acetanilide | acetyl chloride', 'benzoylation | schotten baumann', 'aspirin | acetylsalicylic acid', 'oil of wintergreen | methyl salicylate', 'alpha hydrogen | α-h | alpha h | α hydrogen', 'enolate | enol | keto enol | tautomerism', 'haloform | iodoform | chi3', 'hvz | hell volhard zelinsky | alpha halogenation', 'aldol | aldol condensation | aldol addition', 'claisen schmidt | crossed aldol | cross aldol', 'intramolecular aldol | ring closure', 'cannizzaro | disproportionation | crossed cannizzaro', 'decarboxylation | loss of co2 | beta keto acid | malonic acid', 'soda lime | sodalime | naoh cao', 'amine | amines', 'basicity | pkb | base strength', 'carbylamine | isocyanide | isonitrile | foul smell test', 'hinsberg | benzenesulphonyl chloride | benzenesulfonyl chloride', 'gabriel | phthalimide', 'hofmann bromamide | hoffmann | hofmann degradation', 'diazonium | diazotisation | diazotization', 'sandmeyer | cucl | cubr | cucn', 'gattermann | copper powder', 'balz schiemann | hbf4 | fluorobenzene', 'azo dye | coupling | diazo coupling', 'nitrous acid | hno2 | nano2', 'pka | acidity | acid strength', 'ortho effect | ortho substituted benzoic acid', 'bicarbonate | nahco3 | sodium bicarbonate | baking soda', 'rosenmund | pd/baso4', 'stephen | sncl2', 'etard | cro2cl2 | chromyl chloride', 'tollens | silver mirror', 'fehling | red precipitate', 'clemmensen | zn-hg', 'wolff kishner | wolff-kishner', 'oms gap | dicarboxylic acids | oxalic malonic succinic glutaric adipic pimelic', 'valeric | pentanoic acid', 'phthalic | benzene-1,2-dicarboxylic acid', 'dichlorocarbene | carbene | ccl2',
+/* chapter:fundamental-mechanisms:synonyms:end */
   ];
   var SYN = {}; // stemmed single word → [[stems…], …]
   SYN_GROUPS.forEach(function (g) {

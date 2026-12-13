@@ -45,12 +45,14 @@ another device or browser. Backups are interchangeable with the single-file vers
 | `tools/physfig.py` | Physics figures (springs, walls, pendulums, waves, pipes, standing-wave envelopes) as themed SVG |
 | `tools/vecfig.py` | Vector figures (arrows with named vectors, angle arcs, right-angle marks, slanted grids, an oblique 3D view for boxes and parallelepipeds) as themed SVG |
 | `tools/check_chapter.js` | Browser check: opens every lesson, makes sure every lab draws, answers every question with its key; optional screenshots |
-| `tools/verify_answers.py` | Re-derives the answer to every question of the physics, physical-chemistry and mathematics source chapters and compares it with the key |
+| `tools/verify_answers.py` | Re-derives the answer to every question of the physics, physical-chemistry, mathematics and Fundamental Mechanisms source chapters and compares it with the key |
 | `tools/verify_vectors.py` | The Vector Algebra checks used by `verify_answers.py`: builds vectors that meet each question’s conditions, and reads every option’s LaTeX so only the keyed one may match |
 | `tools/calcfig.py` | Calculus figures (graphs drawn in their own data coordinates, families of curves, slope fields, shaded areas, tangents, sectors, reference triangles, flowchart boxes, an animated hourglass) as themed SVG |
 | `tools/emfig.py` | Electromagnetism figures (field regions of dots and crosses, field lines, bar magnets, coils seen from the side that a magnet can sit inside, loops, circulation arrows, induced-field circles, and circuit symbols: resistor, inductor, cell, switch, capacitor, bulb, meter, a galvanometer dial whose needle can swing) as themed SVG |
 | `tools/verify_emi.py` | The Electromagnetic Induction checks used by `verify_answers.py`: re-derives every answer independently (rods on rails, falling magnets and LR circuits are simulated step by step, rotating-rod emfs integrated, the square-loop mutual inductance summed from the Biot–Savart law) and reads every option’s numbers, with their units, so only the keyed one may match |
 | `tools/verify_integrals.py` | The Indefinite Integration checks used by `verify_answers.py`: reads every option’s LaTeX as a function and differentiates it numerically, so only the keyed antiderivative may give back the integrand; values are recomputed by numerical integration, and the Antiderivative Pairs cards are checked too |
+| `tools/orgfig.py` | Organic mechanism figures (skeletal fragments with lone pairs, formal and partial charges, glowing attacker and target halos, and curved electron-pushing arrows) as themed SVG |
+| `tools/verify_mechanisms.py` | The Fundamental Mechanisms checks used by `verify_answers.py` (needs RDKit): pushes each question's reactants through the chapter's own engines written as reaction rules (Grignard, condensation, acyl substitution, aldol and ring closure, haloform, Cannizzaro, decarboxylation, Hofmann, carbylamine, diazonium), compares every option's structure and its printed formula, ranks acids and bases from the NCERT pK<sub>a</sub> and pK<sub>b</sub> tables, and counts on the molecule graph, so only the keyed option may match |
 
 The first visit loads about 0.6 MB instead of the whole 16 MB course. Each chapter (1–6.9 MB; at most about 0.35 MB once compressed) loads when
 you need it, and opening a chapter overview fetches it in the background.
@@ -73,7 +75,7 @@ The script checks every place it patches and stops with a message if the source 
 
 ### Chapters written as their own source folder
 
-Seven chapters live in `content/<id>/` rather than in the single-file app:
+Eight chapters live in `content/<id>/` rather than in the single-file app:
 
 | Chapter | Folder | Tone · ambient sound |
 | --- | --- | --- |
@@ -84,9 +86,10 @@ Seven chapters live in `content/<id>/` rather than in the single-file app:
 | Vector Algebra | `content/vector-algebra/` | fjord · Wind harp |
 | Indefinite Integration | `content/indefinite-integration/` | dune · Hourglass |
 | Electromagnetic Induction | `content/emi/` | copper · Night substation |
+| Fundamental Mechanisms | `content/fundamental-mechanisms/` | jade · Fume hood |
 
 Their lessons use light markup — `<card>`, `<callout kind="…">`, `<q type="…" answer="…" pyq="…">`, `<lab sim="…">`,
-`$…$` maths with `\ce{…}` chemistry, and `<?py fig(…) ?>` figures drawn with `tools/chemfig.py`, `tools/physfig.py`, `tools/vecfig.py`, `tools/calcfig.py` and `tools/emfig.py`
+`$…$` maths with `\ce{…}` chemistry, and `<?py fig(…) ?>` figures drawn with `tools/chemfig.py`, `tools/physfig.py`, `tools/vecfig.py`, `tools/calcfig.py`, `tools/emfig.py` and `tools/orgfig.py`
 (a figure can animate by wrapping parts in `g(…, 'osc-swing' | 'wav-travel' | …)`, classes defined in the chapter's
 `theme.css`). A lab can start in a given state with extra `data-…` attributes on `<lab>`, and a line
 `/* include: shared/rush.js */` in `labs.js` pulls in the shared quick-fire game engine. `"compactVec": true` in
@@ -101,7 +104,10 @@ and a `<template class="ii-data">` placed right after a `<lab>` holds formulas, 
 inside its own controls. Electromagnetic Induction keeps its thirteen labs as one file each in `content/emi/labs/` (pulled
 in by `/* include: emi/labs/… */` lines), and adds a few page elements of its own, styled in its `theme.css`: “Spot the slip”
 worked solutions (`<div class="emi-slip">`), “Myth or physics?” cards (`<details class="emi-myth">`), “Try it” boxes,
-“By the numbers” strips and a timeline. The full syntax is in the docstring of `tools/add_chapter.py`. To build them (or a new chapter written the same way):
+“By the numbers” strips and a timeline. Fundamental Mechanisms does the same with its nine labs in
+`content/fundamental-mechanisms/labs/` and its own elements in its `theme.css`: an engine badge on every lesson (`fm-plate`),
+attacker / target / leaving group / outcome cards (`fm-run`), “Spot the slip” (`fm-slip`), “Myth or mechanism?” cards
+(`fm-myth`), memory hooks (`fm-hook`) and tap-to-flip flashcards (`fm-card`). The full syntax is in the docstring of `tools/add_chapter.py`. To build them (or a new chapter written the same way):
 
 ```bash
 (cd tools && npm install)        # once: KaTeX 0.19.1, the version the site's CSS and fonts are for
@@ -112,6 +118,10 @@ for c in content/*/chapter.json; do python3 tools/add_chapter.py "$(dirname "$c"
 ```
 
 To check them:
+
+```bash
+pip install rdkit                # once: verify_answers.py works out the Fundamental Mechanisms answers with it
+```
 
 ```bash
 python3 tools/verify_answers.py

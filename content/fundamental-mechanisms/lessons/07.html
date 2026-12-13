@@ -1,0 +1,189 @@
+<div class="fm-plate"><div class="fm-plate__gear"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M33.7 16.9 L37.8 17.7 L37.8 22.3 L33.7 23.1 L31.8 27.5 L34.3 31.0 L31.0 34.3 L27.5 31.8 L23.1 33.7 L22.3 37.8 L17.7 37.8 L16.9 33.7 L12.5 31.8 L9.0 34.3 L5.7 31.0 L8.2 27.5 L6.3 23.1 L2.2 22.3 L2.2 17.7 L6.3 16.9 L8.2 12.5 L5.7 9.0 L9.0 5.7 L12.5 8.2 L16.9 6.3 L17.7 2.2 L22.3 2.2 L23.1 6.3 L27.5 8.2 L31.0 5.7 L34.3 9.0 L31.8 12.5Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div><b>Engine 2 · The α-carbon</b><span>When Engine 2 answers “no α-hydrogen”, the base attacks the C=O instead. Then: the C=O sponge that lets CO₂ escape.</span></div></div>
+
+<card>
+<h2>The chemist who sorted out the atoms</h2>
+<callout kind="story" title="Cannizzaro’s pamphlet">
+<p>In 1853 a young Sicilian chemist, Stanislao Cannizzaro, treated benzaldehyde with potash and got two products from one: half the aldehyde became an alcohol and half became an acid. He had found the reaction that carries his name.</p>
+<p>His bigger moment came in 1860, at the first international chemistry congress in Karlsruhe. Chemists then couldn’t even agree on the formula of water. Cannizzaro handed out a pamphlet showing how Avogadro’s forgotten hypothesis gave consistent atomic masses. Two young chemists in the audience went on to build periodic tables. Lothar Meyer wrote that reading the pamphlet on his way home was as if scales fell from his eyes, and Dmitri Mendeleev called the congress the decisive moment in his thinking.</p>
+</callout>
+</card>
+
+<card>
+<h2>When there’s no α-hydrogen to take</h2>
+<p>Methanal, benzaldehyde and 2,2-dimethylpropanal have no hydrogen on the carbon next to their C=O. Put them in concentrated alkali and Engine 2 answers “no”: hydroxide can’t make an enolate. So it does the other thing an attacker can do: it attacks the carbonyl carbon (Engine 1).</p>
+<div class="fm-run">
+<div class="nu"><i>Attacker</i>$\ce{OH-}$ (concentrated, about 50% NaOH)</div>
+<div class="el"><i>Target</i>The carbonyl carbon of an aldehyde with no α-H</div>
+<div class="fork"><i>Leaving group?</i>Only H… which can leave as $\ce{H-}$ only if something grabs it at once</div>
+<div class="out"><i>Outcome</i>Hydride hops to a second aldehyde: one acid (as its salt) + one alcohol</div>
+</div>
+<p>Follow the arrows:</p>
+<ol>
+<li><strong>Attack.</strong> $\ce{OH-}$ adds to the C=O, giving a tetrahedral ion carrying $\ce{O-}$, OH and H.</li>
+<li><strong>The hydride hop (slow).</strong> The $\ce{O-}$ pushes its electrons down to re-form C=O, and the only group that can go is the H, with its bonding pair. It can’t leave as a free $\ce{H-}$, but a second aldehyde molecule is right there with an electron-poor carbonyl carbon. The H moves across as a hydride, just as it does from $\ce{NaBH4}$. This step is the slowest one.</li>
+<li><strong>Proton swap (fast).</strong> The first molecule is now a carboxylic acid, the second an alkoxide ion. A proton jumps from the acid to the alkoxide: carboxylate + alcohol.</li>
+</ol>
+$$\ce{2C6H5CHO ->[conc. NaOH] C6H5CH2OH + C6H5COO^-Na+}$$
+<p>One molecule is oxidised (aldehyde → acid) and one reduced (aldehyde → alcohol), with no outside oxidising or reducing agent: a <strong>disproportionation</strong>. This is the <strong>Cannizzaro reaction</strong>, and it needs two conditions: an aldehyde (it needs the H to transfer) with <strong>no α-hydrogen</strong>, and <strong>concentrated</strong> alkali. With α-hydrogens, the base would take one of those first and an aldol would win.</p>
+</card>
+
+<q type="single" answer="B" pyq="AIEEE 2004" title="Fifty per cent alkali">
+<stem>Which of these reacts with 50% sodium hydroxide solution to give the corresponding alcohol and acid?</stem>
+<opt>Phenol</opt>
+<opt>Benzaldehyde</opt>
+<opt>Butanal</opt>
+<opt>Benzoic acid</opt>
+<sol><p>Alcohol plus acid from one compound is the Cannizzaro reaction, which needs an aldehyde with <strong>no α-hydrogen</strong>. Benzaldehyde qualifies. Butanal has α-hydrogens and undergoes aldol reactions instead; phenol and benzoic acid are simply neutralised. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="B" pyq="AIEEE 2009" title="The slowest step">
+<stem><p>In the Cannizzaro reaction</p>
+$$\ce{2PhCHO ->[OH^-] PhCH2OH + PhCO2^-}$$
+<p>the slowest step is:</p></stem>
+<opt>the attack of $\ce{OH-}$ at the carbonyl group</opt>
+<opt>the transfer of hydride to the carbonyl group</opt>
+<opt>the abstraction of a proton from the carboxylic acid group</opt>
+<opt>the deprotonation of $\ce{PhCH2OH}$</opt>
+<sol><p>Hydroxide adding to C=O and proton transfers between oxygens are fast. The hard step is moving a hydrogen <em>with its electron pair</em> from one carbon to another, because a C–H bond has to break with nothing as good as a lone pair pushing on the other side. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<card>
+<h2>Crossed Cannizzaro: sacrificing methanal</h2>
+<p>Mix methanal with another aldehyde that has no α-hydrogen, say benzaldehyde, in concentrated alkali. Which one is oxidised?</p>
+<p>Lesson 2 already told you: methanal is the most reactive carbonyl compound there is. Hydroxide adds to <strong>methanal</strong> first, so methanal becomes the hydride donor and ends up as <strong>formate</strong>; benzaldehyde receives the hydride and becomes <strong>benzyl alcohol</strong>:</p>
+$$\ce{HCHO + C6H5CHO ->[conc. NaOH] HCOO^-Na+ + C6H5CH2OH}$$
+<p>This is useful: cheap methanal is sacrificed, and all of the valuable aldehyde is turned into alcohol.</p>
+<derive tag="Worked example" title="Making pentaerythritol: three aldols and a Cannizzaro" predict>
+<p>Ethanal is treated with an excess of methanal in concentrated NaOH. What forms?</p>
+<p><strong>Aldols first.</strong> Methanal has no α-H, so it can only be a target. Ethanal has three α-hydrogens. Its enolate attacks methanal, giving $\ce{HOCH2CH2CHO}$. That still has two α-hydrogens, so it happens again, and again, until the α-carbon carries three $\ce{CH2OH}$ groups: $\ce{(HOCH2)3C-CHO}$. That is <strong>three</strong> aldol additions.</p>
+<p><strong>Then a crossed Cannizzaro.</strong> $\ce{(HOCH2)3C-CHO}$ has no α-hydrogen left, and there is excess methanal. Methanal donates a hydride (becoming formate), and the aldehyde becomes $\ce{C(CH2OH)4}$, <strong>pentaerythritol</strong>, a starting material for paints and explosives.</p>
+$$\ce{CH3CHO + 4HCHO ->[OH^-] C(CH2OH)4 + HCOO^-}$$
+</derive>
+</card>
+
+<lab sim="fm-mech-lab" title="Mechanism player: Cannizzaro and losing CO₂" data-mech="cannizzaro,decarbox">
+<p>Two short mechanisms. Pick one from the menu.</p>
+<p><strong>Try these, in order:</strong></p>
+<ol>
+<li>Play <strong>Cannizzaro</strong> with <strong>Guess first</strong> on. At the hydride hop, ask: who is pushing, and who catches the hydride?</li>
+<li>Switch to <strong>Losing CO₂</strong> (it comes up in the next section). Count the atoms in the ring of arrows at step 1.</li>
+</ol>
+</lab>
+
+<q type="single" answer="A" title="Methanal pays">
+<stem>A mixture of methanal and benzaldehyde is heated with concentrated aqueous NaOH. The products are:</stem>
+<opt>Sodium methanoate and benzyl alcohol</opt>
+<opt>Methanol and sodium benzoate</opt>
+<opt>Sodium methanoate, methanol, sodium benzoate and benzyl alcohol in equal amounts</opt>
+<opt>Cinnamaldehyde</opt>
+<sol><p>Methanal is the better target, so hydroxide adds to it first and it becomes the hydride donor: it is oxidised to methanoate. Benzaldehyde accepts the hydride and is reduced to benzyl alcohol. No aldol (option D) is possible, since neither aldehyde has an α-hydrogen. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="integer" answer="3" pyq="IIT-JEE 2012" title="Counting aldols">
+<stem><p>The number of aldol reactions that occur in the transformation</p>
+$$\ce{CH3CHO + 4HCHO ->[conc. aq. NaOH] C(CH2OH)4 + HCOO^-}$$
+<p>is:</p></stem>
+<hint>Each aldol uses up one α-hydrogen of ethanal and one methanal. What does the last methanal do?</hint>
+<sol><p>Ethanal’s three α-hydrogens are replaced by $\ce{CH2OH}$ groups one at a time: <strong>3</strong> aldols, giving $\ce{(HOCH2)3CCHO}$. The fourth methanal takes part in a crossed Cannizzaro, reducing that aldehyde to pentaerythritol while itself becoming formate.</p></sol>
+</q>
+
+<div class="fm-slip">
+<div class="fm-slip__head"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Spot the slip</div>
+<p>A student predicts what three aldehydes do in 50% NaOH. One line is wrong.</p>
+<ol>
+<li>Cannizzaro needs an aldehyde with no α-hydrogen, and concentrated alkali.</li>
+<li>Benzaldehyde gives benzyl alcohol and sodium benzoate.</li>
+<li>Methanal gives methanol and sodium methanoate.</li>
+<li>Ethanal gives ethanol and sodium ethanoate.</li>
+<li>2,2-Dimethylpropanal gives 2,2-dimethylpropan-1-ol and its sodium carboxylate.</li>
+</ol>
+<details><summary>Show the slip</summary><div><p><strong>Line 4.</strong> Ethanal has three α-hydrogens, and taking a proton is faster than attacking a C=O. In base it forms its enolate and undergoes aldol reactions; in concentrated alkali these run on and on into a brown resin. Lines 2, 3 and 5 are all aldehydes with no α-hydrogen, so they are genuine Cannizzaro reactions.</p></div></details>
+</div>
+
+<callout kind="breather" title="Box breathing">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>In for four counts, hold for four, out for four, hold for four. Twice round the box.</p>
+<p>While you breathe: the carbon dioxide in every breath you let out was made by decarboxylation. Your cells strip $\ce{CO2}$ off keto acids, and one of those steps, in the citric acid cycle, works on a β-keto acid just like the ones in the next section.</p>
+</callout>
+
+<card>
+<h2>The sponge lets go: losing CO₂</h2>
+<p>Heat an ordinary carboxylic acid such as propanoic acid and it boils, unchanged. Warm <strong>3-oxobutanoic acid</strong>, $\ce{CH3COCH2COOH}$, gently and it fizzes: carbon dioxide bubbles off and propanone is left. Why the difference?</p>
+<p>Losing $\ce{CO2}$ means breaking the C–C bond between the –COOH carbon and its neighbour. The electrons of that bond have to go somewhere. In 3-oxobutanoic acid there is a C=O on the neighbouring carbon, a sponge, ready to soak them up. The molecule curls so that the acid’s O–H reaches the ketone oxygen, and three pairs of electrons move at once round a ring of <strong>six atoms</strong>:</p>
+<ol>
+<li>The O–H bond’s electrons swing over to make the C=O of $\ce{CO2}$.</li>
+<li>The breaking C–C bond’s electrons move in to make a C=C.</li>
+<li>The ketone’s C=O π pair moves onto oxygen, which takes the acid’s H.</li>
+</ol>
+<p>Out comes $\ce{CO2}$ and an <strong>enol</strong>, which tautomerises (Lesson 5) into the ketone:</p>
+$$\ce{CH3COCH2COOH ->[heat] CH3COCH3 + CO2 ^}$$
+<callout kind="key" title="The CO₂ rule">
+<p>A –COOH loses $\ce{CO2}$ on gentle warming when the carbon next to it carries another <strong>C=O</strong>: a ketone (a <strong>β-keto acid</strong>) or a second –COOH (a <strong>malonic acid</strong>, two –COOH on one carbon). Then a six-membered ring of arrows is possible. Otherwise it needs brute force.</p>
+</callout>
+<p>Malonic acid, $\ce{HOOC-CH2-COOH}$, loses one $\ce{CO2}$ and becomes ethanoic acid; the second –COOH survives, because once its twin has gone it has no sponge next door. Succinic acid, $\ce{HOOC-CH2CH2-COOH}$, has its two –COOH groups too far apart and doesn’t lose $\ce{CO2}$ on gentle warming at all.</p>
+<h3>Brute force: soda lime</h3>
+<p>Ordinary acids can be decarboxylated too, but only as their sodium salts, strongly heated with <strong>soda lime</strong> (NaOH and CaO). The product is an alkane with <strong>one carbon fewer</strong>:</p>
+$$\ce{CH3CH2COONa + NaOH ->[CaO][heat] CH3CH3 + Na2CO3}$$
+</card>
+
+<lab sim="fm-co2-lab" title="The CO₂ popper">
+<p>Each acid may lose zero, one, two or even three $\ce{CO2}$ molecules on gentle warming. Predict the number with the <strong>Guess</strong> buttons, then press <strong>🔥 Heat</strong> and watch them pop. Tap any –COOH to ask whether it has a sponge next door.</p>
+<p><strong>Try these, in order:</strong></p>
+<ol>
+<li>Guess every acid before you heat it. Keep score honestly.</li>
+<li>On <strong>methylmalonic acid</strong>, why does only one of the two –COOH groups go?</li>
+<li>Save <strong>the triple popper</strong> for last. Work out its final product on paper before you press Heat.</li>
+</ol>
+</lab>
+
+<q type="single" answer="C" title="Gentle heat">
+<stem>Which acid loses carbon dioxide most readily on gentle heating (below about 150 °C)?</stem>
+<opt>Propanoic acid, $\ce{CH3CH2COOH}$</opt>
+<opt>Butanedioic (succinic) acid, $\ce{HOOCCH2CH2COOH}$</opt>
+<opt>Propanedioic (malonic) acid, $\ce{HOOCCH2COOH}$</opt>
+<opt>Benzoic acid, $\ce{C6H5COOH}$</opt>
+<sol><p>Only malonic acid has a C=O (its second –COOH) on the carbon next to a –COOH, so only it can lose $\ce{CO2}$ through the six-membered ring of arrows: $\ce{HOOCCH2COOH -> CH3COOH + CO2}$. In succinic acid the two groups are one carbon too far apart. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="integer" answer="2" title="A double fizz">
+<stem>3-Oxopentanedioic acid, $\ce{HOOC-CH2-CO-CH2-COOH}$, is warmed gently until gas stops coming off. How many molecules of $\ce{CO2}$ does each molecule lose?</stem>
+<hint>Check each –COOH: is there a C=O on the carbon next to it?</hint>
+<sol><p>Each –COOH is attached to a $\ce{CH2}$ whose other neighbour is the ketone C=O: both are β-keto acids. The first loses $\ce{CO2}$ to give $\ce{CH3COCH2COOH}$, still a β-keto acid, which loses a second. Total <strong>2</strong>, leaving propanone.</p></sol>
+</q>
+
+<q type="single" answer="D" title="Soda lime">
+<stem>Sodium propanoate is heated strongly with soda lime. The gas formed is:</stem>
+<opt>Propane</opt>
+<opt>Ethene</opt>
+<opt>Methane</opt>
+<opt>Ethane</opt>
+<sol><p>Soda-lime decarboxylation removes the –COONa carbon as $\ce{Na2CO3}$ and puts H in its place: $\ce{CH3CH2COONa -> CH3CH3}$. One carbon fewer: ethane. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="reveal" answer="Sodium hydroxyethanoate (glycolate), HOCH₂COO⁻ Na⁺: an intramolecular Cannizzaro." title="An aldehyde that disproportionates alone">
+<stem><p>Glyoxal, $\ce{OHC-CHO}$, has two aldehyde groups and no α-hydrogen. Predict what it gives with concentrated NaOH. Commit before you reveal.</p></stem>
+<sol><p>Hydroxide adds to one aldehyde carbon, and the hydride hops to the <strong>other aldehyde group in the same molecule</strong>, which is right next door. One end is oxidised to $\ce{-COO-}$ and the other reduced to $\ce{-CH2OH}$: $\ce{OHC-CHO + OH^- -> HOCH2-COO^-}$, the glycolate ion. An intramolecular Cannizzaro: same engine, one molecule.</p></sol>
+</q>
+
+<card>
+<h2>Myth or mechanism?</h2>
+<p>Decide, then tap each card.</p>
+<div class="fm-myths">
+<details class="fm-myth"><summary>The Cannizzaro reaction is a redox reaction with no oxidising or reducing agent added.</summary><div><p><span class="verdict verdict--true">Mechanism</span></p><p>One aldehyde molecule is the reducing agent (it gives the hydride) and the other is the oxidising agent (it takes it). That is a disproportionation.</p></div></details>
+<details class="fm-myth"><summary>Benzophenone, with no α-hydrogen, undergoes the Cannizzaro reaction.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>Cannizzaro needs an H on the carbonyl carbon to transfer as hydride. A ketone has two carbon groups there and nothing to give.</p></div></details>
+<details class="fm-myth"><summary>Every carboxylic acid loses CO₂ when you heat it.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>Only those with a C=O on the carbon next door (β-keto acids, malonic acids) do so gently. The rest boil unchanged, and need soda lime and strong heating as their salts.</p></div></details>
+<details class="fm-myth"><summary>Decarboxylation of a β-keto acid first gives an enol, not the ketone.</summary><div><p><span class="verdict verdict--true">Mechanism</span></p><p>The six-membered ring of arrows leaves a C=C–OH. It tautomerises to the ketone almost at once, so the ketone is what you isolate.</p></div></details>
+</div>
+</card>
+
+<card>
+<callout kind="recap" title="Lesson 7 in five lines">
+<ul>
+<li>No α-H + concentrated alkali: $\ce{OH-}$ adds to the C=O, then a <strong>hydride hops</strong> to a second aldehyde (the slow step). Products: carboxylate + alcohol. That’s Cannizzaro, a disproportionation.</li>
+<li>With α-hydrogens, the base takes one instead and aldol wins. Ketones can’t do Cannizzaro (no H to transfer).</li>
+<li>Crossed Cannizzaro with methanal: methanal is oxidised to formate, the other aldehyde reduced. Pentaerythritol = 3 aldols + 1 crossed Cannizzaro.</li>
+<li>β-Keto acids and malonic acids lose $\ce{CO2}$ on gentle warming, through a six-membered ring of arrows giving an enol, which tautomerises.</li>
+<li>Ordinary acid salts need soda lime and strong heat, giving an alkane with one carbon fewer.</li>
+</ul>
+</callout>
+</card>

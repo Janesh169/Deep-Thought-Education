@@ -1,0 +1,42 @@
+{
+  "id": "fundamental-mechanisms",
+  "title": "Fundamental Mechanisms",
+  "subject": "Chemistry",
+  "unit": "Organic Chemistry",
+  "tone": "jade",
+  "tagline": "Top scorers don’t memorise two hundred reactions. They run four engines: the carbonyl, the α-carbon, nitrogen’s lone pair and charge stability. Find the attacker, find the target, and the product falls out — for aldehydes, ketones, carboxylic acids, their derivatives and amines. Grignards, aldols, Cannizzaro, decarboxylation, carbylamine, Hinsberg, diazonium salts and pKa, with labs you can tap, heat and play.",
+  "sections": [
+    { "title": "The Operating System", "lessons": [1] },
+    { "title": "Engine 1 · The Carbonyl", "lessons": [2, 3, 4] },
+    { "title": "Engine 2 · The α-Carbon", "lessons": [5, 6, 7] },
+    { "title": "Engine 3 · Nitrogen’s Lone Pair", "lessons": [8, 9, 10] },
+    { "title": "Engine 4 · Charge Stability", "lessons": [11] },
+    { "title": "Wrap-up", "lessons": [12] }
+  ],
+  "lessons": [
+    { "n": 1, "minutes": 30, "title": "Stop Memorising, Start Predicting",
+      "summary": "One rule runs all of organic chemistry: electrons flow from the electron-rich attacker to the electron-poor target. Learn to spot both in three seconds, draw curly arrows that mean something, and meet the four engines this chapter runs on." },
+    { "n": 2, "minutes": 35, "title": "The Carbonyl Bullseye",
+      "summary": "Why every nucleophile in the world heads for the carbon of C=O, the two-step movie that always follows, and the one question that decides the ending. Grignard reagents, hydrides, cyanide and bisulphite — one engine, four products." },
+    { "n": 3, "minutes": 30, "title": "When the Newcomer Pushes Back",
+      "summary": "A nitrogen attacker adds to C=O and then shoves the oxygen out: oximes, hydrazones, imines and the orange crystals that once identified every ketone. Plus why acid helps only up to a point, and why two –OH groups on one carbon always collapse." },
+    { "n": 4, "minutes": 35, "title": "The Fork Turns: Acyl Substitution",
+      "summary": "Give the carbonyl carbon a leaving group and the story ends differently: C=O comes back and the leaving group goes. The reactivity ladder from acid chlorides to amides, aspirin versus oil of wintergreen, and the Grignard that refuses to stop at a ketone." },
+    { "n": 5, "minutes": 30, "title": "The Electron Sponge: α-Hydrogens",
+      "summary": "A C=O soaks up the charge of a carbanion next door, which makes the hydrogens beside it roughly 10³⁰ times more acidic than an ordinary C–H. Enolates, keto–enol tautomers, the yellow iodoform test, and the HVZ reaction." },
+    { "n": 6, "minutes": 35, "title": "Aldol: The Molecule That Bites Its Own Tail",
+      "summary": "An enolate attacks another carbonyl and a new carbon–carbon bond is born. Self and crossed aldols, Claisen–Schmidt, and intramolecular aldols that always choose a five- or six-membered ring — tap your way through them in the Ring Closer." },
+    { "n": 7, "minutes": 35, "title": "No α-Hydrogen? Cannizzaro — and Losing CO₂",
+      "summary": "Without an α-hydrogen, base forces one aldehyde to hand a hydride to another. Then the sponge rule again: why β-keto acids and malonic acids spit out CO₂ on gentle warming while ordinary acids won’t — and how to count every CO₂ in the CO₂ Popper." },
+    { "n": 8, "minutes": 35, "title": "Nitrogen the Generous",
+      "summary": "Nitrogen holds its lone pair loosely, so amines are the most eager bases and attackers in the chapter. Basicity from first principles, the aqueous orders you do memorise, why lemon tames the smell of fish, and five ways to make an amine — counting carbons as you go." },
+    { "n": 9, "minutes": 35, "title": "Follow the Lone Pair: Tests & Traps",
+      "summary": "Track where nitrogen’s lone pair goes and the famous tests explain themselves: acetylation, the foul-smelling carbylamine test, Hinsberg’s reagent — and why aniline sulks with AlCl₃ and turns up 47% meta on nitration. Then solve the Amine Detective." },
+    { "n": 10, "minutes": 30, "title": "Diazonium: The Best Leaving Group There Is",
+      "summary": "A primary arylamine’s lone pair grabs NO⁺ and the molecule ends up carrying N₂ ready to leave. Swap it for Cl, Br, CN, I, F, OH or H, or keep it and make the azo dyes in your indicator bottle." },
+    { "n": 11, "minutes": 35, "title": "Who Holds the Charge Best? Acids & Bases",
+      "summary": "Never guess ‘stronger’ again: draw the charged species and ask whether the rest of the molecule calms it down. Carboxylic acids versus phenols, the halogen effect, the ortho effect, and the bicarbonate line that decides which acids fizz." },
+    { "n": 12, "minutes": 40, "title": "Wrap-up: All Four Engines at Once",
+      "summary": "Multi-step problems that need every engine, the honest 15% you still memorise as flashcards (OMS GAP, Rosenmund, Stephen, Etard, Tollens and Fehling…), and Engine Rush — a quick-fire game to lock it all in." }
+  ]
+}

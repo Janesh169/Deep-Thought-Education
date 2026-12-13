@@ -1,0 +1,237 @@
+<div class="fm-plate"><div class="fm-plate__gear"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M33.7 16.9 L37.8 17.7 L37.8 22.3 L33.7 23.1 L31.8 27.5 L34.3 31.0 L31.0 34.3 L27.5 31.8 L23.1 33.7 L22.3 37.8 L17.7 37.8 L16.9 33.7 L12.5 31.8 L9.0 34.3 L5.7 31.0 L8.2 27.5 L6.3 23.1 L2.2 22.3 L2.2 17.7 L6.3 16.9 L8.2 12.5 L5.7 9.0 L9.0 5.7 L12.5 8.2 L16.9 6.3 L17.7 2.2 L22.3 2.2 L23.1 6.3 L27.5 8.2 L31.0 5.7 L34.3 9.0 L31.8 12.5Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div><b>The operating system</b><span>One rule sits under all four engines: electrons flow from rich to poor.</span></div></div>
+
+<card>
+<h2>Two hundred reactions, or one idea?</h2>
+<p>Open the organic chapters of any JEE book and the reactions come at you like a phone directory: Grignard, aldol, Cannizzaro, Clemmensen, Wolff–Kishner, Hell–Volhard–Zelinsky, Hofmann, Gabriel, Hinsberg, Sandmeyer, Gattermann… Learn each one as a separate fact and you run out of memory long before you run out of reactions. Worse, an examiner only has to change one group in a familiar reaction and the memorised version is useless.</p>
+<p>Top scorers work differently. Nearly every reaction of aldehydes, ketones, carboxylic acids and amines is the <em>same event</em> in a different costume: <strong>a pair of electrons moves from an electron-rich atom to an electron-poor one.</strong> Once you can see where the electrons are and where they want to go, you can work out the product of a reaction you have never met.</p>
+<p>This chapter teaches you to see that. It runs on <strong>one rule</strong> and <strong>four engines</strong>. It won’t remove every fact you have to learn: roughly 15% of what JEE asks is reagent names and conditions you simply have to know, and Lesson 12 gives you those as flashcards. The other 85% you will be able to <em>work out</em>, in seconds, in the exam hall.</p>
+<callout kind="story" title="A doodle that took over chemistry">
+<p>In 1922 two chemists, William Kermack and Robert Robinson, were trying to explain how one atom’s pull on electrons is passed along a molecule. To show electrons shifting from one bond to the next, they drew small curved arrows. It was the first time anyone had drawn electrons <em>moving</em>.</p>
+<p>Robinson went on to win the 1947 Nobel Prize in Chemistry for his work on alkaloids, the bitter compounds plants make. But his curved arrow may be the most-used thing he ever made: nearly every organic chemistry exam in the world is now written in it, and so is this chapter.</p>
+</callout>
+</card>
+
+<card>
+<h2>The Golden Rule</h2>
+<callout kind="key" title="The Golden Rule">
+<p>Electrons flow from the <span class="fm-a">electron-rich attacker</span> to the <span class="fm-t">electron-poor target</span>.</p>
+</callout>
+<p>Every reaction in this chapter has exactly these two characters:</p>
+<ul>
+<li>The <span class="fm-a">attacker</span> has electrons to spare. When it uses them to bond to a carbon (or another atom), it is called a <strong>nucleophile</strong>, “nucleus-lover”, because it heads for positive charge. When it uses them to grab a proton, it is called a <strong>base</strong>.</li>
+<li>The <span class="fm-t">target</span> is short of electrons. A carbon or other atom that accepts the pair is an <strong>electrophile</strong>, “electron-lover”. A proton that is pulled off is the target of a base: the molecule that gave it up is an <strong>acid</strong>.</li>
+</ul>
+<p>In the language of your inorganic chapters, every attacker is a <strong>Lewis base</strong> (an electron-pair donor) and every target a <strong>Lewis acid</strong> (an electron-pair acceptor). Throughout this chapter the two are colour-coded, as on the electrostatic maps chemists compute: <span class="fm-a">coral for electron-rich</span>, <span class="fm-t">sky blue for electron-poor</span>, and <strong>jade arrows</strong> for electrons on the move.</p>
+<?py fig(330, 200, mech(
+  {'c': ('C', 160, 82), 'o': ('O', 245, 82), 'r1': ('H3C', 124, 44, 'r'), 'r2': ('H', 122, 120),
+   'nu': ('CN^−', 160, 172, 'l')},
+  [('c', 'o', 2), ('c', 'r1'), ('c', 'r2')],
+  arrows=[('nu', 'c', -0.3), ('c-o', 'o', -0.7)],
+  lp={'o': [35, -35], 'nu': [90]}, q={'c': ('δ+', 60), 'o': ('δ−', 120)}, halo={'nu': 'nu', 'c': 'el'}),
+  'Cyanide (coral, electron-rich) attacks the carbonyl carbon of ethanal (blue, electron-poor). One arrow makes the new C–C bond; the other moves the π pair onto oxygen.') ?>
+</card>
+
+<card>
+<h2>Spotting them in three seconds</h2>
+<p>You don’t need to calculate anything. Electron-rich and electron-poor sites have tell-tale signs:</p>
+<tbl><table>
+<thead><tr><th><span class="fm-a">Attacker</span>: look for…</th><th><span class="fm-t">Target</span>: look for…</th></tr></thead>
+<tbody>
+<tr><td>A <strong>negative charge</strong>: $\ce{HO-}$, $\ce{CH3O-}$, $\ce{CN-}$, $\ce{I-}$</td><td>A <strong>positive charge</strong>: $\ce{H+}$ (as $\ce{H3O+}$), carbocations, $\ce{NO2+}$, $\ce{CH3C#O+}$</td></tr>
+<tr><td>A <strong>lone pair</strong> on a neutral atom: $\ce{H2O}$, $\ce{ROH}$, $\ce{NH3}$, amines</td><td>An <strong>empty orbital</strong>: $\ce{BF3}$, $\ce{AlCl3}$, $\ce{FeBr3}$</td></tr>
+<tr><td>A <strong>π bond</strong>: C=C, a benzene ring (which attack only strong targets)</td><td>A <strong>carbon bonded to O, N or a halogen</strong>: the carbon of C=O, C–Cl, C≡N, which carries $\delta+$</td></tr>
+<tr><td>A <strong>carbon bonded to a metal</strong>: $\ce{CH3-MgBr}$, $\ce{CH3CH2-Li}$</td><td>An <strong>H on O or N</strong>: the H of –COOH, –OH, $\ce{-NH3+}$, the target of every base</td></tr>
+<tr><td>A <strong>hydrogen bonded to a metal</strong>: $\ce{LiAlH4}$, $\ce{NaBH4}$ deliver $\ce{H-}$</td><td>An <strong>H on the carbon next to C=O</strong> (Engine 2)</td></tr>
+</tbody>
+</table></tbl>
+<p>Two rows deserve a second look, because they turn the usual picture upside down.</p>
+<p><strong>A carbon can be an attacker.</strong> On the Pauling scale carbon’s electronegativity is about 2.5 and magnesium’s about 1.2. In a C–Mg bond the shared pair therefore sits mostly on carbon, and the carbon of $\ce{CH3MgBr}$ behaves almost like $\ce{CH3-}$. That is why Grignard reagents can make new carbon–carbon bonds: one carbon is rich, the other is poor.</p>
+<p><strong>A hydrogen can be an attacker.</strong> Aluminium and boron are even less electronegative than hydrogen, so $\ce{LiAlH4}$ and $\ce{NaBH4}$ hand over hydrogen <em>with</em> its pair of electrons: a hydride ion, $\ce{H-}$. Compare the $\ce{H+}$ of an acid, which has no electrons at all.</p>
+<div class="fm-hook"><b>Memory hook</b><p><strong>Rich gives, poor takes.</strong> If you are ever unsure which way an arrow goes, ask: “Which of these two has electrons to give?” The arrow starts there.</p></div>
+</card>
+
+<lab sim="fm-tag-lab" title="Attacker or target?" data-set="basics">
+<p>Ten reacting pairs, from hydroxide meeting an acid to a Grignard meeting a ketone. Tap the atom that <strong>attacks</strong> first, then the atom it <strong>targets</strong>. A wrong tap tells you why it is wrong; a right one reveals the δ charges and the curly arrow.</p>
+<p><strong>Try these, in order:</strong></p>
+<ol>
+<li>Go through all ten without help. Your first-try score is what counts, so pause before each tap and say the reason out loud: “negative charge”, “lone pair”, “carbon bonded to metal”…</li>
+<li>Watch for the three puzzles where a <strong>carbon</strong> is the attacker. What makes each of those carbons electron-rich?</li>
+<li>Press <strong>↺ Retry</strong> and aim for ten out of ten with a streak to match.</li>
+</ol>
+</lab>
+
+<q type="single" answer="D" title="Who attacks?">
+<stem><p>Methylmagnesium bromide reacts with methanal:</p>
+$$\ce{CH3MgBr + HCHO -> ?}$$
+<p>Which atom is the attacker?</p></stem>
+<opt>The magnesium atom</opt>
+<opt>The oxygen of methanal</opt>
+<opt>The bromine atom</opt>
+<opt>The carbon of the methyl group</opt>
+<hint>Magnesium is much less electronegative than carbon. Where do the electrons of the C–Mg bond sit?</hint>
+<sol><p>The C–Mg bond’s electrons sit mostly on carbon (electronegativity about 2.5 against 1.2), so the methyl carbon is electron-rich and behaves like $\ce{CH3-}$. It attacks the electron-poor carbon of the C=O. Magnesium is electron-<em>poor</em>, and the oxygen of methanal is not the target either: oxygen is where the electrons end up. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<card>
+<h2>Reading and writing curly arrows</h2>
+<p>A curly arrow is a sentence with one meaning: <em>this pair of electrons goes there</em>. Five rules keep the sentences true.</p>
+<ol>
+<li><strong>Start at electrons.</strong> Every arrow begins at a lone pair, a negative charge, or a bond. Never at a positive charge, and never at $\ce{H+}$: a proton has no electrons to give.</li>
+<li><strong>End where the pair goes.</strong> If the arrow ends <em>between</em> two atoms, a new bond forms there. If it ends <em>on</em> an atom, the pair becomes a lone pair on that atom.</li>
+<li><strong>A full arrowhead moves two electrons.</strong> (A half-headed “fish-hook” moves one electron; that belongs to free radicals, not to this chapter.)</li>
+<li><strong>Make a bond, break a bond.</strong> Carbon, nitrogen and oxygen can’t hold more than eight electrons. If an arrow makes a fifth bond to a carbon, a second arrow must break one of its old bonds at the same moment. That second arrow is why cyanide’s attack also pushes the C=O π pair onto oxygen.</li>
+<li><strong>Charges must balance.</strong> An atom that gives a lone pair away to make a bond becomes one unit more positive. An atom that receives a pair as a new lone pair becomes one unit more negative. Total charge never changes.</li>
+</ol>
+<p>Check the cyanide picture against all five: the first arrow starts at carbon’s lone pair and ends between the two carbons (a new C–C bond); the second starts at the π bond and ends on oxygen (a new lone pair, so O becomes $\ce{O-}$). Cyanide’s charge has moved onto oxygen, and the total is still −1.</p>
+</card>
+
+<div class="fm-slip">
+<div class="fm-slip__head"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Spot the slip</div>
+<p>A student explains why ammonia and hydrogen chloride make white fumes of ammonium chloride. One line is wrong.</p>
+<ol>
+<li>Nitrogen in $\ce{NH3}$ carries a lone pair, so ammonia is the attacker.</li>
+<li>Chlorine pulls the H–Cl electrons towards itself, so the H is $\delta+$: it is the target.</li>
+<li>The curly arrow starts at the H of HCl and ends on nitrogen’s lone pair.</li>
+<li>A second arrow moves the H–Cl bonding pair onto chlorine, which leaves as $\ce{Cl-}$.</li>
+<li>Product: $\ce{NH4+ Cl-}$, an ionic solid, the white smoke.</li>
+</ol>
+<details><summary>Show the slip</summary><div><p><strong>Line 3.</strong> The arrow points the wrong way. Arrows start at electrons, and the H of HCl has none to give. The arrow must start at nitrogen’s lone pair and end at the H, making the new N–H bond. Everything else is right: the second arrow makes room on hydrogen, and nitrogen, having shared its lone pair, carries the + charge.</p></div></details>
+</div>
+
+<q type="single" answer="B" title="Arrow grammar">
+<stem>Which statement about curly arrows is correct?</stem>
+<opt>An arrow starts at a positively charged atom and points to where the positive charge goes.</opt>
+<opt>An arrow starts at a pair of electrons, a lone pair or a bond, and ends where that pair goes.</opt>
+<opt>An arrow shows the path an atom takes from the reactants to the products.</opt>
+<opt>A curly arrow with a full head shows the movement of a single electron.</opt>
+<sol><p>Curly arrows track <strong>electrons</strong>, not atoms and not positive charge: they start at a lone pair or a bond and end where that pair becomes a new bond or lone pair. A full head means two electrons; a single electron gets a half-headed fish-hook. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<callout kind="breather" title="Ten slow breaths">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Breathe with the ring: in as it grows, out as it shrinks. Ten times.</p>
+<p>A thought to breathe on: the reactions that keep you alive (digesting food, copying DNA, firing a nerve) are all lone pairs attacking electron-poor atoms. You are running on the Golden Rule right now.</p>
+</callout>
+
+<card>
+<h2>Nucleophile or base? Same electrons, different target</h2>
+<p>Hydroxide has three lone pairs and a negative charge, so it is an attacker. But what does it attack?</p>
+<div class="fm-run">
+<div class="nu"><i>Attacker</i>$\ce{HO-}$, meeting ethanoic acid, $\ce{CH3COOH}$</div>
+<div class="el"><i>Target</i>Two choices: the carbonyl carbon ($\delta+$) or the acidic O–H hydrogen</div>
+<div class="fork"><i>Decider</i>Proton transfers between O and N atoms are among the fastest reactions known</div>
+<div class="out"><i>Outcome</i>$\ce{HO-}$ grabs the proton: $\ce{CH3COO- + H2O}$. Hydroxide acts as a <strong>base</strong>.</div>
+</div>
+<div class="fm-run">
+<div class="nu"><i>Attacker</i>$\ce{HO-}$ again, now meeting bromomethane, $\ce{CH3Br}$</div>
+<div class="el"><i>Target</i>No acidic H. The carbon bonded to bromine is $\delta+$</div>
+<div class="fork"><i>Decider</i>Bromide can leave, taking the C–Br pair with it</div>
+<div class="out"><i>Outcome</i>$\ce{CH3OH + Br-}$. Hydroxide acts as a <strong>nucleophile</strong>.</div>
+</div>
+<p>“Nucleophile” and “base” are not two kinds of molecule. They are two <em>jobs</em> the same lone pair can do, named after the target. And the first rule of thumb for predicting which job it does is: <strong>if there is an acidic H on O or N, the base reaction happens first</strong>, and fast.</p>
+<callout kind="trap" title="A Grignard reagent dies in water">
+<p>The carbon of $\ce{CH3MgBr}$ is a powerful attacker, and the H of water is a target. So the Grignard grabs a proton: $\ce{CH3MgBr + H2O -> CH4 + Mg(OH)Br}$. The same thing happens with alcohols, acids, amines and even terminal alkynes. That is why Grignard reagents are made and used in <strong>dry ether</strong>, and why a carbonyl compound with an –OH or –COOH group on it simply destroys the Grignard instead of reacting at C=O. You will meet this again in Lesson 4.</p>
+</callout>
+</card>
+
+<q type="single" answer="B" title="Hydroxide meets an acid">
+<stem>Sodium hydroxide solution is added to ethanoic acid at room temperature. What happens first?</stem>
+<opt>$\ce{HO-}$ attacks the carbonyl carbon and the C=O π bond moves onto oxygen.</opt>
+<opt>$\ce{HO-}$ removes the proton of the –COOH group, giving $\ce{CH3COO-}$ and water.</opt>
+<opt>$\ce{HO-}$ removes a proton from the methyl group.</opt>
+<opt>Nothing: a negative ion can’t react with a neutral acid.</opt>
+<hint>Which is the most acidic hydrogen in ethanoic acid, and how fast are proton transfers between oxygen atoms?</hint>
+<sol><p>The O–H hydrogen of a carboxylic acid is by far its most acidic, and proton transfer between oxygens is extremely fast. Hydroxide acts as a base and neutralises the acid: $\ce{CH3COOH + HO- -> CH3COO- + H2O}$. The carboxylate ion it leaves is now negatively charged, so further attack by $\ce{HO-}$ on its carbon is strongly repelled. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" title="The wet Grignard">
+<stem>A student forgets to dry the flask, and the methylmagnesium bromide meets water before it meets the ketone. Which organic product forms?</stem>
+<opt>Methanol, $\ce{CH3OH}$</opt>
+<opt>Methoxymagnesium bromide, $\ce{CH3OMgBr}$</opt>
+<opt>Ethane, $\ce{CH3CH3}$</opt>
+<opt>Methane, $\ce{CH4}$</opt>
+<sol><p>The methyl carbon (the attacker) takes the proton of water (the target): $\ce{CH3MgBr + H2O -> CH4 ^ + Mg(OH)Br}$. The methyl group leaves as methane gas, and the Grignard reagent is gone. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<card>
+<h2>Myth or mechanism?</h2>
+<p>Decide, then tap each card.</p>
+<div class="fm-myths">
+<details class="fm-myth"><summary>A nucleophile has to carry a negative charge.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>A lone pair or a π bond is enough. Water, alcohols, ammonia, amines and alkenes all attack without any charge. A negative charge makes an attacker stronger, but it isn’t required.</p></div></details>
+<details class="fm-myth"><summary>In organic reactions carbon is always the target, never the attacker.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>A carbon bonded to a metal (Grignard reagents), the carbon of cyanide and the α-carbon of an enolate (Lesson 5) are all attackers. Rich carbon meeting poor carbon is how every new C–C bond in this chapter is made.</p></div></details>
+<details class="fm-myth"><summary>A curly arrow shows where an atom moves.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>It shows where a <em>pair of electrons</em> moves. Atoms are much heavier and follow along afterwards. That is why an arrow never starts at $\ce{H+}$: it starts at the electrons that reach out to grab it.</p></div></details>
+<details class="fm-myth"><summary>The same ion can be a nucleophile in one reaction and a base in the next.</summary><div><p><span class="verdict verdict--true">Mechanism</span></p><p>$\ce{HO-}$ attacks the carbon of $\ce{CH3Br}$ but takes the proton of $\ce{CH3COOH}$. Same lone pair, different target, different name.</p></div></details>
+</div>
+</card>
+
+<q type="multi" answer="A,B,D" title="Spot the targets">
+<stem>Which of these are <strong>electrophiles</strong> (electron-poor targets)?</stem>
+<opt>$\ce{H3O+}$</opt>
+<opt>$\ce{AlCl3}$</opt>
+<opt>$\ce{CH3NH2}$</opt>
+<opt>$\ce{NO2+}$, the nitronium ion</opt>
+<hint>Look for a positive charge or an empty orbital. Does any of them have a lone pair it would rather give away?</hint>
+<sol><p>(A) $\ce{H3O+}$ carries a positive charge and donates $\ce{H+}$: a target. (B) Aluminium in $\ce{AlCl3}$ has only six electrons round it, an empty orbital: a target. (C) Methylamine has a lone pair on nitrogen: an <em>attacker</em>, not a target. (D) $\ce{NO2+}$ is positively charged: the target that attacks benzene rings in nitration. <strong>Answer: A, B, D.</strong></p></sol>
+</q>
+
+<card>
+<h2>The four engines</h2>
+<p>The Golden Rule tells you where a reaction <em>starts</em>. To know how it <em>ends</em>, you need one more question, and it depends on where the reaction is happening. That is what the four engines are: four places in a molecule, each with its own deciding question.</p>
+<tbl><table>
+<thead><tr><th>Engine</th><th>The question it asks</th><th>What it explains</th></tr></thead>
+<tbody>
+<tr><td><strong>1 · The carbonyl</strong><br>Lessons 2–4</td><td>Is there a leaving group on the carbonyl carbon?</td><td>No: addition (Grignard, hydride, HCN, bisulphite, oximes). Yes: substitution (esters, amides, acid chlorides, anhydrides).</td></tr>
+<tr><td><strong>2 · The α-carbon</strong><br>Lessons 5–7</td><td>Is there an H on the carbon next to C=O?</td><td>Yes: enolates, aldol, iodoform, HVZ. No: Cannizzaro. Plus decarboxylation.</td></tr>
+<tr><td><strong>3 · Nitrogen’s lone pair</strong><br>Lessons 8–10</td><td>Where is nitrogen’s lone pair, and is it free?</td><td>Basicity, acetylation, carbylamine, Hinsberg, diazonium salts, aniline’s quirks.</td></tr>
+<tr><td><strong>4 · Charge stability</strong><br>Lesson 11</td><td>How well does the molecule hold its charge?</td><td>Every “arrange in order of acidic / basic strength” question.</td></tr>
+</tbody>
+</table></tbl>
+<p>Every time you meet a reaction from now on, run the same four-step routine:</p>
+<ol>
+<li><strong>Find the attacker</strong>: charge, lone pair, π bond, C–metal or H–metal bond.</li>
+<li><strong>Find the target</strong>: positive charge, empty orbital, $\delta+$ carbon, acidic H.</li>
+<li><strong>Push the arrows</strong>: start at electrons; make a bond, break a bond; balance the charges.</li>
+<li><strong>Ask the engine’s question</strong> to decide how the story ends.</li>
+</ol>
+<p>The rest of this chapter is those four steps, over and over, until you do them without thinking.</p>
+</card>
+
+<q type="integer" answer="5" title="Count the attackers">
+<stem>How many of these can act as <strong>attackers</strong> (nucleophiles or bases)? $\ce{CH3O-}$, $\ce{NH3}$, $\ce{BF3}$, $\ce{H2O}$, $\ce{CH3+}$, $\ce{CH3CH=CH2}$, $\ce{AlCl3}$, $\ce{I-}$</stem>
+<hint>Look for negative charges, lone pairs and π bonds. Positive charges and empty orbitals mark targets.</hint>
+<sol><p>Attackers: $\ce{CH3O-}$ (charge and lone pairs), $\ce{NH3}$ (lone pair), $\ce{H2O}$ (lone pairs), propene (π bond) and $\ce{I-}$ (charge and lone pairs): <strong>5</strong>. Targets: $\ce{BF3}$ and $\ce{AlCl3}$ (empty orbitals) and $\ce{CH3+}$ (positive charge, empty orbital).</p></sol>
+</q>
+
+<q type="single" answer="C" title="Which can’t attack?">
+<stem>Which of these can <strong>not</strong> act as a nucleophile?</stem>
+<opt>$\ce{NH3}$</opt>
+<opt>$\ce{H2O}$</opt>
+<opt>$\ce{BF3}$</opt>
+<opt>$\ce{CN-}$</opt>
+<sol><p>Ammonia and water have lone pairs and cyanide has a lone pair and a negative charge: all three can attack. In $\ce{BF3}$, boron has only six electrons and an empty orbital, and the lone pairs on fluorine are held far too tightly to give away. $\ce{BF3}$ is a classic <em>target</em> (Lewis acid). <strong>Answer (C).</strong></p></sol>
+</q>
+
+<q type="reveal" answer="Ammonia’s nitrogen (lone pair) attacks boron (empty orbital), giving the adduct H₃N⁺–B⁻F₃: N becomes +, B becomes −." title="Arrows without carbon">
+<stem><p>Ammonia and boron trifluoride combine as soon as they meet, giving a white solid with the formula $\ce{NH3BF3}$. Name the attacker and the target, draw the one curly arrow in your head, and decide where the charges end up. Commit before you reveal.</p></stem>
+<sol><p>Nitrogen’s lone pair is the attacker; boron’s empty orbital is the target. One arrow, from the lone pair to the space between N and B, makes a new N–B bond.</p>
+<?py fig(420, 130, mech(
+  {'n': ('N', 120, 70), 'h1': ('H', 90, 40), 'h2': ('H', 90, 100), 'h3': ('H', 80, 70),
+   'b': ('B', 260, 70), 'f1': ('F', 290, 40), 'f2': ('F', 290, 100), 'f3': ('F', 300, 70)},
+  [('n', 'h1'), ('n', 'h2'), ('n', 'h3'), ('b', 'f1'), ('b', 'f2'), ('b', 'f3')],
+  arrows=[('n', 'b', 0.25)],
+  lp={'n': [0]}, halo={'n': 'nu', 'b': 'el'}),
+  'Ammonia’s lone pair flows into the empty orbital on boron') ?>
+<p>Charge check: nitrogen used to own both electrons of its lone pair and now shares them, so it becomes $\ce{N+}$. Boron gains a share in a pair it didn’t have, so it becomes $\ce{B-}$. The adduct is $\ce{H3\overset{+}{N}-\overset{-}{B}F3}$, overall neutral. No carbon in sight, and the Golden Rule still works.</p></sol>
+</q>
+
+<card>
+<callout kind="recap" title="Lesson 1 in five lines">
+<ul>
+<li><strong>The Golden Rule:</strong> electrons flow from the electron-rich <span class="fm-a">attacker</span> (nucleophile or base) to the electron-poor <span class="fm-t">target</span> (electrophile or acid).</li>
+<li>Attackers carry a negative charge, a lone pair, a π bond, or a C–metal or H–metal bond. Targets carry a positive charge, an empty orbital, a $\delta+$ carbon, or an acidic H.</li>
+<li>A curly arrow starts at electrons and ends where they go. Make a bond, break a bond, balance the charges.</li>
+<li>Nucleophile and base are two jobs of the same lone pair. When an acidic O–H or N–H is present, the proton transfer comes first; that is why Grignards need dry conditions.</li>
+<li>Four engines decide how a reaction ends: the carbonyl, the α-carbon, nitrogen’s lone pair, and charge stability.</li>
+</ul>
+</callout>
+</card>

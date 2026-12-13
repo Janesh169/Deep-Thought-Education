@@ -1,0 +1,183 @@
+<div class="fm-plate"><div class="fm-plate__gear"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M33.7 16.9 L37.8 17.7 L37.8 22.3 L33.7 23.1 L31.8 27.5 L34.3 31.0 L31.0 34.3 L27.5 31.8 L23.1 33.7 L22.3 37.8 L17.7 37.8 L16.9 33.7 L12.5 31.8 L9.0 34.3 L5.7 31.0 L8.2 27.5 L6.3 23.1 L2.2 22.3 L2.2 17.7 L6.3 16.9 L8.2 12.5 L5.7 9.0 L9.0 5.7 L12.5 8.2 L16.9 6.3 L17.7 2.2 L22.3 2.2 L23.1 6.3 L27.5 8.2 L31.0 5.7 L34.3 9.0 L31.8 12.5Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div><b>Engine 2 · The α-carbon</b><span>The question: is there a hydrogen on the carbon next to C=O? If there is, a base can pull it off.</span></div></div>
+
+<card>
+<h2>The yellow powder in the first-aid tin</h2>
+<callout kind="story" title="A smell from the old hospital ward">
+<p>Iodoform, $\ce{CHI3}$, is a lemon-yellow solid with a smell that many people still call “hospital”. It was first made in 1822, and from the 1880s its crystals were dusted onto wounds and soaked into gauze as an antiseptic, because it slowly releases iodine. Dentists still use iodoform pastes to fill the root canals of children’s milk teeth.</p>
+<p>Chemists know it for another reason. Warm almost any compound containing a $\ce{CH3CO-}$ group with iodine and sodium hydroxide, and that yellow solid appears. To see why a methyl group should turn into iodoform, we need the second engine.</p>
+</callout>
+</card>
+
+<card>
+<h2>A C–H bond that behaves like an acid</h2>
+<p>An ordinary C–H bond is about as un-acidic as a bond can be: the pKa of ethane is around 50. Put the carbon next to a C=O, though, and the hydrogens on it (the <strong>α-hydrogens</strong>, on the <strong>α-carbon</strong>) have a pKa of about 19 to 20. That is a difference of roughly 30 pKa units: an α-hydrogen is about $10^{30}$ times more acidic.</p>
+<p>The reason is Engine 4’s idea, met early: <strong>an acid is strong when the ion it leaves behind is calm.</strong> When a base pulls an α-hydrogen off, the C–H electrons stay behind on the α-carbon. Next door is the C=O, which can soak those electrons up:</p>
+<?py fig(460, 160, mech(
+  {'ca': ('H2C', 62, 115, 'r'), 'c': ('C', 128, 115), 'o': ('O', 128, 45), 'm': ('CH3', 176, 115, 'l'),
+   'ca2': ('H2C', 312, 115, 'r'), 'c2': ('C', 378, 115), 'o2': ('O', 378, 45), 'm2': ('CH3', 426, 115, 'l')},
+  [('ca', 'c'), ('c', 'o', 2), ('c', 'm'), ('ca2', 'c2', 2), ('c2', 'o2'), ('c2', 'm2')],
+  arrows=[('ca', 'ca-c', 0.55), ('c-o', 'o', -0.7)],
+  lp={'ca': [-90], 'o': [150, 30], 'o2': [90, 170, 10]}, q={'ca': ('−', 90), 'o2': ('−', 40)})
+  + '<path class="ln" d="M226 80 L268 80 M233 75 L226 80 L233 85 M261 75 L268 80 L261 85"/>',
+  'The enolate of propanone. The charge is not stuck on carbon: it spreads onto the electronegative oxygen. Two pictures of one ion.') ?>
+<p>The ion is a blend of the two pictures, with most of the negative charge on <strong>oxygen</strong>, the atom best able to hold it. It is called an <strong>enolate</strong> (it is the ion of an <em>enol</em>, an alkene with an –OH on it). The C=O acts like a sponge: it soaks up the charge and makes the α-hydrogen worth taking.</p>
+<callout kind="key" title="Engine 2’s question">
+<p><strong>Is there an H on the carbon next to C=O?</strong></p>
+<ul>
+<li><strong>Yes</strong> → a base can make an enolate. Its α-carbon is now an <span class="fm-a">attacker</span>: it attacks halogens (this lesson) and other carbonyl groups (aldol, Lesson 6).</li>
+<li><strong>No</strong> → the base has to do something else: Cannizzaro (Lesson 7).</li>
+</ul>
+</callout>
+<p>The more sponges, the more acidic. A $\ce{CH2}$ between <strong>two</strong> C=O groups, as in pentane-2,4-dione, $\ce{CH3COCH2COCH3}$, has a pKa near 9, which is more acidic than phenol, because its enolate spreads the charge over both oxygens.</p>
+</card>
+
+<q type="single" answer="C" title="The most acidic C–H">
+<stem>Which compound has the most acidic C–H bond?</stem>
+<opt>Ethane, $\ce{CH3CH3}$</opt>
+<opt>Propanone, $\ce{CH3COCH3}$</opt>
+<opt>Pentane-2,4-dione, $\ce{CH3COCH2COCH3}$</opt>
+<opt>Ethyl ethanoate, $\ce{CH3COOC2H5}$</opt>
+<hint>Count how many C=O groups can soak up the charge left on carbon when the H is removed.</hint>
+<sol><p>In ethane nothing can hold the charge (pKa about 50). In propanone and in the ester one C=O can (the ester’s is a weaker sponge, because its –OR oxygen already feeds electrons into the C=O). In pentane-2,4-dione the central $\ce{CH2}$ sits between <strong>two</strong> C=O groups, and its enolate shares the charge between two oxygens: pKa about 9. <strong>Answer (C).</strong></p></sol>
+</q>
+
+<card>
+<h2>Keto and enol: two molecules, not two pictures</h2>
+<p>If a proton is put back on the enolate’s <em>oxygen</em> instead of its carbon, the result is the <strong>enol</strong>: $\ce{CH2=C(OH)CH3}$. A carbonyl compound with α-hydrogens is therefore in equilibrium with its enol form:</p>
+$$\ce{CH3COCH3 <=> CH2=C(OH)CH3}$$
+<p>These are <strong>tautomers</strong>: real, different molecules that interconvert because a hydrogen moves (keto–enol tautomerism). That makes them different from resonance structures, which are two drawings of <em>one</em> molecule where only electrons move.</p>
+<p>For simple ketones the equilibrium lies overwhelmingly on the keto side (propanone is more than 99.99% keto) because a C=O bond is much stronger than a C=C bond. Two things can shift it:</p>
+<ul>
+<li><strong>Extra stabilisation of the enol.</strong> Pentane-2,4-dione is about 80% enol in the pure liquid: the enol’s C=C is conjugated with the remaining C=O, and its –OH forms a hydrogen bond to that C=O, closing a six-membered ring.</li>
+<li><strong>Aromaticity.</strong> Phenol is an enol that never turns into its keto form, because that would destroy the benzene ring.</li>
+</ul>
+</card>
+
+<card>
+<h2>The enolate attacks a halogen</h2>
+<p>An enolate is electron-rich, and an $\ce{I2}$ (or $\ce{Br2}$, $\ce{Cl2}$) molecule is a target: one iodine can accept the attacker’s pair while the other leaves as $\ce{I-}$. So in base:</p>
+$$\ce{CH3COCH3 ->[OH^-] CH3COCH2^- ->[I2] CH3COCH2I + I^-}$$
+<p>And here is the twist. The iodine just added pulls electrons (−I effect), so the remaining hydrogens on the <strong>same</strong> carbon are now even more acidic than before. The base takes the next one there, and the next. The reaction doesn’t stop until that carbon carries three iodines:</p>
+$$\ce{CH3COCH3 ->[3I2, 3OH^-] CH3COCI3}$$
+<p>Now Engine 1 takes over. Hydroxide attacks the C=O carbon, and the tetrahedral intermediate asks the usual question: is there a leaving group? Normally a carbon group can’t leave, but $\ce{CI3-}$ is special: three iodines spread and stabilise its charge. So the C=O re-forms, $\ce{CI3-}$ is pushed out, and it grabs a proton from the newly formed acid:</p>
+$$\ce{CH3COCI3 + OH^- -> CH3COO^- + CHI3 v}$$
+<p>This is the <strong>haloform reaction</strong>: Engine 2 three times, then Engine 1 once. With iodine it gives the yellow precipitate of iodoform, the <strong>iodoform test</strong>.</p>
+<tbl><table>
+<thead><tr><th>Gives iodoform (positive)</th><th>Doesn’t (negative)</th></tr></thead>
+<tbody>
+<tr><td>Any $\ce{CH3CO-}$ group: ethanal, propanone, butan-2-one, acetophenone</td><td>Ketones without $\ce{CH3CO-}$: pentan-3-one, benzophenone</td></tr>
+<tr><td>Any $\ce{CH3CH(OH)-}$ group, which $\ce{I2}$/NaOH first oxidises to $\ce{CH3CO-}$: ethanol, propan-2-ol, butan-2-ol, 1-phenylethanol</td><td>Methanol, propan-1-ol, methanal, ethanoic acid</td></tr>
+</tbody>
+</table></tbl>
+<p>Two odd ones out are worth knowing: <strong>ethanol</strong> is the only primary alcohol and <strong>ethanal</strong> the only aldehyde that give the test. Ethanoic acid has a $\ce{CH3CO-}$ group but fails, because in base it is the carboxylate, $\ce{CH3COO-}$, whose negative charge stops it from forming a second negative charge on the α-carbon.</p>
+</card>
+
+<lab sim="fm-mech-lab" title="Mechanism player: the iodoform reaction" data-mech="haloform">
+<p>Propanone, iodine and sodium hydroxide, one arrow at a time. Engine 2 does the first three steps; Engine 1 finishes the job.</p>
+<p><strong>Try these, in order:</strong></p>
+<ol>
+<li>Play it through with <strong>Guess first</strong> on. At step 3, explain why the <em>same</em> carbon takes all three iodines.</li>
+<li>At step 5, pause: why can $\ce{CI3-}$ leave when $\ce{CH3-}$ never could?</li>
+<li>Imagine running it on pentan-3-one, $\ce{CH3CH2COCH2CH3}$. Which step fails?</li>
+</ol>
+</lab>
+
+<q type="multi" answer="A,C" title="Who turns yellow?">
+<stem>Which of these give a yellow precipitate when warmed with iodine and aqueous sodium hydroxide?</stem>
+<opt>Ethanol</opt>
+<opt>Methanol</opt>
+<opt>Acetophenone, $\ce{C6H5COCH3}$</opt>
+<opt>Pentan-3-one</opt>
+<hint>Look for $\ce{CH3CO-}$, or $\ce{CH3CH(OH)-}$, which the reagent oxidises to $\ce{CH3CO-}$.</hint>
+<sol><p>Ethanol is $\ce{CH3CH2OH}$, a $\ce{CH3CH(OH)-}$ unit with H as the other group: it is oxidised to ethanal, then gives iodoform. Acetophenone has $\ce{CH3CO-}$. Methanol has only one carbon, and pentan-3-one, $\ce{CH3CH2COCH2CH3}$, has $\ce{CH3}$ groups that are not on the carbonyl carbon: its α-carbons carry only two H’s each, so no $\ce{-CI3}$ can form. <strong>Answer: A, C.</strong></p></sol>
+</q>
+
+<div class="fm-slip">
+<div class="fm-slip__head"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Spot the slip</div>
+<p>A student uses the iodoform test to tell pentan-2-one from pentan-3-one. One line is wrong.</p>
+<ol>
+<li>The test needs a $\ce{CH3CO-}$ group, or a $\ce{CH3CH(OH)-}$ group that the reagent oxidises to one.</li>
+<li>Pentan-2-one, $\ce{CH3COCH2CH2CH3}$, has $\ce{CH3CO-}$, so it is positive.</li>
+<li>Pentan-3-one, $\ce{CH3CH2COCH2CH3}$, has two $\ce{CH3}$ groups, so it is positive too.</li>
+<li>Pentan-2-one gives $\ce{CHI3}$ and sodium butanoate.</li>
+<li>The yellow precipitate is iodoform, with its antiseptic smell.</li>
+</ol>
+<details><summary>Show the slip</summary><div><p><strong>Line 3.</strong> A methyl group only counts if it is <em>on the carbonyl carbon</em>, because only then is it an α-carbon with three hydrogens. In pentan-3-one the α-carbons are the two $\ce{CH2}$ groups; each can take at most two iodines, and $\ce{-CI2CH3}$ can’t leave. So pentan-3-one is negative, and the test tells the two isomers apart.</p></div></details>
+</div>
+
+<callout kind="breather" title="Neck release">
+<div class="breathe" aria-hidden="true"><i></i></div>
+<p>Let your head tip slowly towards your right shoulder and hold for two breaths, then the left. Then look up at the ceiling for one breath.</p>
+<p>A small marvel while you stretch: the α-hydrogens of a sugar molecule are being pulled off and put back by enzymes in your muscles right now. Breaking down glucose for energy goes through several keto–enol steps.</p>
+</callout>
+
+<q type="single" answer="B" title="All the way to iodoform">
+<stem><p>Acetophenone is warmed with an excess of iodine in aqueous sodium hydroxide:</p>
+$$\ce{C6H5COCH3 ->[I2, NaOH] ?}$$
+<p>The products are:</p></stem>
+<opt>$\ce{C6H5COCH2I}$ and $\ce{NaI}$</opt>
+<opt>$\ce{C6H5COONa}$ and $\ce{CHI3}$</opt>
+<opt>$\ce{C6H5CHO}$ and $\ce{CH3I}$</opt>
+<opt>$\ce{C6H5I}$ and $\ce{CH3COONa}$</opt>
+<sol><p>In base, the methyl group is iodinated three times (each iodine makes the next H more acidic), giving $\ce{C6H5COCI3}$. Hydroxide then attacks the C=O, $\ce{CI3-}$ leaves and takes a proton: <strong>sodium benzoate and iodoform</strong>. Option A is only the first step; in base the reaction doesn’t stop there. <strong>Answer (B).</strong></p></sol>
+</q>
+
+<card>
+<h2>Acids need help: the HVZ reaction</h2>
+<p>Carboxylic acids have α-hydrogens too, but base won’t help them: it takes the O–H proton first, and the carboxylate’s negative charge makes a second negative charge next door very hard to form. The fix is to change the molecule into one whose C=O is a good sponge.</p>
+<p>In the <strong>Hell–Volhard–Zelinsky (HVZ) reaction</strong>, the acid is heated with $\ce{Br2}$ (or $\ce{Cl2}$) and a little <strong>red phosphorus</strong>. Phosphorus and bromine make $\ce{PBr3}$, which converts some acid into the acyl bromide, $\ce{RCH2COBr}$. An acyl bromide has no –OH or –O⁻ feeding its C=O, so it forms its enol readily, and the enol’s α-carbon attacks $\ce{Br2}$. The α-bromo acyl bromide then swaps with fresh acid, so only a little phosphorus is needed. After water is added:</p>
+$$\ce{RCH2COOH ->[1. Br2, red P][2. H2O] RCHBrCOOH}$$
+<p>The new halogen lands on the <strong>α-carbon</strong>, so the acid needs at least one α-hydrogen. α-Halo acids are useful because the halogen can be substituted: with ammonia they give amino acids.</p>
+</card>
+
+<q type="single" answer="A" title="HVZ on propanoic acid">
+<stem>Propanoic acid is heated with bromine and a little red phosphorus, and water is then added. The product is:</stem>
+<opt>2-Bromopropanoic acid, $\ce{CH3CHBrCOOH}$</opt>
+<opt>3-Bromopropanoic acid, $\ce{BrCH2CH2COOH}$</opt>
+<opt>Propanoyl bromide, $\ce{CH3CH2COBr}$</opt>
+<opt>Bromoethane, $\ce{CH3CH2Br}$</opt>
+<sol><p>HVZ replaces an <strong>α</strong>-hydrogen, the one on the carbon next to C=O, because that is the carbon that becomes nucleophilic in the enol. Propanoyl bromide is formed along the way, but water turns it back into the acid at the end. <strong>Answer (A).</strong></p></sol>
+</q>
+
+<q type="single" answer="D" title="Who can’t do HVZ?">
+<stem>Which acid does <strong>not</strong> undergo the HVZ reaction?</stem>
+<opt>Ethanoic acid</opt>
+<opt>2-Methylpropanoic acid, $\ce{(CH3)2CHCOOH}$</opt>
+<opt>Phenylethanoic acid, $\ce{C6H5CH2COOH}$</opt>
+<opt>2,2-Dimethylpropanoic acid, $\ce{(CH3)3CCOOH}$</opt>
+<sol><p>Count the hydrogens on the carbon next to –COOH: ethanoic acid 3, 2-methylpropanoic acid 1, phenylethanoic acid 2, 2,2-dimethylpropanoic acid <strong>0</strong>. Its α-carbon carries three methyl groups, so there is nothing to substitute. <strong>Answer (D).</strong></p></sol>
+</q>
+
+<q type="integer" answer="5" title="Counting α-hydrogens">
+<stem>How many α-hydrogens does butan-2-one, $\ce{CH3COCH2CH3}$, have?</stem>
+<hint>α-Carbons are the ones bonded directly to the carbonyl carbon. There are two of them here.</hint>
+<sol><p>The carbonyl carbon is bonded to a $\ce{CH3}$ (3 H) and a $\ce{CH2}$ (2 H). The terminal $\ce{CH3}$ of the ethyl group is a β-carbon and doesn’t count. Total: <strong>5</strong>.</p></sol>
+</q>
+
+<q type="reveal" answer="All six: CD₃COCD₃. Every α-H is pulled off and replaced by D, over and over." title="Heavy acetone">
+<stem><p>Propanone is dissolved in heavy water, $\ce{D2O}$, containing a little NaOD, and left for a day. Which hydrogens are replaced by deuterium? Commit before you reveal.</p></stem>
+<sol><p><strong>All six.</strong> Every hydrogen in propanone is an α-hydrogen. The base removes one, the enolate picks up a D from the vast excess of $\ce{D2O}$, and the cycle repeats until both methyl groups are $\ce{CD3}$: $\ce{CD3COCD3}$. Chemists use exactly this to count α-hydrogens: weigh the molecule before and after, or watch the signals disappear in its spectrum. Try it mentally on butan-2-one: five of its eight hydrogens exchange.</p></sol>
+</q>
+
+<card>
+<h2>Myth or mechanism?</h2>
+<p>Decide, then tap each card.</p>
+<div class="fm-myths">
+<details class="fm-myth"><summary>The keto and enol forms are two resonance structures of the same molecule.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>In the enol a hydrogen has moved from carbon to oxygen. Atoms moving means a different molecule: these are tautomers in equilibrium. Resonance structures differ only in where the electrons are drawn.</p></div></details>
+<details class="fm-myth"><summary>Every aldehyde gives the iodoform test.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>Only ethanal, $\ce{CH3CHO}$, has a methyl group on its carbonyl carbon. Propanal, benzaldehyde and the rest are negative.</p></div></details>
+<details class="fm-myth"><summary>Phenol is an enol.</summary><div><p><span class="verdict verdict--true">Mechanism</span></p><p>Its –OH sits on a C=C of the ring, the definition of an enol. Unlike most enols, it never tautomerises to a ketone, because that would break the aromatic ring.</p></div></details>
+<details class="fm-myth"><summary>In base, a ketone is halogenated once and then stops.</summary><div><p><span class="verdict verdict--myth">Myth</span></p><p>Each halogen added makes the remaining hydrogens on that carbon <em>more</em> acidic, so base-promoted halogenation runs on until that carbon is fully halogenated. (In acid it can be stopped after one: there the enol forms, and halogens make it form more slowly.)</p></div></details>
+</div>
+</card>
+
+<card>
+<callout kind="recap" title="Lesson 5 in five lines">
+<ul>
+<li>An H on the carbon next to C=O (pKa about 20) is roughly $10^{30}$ times more acidic than an ordinary C–H: the C=O soaks the charge onto oxygen in the <strong>enolate</strong>.</li>
+<li>Keto and enol forms are tautomers (a hydrogen moves). Simple ketones are almost all keto; 1,3-diketones are largely enol; phenol is a permanent enol.</li>
+<li>In base, enolates attack halogens repeatedly on the same carbon until it becomes $\ce{-CX3}$, which then leaves when OH⁻ attacks the C=O: the <strong>haloform reaction</strong>.</li>
+<li>Iodoform test: positive for $\ce{CH3CO-}$ and $\ce{CH3CH(OH)-}$ (so ethanol and ethanal); negative for methanol, pentan-3-one and ethanoic acid.</li>
+<li>HVZ ($\ce{X2}$, red P) puts a halogen on the α-carbon of an acid, via the acyl halide’s enol. No α-H, no HVZ.</li>
+</ul>
+</callout>
+</card>

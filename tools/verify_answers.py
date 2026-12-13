@@ -13,6 +13,9 @@ the numbers (with units) out of every option so that only the keyed one may matc
 read from its LaTeX and only the keyed one may equal the computed value, and multi-correct keys are worked out too.
 Indefinite Integration is checked by tools/verify_integrals.py: every option is read from its LaTeX as a function and
 differentiated numerically, and only the keyed antiderivative may have the integrand as its derivative.
+Fundamental Mechanisms is checked by tools/verify_mechanisms.py (needs RDKit): reactants are pushed through the chapter's
+own engines as reaction rules, every option's structure and printed formula are compared, orders come from pKa and pKb
+tables, and only the keyed option may match.
 Exit code 1 on any mismatch, or if a question has no check at all.
 """
 import math
@@ -24,6 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import verify_vectors as vv  # noqa: E402
 import verify_integrals as vi  # noqa: E402
 import verify_emi as ve  # noqa: E402
+import verify_mechanisms as vm  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pi, sqrt, log10, sin, cos, asin, exp = math.pi, math.sqrt, math.log10, math.sin, math.cos, math.asin, math.exp
@@ -259,7 +263,7 @@ def questions(cid):
 def main():
     bad, n = [], 0
     chapters = (('simple-harmonic-motion', S), ('waves-and-sound', W), ('chemical-thermodynamics', T), ('vector-algebra', vv.table()),
-                ('indefinite-integration', vi.table()), ('emi', ve.table()))
+                ('indefinite-integration', vi.table()), ('emi', ve.table()), ('fundamental-mechanisms', vm.table()))
     for cid, table in chapters:
         qs = questions(cid)
         for qid, (a, opts) in qs.items():
@@ -267,7 +271,7 @@ def main():
             where = '%s %s' % (cid, qid)
             if qid not in table:
                 bad.append(where + ': no check written'); continue
-            if callable(table[qid]):  # Indefinite Integration: the check reads and tests the options itself
+            if callable(table[qid]):  # Indefinite Integration, Fundamental Mechanisms: the check reads and tests the options itself
                 err = table[qid](a, opts)
                 if err:
                     bad.append('%s: %s' % (where, err))

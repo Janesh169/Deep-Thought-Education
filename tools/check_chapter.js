@@ -88,7 +88,7 @@ const site = 'file://' + path.resolve(__dirname, '..', 'index.html');
       }
       if (shots) {
         const figs = art.locator('figure.fig-wrap');
-        for (let i = 0; i < await figs.count(); i++) { await figs.nth(i).scrollIntoViewIfNeeded(); await page.waitForTimeout(700); await figs.nth(i).screenshot({ path: path.join(shots, id + '-L' + l + '-fig' + (i + 1) + '.png') }); }
+        for (let i = 0; i < await figs.count(); i++) { if (!await figs.nth(i).isVisible()) continue; /* e.g. inside a solution that is shut again */ await figs.nth(i).scrollIntoViewIfNeeded(); await page.waitForTimeout(700); await figs.nth(i).screenshot({ path: path.join(shots, id + '-L' + l + '-fig' + (i + 1) + '.png') }); }
       }
 
       console.log('✓ ' + where + ': ' + (await qs.count()) + ' questions, ' + (await sims.count()) + ' labs');

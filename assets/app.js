@@ -701,16 +701,17 @@
     var totalQ = 0, totalPyq = 0, lessons = 0, minutes = 0;
     M.chapters.forEach(function (c) { c.lessons.forEach(function (l) { lessons++; minutes += l.minutes || 0; totalQ += l.questions.length; totalPyq += l.questions.filter(function (q) { return q.pyq; }).length; }); });
     var liveSubjects = TREE.filter(function (s) { return s.live; }).map(function (s) { return s.title; });
-    var h = '<header class="hero"><p class="eyebrow">JEE Advanced · ' + esc(liveSubjects.join(' · ') || 'Library') + '</p>' +
-      '<h1>Understand it first.<br><em>Then crush the paper.</em></h1>' +
-      '<p class="hero__sub">Short, story-driven lessons. A question after every idea. Real previous-year problems with fully worked solutions — all packed into this one file, so it works on your tablet with the Wi-Fi off.</p>' +
-      '<div class="stats">' +
-      '<div class="stat glass"><b>' + M.chapters.length + '</b><span>' + (M.chapters.length === 1 ? 'chapter' : 'chapters') + '</span></div>' +
-      '<div class="stat glass"><b>' + lessons + '</b><span>lessons</span></div>' +
-      '<div class="stat glass"><b>' + totalPyq + '</b><span>PYQs, fully solved</span></div>' +
-      '<div class="stat glass"><b>' + (totalQ - totalPyq) + '</b><span>concept checks</span></div>' +
-      '<div class="stat glass"><b>' + hours(minutes) + '</b><span>of guided study</span></div>' +
-      '</div></header>';
+    var subj = liveSubjects.length ? liveSubjects.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'every subject';
+    var h = '<header class="hero"><p class="eyebrow">Deep Thought Education · JEE Advanced</p>' +
+      '<h1>JEE Advanced ' + esc(subj) + '</h1>' +
+      '<p class="hero__sub">Concept lessons with a question after each idea, previous-year problems with complete worked solutions, and interactive labs. Everything works offline, and your progress stays on this device.</p>' +
+      '<dl class="stats glass">' +
+      '<div class="stat"><dt>' + (M.chapters.length === 1 ? 'Chapter' : 'Chapters') + '</dt><dd><b>' + M.chapters.length + '</b></dd></div>' +
+      '<div class="stat"><dt>Lessons</dt><dd><b>' + lessons + '</b></dd></div>' +
+      '<div class="stat"><dt>Solved PYQs</dt><dd><b>' + totalPyq + '</b></dd></div>' +
+      '<div class="stat"><dt>Concept checks</dt><dd><b>' + (totalQ - totalPyq) + '</b></dd></div>' +
+      '<div class="stat"><dt>Study time</dt><dd><b>' + hours(minutes) + '</b></dd></div>' +
+      '</dl></header>';
     // jump back in
     var lm = /^#\/c\/([\w-]+)\/(\d+)/.exec(state.last || ''), lch = lm && chapterById(lm[1]), ll = lch && lch.lessons[lm[2] - 1];
     if (ll) h += '<a class="resume glass" href="' + esc(state.last) + '"' + tone(lch) + '><span class="resume__ico">' + ico('clock') + '</span>' +

@@ -9,6 +9,7 @@
  *   fm-amine-lab    (Lesson 9)       Amine Detective: four unlabelled amines, three classic tests
  *   fm-acid-lab     (Lesson 11)      Acid Duel: build an acid, read its pKa, see whether it fizzes with NaHCO₃
  *   fm-rush-lab     (Lesson 12)      Engine Rush, a quick-fire game (content/shared/rush.js)
+ * Also here, though not a lab: engines.js, the "4 engines" pocket card on the right edge of every lesson.
  * Everything is drawn from the page's CSS colours (and the chapter's --nu / --el for electron-rich / -poor), so the
  * labs follow light/dark mode and the chapter tone.
  */

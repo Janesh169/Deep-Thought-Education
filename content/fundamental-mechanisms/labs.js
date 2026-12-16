@@ -2,6 +2,7 @@
    labs/core.js for the list). tools/add_chapter.py pastes each include in place when it builds
    chapters/fundamental-mechanisms.js (includes are not nested, so shared/rush.js is pulled in here). */
 /* include: fundamental-mechanisms/labs/core.js */
+/* include: fundamental-mechanisms/labs/engines.js */
 /* include: fundamental-mechanisms/labs/tag.js */
 /* include: fundamental-mechanisms/labs/fork.js */
 /* include: fundamental-mechanisms/labs/mech.js */

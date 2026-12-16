@@ -334,15 +334,18 @@ def js_string(s):
 
 SHARED_CSS = os.path.join(REPO, 'content', 'shared', 'styles.css')
 SHARED_JS = os.path.join(REPO, 'content', 'shared', 'gate.js')
+SHARED_RESET_JS = os.path.join(REPO, 'content', 'shared', 'reset.js')
 
 
 def apply_shared(repo=REPO):
     """What every chapter shares: styles (breathers, lesson gates, …) from content/shared/styles.css → assets/app.css,
-    and the lesson gates (content/shared/gate.js: a lesson unfolds one question at a time) → the end of assets/app.js.
-    Returns the size of assets/app.css."""
+    and the lesson gates (content/shared/gate.js: a lesson unfolds one question at a time) followed by the lesson and
+    chapter resets (content/shared/reset.js) → the end of assets/app.js. Returns the size of assets/app.css."""
     css_p, app_p = os.path.join(repo, 'assets', 'app.css'), os.path.join(repo, 'assets', 'app.js')
     if os.path.exists(SHARED_JS) and os.path.exists(app_p):
         write(app_p, marked(read(app_p), 'shared', 'gate', ';\n' + read(SHARED_JS)))
+    if os.path.exists(SHARED_RESET_JS) and os.path.exists(app_p):
+        write(app_p, marked(read(app_p), 'shared', 'reset', ';\n' + read(SHARED_RESET_JS)))
     if os.path.exists(SHARED_CSS):
         return write(css_p, marked(read(css_p), 'shared', 'styles', read(SHARED_CSS)))
     return os.path.getsize(css_p)

@@ -881,6 +881,20 @@ html.fd-open { overflow: hidden; }
   .gate__text small { font-size: .7rem; }
 }
 @media print { .lesson > .gate-held { display: revert !important; } .q > .gate { display: none; } .lesson > .gate-peek { max-height: none; -webkit-mask-image: none; mask-image: none; filter: none; } }
+
+/* Reset one lesson / one chapter (content/shared/reset.js) — a quiet text button, never a call to action. */
+.reset-lesson { white-space: nowrap; }
+.reset-lesson .reset-link { font-size: inherit; font-weight: inherit; letter-spacing: inherit; text-transform: inherit; padding: 2px 0; }
+.reset-foot { margin: 28px 6px 0; text-align: center; }
+.reset-link {
+  appearance: none; background: none; border: 0; padding: 6px 2px; margin: 0; cursor: pointer;
+  font: inherit; font-size: .8rem; font-weight: 550; color: var(--ink-3);
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px;
+  transition: color .2s, text-decoration-color .2s;
+}
+.reset-link svg { width: 1.15em; height: 1.15em; margin-right: .35em; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.reset-link:hover, .reset-link:focus-visible { color: var(--bad); text-decoration-color: currentColor; }
+.reset-link:focus-visible { outline: 2px solid color-mix(in srgb, var(--bad) 55%, transparent); outline-offset: 2px; border-radius: 4px; }
 /* chapter:shared:styles:end */
 /* chapter:chemical-thermodynamics:theme:start */
 /* "dusk" (Chemical Thermodynamics): soft iris light over a twilight sky, with warm apricot as the second colour.

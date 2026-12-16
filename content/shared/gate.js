@@ -19,6 +19,9 @@
  *   LessonGate.folded()    the height still folded away in the open lesson (the reading bar adds it to the page's)
  *   LessonGate.reach(el)   make `el` visible: open its lesson down to the block it is in, without animation, so it can
  *                          be scrolled to straight away; returns `el` (used by search)
+ *   LessonGate.has(ids)    whether any of these question ids is a passed checkpoint
+ *   LessonGate.forget(ids) these questions are checkpoints again: their lessons fold back up (used by "Reset this
+ *                          lesson" / "Reset chapter progress", content/shared/reset.js)
  */
 (function () {
   'use strict';
@@ -209,6 +212,12 @@
       kids.slice(0, at).forEach(function (q) { if (isQ(q)) passed[q.dataset.qid] = 1; });
       save(); apply(art, false); after(art, 0);
       return el;
+    },
+    has: function (ids) { return ids.some(function (id) { return !!passed[id]; }); },
+    forget: function (ids) {
+      ids.forEach(function (id) { delete passed[id]; });
+      save();
+      Array.prototype.forEach.call(view.querySelectorAll('.lesson'), function (art) { apply(art, false); });
     },
   };
 

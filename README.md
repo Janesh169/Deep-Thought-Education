@@ -19,6 +19,10 @@ matches from inside the lessons too.
 **Lessons unfold one question at a time.** Everything after a concept check or PYQ stays folded away (only the start of
 the next part shows through, under a lock) until that question has been tried — right, wrong, or with *Show solution*.
 A part that has opened once stays open, even after *Try again*; *Clear all saved answers* folds every lesson up again.
+
+**Start one lesson or one chapter over.** Once a lesson has progress, a small *Reset lesson* link appears at the end of
+the line above its title, and a chapter overview gets *Reset chapter progress* at the bottom. Either clears just those
+answers and folds those lessons back up; other lessons and chapters, handwritten notes and settings are kept.
 Search is free to browse: opening a result that is still folded away opens the lesson down to it, and it stays open.
 
 Progress, answers, handwritten notes and settings are kept on the device. Use **Export backup** /
@@ -37,6 +41,7 @@ another device or browser. Backups are interchangeable with the single-file vers
 | `assets/search-index.js` | The search index (every lesson cut into findable pieces). It loads the first time you search |
 | `tools/backup.js` | The Export / Import backup module |
 | `content/shared/gate.js` | Lesson gates: a lesson unfolds one question at a time (every chapter). Patched into the end of `assets/app.js`, its styles (in `content/shared/styles.css`) into `assets/app.css`, by `tools/build.py site`, `tools/add_chapter.py` and `tools/enrich_chapter.py` |
+| `content/shared/reset.js` | *Reset lesson* / *Reset chapter progress*: start one lesson or chapter over without touching anything else. Patched into `assets/app.js` right after the lesson gates, the same way |
 | `tools/search.js`, `tools/search.css` | Search: ranking, the search panel, jumping to a result |
 | `tools/search_index.py` | Builds the search index, turning each rendered formula back into searchable text |
 | `content/<id>/` | Source of a chapter written on its own (outside the single-file app): `chapter.json`, `lessons/NN.html`, `labs.js`, and optionally `theme.css`, `ambient.js`, `synonyms.txt` |

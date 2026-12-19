@@ -895,6 +895,65 @@ html.fd-open { overflow: hidden; }
 .reset-link svg { width: 1.15em; height: 1.15em; margin-right: .35em; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .reset-link:hover, .reset-link:focus-visible { color: var(--bad); text-decoration-color: currentColor; }
 .reset-link:focus-visible { outline: 2px solid color-mix(in srgb, var(--bad) 55%, transparent); outline-offset: 2px; border-radius: 4px; }
+
+/* Welcome-back recap (content/shared/recap.js): the chapter so far, up to where the reader stopped. */
+.recap-lesson { white-space: nowrap; }
+.recap-lesson .reset-link { font-size: inherit; font-weight: inherit; letter-spacing: inherit; text-transform: inherit; padding: 2px 0; }
+.recap-link:hover, .recap-link:focus-visible { color: var(--accent); }
+.recap-link:focus-visible { outline-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+html.rc-open { overflow: hidden; }
+.rc { position: fixed; inset: 0; z-index: 95; display: flex; justify-content: center; align-items: flex-start; padding: max(10px, env(safe-area-inset-top)) 10px 10px; }
+.rc[hidden] { display: none; }
+.rc__scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--bg0) 55%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .2s; }
+.rc__panel { position: relative; width: min(780px, 100%); max-height: calc(100dvh - 20px - min(6vh, 56px)); margin-top: min(6vh, 56px); display: flex; flex-direction: column; border-radius: var(--r-xl); overflow: hidden;
+  opacity: 0; transform: translateY(12px) scale(.985); transition: transform .3s var(--ease), opacity .22s; }
+.rc.is-on .rc__scrim { opacity: 1; }
+.rc.is-on .rc__panel { opacity: 1; transform: none; }
+html.motion-off .rc__panel, html.motion-off .rc__scrim { transition: none; }
+@media (max-width: 640px) { .rc__panel { margin-top: 0; border-radius: var(--r-lg); max-height: calc(100dvh - 20px - env(safe-area-inset-top)); } }
+.rc__head { flex: none; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 22px 18px 14px 26px; border-bottom: 1px solid var(--edge); }
+.rc__head h2 { margin: 0; font-size: clamp(1.2rem, 3.2vw, 1.55rem); line-height: 1.2; letter-spacing: -.01em; }
+.rc__sub { margin: 6px 0 0; color: var(--ink-2); font-size: .92rem; }
+.rc__close { flex: none; min-width: 40px; min-height: 40px; padding: 6px; border-radius: 12px; display: grid; place-items: center; }
+.rc__close .ico { width: 20px; height: 20px; }
+.rc__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 26px 22px; }
+.rc__tools { margin: 0 0 6px; text-align: right; }
+.rc__tools .reset-link:hover { color: var(--accent); }
+.rc__part { border: 1px solid var(--edge); border-radius: var(--r-md); margin: 0 0 10px; background: var(--glass-2); }
+.rc__part > summary { display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; list-style: none; border-radius: var(--r-md); }
+.rc__part > summary::-webkit-details-marker { display: none; }
+.rc__part > summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; flex: none; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(45deg); transition: transform .2s; }
+.rc__part[open] > summary::after { transform: rotate(225deg); }
+.rc__part > summary small { color: var(--ink-3); font-size: .75rem; font-weight: 600; }
+.rc__part > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rc__num { flex: none; display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 999px; font-size: .78rem; font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--ink); margin-right: 2px; }
+.rc__num--now { background: var(--accent); color: var(--accent-ink); }
+.rc__boxes { padding: 0 14px 4px; }
+.rc__boxes > .callout { margin: 6px 0 12px; }
+.rc__list { margin: 4px 0 12px; }
+.rc__now { margin-top: 18px; }
+.rc__now h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 1.08rem; }
+.rc__now h3 small { color: var(--ink-3); font-weight: 600; font-size: .8rem; }
+.rc__topic { border-left: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); margin: 0 0 4px 12px; padding: 2px 0 2px 14px; }
+.rc__topic h4 { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: .96rem; font-weight: 650; }
+.rc__topic h4 .ico { width: 16px; height: 16px; flex: none; color: var(--ok); }
+.rc__topic .rc__boxes { padding: 0; }
+.rc__empty { color: var(--ink-2); }
+.rc__here { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0 12px; padding: 12px 14px; border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); }
+.rc__here .ico { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--accent); }
+.rc__foot { flex: none; display: flex; justify-content: flex-end; padding: 12px 18px 16px; border-top: 1px solid var(--edge); }
+.rc-here { animation: rc-here 2.4s var(--ease); border-radius: var(--r-lg); }
+@keyframes rc-here { 0%, 40% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+html.motion-off .rc-here { animation: none; }
+@media (max-width: 640px) {
+  .rc__head { padding: 18px 12px 12px 18px; }
+  .rc__body { padding: 12px 12px 18px; }
+  .rc__boxes { padding: 0 8px 2px; }
+  .rc__topic { margin-left: 6px; padding-left: 10px; }
+  .rc__here { margin-left: 6px; }
+}
 /* chapter:shared:styles:end */
 /* chapter:chemical-thermodynamics:theme:start */
 /* "dusk" (Chemical Thermodynamics): soft iris light over a twilight sky, with warm apricot as the second colour.

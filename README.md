@@ -25,6 +25,11 @@ the line above its title, and a chapter overview gets *Reset chapter progress* a
 answers and folds those lessons back up; other lessons and chapters, handwritten notes and settings are kept.
 Search is free to browse: opening a result that is still folded away opens the lesson down to it, and it stays open.
 
+**Coming back after a break.** Open a lesson 12 hours or more after you last worked in its chapter and a *Welcome back* recap
+comes up first: the Recap box of every earlier lesson, then the parts of the current lesson you had already read, with their
+key ideas and JEE traps, stopping exactly where you left off. *Continue where I left off* takes you to that spot. *Recap so far*,
+in the line above a lesson's title, shows the same recap whenever you want it.
+
 Progress, answers, handwritten notes and settings are kept on the device. Use **Export backup** /
 **Import backup** at the bottom of the Library page to save them to a `.json` file or move them to
 another device or browser. Backups are interchangeable with the single-file version of the app.
@@ -42,6 +47,7 @@ another device or browser. Backups are interchangeable with the single-file vers
 | `tools/backup.js` | The Export / Import backup module |
 | `content/shared/gate.js` | Lesson gates: a lesson unfolds one question at a time (every chapter). Patched into the end of `assets/app.js`, its styles (in `content/shared/styles.css`) into `assets/app.css`, by `tools/build.py site`, `tools/add_chapter.py` and `tools/enrich_chapter.py` |
 | `content/shared/reset.js` | *Reset lesson* / *Reset chapter progress*: start one lesson or chapter over without touching anything else. Patched into `assets/app.js` right after the lesson gates, the same way |
+| `content/shared/recap.js` | *Welcome back*: opening a lesson 12 hours or more after last working in its chapter first shows a recap of the chapter so far: each earlier lesson's Recap box, then the current lesson's parts (with their key ideas and JEE traps) only as far as the learner had read, and where to pick up. *Recap so far* above each lesson's title opens it any time. Patched into `assets/app.js` after the resets, the same way |
 | `tools/search.js`, `tools/search.css` | Search: ranking, the search panel, jumping to a result |
 | `tools/search_index.py` | Builds the search index, turning each rendered formula back into searchable text |
 | `content/<id>/` | Source of a chapter written on its own (outside the single-file app): `chapter.json`, `lessons/NN.html`, `labs.js`, and optionally `theme.css`, `ambient.js`, `synonyms.txt` |
